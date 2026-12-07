@@ -1,0 +1,22 @@
+case_id,case_name,trigger_condition,disposition_rule,explicit_reference_count,remarks
+1,Sc control marker inactivation,S. cerevisiae (Sc) appearing as a negative/control strain,Control-context occurrences do not count as Sc-disease associations; annotate with inactivation marker; conclusions are carried by experimental-vs-control differences,0,includes reverse use (E1651)
+2,Set-up sentence stratification,Abstract 'set-up' sentences describing experimental design rather than results,Stratify; do not count as an association entry,6,
+3,Record-integrity constraint,A None value in any curated-record slot would break field linkage,Rejected at validation (engine-level integrity constraint on record structure),0,"engine-level constraint, not applied per entry"
+4,Intervention direction framing,"Intervention experiments (probiotics, FMT, etc.) carry direction semantics opposite to colonization",Record the association direction according to the intervention framing,0,
+5,PDF reference-list contamination,Reference-list lines mixed into body text in PDF-sourced records,Remove; not counted as an entry,0,
+6,Title-like sentence stratification,Paper-title-like sentences mixed into abstracts,Remove or stratify,0,
+7,"Bacterial subject, fungal perspective",Sentence subject is a bacterium while the conclusion concerns fungi,Re-attribute the perspective to the fungal slot,0,
+8,Hyphenation artifact merging,Species names split across lines / typographic hyphen artifacts,Merge into the standardized name,0,
+9,Prior-work citation family,Paraphrased sentences actually citing a previous study's conclusions,Attribute to the original publication,0,
+10,Review-paraphrase family,Content is a review's paraphrase of original research,Annotate as paraphrase and trace back to the source literature where possible,0,e.g. E1531
+11,Bidirectional immune statements,Immune context containing bidirectional statements,Split into stratified entries,0,
+12,Limitation/caveat sentences,"Limitation or caveat sentences (contamination, confounding, extrapolation limits)",Record as background mention; not counted as an association,7,frequent: E1451/E1694/E1544
+13,Two-column juxtaposition artifact,Two-column PDF copying producing stitched sentences from two passages,"Include if interpretable, otherwise remove (data defect)",1,
+14,Title-like sentence escaped prescreening,Title-like sentences that passed prescreening (before rule hardening),Remove as data defect,2,
+15,Keyword mis-attachment to disease column,Keyword wrongly attached to a disease column (e.g. the allergy column),Detach the mis-attached column; reverse case: retain if the attached column actually contains genuine content,6,"includes first reverse use (E0462, PMID 30503509)"
+16,Tool-species re-attribution,Engineered S. cerevisiae surface-displaying C. albicans adhesins,Attribute conclusions to the C. albicans adhesin system,2,E0483/E0486; tool-scenario extension of case 2
+17,Figure captions / Methods normalization,Routine descriptions in figure captions or Methods sections,Not counted as an association,0,
+18,Bacteria/archaea occupying the fungal slot,Slot species is actually a bacterium or archaeon,Remove as data defect,9,archaea 3 + Citrobacter 5 + Akkermansia 1; E1441/E0393-E0396/E1729
+19,Group/verb-slot genus-level re-attribution,Group labels or verb slots actually referring to genus level,Re-attribute to genus-level entries,6,E0302/E0303/E0316/E1532/E1842
+20,Protective absence,Absence of a fungus (e.g. Penicillium) correlating with disease progression,Record direction as 'decrease' and note 'protective absence' in remarks,2,E1670/E1672
+21,Preprint admission,Cited reference is a preprint,Admissible with a 'pending peer-reviewed version' remark; update upon formal publication,0,established but never triggered; the preprint was later withdrawn (2026-10-02)
