@@ -1,0 +1,52 @@
+# Task
+Paragraphs from articles on the human microbiome. You are given a paragraph of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.
+
+# Entity types
+- Disease
+- Species
+- Chemical
+- Cellline
+- Gene
+- Mutation
+
+# Relation types
+- None
+- affects
+- Associated_with
+- part_of
+- increase
+- Location_of
+- causes
+- decrease
+- start
+- experiences
+- improve
+- Interacts_with
+- possible
+- worsen
+- prevents
+- Marker/Mechanism
+- Physically_related_to
+- Negative_correlation
+- treats
+- complicates
+- presence
+- stop
+- reveals
+
+# How to decide: general method
+(Nothing has been learned yet.)
+
+# How to decide: conventions of this dataset
+- Do not record a relation if it is not explicitly stated in the text; co-occurrence in titles, abbreviations, or study contexts without a described interaction is 'None'.
+- Map 'amelioration', 'reduction of pathological processes', or 'promising potential' to 'improve' or 'possible', not 'treats'.
+- Map 'production' or 'initiation of a mechanism' to 'start', not 'increase' or 'affects'.
+- When a text states a reduction or increase in the quantity/abundance of a species or chemical, label the relation as 'decrease' or 'increase' respectively, not 'Associated_with' or 'affects'.
+- When a disease or condition causes damage, impairment, or negative impact on a biological structure or organism, label the relation as 'worsen', not 'affects' or 'causes'.
+- When a species is identified, quantified, or found in a sample (e.g., fecal, tissue, blood), label the relation as 'Location_of' (Sample -> Species), even if the sample is typed as Chemical.
+- When a pathological state, risk factor, or intermediate step is described as contributing to or being a mechanism of a disease, label the relation as 'Marker/Mechanism', not 'causes'.
+- When a disease is defined as a type of another disease or condition, label the relation as 'Associated_with', not 'part_of'.
+- When a disease affects a host organism or model organism, label the relation as 'affects', not 'experiences'.
+- If the text states a direct causal result (e.g., 'results in', 'leads to', 'risk factor for') or a direct impact ('has an impact on'), label as 'causes' or 'affects' respectively, not 'Marker/Mechanism'.
+- Map 'regulate homeostasis', 'maintain balance', or 'prevent [negative condition]' to 'improve', not 'affects' or 'prevents'.
+- Map 'activate' (of a receptor or pathway) to 'start', and 'promote [disease occurrence]' to 'increase', not 'affects' or 'causes'.

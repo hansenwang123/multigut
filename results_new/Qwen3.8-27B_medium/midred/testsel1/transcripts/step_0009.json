@@ -1,0 +1,460 @@
+[
+ {
+  "item": "tr00241",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The text directly asserts that infection with H. pylori is associated with the development of gastric atrophy, a direct causal/associative claim."
+    },
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E3",
+     "reason": "Gastric cancer is reached only through an indirect chain (H. pylori → gastric atrophy → gastric cancer), similar to the C0001 pattern."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "0 of your 2 relations are in the reference.\nNot in the reference, in either direction: E1 -[connecting]-> E3.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[pathogen]-> E2.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The text uses 'is associated with' (a statistical association) and lists gastric atrophy as one example in a range of severe gastric damage, which per the guidelines is a connecting relation rather than pathogen."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X1",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "connecting",
+     "E3"
+    ],
+    "reference": null,
+    "reason": "Gastric cancer is reached only through an indirect chain (H. pylori → gastric atrophy → gastric cancer), similar to the C0001 pattern.",
+    "status": "fixed",
+    "comment": "The text states that H. pylori is associated with gastric atrophy, and that gastric atrophy leads to gastric cancer; it never directly asserts a relation between H. pylori and gastric cancer. The annotators' convention is to record only relations that are explicitly stated in the sentence, not multi-hop chains inferred by linking two separate clauses. The Extractor's reasoning that an indirect chain (E1→E2→E3) justifies a 'connecting' relation between E1 and E3 is wrong: 'connecting' in this schema does not mean 'reachable via a path'; it is a specific relation type applied only when the text itself directly links the two entities in a mediated way."
+   },
+   {
+    "id": "X2",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "pathogen",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "connecting",
+     "E2"
+    ],
+    "reason": "The text directly asserts that infection with H. pylori is associated with the development of gastric atrophy, a direct causal/associative claim.",
+    "status": "fixed",
+    "comment": "The text says H. pylori is 'associated with the development of severe gastric damage such as gastric atrophy.' The direct object of the association is the general category 'severe gastric damage,' and gastric atrophy is introduced as an example via 'such as.' Because the link to gastric atrophy is mediated through this general term rather than being a direct pathogen→disease assertion, the annotators label it 'connecting' rather than 'pathogen.' The Extractor's reasoning treated the sentence as a direct causal claim (H. pylori causes gastric atrophy), overlooking the 'such as' construction that makes the relation to the specific disease indirect."
+   }
+  ]
+ },
+ {
+  "item": "tr00112",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The sentence explicitly states that C. difficile is 'the usual and most important cause' of pseudomembranous enterocolitis, a direct causal assertion."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00301",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The sentence states that H. pylori infection increases the risk of gastric cancer, which is a statistical/risk association rather than a direct causal or pathogen claim."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr01105",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The text directly asserts that L. longbeachae 'has been a known cause of legionellosis,' which is an explicit causal claim."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr01543",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "H. pylori is used as a direct causal modifier ('induced') of the disease name in the compound noun 'H. pylori-induced enlarged fold gastritis', explicitly asserting it causes the gastritis."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "0 of your 1 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[pathogen]-> E2.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The causal link 'H. pylori-induced' is embedded as a modifier in a sentence whose main assertion concerns research (examining E-cadherin methylation), making it a connecting rather than pathogen relation."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X3",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "pathogen",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "connecting",
+     "E2"
+    ],
+    "reason": "H. pylori is used as a direct causal modifier ('induced') of the disease name in the compound noun 'H. pylori-induced enlarged fold gastritis', explicitly asserting it causes the gastritis.",
+    "status": "fixed",
+    "comment": "The reference labels this as 'connecting' rather than 'pathogen' because 'H. pylori-induced enlarged fold gastritis' is a compound noun phrase in which H. pylori functions as a descriptive modifier naming a clinical subtype of gastritis, not as a standalone causal assertion. The annotators appear to reserve 'pathogen' for explicit causal statements (e.g., 'H. pylori causes gastritis') and treat a pathogen name embedded as a hyphenated modifier within a disease name as merely 'connecting' the two entities. The Extractor over-interpreted the word 'induced' as an explicit causal claim when it is actually part of a fixed clinical label."
+   }
+  ]
+ },
+ {
+  "item": "dv00309",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The sentence describes a treatment outcome (eradication improves symptoms in patients with peptic ulcer), which is a clinical-context association rather than an explicit causal or pathogen claim."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr01410",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "connecting",
+     "tail": "E3",
+     "reason": "The compound modifier 'S. choleraesuis-related gastroenteritis' uses an associative qualifier ('related'), making it connecting rather than pathogen."
+    },
+    {
+     "head": "E2",
+     "relation": "connecting",
+     "tail": "E4",
+     "reason": "The cyst infection is described as a subsequent complication of the S. choleraesuis-related gastroenteritis episode, forming an indirect causal chain."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "1 of your 2 relations are in the reference.\nNot in the reference, in either direction: E2 -[connecting]-> E4.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "connecting",
+     "tail": "E3",
+     "reason": "The compound modifier 'S. choleraesuis-related gastroenteritis' uses an associative qualifier ('related'), making it connecting rather than pathogen."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X4",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "connecting",
+     "E4"
+    ],
+    "reference": null,
+    "reason": "The cyst infection is described as a subsequent complication of the S. choleraesuis-related gastroenteritis episode, forming an indirect causal chain.",
+    "status": "fixed",
+    "comment": "The text directly states that the gastroenteritis (E3) was 'complicated by' the cyst infection (E4), and that the gastroenteritis was 'S. choleraesuis-related' (E2→E3). However, no direct relation is stated between S. choleraesuis (E2) and cyst (E4); the Extractor inferred a transitive causal chain (E2→E3→E4) and labeled it 'connecting.' The annotators' convention is to record only relations that are explicitly stated between the two entities in the text, not indirect relations that require chaining through an intermediate entity. The Extractor's reasoning mistake was treating a two-step inference as a single direct relation."
+   }
+  ]
+ },
+ {
+  "item": "dv00079",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "C. difficile is stated as the leading cause and is described as affecting virtually all cases of pseudomembranous colitis, a direct causal assertion."
+    },
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E3",
+     "reason": "C. difficile is stated as the leading cause and is described as affecting up to 20% of cases of antibiotic-associated diarrhea, a direct causal assertion."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "0 of your 2 relations are in the reference.\nNot in the reference, in either direction: E1 -[pathogen]-> E3.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[pathogen]-> E2.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "C. difficile is described as affecting virtually all cases of pseudomembranous colitis in a participial phrase modifying the main assertion about intestinal infection, making it an embedded causal link rather than a direct pathogen assertion."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X5",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "pathogen",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "connecting",
+     "E2"
+    ],
+    "reason": "C. difficile is stated as the leading cause and is described as affecting virtually all cases of pseudomembranous colitis, a direct causal assertion.",
+    "status": "fixed",
+    "comment": "The text's primary causal claim is that C. difficile is 'the leading cause of nosocomially acquired intestinal infection' (a broader category not in the entity list); the link to pseudomembranous colitis is expressed via the weaker participial 'affecting virtually all cases of…', which the annotators coded as 'connecting' rather than 'pathogen.' The Extractor over-interpreted 'affecting virtually all cases' as a direct causal/pathogen assertion, but the annotators reserve 'pathogen' for explicit cause-of statements directed at the specific disease, treating this participial association as a looser 'connecting' link."
+   },
+   {
+    "id": "X6",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "pathogen",
+     "E3"
+    ],
+    "reference": null,
+    "reason": "C. difficile is stated as the leading cause and is described as affecting up to 20% of cases of antibiotic-associated diarrhea, a direct causal assertion.",
+    "status": "fixed",
+    "comment": "Although 'up to 20% of cases of antibiotic-associated diarrhea' appears in the same participial phrase as the pseudomembranous colitis clause, the annotators recorded no relation between C. difficile and diarrhea. The likely convention is that a qualifier like 'up to 20%' (indicating the organism is only one of many possible causes) is too weak or indirect to warrant any relation, whereas 'virtually all cases' (as with pseudomembranous colitis) crosses the threshold for at least a 'connecting' link. The Extractor treated both participial clauses identically as 'direct causal assertions,' missing the annotators' threshold that a minority-percentage association does not constitute a recordable relation."
+   }
+  ]
+ },
+ {
+  "item": "tr01006",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The compound modifier 'C. difficile-associated' contains the associative qualifier 'associated', making this a connecting rather than pathogen relation."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr01440",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "connecting",
+     "tail": "E1",
+     "reason": "The sentence reports a statistical association: in almost all patients with MALT-type lymphoma, antibodies to H. pylori were detectable, linking the bacterium to the disease without an explicit causal claim."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00227",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "Helicobacter pylori is used as a direct bare compound modifier of gastritis, indicating it is the pathogen of that disease."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "dv00094",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "People with acute H pylori infection were more likely to report heartburn, a statistical association."
+    },
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E3",
+     "reason": "People with acute H pylori infection were more likely to report nausea, a statistical association."
+    },
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E4",
+     "reason": "People with acute H pylori infection were more likely to report vomiting, a statistical association."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "dv00352",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "H. pylori is an agent in an experimental infection model (gerbils), and the higher incidence of gastric ulcers is an experimental outcome, not a direct pathogen claim."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00313",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "H influenzae type B is used as a direct modifier of meningitis in a bare compound noun, indicating it is the pathogen of the disease."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00738",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "connecting",
+     "tail": "E1",
+     "reason": "The sentence discusses Pseudomonas cepacia infection in the clinical context of cystic fibrosis patients, establishing a connecting association between the bacterium and the disease."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr01016",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "connecting",
+     "tail": "E1",
+     "reason": "The phrase 'gastritis related with Helicobacter pylori' uses the associative qualifier 'related with', making this a connecting relation rather than pathogen."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ }
+]

@@ -1,0 +1,461 @@
+[
+ {
+  "item": "tr00757",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The text states an 'epidemiologically positive association' between H. pylori status and gastric cancer risk, which is a statistical association rather than a direct causal claim."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00397",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The sentence reports a treatment outcome in which L. acidophilus decreases the duration of diarrhea, fitting the 'treatment outcomes' criterion for connecting."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "0 of your 1 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[connecting]-> E2.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "contrasting",
+     "tail": "E2",
+     "reason": "The text states that L. acidophilus decreases the duration of diarrhea, i.e., the bacterium reduces/opposes the disease, which fits the 'contrasting' criterion."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X1",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "connecting",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "contrasting",
+     "E2"
+    ],
+    "reason": "The sentence reports a treatment outcome in which L. acidophilus decreases the duration of diarrhea, fitting the 'treatment outcomes' criterion for connecting.",
+    "status": "fixed",
+    "comment": "The sentence presents L. acidophilus as acting in opposition to diarrhea (\"decreasing the duration of diarrhea\"), which the annotators encode as a contrasting relationship: the bacteria's effect runs against the disease rather than simply linking the two. The Extractor misread the therapeutic/counteractive dynamic as a neutral \"connecting\" link by focusing on the co-occurrence of a treatment outcome, missing that the key semantic is the bacteria working against (contrasting with) the disease."
+   }
+  ]
+ },
+ {
+  "item": "tr00803",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The causal link (P. gingivalis elicits oral bone loss) is embedded as a modifier in a sentence whose main assertion concerns a research finding (that IgG prevents the bone loss)."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr01484",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The text states F. nucleatum was identified in and more frequently associated with colorectal lesions, which is a statistical/identification association rather than a direct causal or pathogenic claim."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00117",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The text reports an inverse statistical association between H. pylori infection and esophageal adenocarcinoma, with the causal link being indirect (through reduced acidity)."
+    },
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E3",
+     "reason": "The text directly states that H. pylori infection induces atrophic gastritis, a direct causal assertion."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "0 of your 2 relations are in the reference.\nNot in the reference, in either direction: E1 -[pathogen]-> E3.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[connecting]-> E2.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "contrasting",
+     "tail": "E2",
+     "reason": "The text reports an inverse association between H. pylori infection and esophageal adenocarcinoma, meaning the bacterium is protective against or opposes the occurrence of the disease."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X2",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "connecting",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "contrasting",
+     "E2"
+    ],
+    "reason": "The text reports an inverse statistical association between H. pylori infection and esophageal adenocarcinoma, with the causal link being indirect (through reduced acidity).",
+    "status": "fixed",
+    "comment": "The text explicitly states an \"inverse association\" between H. pylori infection and esophageal adenocarcinoma. The word \"inverse\" signals a negative/contrasting relationship (as one increases, the other decreases), which the annotators map to the relation type \"contrasting.\" The Extractor correctly identified the association but mislabeled it as \"connecting\" (which implies a positive or neutral link), failing to let the qualifier \"inverse\" determine the relation type."
+   },
+   {
+    "id": "X3",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "pathogen",
+     "E3"
+    ],
+    "reference": null,
+    "reason": "The text directly states that H. pylori infection induces atrophic gastritis, a direct causal assertion.",
+    "status": "fixed",
+    "comment": "The phrase \"inducing atrophic gastritis\" appears embedded within a causal explanation for the inverse association (\"reduced acidity from inducing atrophic gastritis and from producing ammonia\"), not as a standalone pathogen–disease assertion. The annotators' convention appears to be that they do not extract a direct pathogen relation from an intermediate mechanistic step that is subordinate to the main reported finding; only the primary reported relation (the inverse association between E1 and E2) is recorded. The Extractor over-extracted by treating a subordinate clause's mechanism as an independent, directly stated pathogen–disease claim."
+   }
+  ]
+ },
+ {
+  "item": "tr01162",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "Helicobacter pylori is used as a direct modifier of gastritis in the compound noun 'Helicobacter pylori associated gastritis'."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr01370",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "connecting",
+     "tail": "E1",
+     "reason": "The sentence reports a statistical association (odds ratio 6.3, CI 2.0–19.9) between previous H. pylori infection and gastric lymphoma, which qualifies as a connecting relation."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr01096",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "C. rodentium is used as a direct modifier of colitis in the compound noun 'C. rodentium-induced colitis', explicitly labeling it as the causative agent."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr01037",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The text directly asserts that H. pylori plays an important role in the pathogenesis of duodenal ulcer, which is a direct causal assertion linking the bacterium to the disease."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "0 of your 1 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[pathogen]-> E2.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The text describes H. pylori as playing 'an important role in the pathogenesis' of duodenal ulcer, which is a vague role description rather than a direct causal assertion, fitting the 'connecting' relation type."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X4",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "pathogen",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "connecting",
+     "E2"
+    ],
+    "reason": "The text directly asserts that H. pylori plays an important role in the pathogenesis of duodenal ulcer, which is a direct causal assertion linking the bacterium to the disease.",
+    "status": "fixed",
+    "comment": "The text says H. pylori \"plays an important role in the pathogenesis\" of duodenal ulcer and immediately hedges with \"although not all H. pylori infected persons will develop disease.\" This is a general association/contributing-factor statement, not a direct causal pathogen-disease assertion. The annotators' convention appears to be: when the text describes a bacterium's role in pathogenesis with hedging language (\"plays an important role\") and an explicit caveat that infection does not guarantee disease, the relation is labeled \"connecting\" rather than \"pathogen.\" The Extractor misread the hedged, role-based phrasing as a \"direct causal assertion,\" but the qualifier and the caveat make it a looser link that the annotators classify as \"connecting.\""
+   }
+  ]
+ },
+ {
+  "item": "tr01757",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The text reports an association between P. gingivalis LPS and progression of atherosclerosis, which is a reported/indirect link rather than a direct causal assertion."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00791",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The sentence describes a treatment outcome (eradication of H. pylori decreases duodenal ulcer recurrence), which is a connecting-type link rather than a direct pathogen assertion."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00959",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "connecting",
+     "tail": "E1",
+     "reason": "The sentence reports a statistical association (lower antibody levels to M pneumoniae in children with asthma compared to controls), which is a connecting-type link."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "0 of your 1 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E2 -[connecting]-> E1.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "pathogen",
+     "tail": "E1",
+     "reason": "The study context of comparing M pneumoniae antibody levels in asthmatic children versus healthy controls presupposes M pneumoniae as a pathogen relevant to asthma."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X5",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "connecting",
+     "E1"
+    ],
+    "reference": [
+     "E2",
+     "contrasting",
+     "E1"
+    ],
+    "reason": "The sentence reports a statistical association (lower antibody levels to M pneumoniae in children with asthma compared to controls), which is a connecting-type link.",
+    "status": "still wrong",
+    "comment": "The sentence uses an explicit comparative structure ('compared with healthy controls') to set the asthma group against a control group, which the annotators treat as a 'contrasting' relation rather than a simple 'connecting' association. The Extractor focused on the statistical link (lower antibody levels) and labeled it 'connecting,' but the annotators' convention appears to be that whenever the sentence is framed as a contrast between two groups via 'compared with' / 'versus' / 'in contrast to,' the relation type is 'contrasting' regardless of the underlying association."
+   }
+  ]
+ },
+ {
+  "item": "tr00564",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "connecting",
+     "tail": "E1",
+     "reason": "The sentence describes a treatment outcome where proteinuria decreased in parallel with decreased MRSA infection activity, indicating an associative link between the bacterium and the disease."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00020",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The causal link 'E. faecalis to cause disease in the urinary tract' is embedded as a modifier in a sentence whose main assertion concerns what is known about research factors."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "0 of your 1 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[connecting]-> E2.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The sentence directly asserts that E. faecalis causes disease in the urinary tract ('E. faecalis to cause disease in the urinary tract'), which is a direct causal assertion warranting a pathogen relation."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X6",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "connecting",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "pathogen",
+     "E2"
+    ],
+    "reason": "The causal link 'E. faecalis to cause disease in the urinary tract' is embedded as a modifier in a sentence whose main assertion concerns what is known about research factors.",
+    "status": "fixed",
+    "comment": "The text explicitly states that E. faecalis is necessary 'to cause disease in the urinary tract,' which is a textbook pathogen–disease relationship: a bacterium (E1) causes a disease (E2). The correct relation type is 'pathogen,' not 'connecting.' The Extractor was misled by the sentence's main clause ('little is known about…'), treating the causal link as merely a subordinate modifier and downgrading it to a vague 'connecting' relation. The annotators' convention is that whenever a bacterium is described as causing or being necessary to cause a disease, the relation is labeled 'pathogen' regardless of whether that clause is the main assertion or embedded in a larger sentence about research gaps."
+   }
+  ]
+ },
+ {
+  "item": "tr01359",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The sentence states that studies reinforce a 'connection' between the bacterium and the disease, which is a vague association/research-context link rather than a direct causal or pathogen assertion."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00996",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E3",
+     "reason": "Antibody levels to P. gingivalis are stated to have a significant positive statistical correlation with loss of alveolar bone."
+    },
+    {
+     "head": "E2",
+     "relation": "connecting",
+     "tail": "E3",
+     "reason": "Anti-E. corrodens levels are stated to have a significant positive statistical correlation with loss of alveolar bone."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ }
+]

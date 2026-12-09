@@ -1,0 +1,460 @@
+[
+ {
+  "item": "tr00429",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The text states that patients with H. pylori infection are 'at risk of developing' atrophy, which is a statistical association rather than a direct causal assertion."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00617",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The text frames B. melitensis as a 'new etiological agent' for GBS, indicating a newly reported link rather than a directly established pathogen relationship."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "0 of your 1 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[connecting]-> E2.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The text directly asserts that B. melitensis 'is a new etiological agent for GBS,' which is a direct causal/pathogen statement; 'new' modifies the novelty of the finding, not the nature of the relationship."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X1",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "connecting",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "pathogen",
+     "E2"
+    ],
+    "reason": "The text frames B. melitensis as a 'new etiological agent' for GBS, indicating a newly reported link rather than a directly established pathogen relationship.",
+    "status": "fixed",
+    "comment": "The phrase 'new etiological agent for GBS' directly states that B. melitensis is a pathogen of GBS; 'etiological agent' is synonymous with pathogen, and the word 'new' only qualifies the novelty of the discovery, not the nature of the biological relationship. The Extractor incorrectly treated 'new' as a hedge that downgrades the relation from 'pathogen' to the weaker 'connecting,' but the annotators' convention is that any explicit statement of an organism being an etiological agent (or cause) of a disease yields a 'pathogen' relation regardless of whether the link is described as newly reported."
+   }
+  ]
+ },
+ {
+  "item": "dv00357",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The phrase 'enterococcus pneumonia' directly names the bacterium as the causative agent of the disease."
+    },
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E3",
+     "reason": "The phrase 'enterococcus... lung abscess' directly names the bacterium as the causative agent of the disease."
+    },
+    {
+     "head": "E4",
+     "relation": "pathogen",
+     "tail": "E3",
+     "reason": "The phrase 'enterococcus faecium lung abscess' directly names the bacterium as the causative agent of the disease."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "1 of your 3 relations are in the reference.\nNot in the reference, in either direction: E1 -[pathogen]-> E2; E4 -[pathogen]-> E3.\nThe reference has 1 relation(s) you did not report. Their head entities: E4 \"enterococcus faecium\" (Bacteria).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E3",
+     "reason": "The compound noun 'enterococcus lung abscess' directly names the bacterium as the causative agent of the disease."
+    },
+    {
+     "head": "E4",
+     "relation": "connecting",
+     "tail": "E3",
+     "reason": "The phrase '3 cases of enterococcus faecium lung abscess' describes a clinical case association rather than a direct assertion of causation."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 1,
+  "errors": [
+   {
+    "id": "X2",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "pathogen",
+     "E2"
+    ],
+    "reference": null,
+    "reason": "The phrase 'enterococcus pneumonia' directly names the bacterium as the causative agent of the disease.",
+    "status": "fixed",
+    "comment": "The text presents 'enterococcus pneumonia' as a compound disease name where the bacterium is embedded directly in the disease label. The annotators' convention appears to be that when a bacterium name directly modifies a disease as a compound (rather than being stated separately as a cause, e.g., 'pneumonia caused by enterococcus'), no pathogen relation is extracted. The Extractor incorrectly treated the compound modifier as an explicit causal statement."
+   },
+   {
+    "id": "X3",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E4",
+     "pathogen",
+     "E3"
+    ],
+    "reference": null,
+    "reason": "The phrase 'enterococcus faecium lung abscess' directly names the bacterium as the causative agent of the disease.",
+    "status": "fixed",
+    "comment": "Same convention as X2: 'enterococcus faecium lung abscess' is a compound in which the bacterium is part of the disease specification, so the annotators do not extract a pathogen relation between E4 and E3. The Extractor again treated the direct compound modifier as an explicit causal statement, which the annotation guidelines do not support."
+   },
+   {
+    "id": "X4",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "pathogen",
+     "E2"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The reference records a pathogen relation from E4 'enterococcus faecium' to E2 'pneumonia.' The text says '13 cases of enterococcus pneumonia or lung abscess were reviewed, including 3 cases of enterococcus faecium lung abscess.' The annotators appear to have linked the specific species (enterococcus faecium) in the 'including' clause to the disease in the main clause where the genus (enterococcus) was the modifier (pneumonia), treating the subordinate clause as specifying the exact pathogen underlying the broader 'enterococcus' cases. The Extractor failed to make this cross-reference between the specific species in the subordinate clause and the disease in the main clause, and instead (incorrectly) linked E4 to the adjacent 'lung abscess.'"
+   }
+  ]
+ },
+ {
+  "item": "tr00380",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "pathogen",
+     "tail": "E1",
+     "reason": "The sentence directly and explicitly states that food poisoning 'is caused by' Staphylococcus aureus, a direct causal assertion."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr01367",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The phrase 'B. fragilis bacteremia' directly and explicitly asserts that B. fragilis is the cause of the bacteremia."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00017",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The text reports a statistical association (p-value and odds ratio) between H. pylori infection and ITP, which is a connecting relation rather than a direct pathogen assertion."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00363",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The text uses the tentative phrase 'could be associated with' to link the bacterium to the disease, which is a vague association rather than a direct causal assertion."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr01559",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "Antibody profiles to M. avium are stated as a marker to identify persons at risk of developing HIV seropositivity, an indirect associative link rather than a direct pathogenic claim."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00648",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "pathogen",
+     "tail": "E1",
+     "reason": "The text directly and explicitly states that Streptococcus species 'used to be the second most common cause' of lung abscess, a direct causal assertion."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "dv00054",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E4",
+     "reason": "The text states a vague 'relationship' between G. vaginalis and cervical cancer without explicitly asserting causation."
+    },
+    {
+     "head": "E2",
+     "relation": "connecting",
+     "tail": "E4",
+     "reason": "The text states a vague 'relationship' between B. distasonis and cervical cancer without explicitly asserting causation."
+    },
+    {
+     "head": "E3",
+     "relation": "connecting",
+     "tail": "E4",
+     "reason": "The text states a vague 'relationship' between P. bivia and cervical cancer without explicitly asserting causation."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00435",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The compound term 'E. coli peritonitis' directly and explicitly names E. coli as the pathogen causing the peritonitis."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr01647",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The causal claim 'causes' is hedged by 'Some clinicians believe that,' making it a reported belief rather than a direct explicit assertion by the text."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "0 of your 1 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[connecting]-> E2.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The text explicitly states that H. pylori 'causes' non-ulcer dyspepsia, a direct causal assertion linking the bacterium to the disease."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X5",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "connecting",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "pathogen",
+     "E2"
+    ],
+    "reason": "The causal claim 'causes' is hedged by 'Some clinicians believe that,' making it a reported belief rather than a direct explicit assertion by the text.",
+    "status": "fixed",
+    "comment": "The text states 'H. pylori causes non-ulcer dyspepsia,' which is a pathogen–disease relationship; the annotators record the relation type as 'pathogen' even though the claim is embedded in 'Some clinicians believe that.' The Extractor's error was treating the epistemic hedge ('Some clinicians believe that') as a reason to downgrade the relation to a generic 'connecting' type. The convention here is that hedging or attribution of belief does not change the semantic type of the relationship being described—it only affects certainty or source attribution, not the relation label. The Extractor should identify the underlying relation (pathogen causes disease) and label it accordingly, regardless of whether the sentence frames it as a direct assertion or a reported belief."
+   }
+  ]
+ },
+ {
+  "item": "tr01600",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The sentence states an inverse statistical association between H pylori infection and Barrett's esophagus, not a direct causal claim."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "0 of your 1 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[connecting]-> E2.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "contrasting",
+     "tail": "E2",
+     "reason": "The sentence states that H pylori infection is 'associated inversely' with Barrett's esophagus, indicating a negative/contrasting association rather than a positive connecting one."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X6",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "connecting",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "contrasting",
+     "E2"
+    ],
+    "reason": "The sentence states an inverse statistical association between H pylori infection and Barrett's esophagus, not a direct causal claim.",
+    "status": "fixed",
+    "comment": "The key cue in the text is the word 'inversely': 'is associated inversely with Barrett's esophagus.' An inverse association means the two entities move in opposite directions (more H pylori → less Barrett's esophagus), which the annotators encode as a 'contrasting' relation rather than a 'connecting' one. The Extractor's reasoning fixated on the distinction between statistical association and causal claim, but the relevant axis for the label is the *direction* of the association (inverse vs. direct), not its causal strength. When the text says 'inversely associated,' the correct label is 'contrasting,' not 'connecting.'"
+   }
+  ]
+ },
+ {
+  "item": "tr00995",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The phrase 'H. pylori-induced gastric cancer' directly and explicitly asserts that H. pylori causes (induces) gastric cancer."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr01536",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "connecting",
+     "tail": "E1",
+     "reason": "The sentence states gastritis is 'related to' the presence of H. pylori, which is an associative link rather than a direct causal assertion."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00896",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "connecting",
+     "tail": "E1",
+     "reason": "The sentence states peptic ulceration was uncommon in the absence of H. pylori, which is an associative/observational link rather than a direct causal assertion."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ }
+]

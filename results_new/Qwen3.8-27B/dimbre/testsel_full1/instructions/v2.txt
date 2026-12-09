@@ -1,0 +1,47 @@
+# Task
+Abstracts of articles on diet and the microbiome. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.
+
+# Entity types
+- Food
+- Nutrient
+- DietPattern
+- Microorganism
+- DiversityMetric
+- Metabolite
+- Physiology
+- Disease
+- Measurement
+- Chemical
+- Enzyme
+- Gene
+
+# Relation types
+- INCREASES: The head makes the tail greater in size, amount, intensity or degree. The direction is explicit: head acts, tail increases.
+- DECREASES: The head makes the tail smaller in size, amount, intensity or degree.
+- AFFECTS: The head produces a direct effect on the tail; the nature of the effect is not explicit.
+- IMPROVES: The head enhances the quality, condition or physiological process named by the tail.
+- WORSENS: The head diminishes the quality, condition or physiological process named by the tail.
+- CAUSES: The head brings about the condition or effect named by the tail. Implied is that the head, for example a substance or an organism, has brought about the effect.
+- PREVENTS: The head stops, hinders or eliminates the action or condition named by the tail.
+- PREDISPOSES: The head puts at risk for the disorder or condition named by the tail: a susceptibility or tendency toward a specific state or response.
+- INTERACTS_WITH: The two entities act, function or operate together. The direction of the interaction may not be explicit. (holds in both directions; report it once)
+- ASSOCIATED_WITH: An unspecified relationship between the two entities, a correlation, etc. (holds in both directions; report it once)
+- POS_ASSOCIATED_WITH: Positive correlation between the two entities. Unlike AFFECTS, the relationship is not direct. (holds in both directions; report it once)
+- NEG_ASSOCIATED_WITH: Negative correlation between the two entities. (holds in both directions; report it once)
+- HAS_COMPONENT: The tail is a constituent part of the head. For example, Food entities can have Nutrients and Chemicals as components.
+
+# Permitted combinations
+Any relation type may hold between entities of any two types.
+
+# How to decide: general method
+(Nothing has been learned yet.)
+
+# How to decide: conventions of this dataset
+- Record a relation only if the two specific entities are explicitly linked in the same clause or sentence; do not infer relations from generic categories (e.g., 'taxa', 'select bacteria') or background text to specific named entities.
+- Statements indicating 'no significant effect', 'did not affect', or 'no change' are recorded as AFFECTS relations.
+- In titles or objectives, pronouns like 'its' or 'such impacts' refer to the immediately preceding specific entity (e.g., metabolites) rather than the primary intervention (e.g., food), implying AFFECTS relations between that entity and the listed outcomes.
+- 'Protection against' or 'attenuation of' a pathogen's effects is mapped to IMPROVES, not PREVENTS.
+- If the text states a correlation without specifying direction (e.g., 'correlated with'), use ASSOCIATED_WITH, not POS_ASSOCIATED_WITH or NEG_ASSOCIATED_WITH.
+- In group-based studies, attribute observed effects to the dietary pattern group entity (e.g., HDF, LDF) rather than the specific intervention or nutrient mentioned within the group description.
+- Use POS_ASSOCIATED_WITH for gene-function links, biomarker-disease links, and statistical predictions, and ASSOCIATED_WITH for neutral observational correlations, rather than causal types like AFFECTS, CAUSES, or DECREASES.
+- Record INTERACTS_WITH for molecular encoding relationships (Gene-Enzyme) and nutrient utilization (Nutrient-Microorganism), and map 'elimination' or 'cessation' of a disease state to PREVENTS, not DECREASES.

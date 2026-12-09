@@ -1,0 +1,3203 @@
+{
+  "versions": [
+    {
+      "version": 0,
+      "text": "# Task\nParagraphs from articles on the human microbiome. You are given a paragraph of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- Disease\n- Species\n- Chemical\n- Cellline\n- Gene\n- Mutation\n\n# Relation types\n- None\n- affects\n- Associated_with\n- part_of\n- increase\n- Location_of\n- causes\n- decrease\n- start\n- experiences\n- improve\n- Interacts_with\n- possible\n- worsen\n- prevents\n- Marker/Mechanism\n- Physically_related_to\n- Negative_correlation\n- treats\n- complicates\n- presence\n- stop\n- reveals\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n(Nothing has been learned yet.)",
+      "step": 0,
+      "analysis": "generated from the dataset spec",
+      "changes": [],
+      "valid": {
+        "task": "classify",
+        "items": 48,
+        "score": 0.5737,
+        "per_relation": {
+          "Associated_with": {
+            "tp": 26,
+            "predicted": 65,
+            "gold": 43
+          },
+          "Interacts_with": {
+            "tp": 4,
+            "predicted": 7,
+            "gold": 12
+          },
+          "Location_of": {
+            "tp": 12,
+            "predicted": 22,
+            "gold": 13
+          },
+          "Marker/Mechanism": {
+            "tp": 7,
+            "predicted": 13,
+            "gold": 9
+          },
+          "Negative_correlation": {
+            "tp": 4,
+            "predicted": 5,
+            "gold": 6
+          },
+          "None": {
+            "tp": 43,
+            "predicted": 45,
+            "gold": 104
+          },
+          "Physically_related_to": {
+            "tp": 1,
+            "predicted": 2,
+            "gold": 3
+          },
+          "affects": {
+            "tp": 16,
+            "predicted": 69,
+            "gold": 22
+          },
+          "causes": {
+            "tp": 16,
+            "predicted": 37,
+            "gold": 22
+          },
+          "decrease": {
+            "tp": 16,
+            "predicted": 20,
+            "gold": 22
+          },
+          "experiences": {
+            "tp": 33,
+            "predicted": 40,
+            "gold": 34
+          },
+          "improve": {
+            "tp": 2,
+            "predicted": 4,
+            "gold": 18
+          },
+          "increase": {
+            "tp": 26,
+            "predicted": 35,
+            "gold": 44
+          },
+          "part_of": {
+            "tp": 39,
+            "predicted": 57,
+            "gold": 42
+          },
+          "possible": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 7
+          },
+          "prevents": {
+            "tp": 4,
+            "predicted": 7,
+            "gold": 6
+          },
+          "reveals": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 2
+          },
+          "start": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 19
+          },
+          "treats": {
+            "tp": 0,
+            "predicted": 5,
+            "gold": 2
+          },
+          "worsen": {
+            "tp": 0,
+            "predicted": 1,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.436,
+        "metric": "accuracy",
+        "accuracy": 0.5737,
+        "correct": 249,
+        "pairs": 434,
+        "summary": "accuracy 0.574 (249 of 434 pairs), macro-F1 0.436",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "version": 1,
+      "text": "# Task\nParagraphs from articles on the human microbiome. You are given a paragraph of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- Disease\n- Species\n- Chemical\n- Cellline\n- Gene\n- Mutation\n\n# Relation types\n- None\n- affects\n- Associated_with\n- part_of\n- increase\n- Location_of\n- causes\n- decrease\n- start\n- experiences\n- improve\n- Interacts_with\n- possible\n- worsen\n- prevents\n- Marker/Mechanism\n- Physically_related_to\n- Negative_correlation\n- treats\n- complicates\n- presence\n- stop\n- reveals\n\n# How to decide: general method\nRecord a relation only when the text states a predicate directly connecting the two entities within the same sentence or clause; do not infer relations across sentence boundaries, through intermediate entities, or from background knowledge.\n\n# How to decide: conventions of this dataset\nIn a title, record the relation stated by the main finding; do not record relations for modifiers, species qualifiers, or interrogative phrasing.\nMap the specific verb to its corresponding type rather than defaulting to Associated_with: \"In [disease], the [adjective] [X]\" gives disease→X as \"affects\"; \"increased before onset of [disease]\" gives disease→chemical as \"decrease\"; \"biosynthesize\" gives organism→chemical as \"start\"; \"promote\" in a beneficial sense gives \"improve\"; \"protective roles of X in Y\" gives X→Y as \"prevents.\"",
+      "step": 1,
+      "analysis": "Three dominant error patterns emerge. First, the Extractor infers relations across sentence boundaries or through intermediate entities (X5, X6, X14, X17, X19, X27, X28), producing spurious relations that the annotators never record. Second, the Extractor treats title modifiers and interrogative phrasing as asserting relations (X9, X10, X20, X22, X23, X29, X31), again producing spurious edges. Third, the Extractor defaults to Associated_with or a generic label instead of mapping the specific verb or construction to the correct type (X1, X4, X8, X12, X13, X15, X16, X18, X25, X26). The massive None under-reporting (24 in reference vs 7 reported) is largely explained by patterns 1 and 2. The over-reported Associated_with (29 reported, 17 right) is explained by pattern 3.",
+      "changes": [
+        {
+          "change": "Added to general method: 'Record a relation only when the text states a predicate directly connecting the two entities within the same sentence or clause; do not infer relations across sentence boundaries, through intermediate entities, or from background knowledge.'",
+          "why": "Addresses 7 spurious-relation errors (X5, X6, X14, X17, X19, X27, X28) where the Extractor linked entities from different sentences or collapsed multi-step pathways into a single edge."
+        },
+        {
+          "change": "Added to conventions: 'In a title, record the relation stated by the main finding; do not record relations for modifiers, species qualifiers, or interrogative phrasing.'",
+          "why": "Addresses 7 spurious-relation errors (X9, X10, X20, X22, X23, X29, X31) where the Extractor treated a title question or a modifier adjective as asserting a relation."
+        },
+        {
+          "change": "Added to conventions: 'Map the specific verb to its corresponding type rather than defaulting to Associated_with: \"In [disease], the [adjective] [X]\" gives disease→X as \"affects\"; \"increased before onset of [disease]\" gives disease→chemical as \"decrease\"; \"biosynthesize\" gives organism→chemical as \"start\"; \"promote\" in a beneficial sense gives \"improve\"; \"protective roles of X in Y\" gives X→Y as \"prevents.\"'",
+          "why": "Addresses 10 wrong-label errors (X1, X4, X8, X12, X13, X15, X16, X18, X25, X26) where the Extractor used a generic or incorrect type instead of the one matching the specific construction."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 48,
+        "score": 0.6198,
+        "per_relation": {
+          "Associated_with": {
+            "tp": 23,
+            "predicted": 40,
+            "gold": 43
+          },
+          "Interacts_with": {
+            "tp": 3,
+            "predicted": 4,
+            "gold": 12
+          },
+          "Location_of": {
+            "tp": 12,
+            "predicted": 19,
+            "gold": 13
+          },
+          "Marker/Mechanism": {
+            "tp": 7,
+            "predicted": 10,
+            "gold": 9
+          },
+          "Negative_correlation": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "None": {
+            "tp": 89,
+            "predicted": 129,
+            "gold": 104
+          },
+          "Physically_related_to": {
+            "tp": 0,
+            "predicted": 3,
+            "gold": 3
+          },
+          "affects": {
+            "tp": 14,
+            "predicted": 62,
+            "gold": 22
+          },
+          "causes": {
+            "tp": 13,
+            "predicted": 31,
+            "gold": 22
+          },
+          "decrease": {
+            "tp": 10,
+            "predicted": 15,
+            "gold": 22
+          },
+          "experiences": {
+            "tp": 31,
+            "predicted": 32,
+            "gold": 34
+          },
+          "improve": {
+            "tp": 4,
+            "predicted": 7,
+            "gold": 18
+          },
+          "increase": {
+            "tp": 12,
+            "predicted": 14,
+            "gold": 44
+          },
+          "part_of": {
+            "tp": 36,
+            "predicted": 38,
+            "gold": 42
+          },
+          "possible": {
+            "tp": 1,
+            "predicted": 2,
+            "gold": 7
+          },
+          "presence": {
+            "tp": 0,
+            "predicted": 1,
+            "gold": 0
+          },
+          "prevents": {
+            "tp": 4,
+            "predicted": 7,
+            "gold": 6
+          },
+          "reveals": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 2
+          },
+          "start": {
+            "tp": 6,
+            "predicted": 9,
+            "gold": 19
+          },
+          "treats": {
+            "tp": 0,
+            "predicted": 5,
+            "gold": 2
+          },
+          "worsen": {
+            "tp": 0,
+            "predicted": 2,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.4592,
+        "metric": "accuracy",
+        "accuracy": 0.6198,
+        "correct": 269,
+        "pairs": 434,
+        "summary": "accuracy 0.620 (269 of 434 pairs), macro-F1 0.459",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "version": 2,
+      "text": "# Task\nParagraphs from articles on the human microbiome. You are given a paragraph of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- Disease\n- Species\n- Chemical\n- Cellline\n- Gene\n- Mutation\n\n# Relation types\n- None\n- affects\n- Associated_with\n- part_of\n- increase\n- Location_of\n- causes\n- decrease\n- start\n- experiences\n- improve\n- Interacts_with\n- possible\n- worsen\n- prevents\n- Marker/Mechanism\n- Physically_related_to\n- Negative_correlation\n- treats\n- complicates\n- presence\n- stop\n- reveals\n\n# How to decide: general method\nRecord a relation only when the text states a predicate directly connecting the two entities within the same sentence or clause; do not infer relations across sentence boundaries, through intermediate entities, or from background knowledge.\n\n# How to decide: conventions of this dataset\nIn a title, record the relation stated by the main finding; do not record relations for modifiers, species qualifiers, or interrogative phrasing.\nMap the specific verb to its corresponding type rather than defaulting to Associated_with: \"In [disease], the [adjective] [X]\" gives disease→X as \"affects\"; \"increased before onset of [disease]\" gives disease→chemical as \"decrease\"; \"biosynthesize\" or \"activates\" gives \"start\"; \"stimulates the development of\" gives \"increase\"; \"promote\" in a beneficial sense, protective or neuroprotective effects, and reducing a harmful process all give \"improve.\"\nWhen a decreased species level is linked to a disease via \"might aggravate/stimulate/damage,\" record Negative_correlation (species→disease), not a causal type. When a species overgrowth is \"related to\" a list of conditions, record increase (condition→species), not Associated_with.\nRecord \"positively correlated with\" as Associated_with in the stated direction; do not invert the correlation to Negative_correlation.",
+      "step": 4,
+      "analysis": "The dominant error pattern is the mis-mapping of protective/neuroprotective/beneficial effects: the current instruction says 'protective roles → prevents' but the annotators use 'improve' (5 errors: X2, X6, X7, X11, X14). A second pattern is that 'Decreased [species] might [verb] [disease]' is annotated as Negative_correlation, not a causal type (X1, X15), and 'species overgrowth related to conditions' is annotated as increase (condition→species), not Associated_with (X5, X9, X10). A third pattern is that 'positively correlated with' should be recorded as Associated_with in the stated direction without inverting to Negative_correlation (X3, X4, X8). The verb-mapping sentence also lacks entries for 'activates'→start and 'stimulates the development of'→increase (X19, X20).",
+      "changes": [
+        {
+          "change": "Reworded the verb-mapping sentence: replaced 'protective roles of X in Y gives X→Y as prevents' with a broader 'improve' mapping covering protective/neuroprotective effects and reducing a harmful process; added 'activates' to the 'start' mapping; added 'stimulates the development of' → 'increase'.",
+          "why": "Fixes X2, X6 (prevents→improve), X7, X11 (decrease→improve), X14 (Associated_with→improve), X19 (affects→start), X20 (affects→increase). The old 'prevents' mapping was actively producing spurious prevents relations (2 reported, 0 right, 0 in reference)."
+        },
+        {
+          "change": "Added a new statement: 'When a decreased species level is linked to a disease via might aggravate/stimulate/damage, record Negative_correlation (species→disease), not a causal type. When a species overgrowth is related to a list of conditions, record increase (condition→species), not Associated_with.'",
+          "why": "Fixes X1, X15 (causes/worsen→Negative_correlation) and X5, X9, X10 (Associated_with→increase). All five were still wrong after the hint, showing the instruction did not cover these patterns."
+        },
+        {
+          "change": "Added a new statement: 'Record positively correlated with as Associated_with in the stated direction; do not invert the correlation to Negative_correlation.'",
+          "why": "Fixes X3, X4, X8 where the Extractor inverted 'diminished abundance positively correlated with disease' into Negative_correlation. All three were fixed after the hint, so a clear rule should prevent the initial error."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 48,
+        "score": 0.6406,
+        "per_relation": {
+          "Associated_with": {
+            "tp": 24,
+            "predicted": 46,
+            "gold": 43
+          },
+          "Interacts_with": {
+            "tp": 3,
+            "predicted": 5,
+            "gold": 12
+          },
+          "Location_of": {
+            "tp": 12,
+            "predicted": 14,
+            "gold": 13
+          },
+          "Marker/Mechanism": {
+            "tp": 7,
+            "predicted": 9,
+            "gold": 9
+          },
+          "Negative_correlation": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "None": {
+            "tp": 84,
+            "predicted": 115,
+            "gold": 104
+          },
+          "Physically_related_to": {
+            "tp": 3,
+            "predicted": 6,
+            "gold": 3
+          },
+          "affects": {
+            "tp": 14,
+            "predicted": 58,
+            "gold": 22
+          },
+          "causes": {
+            "tp": 13,
+            "predicted": 22,
+            "gold": 22
+          },
+          "decrease": {
+            "tp": 12,
+            "predicted": 17,
+            "gold": 22
+          },
+          "experiences": {
+            "tp": 24,
+            "predicted": 25,
+            "gold": 34
+          },
+          "improve": {
+            "tp": 4,
+            "predicted": 11,
+            "gold": 18
+          },
+          "increase": {
+            "tp": 21,
+            "predicted": 24,
+            "gold": 44
+          },
+          "part_of": {
+            "tp": 36,
+            "predicted": 39,
+            "gold": 42
+          },
+          "possible": {
+            "tp": 0,
+            "predicted": 6,
+            "gold": 7
+          },
+          "prevents": {
+            "tp": 1,
+            "predicted": 4,
+            "gold": 6
+          },
+          "reveals": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 2
+          },
+          "start": {
+            "tp": 16,
+            "predicted": 25,
+            "gold": 19
+          },
+          "treats": {
+            "tp": 0,
+            "predicted": 4,
+            "gold": 2
+          },
+          "worsen": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.4936,
+        "metric": "accuracy",
+        "accuracy": 0.6406,
+        "correct": 278,
+        "pairs": 434,
+        "summary": "accuracy 0.641 (278 of 434 pairs), macro-F1 0.494",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "version": 3,
+      "text": "# Task\nParagraphs from articles on the human microbiome. You are given a paragraph of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- Disease\n- Species\n- Chemical\n- Cellline\n- Gene\n- Mutation\n\n# Relation types\n- None\n- affects\n- Associated_with\n- part_of\n- increase\n- Location_of\n- causes\n- decrease\n- start\n- experiences\n- improve\n- Interacts_with\n- possible\n- worsen\n- prevents\n- Marker/Mechanism\n- Physically_related_to\n- Negative_correlation\n- treats\n- complicates\n- presence\n- stop\n- reveals\n\n# How to decide: general method\nRecord a relation when a predicate in the same sentence or clause connects the two entities, or when a pronoun in the immediately following sentence resolves to a named entity in the preceding sentence. Do not infer relations from background knowledge. A clause's grammatical subject may be linked to the ultimate outcome stated in that clause, but entities appearing only as intermediate steps in a causal chain are not linked to the outcome.\n\n# How to decide: conventions of this dataset\nIn a title, record the relation stated by the main finding; do not record relations for modifiers, species qualifiers, or interrogative phrasing.\nMap the specific verb to its corresponding type rather than defaulting to Associated_with: \"In [disease], the [adjective] [X]\" gives disease→X as \"affects\"; \"increased before onset of [disease]\" gives disease→chemical as \"decrease\"; \"biosynthesize\" or \"activates\" gives \"start\"; \"stimulates the development of\" gives \"increase\"; \"promote\" in a beneficial sense, protective or neuroprotective effects, and reducing a harmful process all give \"improve.\"\nWhen a decreased species level is linked to a disease via \"might aggravate/stimulate/damage,\" record Negative_correlation (species→disease), not a causal type. When a species overgrowth is \"related to\" a list of conditions, record increase (condition→species), not Associated_with.\nRecord \"positively correlated with\" as Associated_with in the stated direction; do not invert the correlation to Negative_correlation.\nRecord 'possible' only when the text questions whether a relation exists at all; a stated effect with a hedging verb ('could cause,' 'might increase the risk of') takes the specific relation type, not 'possible.'\nWhen a predicate lists specific entities as components or examples of its object, each listed entity inherits the predicate's relation to the subject.",
+      "step": 7,
+      "analysis": "Three dominant error patterns emerge. First (6 errors: X22, X24, X25, X26, X30, X31), the Extractor refuses to record relations when a pronoun in the next sentence resolves to a named entity in the previous sentence, because the current instruction explicitly forbids cross-sentence inference. Second (6 errors: X1, X8, X9, X17, X21, X32), the Extractor misapplies 'possible': it over-applies it to stated effects with hedging verbs ('could cause', 'increase the risk of') and under-applies it to text that genuinely questions whether a relation exists ('remains unclear whether', 'has been researched'). Third (3 errors: X12, X13, X15), the Extractor dismisses entities listed in an inclusion clause ('mainly including X, Y, Z') as peripheral modifiers rather than recognizing they inherit the predicate's relation. A smaller cluster (X27, X29) shows the Extractor refusing to link a clause's subject to the ultimate outcome in a multi-step chain, while X19 shows intermediate entities correctly getting None.",
+      "changes": [
+        {
+          "change": "Replaced the general-method sentence: removed the blanket ban on cross-sentence inference and on 'intermediate entities'; added that a pronoun in the next sentence resolving to a named entity counts as a direct connection, and that a clause's subject may link to the ultimate outcome in that clause while entities appearing only as intermediate steps in a causal chain do not.",
+          "why": "Addresses X22, X24, X25, X26, X30, X31 (anaphoric pronoun, 6 errors) and X27, X29 (subject-to-outcome in a chain, 2 errors) while preserving the X19 boundary (intermediate entity gets None)."
+        },
+        {
+          "change": "Added a conventions statement: 'possible' is recorded only when the text questions whether a relation exists at all; a stated effect with a hedging verb takes the specific relation type, not 'possible'.",
+          "why": "Addresses X1, X8, X9, X17 (under-recording possible for 'remains unclear', 'has been researched') and X21, X32 (over-recording possible for 'could cause', 'increase the risk of')."
+        },
+        {
+          "change": "Added a conventions statement: when a predicate lists specific entities as components or examples of its object, each listed entity inherits the predicate's relation to the subject.",
+          "why": "Addresses X12, X13, X15 (entities in a 'mainly including' clause dismissed as peripheral modifiers instead of inheriting Associated_with)."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 48,
+        "score": 0.6659,
+        "per_relation": {
+          "Associated_with": {
+            "tp": 23,
+            "predicted": 34,
+            "gold": 43
+          },
+          "Interacts_with": {
+            "tp": 6,
+            "predicted": 7,
+            "gold": 12
+          },
+          "Location_of": {
+            "tp": 11,
+            "predicted": 15,
+            "gold": 13
+          },
+          "Marker/Mechanism": {
+            "tp": 8,
+            "predicted": 22,
+            "gold": 9
+          },
+          "Negative_correlation": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "None": {
+            "tp": 82,
+            "predicted": 122,
+            "gold": 104
+          },
+          "Physically_related_to": {
+            "tp": 0,
+            "predicted": 3,
+            "gold": 3
+          },
+          "affects": {
+            "tp": 14,
+            "predicted": 38,
+            "gold": 22
+          },
+          "causes": {
+            "tp": 12,
+            "predicted": 26,
+            "gold": 22
+          },
+          "decrease": {
+            "tp": 11,
+            "predicted": 17,
+            "gold": 22
+          },
+          "experiences": {
+            "tp": 31,
+            "predicted": 32,
+            "gold": 34
+          },
+          "improve": {
+            "tp": 5,
+            "predicted": 13,
+            "gold": 18
+          },
+          "increase": {
+            "tp": 30,
+            "predicted": 33,
+            "gold": 44
+          },
+          "part_of": {
+            "tp": 35,
+            "predicted": 40,
+            "gold": 42
+          },
+          "possible": {
+            "tp": 0,
+            "predicted": 3,
+            "gold": 7
+          },
+          "prevents": {
+            "tp": 1,
+            "predicted": 4,
+            "gold": 6
+          },
+          "reveals": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 2
+          },
+          "start": {
+            "tp": 16,
+            "predicted": 18,
+            "gold": 19
+          },
+          "treats": {
+            "tp": 0,
+            "predicted": 3,
+            "gold": 2
+          },
+          "worsen": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.4774,
+        "metric": "accuracy",
+        "accuracy": 0.6659,
+        "correct": 289,
+        "pairs": 434,
+        "summary": "accuracy 0.666 (289 of 434 pairs), macro-F1 0.477",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "version": 4,
+      "text": "# Task\nParagraphs from articles on the human microbiome. You are given a paragraph of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- Disease\n- Species\n- Chemical\n- Cellline\n- Gene\n- Mutation\n\n# Relation types\n- None\n- affects\n- Associated_with\n- part_of\n- increase\n- Location_of\n- causes\n- decrease\n- start\n- experiences\n- improve\n- Interacts_with\n- possible\n- worsen\n- prevents\n- Marker/Mechanism\n- Physically_related_to\n- Negative_correlation\n- treats\n- complicates\n- presence\n- stop\n- reveals\n\n# How to decide: general method\nRecord a relation when a predicate in the same sentence or clause connects the two entities, or when a pronoun in the immediately following sentence resolves to a named entity in the preceding sentence. Do not infer relations from background knowledge. A clause's grammatical subject may be linked to the ultimate outcome stated in that clause; entities appearing only as intermediate steps in a sequential causal chain are not linked to the outcome, but each item in a parallel list followed by a shared outcome is a direct cause of that outcome.\n\n# How to decide: conventions of this dataset\nIn a title, record the relation stated by the main finding; do not record relations for modifiers, species qualifiers, or interrogative phrasing.\nMap the specific verb to its corresponding type rather than defaulting to Associated_with: \"In [disease], the [adjective] [X]\" gives disease→X as \"affects\"; \"increased before onset of [disease]\" gives disease→chemical as \"decrease\"; \"biosynthesize\" or \"activates\" gives \"start\"; \"positively influences,\" \"promote the activity of,\" or \"stimulates the development of\" gives \"increase\"; \"regulating the homeostasis of X\" or \"prevents [negative state] of X\" gives \"improve\"; \"attenuates\" or \"reduces\" gives \"decrease\"; \"have an impact on\" gives \"affects\"; when \"stimulates\" targets a substrate within a process name, record \"affects\" to the substrate, not \"start\" to the process.\nWhen a decreased species level is linked to a disease via \"might aggravate/stimulate/damage,\" record Negative_correlation (species→disease), not a causal type. When a species overgrowth is \"related to\" a list of conditions, record increase (condition→species), not Associated_with.\nRecord \"positively correlated with\" as Associated_with in the stated direction; do not invert the correlation to Negative_correlation.\nRecord 'possible' only when the text questions whether a relation exists at all; a stated effect with a hedging verb ('could cause,' 'might increase the risk of') takes the specific relation type, not 'possible.'\nWhen a predicate lists specific entities as components or examples of its object, each listed entity inherits the predicate's relation to the subject.\nRecord Interacts_with for mutual or maintenance relationships, for predicates spanning multiple distinct processes, and for pathway-mediated interactions (\"through the [pathway]\"); do not use Marker/Mechanism for \"due to\" (record causes) or for sub-components inside a mechanism clause that explains a top-level relation.",
+      "step": 8,
+      "analysis": "The main error clusters are: (1) verb-to-type mapping confusion where 'positively influences' and 'promote the activity of' should be 'increase' not 'improve', 'regulating the homeostasis of X' and 'prevents [negative state] of X' should be 'improve' not 'affects'/'prevents', and 'attenuates/reduces' should be 'decrease' not 'improve' (~10 errors); (2) parallel lists followed by 'resulting in [outcome]' where each item is a direct cause, not an intermediate step (3 errors, all fixed after hint); (3) Interacts_with under-reported (3 missed) while Marker/Mechanism over-reported (3 spurious), with the boundary being that pathway-mediated interactions, multi-process predicates, and maintenance relationships are Interacts_with, while 'due to' is causes and mechanism sub-components get no relation.",
+      "changes": [
+        {
+          "change": "Reworded the verb-mapping statement: replaced 'promote in a beneficial sense, protective or neuroprotective effects, and reducing a harmful process all give improve' with specific mappings: 'positively influences/promote the activity of/stimulates the development of' → increase; 'regulating the homeostasis of X / prevents [negative state] of X' → improve; 'attenuates/reduces' → decrease; 'have an impact on' → affects; added substrate exception for 'stimulates'.",
+          "why": "Addresses X7, X10, X19, X22, X23, X24, X25, X28, X29, X30, X33, X37 (12 errors across improve/increase/prevents/affects/decrease confusion). The old 'promote in beneficial sense → improve' was too broad and caught 'promote the activity of' (should be increase); 'reducing a harmful process → improve' was wrong for 'attenuates' (should be decrease); 'prevents' was not mapped to improve for negative states of entities."
+        },
+        {
+          "change": "Modified the general method's intermediate-step sentence: added 'but each item in a parallel list followed by a shared outcome is a direct cause of that outcome' as an exception to the intermediate-step rule.",
+          "why": "Addresses X2, X3, X5 (3 errors, all fixed after hint). The old rule 'entities appearing only as intermediate steps in a causal chain are not linked to the outcome' caused the Extractor to treat parallel list items as sequential intermediates rather than parallel causes."
+        },
+        {
+          "change": "Added a statement: 'Record Interacts_with for mutual or maintenance relationships, for predicates spanning multiple distinct processes, and for pathway-mediated interactions (through the [pathway]); do not use Marker/Mechanism for due to (record causes) or for sub-components inside a mechanism clause that explains a top-level relation.'",
+          "why": "Addresses X9, X18, X31 (Interacts_with missed) and X17, X31, X36 (Marker/Mechanism spurious). The Extractor used Marker/Mechanism for pathway interactions and 'due to' clauses, and used Interacts_with too narrowly. The new statement clarifies when Interacts_with applies and when Marker/Mechanism does not."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 48,
+        "score": 0.6751,
+        "per_relation": {
+          "Associated_with": {
+            "tp": 28,
+            "predicted": 37,
+            "gold": 43
+          },
+          "Interacts_with": {
+            "tp": 4,
+            "predicted": 7,
+            "gold": 12
+          },
+          "Location_of": {
+            "tp": 12,
+            "predicted": 15,
+            "gold": 13
+          },
+          "Marker/Mechanism": {
+            "tp": 6,
+            "predicted": 10,
+            "gold": 9
+          },
+          "Negative_correlation": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "None": {
+            "tp": 75,
+            "predicted": 111,
+            "gold": 104
+          },
+          "Physically_related_to": {
+            "tp": 2,
+            "predicted": 3,
+            "gold": 3
+          },
+          "affects": {
+            "tp": 12,
+            "predicted": 44,
+            "gold": 22
+          },
+          "causes": {
+            "tp": 10,
+            "predicted": 20,
+            "gold": 22
+          },
+          "decrease": {
+            "tp": 14,
+            "predicted": 18,
+            "gold": 22
+          },
+          "experiences": {
+            "tp": 32,
+            "predicted": 33,
+            "gold": 34
+          },
+          "improve": {
+            "tp": 6,
+            "predicted": 12,
+            "gold": 18
+          },
+          "increase": {
+            "tp": 30,
+            "predicted": 43,
+            "gold": 44
+          },
+          "part_of": {
+            "tp": 38,
+            "predicted": 45,
+            "gold": 42
+          },
+          "possible": {
+            "tp": 0,
+            "predicted": 4,
+            "gold": 7
+          },
+          "prevents": {
+            "tp": 4,
+            "predicted": 7,
+            "gold": 6
+          },
+          "reveals": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 2
+          },
+          "start": {
+            "tp": 16,
+            "predicted": 17,
+            "gold": 19
+          },
+          "treats": {
+            "tp": 0,
+            "predicted": 4,
+            "gold": 2
+          },
+          "worsen": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.5368,
+        "metric": "accuracy",
+        "accuracy": 0.6751,
+        "correct": 293,
+        "pairs": 434,
+        "summary": "accuracy 0.675 (293 of 434 pairs), macro-F1 0.537",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "step": 2,
+      "based_on": 1,
+      "text": "# Task\nParagraphs from articles on the human microbiome. You are given a paragraph of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- Disease\n- Species\n- Chemical\n- Cellline\n- Gene\n- Mutation\n\n# Relation types\n- None\n- affects\n- Associated_with\n- part_of\n- increase\n- Location_of\n- causes\n- decrease\n- start\n- experiences\n- improve\n- Interacts_with\n- possible\n- worsen\n- prevents\n- Marker/Mechanism\n- Physically_related_to\n- Negative_correlation\n- treats\n- complicates\n- presence\n- stop\n- reveals\n\n# How to decide: general method\nRecord a relation when the text states a predicate connecting the two entities; an explicitly stated causal chain within the same sentence or connected clauses supports an end-to-end relation between the chain's start and end. Do not infer relations from background knowledge or across separate, unconnected sentences.\n\n# How to decide: conventions of this dataset\nIn a title, record the relation stated by the main finding; do not record relations for interrogative phrasing. A model organism or patient population described as having a disease (\"in a [species] model of [disease],\" \"patients with [disease]\") is linked to the disease via \"experiences.\"\nMap verbs to specific types: \"promote\" contributing to a disease or condition gives \"increase\"; \"leading to [X]\" gives \"causes\" regardless of whether X increases or decreases; a clearly beneficial effect on a cell or tissue (anti-inflammatory, neuroprotective, reducing pro-inflammatory infiltration) gives \"improve,\" not \"affects\" or \"decrease\"; a protective effect described in the context of a named disease gives \"prevents\"; \"biosynthesize\" gives \"start\"; \"In [disease], the [adjective] [X]\" gives disease→X as \"affects\".",
+      "analysis": "The dominant error pattern is the Extractor defaulting to 'affects' or 'decrease' when the context clearly indicates a beneficial effect (should be 'improve') or a contributing factor (should be 'increase'). Seven errors involve 'improve' being missed (0/6 in reference), and four involve 'promote' being mapped to 'causes' instead of 'increase'. A second pattern is the over-strict 'no inference across intermediates' rule causing missed end-to-end causal relations (3 errors). A third pattern is the title/qualifier rule suppressing 'experiences' for model organisms and patient populations (3 errors). The 'e.g.' list convention (Associated_with vs part_of) and slash-name convention (Interacts_with vs None) are smaller but consistent patterns.",
+      "changes": [
+        {
+          "change": "Reworded the general method: replaced 'do not infer relations across sentence boundaries, through intermediate entities, or from background knowledge' with a rule that allows end-to-end relations for explicitly stated causal chains within the same sentence or connected clauses, while still blocking background-knowledge inference.",
+          "why": "Addresses X29, X32, X38 where the Extractor refused to record a causal relation because an intermediate entity was mentioned in the same chain. The old rule was too strict; the annotators do record the end-to-end link when the chain is explicitly stated."
+        },
+        {
+          "change": "Reworded the title/qualifier sentence: removed 'species qualifiers' from the list of things to suppress, and added an explicit statement that a model organism or patient population described as having a disease is linked via 'experiences'.",
+          "why": "Addresses X1, X7, X21 where the Extractor dismissed the mouse or patients as 'only a model qualifier' or 'population qualifier' and recorded None. The old wording 'do not record relations for modifiers, species qualifiers' directly caused these misses."
+        },
+        {
+          "change": "Reworded the verb-mapping sentence: replaced the single 'promote in a beneficial sense gives improve' with a fuller mapping: 'promote' contributing to a disease/condition gives 'increase'; 'leading to [X]' gives 'causes' regardless of direction; clearly beneficial effects on cells/tissues give 'improve' not 'affects' or 'decrease'; protective effect in context of a named disease gives 'prevents'.",
+          "why": "Addresses X5, X8, X9, X10, X12, X16 (improve missed, affects/decrease used), X11, X15 (leading to depletion → causes not decrease), X19, X20 (neuroprotective in disease model → prevents not improve), X23, X33, X34, X35 (promote → increase not causes). The old single 'promote → improve' was too narrow and did not distinguish the disease-contributing sense from the cell-beneficial sense."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 48,
+        "score": 0.5991,
+        "per_relation": {
+          "Associated_with": {
+            "tp": 28,
+            "predicted": 53,
+            "gold": 43
+          },
+          "Interacts_with": {
+            "tp": 3,
+            "predicted": 8,
+            "gold": 12
+          },
+          "Location_of": {
+            "tp": 12,
+            "predicted": 17,
+            "gold": 13
+          },
+          "Marker/Mechanism": {
+            "tp": 4,
+            "predicted": 5,
+            "gold": 9
+          },
+          "Negative_correlation": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "None": {
+            "tp": 79,
+            "predicted": 95,
+            "gold": 104
+          },
+          "Physically_related_to": {
+            "tp": 0,
+            "predicted": 2,
+            "gold": 3
+          },
+          "affects": {
+            "tp": 13,
+            "predicted": 85,
+            "gold": 22
+          },
+          "causes": {
+            "tp": 13,
+            "predicted": 27,
+            "gold": 22
+          },
+          "decrease": {
+            "tp": 1,
+            "predicted": 3,
+            "gold": 22
+          },
+          "experiences": {
+            "tp": 32,
+            "predicted": 33,
+            "gold": 34
+          },
+          "improve": {
+            "tp": 5,
+            "predicted": 9,
+            "gold": 18
+          },
+          "increase": {
+            "tp": 18,
+            "predicted": 21,
+            "gold": 44
+          },
+          "part_of": {
+            "tp": 37,
+            "predicted": 47,
+            "gold": 42
+          },
+          "possible": {
+            "tp": 0,
+            "predicted": 2,
+            "gold": 7
+          },
+          "prevents": {
+            "tp": 4,
+            "predicted": 7,
+            "gold": 6
+          },
+          "reveals": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 2
+          },
+          "start": {
+            "tp": 7,
+            "predicted": 10,
+            "gold": 19
+          },
+          "treats": {
+            "tp": 0,
+            "predicted": 4,
+            "gold": 2
+          },
+          "worsen": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.4256,
+        "metric": "accuracy",
+        "accuracy": 0.5991,
+        "correct": 260,
+        "pairs": 434,
+        "summary": "accuracy 0.599 (260 of 434 pairs), macro-F1 0.426",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.6198 -> 0.5991, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "classify",
+        "items": 48,
+        "score": 0.6198,
+        "per_relation": {
+          "Associated_with": {
+            "tp": 23,
+            "predicted": 40,
+            "gold": 43
+          },
+          "Interacts_with": {
+            "tp": 3,
+            "predicted": 4,
+            "gold": 12
+          },
+          "Location_of": {
+            "tp": 12,
+            "predicted": 19,
+            "gold": 13
+          },
+          "Marker/Mechanism": {
+            "tp": 7,
+            "predicted": 10,
+            "gold": 9
+          },
+          "Negative_correlation": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "None": {
+            "tp": 89,
+            "predicted": 129,
+            "gold": 104
+          },
+          "Physically_related_to": {
+            "tp": 0,
+            "predicted": 3,
+            "gold": 3
+          },
+          "affects": {
+            "tp": 14,
+            "predicted": 62,
+            "gold": 22
+          },
+          "causes": {
+            "tp": 13,
+            "predicted": 31,
+            "gold": 22
+          },
+          "decrease": {
+            "tp": 10,
+            "predicted": 15,
+            "gold": 22
+          },
+          "experiences": {
+            "tp": 31,
+            "predicted": 32,
+            "gold": 34
+          },
+          "improve": {
+            "tp": 4,
+            "predicted": 7,
+            "gold": 18
+          },
+          "increase": {
+            "tp": 12,
+            "predicted": 14,
+            "gold": 44
+          },
+          "part_of": {
+            "tp": 36,
+            "predicted": 38,
+            "gold": 42
+          },
+          "possible": {
+            "tp": 1,
+            "predicted": 2,
+            "gold": 7
+          },
+          "presence": {
+            "tp": 0,
+            "predicted": 1,
+            "gold": 0
+          },
+          "prevents": {
+            "tp": 4,
+            "predicted": 7,
+            "gold": 6
+          },
+          "reveals": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 2
+          },
+          "start": {
+            "tp": 6,
+            "predicted": 9,
+            "gold": 19
+          },
+          "treats": {
+            "tp": 0,
+            "predicted": 5,
+            "gold": 2
+          },
+          "worsen": {
+            "tp": 0,
+            "predicted": 2,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.4592,
+        "metric": "accuracy",
+        "accuracy": 0.6198,
+        "correct": 269,
+        "pairs": 434,
+        "summary": "accuracy 0.620 (269 of 434 pairs), macro-F1 0.459",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 3,
+      "based_on": 1,
+      "text": "# Task\nParagraphs from articles on the human microbiome. You are given a paragraph of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- Disease\n- Species\n- Chemical\n- Cellline\n- Gene\n- Mutation\n\n# Relation types\n- None\n- affects\n- Associated_with\n- part_of\n- increase\n- Location_of\n- causes\n- decrease\n- start\n- experiences\n- improve\n- Interacts_with\n- possible\n- worsen\n- prevents\n- Marker/Mechanism\n- Physically_related_to\n- Negative_correlation\n- treats\n- complicates\n- presence\n- stop\n- reveals\n\n# How to decide: general method\nRecord a relation only when the text states a predicate directly connecting the two entities within the same sentence or clause; do not infer relations across sentence boundaries, through intermediate entities, or from background knowledge.\n\n# How to decide: conventions of this dataset\nIn a title, record the relation stated by the main finding; do not record relations for modifiers, species qualifiers, or interrogative phrasing.\nMap the specific verb to its corresponding type rather than defaulting to Associated_with: \"In [disease], the [adjective] [X]\" gives disease→X as \"affects\"; \"increased before onset of [disease]\" gives disease→chemical as \"decrease\"; \"biosynthesize\" gives organism→chemical as \"start\"; \"promote\" in a beneficial sense gives \"improve\"; \"protective roles of X in Y\" gives X→Y as \"prevents.\"\nTentative or investigational phrasing (\"can serve as,\" \"promising potential,\" \"under investigation\") signals a speculative relationship; label it \"possible\" rather than \"treats\" or \"affects.\"\nWhen reducing or regulating a harmful process (inflammation, microglial activation) is described as part of a beneficial effect, label the relation \"improve\" rather than \"decrease\" or \"affects.\"\nHedged or observed associations (\"may be connected with,\" \"attributable to\" in a study title, detection of a chemical in a disease-qualified tissue) give \"Associated_with\" rather than \"affects\" or \"None.\"",
+      "analysis": "Three dominant patterns account for all 7 'still wrong' errors: (1) hedging/investigational language ('can serve as,' 'promising potential') is mapped to 'treats' instead of 'possible' (X3, X7, X8); (2) 'reduce' of a harmful process (inflammation, microglial activation) is mapped to 'decrease' instead of 'improve' because the annotators label by net beneficial valence (X5, X9, X6); (3) observed or hedged associations ('may be connected with,' 'attributable to' in a title, detection in a disease-qualified tissue) are mapped to 'affects' or 'None' instead of 'Associated_with' (X1, X4, X13, X17). The 'fixed after hint' errors (title compound nouns, intermediate-entity transparency) show the Extractor can handle those with a nudge but the instruction doesn't yet state the conventions explicitly. The rejected revision lost accuracy by loosening the intermediate-entity restriction and removing 'species qualifiers' from the title suppression list, so I avoid those moves.",
+      "changes": [
+        {
+          "change": "Added a statement that tentative or investigational phrasing signals 'possible' rather than 'treats' or 'affects'.",
+          "why": "Addresses X3, X7, X8 (3 errors, 2 still wrong): the Extractor maps 'can serve as a strategy against' and 'promising potential for use in' to 'treats' when the reference is 'possible'."
+        },
+        {
+          "change": "Added a statement that reducing or regulating a harmful process as part of a beneficial effect is labeled 'improve' rather than 'decrease' or 'affects'.",
+          "why": "Addresses X5, X9, X6 (3 errors, all still wrong): the Extractor mechanically maps 'reduce' to 'decrease' and 'regulation' to 'affects' when the annotators label by the beneficial valence of the outcome."
+        },
+        {
+          "change": "Added a statement that hedged or observed associations ('may be connected with,' 'attributable to' in a study title, detection of a chemical in a disease-qualified tissue) give 'Associated_with' rather than 'affects' or 'None'.",
+          "why": "Addresses X1, X4, X13, X17 (4 errors, 2 still wrong): the Extractor either upgrades observed correlations to 'affects' or refuses to record a relation when a chemical is detected in a disease-qualified tissue."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 48,
+        "score": 0.5714,
+        "per_relation": {
+          "Associated_with": {
+            "tp": 29,
+            "predicted": 57,
+            "gold": 43
+          },
+          "Interacts_with": {
+            "tp": 4,
+            "predicted": 13,
+            "gold": 12
+          },
+          "Location_of": {
+            "tp": 12,
+            "predicted": 16,
+            "gold": 13
+          },
+          "Marker/Mechanism": {
+            "tp": 5,
+            "predicted": 7,
+            "gold": 9
+          },
+          "Negative_correlation": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "None": {
+            "tp": 85,
+            "predicted": 137,
+            "gold": 104
+          },
+          "Physically_related_to": {
+            "tp": 2,
+            "predicted": 7,
+            "gold": 3
+          },
+          "affects": {
+            "tp": 10,
+            "predicted": 55,
+            "gold": 22
+          },
+          "causes": {
+            "tp": 11,
+            "predicted": 22,
+            "gold": 22
+          },
+          "decrease": {
+            "tp": 11,
+            "predicted": 12,
+            "gold": 22
+          },
+          "experiences": {
+            "tp": 10,
+            "predicted": 11,
+            "gold": 34
+          },
+          "improve": {
+            "tp": 5,
+            "predicted": 10,
+            "gold": 18
+          },
+          "increase": {
+            "tp": 13,
+            "predicted": 17,
+            "gold": 44
+          },
+          "part_of": {
+            "tp": 36,
+            "predicted": 39,
+            "gold": 42
+          },
+          "possible": {
+            "tp": 2,
+            "predicted": 15,
+            "gold": 7
+          },
+          "prevents": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "reveals": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 2
+          },
+          "start": {
+            "tp": 5,
+            "predicted": 6,
+            "gold": 19
+          },
+          "treats": {
+            "tp": 0,
+            "predicted": 1,
+            "gold": 2
+          },
+          "worsen": {
+            "tp": 0,
+            "predicted": 1,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.4582,
+        "metric": "accuracy",
+        "accuracy": 0.5714,
+        "correct": 248,
+        "pairs": 434,
+        "summary": "accuracy 0.571 (248 of 434 pairs), macro-F1 0.458",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.6198 -> 0.5714, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "classify",
+        "items": 48,
+        "score": 0.6198,
+        "per_relation": {
+          "Associated_with": {
+            "tp": 23,
+            "predicted": 40,
+            "gold": 43
+          },
+          "Interacts_with": {
+            "tp": 3,
+            "predicted": 4,
+            "gold": 12
+          },
+          "Location_of": {
+            "tp": 12,
+            "predicted": 19,
+            "gold": 13
+          },
+          "Marker/Mechanism": {
+            "tp": 7,
+            "predicted": 10,
+            "gold": 9
+          },
+          "Negative_correlation": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "None": {
+            "tp": 89,
+            "predicted": 129,
+            "gold": 104
+          },
+          "Physically_related_to": {
+            "tp": 0,
+            "predicted": 3,
+            "gold": 3
+          },
+          "affects": {
+            "tp": 14,
+            "predicted": 62,
+            "gold": 22
+          },
+          "causes": {
+            "tp": 13,
+            "predicted": 31,
+            "gold": 22
+          },
+          "decrease": {
+            "tp": 10,
+            "predicted": 15,
+            "gold": 22
+          },
+          "experiences": {
+            "tp": 31,
+            "predicted": 32,
+            "gold": 34
+          },
+          "improve": {
+            "tp": 4,
+            "predicted": 7,
+            "gold": 18
+          },
+          "increase": {
+            "tp": 12,
+            "predicted": 14,
+            "gold": 44
+          },
+          "part_of": {
+            "tp": 36,
+            "predicted": 38,
+            "gold": 42
+          },
+          "possible": {
+            "tp": 1,
+            "predicted": 2,
+            "gold": 7
+          },
+          "presence": {
+            "tp": 0,
+            "predicted": 1,
+            "gold": 0
+          },
+          "prevents": {
+            "tp": 4,
+            "predicted": 7,
+            "gold": 6
+          },
+          "reveals": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 2
+          },
+          "start": {
+            "tp": 6,
+            "predicted": 9,
+            "gold": 19
+          },
+          "treats": {
+            "tp": 0,
+            "predicted": 5,
+            "gold": 2
+          },
+          "worsen": {
+            "tp": 0,
+            "predicted": 2,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.4592,
+        "metric": "accuracy",
+        "accuracy": 0.6198,
+        "correct": 269,
+        "pairs": 434,
+        "summary": "accuracy 0.620 (269 of 434 pairs), macro-F1 0.459",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 5,
+      "based_on": 2,
+      "text": "# Task\nParagraphs from articles on the human microbiome. You are given a paragraph of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- Disease\n- Species\n- Chemical\n- Cellline\n- Gene\n- Mutation\n\n# Relation types\n- None\n- affects\n- Associated_with\n- part_of\n- increase\n- Location_of\n- causes\n- decrease\n- start\n- experiences\n- improve\n- Interacts_with\n- possible\n- worsen\n- prevents\n- Marker/Mechanism\n- Physically_related_to\n- Negative_correlation\n- treats\n- complicates\n- presence\n- stop\n- reveals\n\n# How to decide: general method\nRecord a relation only when the text states a predicate directly connecting the two entities within the same sentence or clause; do not infer relations from background knowledge. An anaphoric pronoun in the immediately following sentence that resolves to named entities in the preceding sentence counts as a direct predicate on those entities.\n\n# How to decide: conventions of this dataset\nIn a title, record the relation stated by the main finding; do not record relations for modifiers, species qualifiers, or interrogative phrasing.\nMap the specific verb to its corresponding type rather than defaulting to Associated_with: \"In [disease], the [adjective] [X]\" gives disease→X as \"affects\"; \"increased before onset of [disease]\" gives disease→chemical as \"decrease\"; \"biosynthesize\" or \"activates\" gives \"start\"; \"stimulates the development of\" gives \"increase\"; \"promote\" in a beneficial sense, protective or neuroprotective effects, and reducing a harmful process all give \"improve.\"\nWhen a decreased species level is linked to a disease via \"might aggravate/stimulate/damage,\" record Negative_correlation (species→disease), not a causal type. When a species overgrowth is \"related to\" a list of conditions, record increase (condition→species), not Associated_with.\nRecord \"positively correlated with\" as Associated_with in the stated direction; do not invert the correlation to Negative_correlation.\nWhen a sample or biological material is described as containing, indicating, or showing the presence or amount of a species, record Location_of (sample→species), not reveals.\nEntities described as a step, crucial step, or important factor in the development of a disease, or as a risk factor for a disease, receive Marker/Mechanism, not causes.",
+      "analysis": "Three dominant error patterns: (1) The Extractor labels sample-species containment ('Fecal samples indicated the reduced amount of X') as 'reveals' when the reference is 'Location_of' (8 errors, all still wrong). (2) The Extractor labels pathway-step and risk-factor language ('crucial step in the development of,' 'important in the development of,' 'risk factor for') as 'causes' when the reference is 'Marker/Mechanism' (5 errors, all still wrong). (3) The Extractor refuses to record relations when a pronoun in the next sentence anaphorically resolves to named entities in the prior sentence, because the instruction explicitly forbids cross-sentence inference (8 errors, all still wrong). Secondary patterns include 'worsen' being missed for disease→tissue damage (6 in reference, 0 reported) and 'decrease/increase' being missed for cross-sentence state-definition links (14 in reference, 1 reported).",
+      "changes": [
+        {
+          "change": "Replaced 'do not infer relations across sentence boundaries, through intermediate entities, or from background knowledge' with 'do not infer relations from background knowledge. An anaphoric pronoun in the immediately following sentence that resolves to named entities in the preceding sentence counts as a direct predicate on those entities.'",
+          "why": "Addresses the 8 Interacts_with misses (X45-X56) where the Extractor refused to link species to tissues/organs because the predicate was in the next sentence via 'They.' The old blanket ban on cross-sentence inference directly caused these errors."
+        },
+        {
+          "change": "Added: 'When a sample or biological material is described as containing, indicating, or showing the presence or amount of a species, record Location_of (sample→species), not reveals.'",
+          "why": "Addresses the 8 reveals→Location_of errors (X5, X8, X10, X11, X13, X14, X19, X21, X24, X27, X28, X31, X34) where the Extractor read 'Fecal samples indicated the amount of X' as an epistemic relation instead of physical containment."
+        },
+        {
+          "change": "Added: 'Entities described as a step, crucial step, or important factor in the development of a disease, or as a risk factor for a disease, receive Marker/Mechanism, not causes.'",
+          "why": "Addresses the 5 causes→Marker/Mechanism errors (X32, X33, X34, X35, X39) where pathway-step and risk-factor language was over-mapped to direct causation."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 48,
+        "score": 0.6406,
+        "per_relation": {
+          "Associated_with": {
+            "tp": 20,
+            "predicted": 32,
+            "gold": 43
+          },
+          "Interacts_with": {
+            "tp": 6,
+            "predicted": 7,
+            "gold": 12
+          },
+          "Location_of": {
+            "tp": 12,
+            "predicted": 14,
+            "gold": 13
+          },
+          "Marker/Mechanism": {
+            "tp": 8,
+            "predicted": 25,
+            "gold": 9
+          },
+          "Negative_correlation": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "None": {
+            "tp": 81,
+            "predicted": 115,
+            "gold": 104
+          },
+          "Physically_related_to": {
+            "tp": 0,
+            "predicted": 2,
+            "gold": 3
+          },
+          "affects": {
+            "tp": 14,
+            "predicted": 48,
+            "gold": 22
+          },
+          "causes": {
+            "tp": 15,
+            "predicted": 24,
+            "gold": 22
+          },
+          "decrease": {
+            "tp": 12,
+            "predicted": 18,
+            "gold": 22
+          },
+          "experiences": {
+            "tp": 26,
+            "predicted": 27,
+            "gold": 34
+          },
+          "improve": {
+            "tp": 6,
+            "predicted": 17,
+            "gold": 18
+          },
+          "increase": {
+            "tp": 22,
+            "predicted": 25,
+            "gold": 44
+          },
+          "part_of": {
+            "tp": 35,
+            "predicted": 37,
+            "gold": 42
+          },
+          "possible": {
+            "tp": 0,
+            "predicted": 6,
+            "gold": 7
+          },
+          "prevents": {
+            "tp": 1,
+            "predicted": 4,
+            "gold": 6
+          },
+          "reveals": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 2
+          },
+          "start": {
+            "tp": 16,
+            "predicted": 26,
+            "gold": 19
+          },
+          "treats": {
+            "tp": 0,
+            "predicted": 3,
+            "gold": 2
+          },
+          "worsen": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.4673,
+        "metric": "accuracy",
+        "accuracy": 0.6406,
+        "correct": 278,
+        "pairs": 434,
+        "summary": "accuracy 0.641 (278 of 434 pairs), macro-F1 0.467",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.6406 -> 0.6406, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "classify",
+        "items": 48,
+        "score": 0.6406,
+        "per_relation": {
+          "Associated_with": {
+            "tp": 24,
+            "predicted": 46,
+            "gold": 43
+          },
+          "Interacts_with": {
+            "tp": 3,
+            "predicted": 5,
+            "gold": 12
+          },
+          "Location_of": {
+            "tp": 12,
+            "predicted": 14,
+            "gold": 13
+          },
+          "Marker/Mechanism": {
+            "tp": 7,
+            "predicted": 9,
+            "gold": 9
+          },
+          "Negative_correlation": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "None": {
+            "tp": 84,
+            "predicted": 115,
+            "gold": 104
+          },
+          "Physically_related_to": {
+            "tp": 3,
+            "predicted": 6,
+            "gold": 3
+          },
+          "affects": {
+            "tp": 14,
+            "predicted": 58,
+            "gold": 22
+          },
+          "causes": {
+            "tp": 13,
+            "predicted": 22,
+            "gold": 22
+          },
+          "decrease": {
+            "tp": 12,
+            "predicted": 17,
+            "gold": 22
+          },
+          "experiences": {
+            "tp": 24,
+            "predicted": 25,
+            "gold": 34
+          },
+          "improve": {
+            "tp": 4,
+            "predicted": 11,
+            "gold": 18
+          },
+          "increase": {
+            "tp": 21,
+            "predicted": 24,
+            "gold": 44
+          },
+          "part_of": {
+            "tp": 36,
+            "predicted": 39,
+            "gold": 42
+          },
+          "possible": {
+            "tp": 0,
+            "predicted": 6,
+            "gold": 7
+          },
+          "prevents": {
+            "tp": 1,
+            "predicted": 4,
+            "gold": 6
+          },
+          "reveals": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 2
+          },
+          "start": {
+            "tp": 16,
+            "predicted": 25,
+            "gold": 19
+          },
+          "treats": {
+            "tp": 0,
+            "predicted": 4,
+            "gold": 2
+          },
+          "worsen": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.4936,
+        "metric": "accuracy",
+        "accuracy": 0.6406,
+        "correct": 278,
+        "pairs": 434,
+        "summary": "accuracy 0.641 (278 of 434 pairs), macro-F1 0.494",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 6,
+      "based_on": 2,
+      "text": "# Task\nParagraphs from articles on the human microbiome. You are given a paragraph of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- Disease\n- Species\n- Chemical\n- Cellline\n- Gene\n- Mutation\n\n# Relation types\n- None\n- affects\n- Associated_with\n- part_of\n- increase\n- Location_of\n- causes\n- decrease\n- start\n- experiences\n- improve\n- Interacts_with\n- possible\n- worsen\n- prevents\n- Marker/Mechanism\n- Physically_related_to\n- Negative_correlation\n- treats\n- complicates\n- presence\n- stop\n- reveals\n\n# How to decide: general method\nRecord a relation only when the text states a predicate directly connecting the two entities within the same sentence or clause; do not infer relations across sentence boundaries, through intermediate entities, or from background knowledge.\n\n# How to decide: conventions of this dataset\nIn a title, record the relation stated by the main finding; do not record relations for modifiers, species qualifiers, or interrogative phrasing. When a chemical or supplement ameliorates a disease or condition in a title, record 'treats' (chemical→disease), not 'improve.'\nMap the specific verb to its corresponding type rather than defaulting to Associated_with: 'In [disease], the [adjective] [X]' gives disease→X as 'affects'; 'increased before onset of [disease]' gives disease→chemical as 'decrease'; 'biosynthesize' gives 'start'; 'promote' in a beneficial sense, protective or neuroprotective effects, and reducing a harmful process all give 'improve.' When the text states that a substance's quantity rises—via 'elevated amounts of [X],' 'overproduction of [X] correlated with excessive growth of [Y],' 'leads to the production of [X],' or 'activate/stimulate the production of [X]'—record 'increase' (not 'start,' 'causes,' or 'Associated_with').\nWhen a decreased species level is linked to a disease via 'might aggravate/stimulate/damage,' record Negative_correlation (species→disease), not a causal type. When a species overgrowth is 'related to' a list of conditions, record increase (condition→species), not Associated_with.\nRecord 'positively correlated with' as Associated_with in the stated direction; do not invert the correlation to Negative_correlation.\nHedging or uncertain language—'probably related to,' 'probably involved in,' or a bare 'related to' without a directional or quantitative marker—gives 'possible,' not 'Associated_with' or 'causes.'",
+      "analysis": "The dominant error pattern is massive under-reporting of 'increase' (18 in reference, 1 right): the Extractor defaults to Associated_with for 'elevated amounts,' 'overproduction correlated with excessive growth,' and to causes/start for 'leads to the production of' / 'stimulating the production of.' A second pattern is missing 'possible' (3 in reference, 0 reported) when hedging language like 'probably related to' or bare 'related to' appears. A third is missing 'treats' (3 in reference, 0 reported) when a supplement ameliorates a disease in a title, where the Extractor maps the surface verb 'Improves' to the label 'improve.' The 'start' over-reporting (11 reported, 6 right) is largely the same root cause as the increase under-reporting: 'activate/stimulate the production of X' is being mapped to start instead of increase.",
+      "changes": [
+        {
+          "change": "Reworked the verb-mapping statement: removed 'activates' from the 'start' mapping, and added a second sentence listing the constructions that give 'increase' (elevated amounts, overproduction correlated with excessive growth, leads to the production of, activate/stimulate the production of) with explicit 'not start, causes, or Associated_with' guidance.",
+          "why": "Addresses X2, X3, X4, X5, X11, X16, X17, X18, X19 (Associated_with→increase), X27, X29, X33 (causes→increase), X28, X36, X37, X38 (start→increase). This is the single largest error cluster in the batch (16 of 41 errors)."
+        },
+        {
+          "change": "Added a new statement: hedging or uncertain language ('probably related to,' 'probably involved in,' bare 'related to' without directional/quantitative marker) gives 'possible,' not 'Associated_with' or 'causes.'",
+          "why": "Addresses X1, X6, X8 (all 'possible' in reference, 0 reported). The Extractor recognized the hedging but still assigned a definitive label."
+        },
+        {
+          "change": "Added to the title statement: when a chemical or supplement ameliorates a disease or condition in a title, record 'treats' (chemical→disease), not 'improve.'",
+          "why": "Addresses X20, X21, X22 (all 'treats' in reference, 0 reported). The Extractor performed a literal word-to-label mapping of 'Improves'→improve instead of recognizing the therapeutic context."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 48,
+        "score": 0.6037,
+        "per_relation": {
+          "Associated_with": {
+            "tp": 17,
+            "predicted": 23,
+            "gold": 43
+          },
+          "Interacts_with": {
+            "tp": 4,
+            "predicted": 10,
+            "gold": 12
+          },
+          "Location_of": {
+            "tp": 12,
+            "predicted": 17,
+            "gold": 13
+          },
+          "Marker/Mechanism": {
+            "tp": 4,
+            "predicted": 6,
+            "gold": 9
+          },
+          "Negative_correlation": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "None": {
+            "tp": 88,
+            "predicted": 120,
+            "gold": 104
+          },
+          "Physically_related_to": {
+            "tp": 0,
+            "predicted": 3,
+            "gold": 3
+          },
+          "affects": {
+            "tp": 8,
+            "predicted": 57,
+            "gold": 22
+          },
+          "causes": {
+            "tp": 14,
+            "predicted": 32,
+            "gold": 22
+          },
+          "decrease": {
+            "tp": 12,
+            "predicted": 18,
+            "gold": 22
+          },
+          "experiences": {
+            "tp": 26,
+            "predicted": 26,
+            "gold": 34
+          },
+          "improve": {
+            "tp": 3,
+            "predicted": 8,
+            "gold": 18
+          },
+          "increase": {
+            "tp": 21,
+            "predicted": 30,
+            "gold": 44
+          },
+          "part_of": {
+            "tp": 37,
+            "predicted": 39,
+            "gold": 42
+          },
+          "possible": {
+            "tp": 3,
+            "predicted": 26,
+            "gold": 7
+          },
+          "prevents": {
+            "tp": 1,
+            "predicted": 1,
+            "gold": 6
+          },
+          "reveals": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 2
+          },
+          "start": {
+            "tp": 6,
+            "predicted": 8,
+            "gold": 19
+          },
+          "treats": {
+            "tp": 2,
+            "predicted": 6,
+            "gold": 2
+          },
+          "worsen": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.4555,
+        "metric": "accuracy",
+        "accuracy": 0.6037,
+        "correct": 262,
+        "pairs": 434,
+        "summary": "accuracy 0.604 (262 of 434 pairs), macro-F1 0.456",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.6406 -> 0.6037, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "classify",
+        "items": 48,
+        "score": 0.6406,
+        "per_relation": {
+          "Associated_with": {
+            "tp": 24,
+            "predicted": 46,
+            "gold": 43
+          },
+          "Interacts_with": {
+            "tp": 3,
+            "predicted": 5,
+            "gold": 12
+          },
+          "Location_of": {
+            "tp": 12,
+            "predicted": 14,
+            "gold": 13
+          },
+          "Marker/Mechanism": {
+            "tp": 7,
+            "predicted": 9,
+            "gold": 9
+          },
+          "Negative_correlation": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "None": {
+            "tp": 84,
+            "predicted": 115,
+            "gold": 104
+          },
+          "Physically_related_to": {
+            "tp": 3,
+            "predicted": 6,
+            "gold": 3
+          },
+          "affects": {
+            "tp": 14,
+            "predicted": 58,
+            "gold": 22
+          },
+          "causes": {
+            "tp": 13,
+            "predicted": 22,
+            "gold": 22
+          },
+          "decrease": {
+            "tp": 12,
+            "predicted": 17,
+            "gold": 22
+          },
+          "experiences": {
+            "tp": 24,
+            "predicted": 25,
+            "gold": 34
+          },
+          "improve": {
+            "tp": 4,
+            "predicted": 11,
+            "gold": 18
+          },
+          "increase": {
+            "tp": 21,
+            "predicted": 24,
+            "gold": 44
+          },
+          "part_of": {
+            "tp": 36,
+            "predicted": 39,
+            "gold": 42
+          },
+          "possible": {
+            "tp": 0,
+            "predicted": 6,
+            "gold": 7
+          },
+          "prevents": {
+            "tp": 1,
+            "predicted": 4,
+            "gold": 6
+          },
+          "reveals": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 2
+          },
+          "start": {
+            "tp": 16,
+            "predicted": 25,
+            "gold": 19
+          },
+          "treats": {
+            "tp": 0,
+            "predicted": 4,
+            "gold": 2
+          },
+          "worsen": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.4936,
+        "metric": "accuracy",
+        "accuracy": 0.6406,
+        "correct": 278,
+        "pairs": 434,
+        "summary": "accuracy 0.641 (278 of 434 pairs), macro-F1 0.494",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 9,
+      "based_on": 4,
+      "text": "# Task\nParagraphs from articles on the human microbiome. You are given a paragraph of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- Disease\n- Species\n- Chemical\n- Cellline\n- Gene\n- Mutation\n\n# Relation types\n- None\n- affects\n- Associated_with\n- part_of\n- increase\n- Location_of\n- causes\n- decrease\n- start\n- experiences\n- improve\n- Interacts_with\n- possible\n- worsen\n- prevents\n- Marker/Mechanism\n- Physically_related_to\n- Negative_correlation\n- treats\n- complicates\n- presence\n- stop\n- reveals\n\n# How to decide: general method\nRecord a relation when a predicate in the same sentence or clause connects the two entities, or when a pronoun in the immediately following sentence resolves to a named entity in the preceding sentence. Do not infer relations from background knowledge. A clause's grammatical subject may be linked to the ultimate outcome stated in that clause; entities appearing only as intermediate steps in a sequential causal chain are not linked to the outcome, but each item in a parallel list followed by a shared outcome is a direct cause of that outcome.\n\n# How to decide: conventions of this dataset\nIn a title, record the relation stated by the main finding; do not record relations for modifiers, species qualifiers, or interrogative phrasing.\nMap the specific verb to its corresponding type rather than defaulting to Associated_with: \"In [disease], the [adjective] [X]\" gives disease→X as \"affects\"; \"increased before onset of [disease]\" gives disease→chemical as \"decrease\"; \"biosynthesize\" or \"activates\" gives \"start\"; \"positively influences,\" \"promote the activity of,\" or \"stimulates the development of\" gives \"increase\"; \"regulating the homeostasis of X\" or \"prevents [negative state] of X\" gives \"improve\"; \"attenuates\" or \"reduces\" gives \"decrease\"; \"have an impact on\" gives \"affects\"; when \"stimulates\" targets a substrate within a process name, record \"affects\" to the substrate, not \"start\" to the process.\nWhen a decreased species level is linked to a disease via \"might aggravate/stimulate/damage,\" record Negative_correlation (species→disease), not a causal type. When a species overgrowth is \"related to\" a list of conditions, record increase (condition→species), not Associated_with.\nRecord \"positively correlated with\" as Associated_with in the stated direction; do not invert the correlation to Negative_correlation.\nRecord 'possible' when the therapeutic or causal relationship is presented as unproven or future ('is expected to treat'); a stated effect with epistemic hedging ('may reshape,' 'could cause') takes the specific relation type, not 'possible.'\nWhen a disease or condition is stated as a permissive context ('in the case of,' 'under conditions of') under which a species can proliferate or become pathogenic, record 'affects' (disease→species), not 'increase.'\nWhen a species is described as translocating or moving to a body location with a stated harmful purpose, record 'worsen' (species→location), not 'Location_of.'\nWhen a predicate lists specific entities as components or examples of its object, each listed entity inherits the predicate's relation to the subject.\nRecord Interacts_with for mutual or maintenance relationships, for predicates spanning multiple distinct processes, and for pathway-mediated interactions (\"through the [pathway]\"); do not use Marker/Mechanism for \"due to\" (record causes) or for sub-components inside a mechanism clause that explains a top-level relation.",
+      "analysis": "Three dominant error patterns: (1) Species translocating to a body location 'to be pathogenic' is labeled Location_of instead of worsen (6 errors, all still wrong after hint — the instruction never mentions this boundary). (2) 'In the case of [disease]… can proliferate' is labeled increase instead of affects (6 errors, fixed after hint — conditional enablement is not a direct increase). (3) The 'possible' rule is misapplied in both directions: 'may reshape' is treated as possible when it is epistemic hedging on a stated effect (X4, still wrong), and 'is expected to enrich the existing treatment' is treated as treats when the therapeutic relationship is unproven (X17, still wrong). Smaller issues: title 'improves symptoms of [disease]' should be treats not improve (X1, X2), and 'patients with [Disease]' in a title does not sever the disease from the finding (X18).",
+      "changes": [
+        {
+          "change": "Added: 'When a species is described as translocating or moving to a body location with a stated harmful purpose, record worsen (species→location), not Location_of.'",
+          "why": "Addresses X6, X9, X11, X14, X15, X16 (6 errors, all still wrong). The Extractor treated translocation as a static spatial fact, ignoring the 'to be pathogenic' purpose clause that signals harm."
+        },
+        {
+          "change": "Added: 'When a disease or condition is stated as a permissive context (\"in the case of,\" \"under conditions of\") under which a species can proliferate or become pathogenic, record affects (disease→species), not increase.'",
+          "why": "Addresses X5, X7, X8, X10, X12, X13 (6 errors, all fixed after hint). The disease creates permissive conditions rather than directly increasing the species; the conditional phrasing maps to the broader 'affects' label."
+        },
+        {
+          "change": "Reworded the 'possible' rule from 'Record possible only when the text questions whether a relation exists at all; a stated effect with a hedging verb (could cause, might increase the risk of) takes the specific relation type, not possible.' to 'Record possible when the therapeutic or causal relationship is presented as unproven or future (is expected to treat); a stated effect with epistemic hedging (may reshape, could cause) takes the specific relation type, not possible.'",
+          "why": "Addresses X4 (may reshape → improve, not possible) and X17 (is expected to enrich treatment → possible, not treats). The old wording did not distinguish between epistemic hedging on a stated mechanism and a not-yet-established therapeutic claim."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 48,
+        "score": 0.6567,
+        "per_relation": {
+          "Associated_with": {
+            "tp": 26,
+            "predicted": 40,
+            "gold": 43
+          },
+          "Interacts_with": {
+            "tp": 4,
+            "predicted": 5,
+            "gold": 12
+          },
+          "Location_of": {
+            "tp": 12,
+            "predicted": 15,
+            "gold": 13
+          },
+          "Marker/Mechanism": {
+            "tp": 2,
+            "predicted": 6,
+            "gold": 9
+          },
+          "Negative_correlation": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "None": {
+            "tp": 81,
+            "predicted": 118,
+            "gold": 104
+          },
+          "Physically_related_to": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 3
+          },
+          "affects": {
+            "tp": 14,
+            "predicted": 61,
+            "gold": 22
+          },
+          "causes": {
+            "tp": 12,
+            "predicted": 21,
+            "gold": 22
+          },
+          "decrease": {
+            "tp": 11,
+            "predicted": 13,
+            "gold": 22
+          },
+          "experiences": {
+            "tp": 31,
+            "predicted": 32,
+            "gold": 34
+          },
+          "improve": {
+            "tp": 1,
+            "predicted": 4,
+            "gold": 18
+          },
+          "increase": {
+            "tp": 26,
+            "predicted": 31,
+            "gold": 44
+          },
+          "part_of": {
+            "tp": 37,
+            "predicted": 43,
+            "gold": 42
+          },
+          "possible": {
+            "tp": 0,
+            "predicted": 9,
+            "gold": 7
+          },
+          "prevents": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "reveals": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 2
+          },
+          "start": {
+            "tp": 18,
+            "predicted": 20,
+            "gold": 19
+          },
+          "treats": {
+            "tp": 2,
+            "predicted": 7,
+            "gold": 2
+          },
+          "worsen": {
+            "tp": 0,
+            "predicted": 1,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.5018,
+        "metric": "accuracy",
+        "accuracy": 0.6567,
+        "correct": 285,
+        "pairs": 434,
+        "summary": "accuracy 0.657 (285 of 434 pairs), macro-F1 0.502",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.6751 -> 0.6567, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "classify",
+        "items": 48,
+        "score": 0.6751,
+        "per_relation": {
+          "Associated_with": {
+            "tp": 28,
+            "predicted": 37,
+            "gold": 43
+          },
+          "Interacts_with": {
+            "tp": 4,
+            "predicted": 7,
+            "gold": 12
+          },
+          "Location_of": {
+            "tp": 12,
+            "predicted": 15,
+            "gold": 13
+          },
+          "Marker/Mechanism": {
+            "tp": 6,
+            "predicted": 10,
+            "gold": 9
+          },
+          "Negative_correlation": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "None": {
+            "tp": 75,
+            "predicted": 111,
+            "gold": 104
+          },
+          "Physically_related_to": {
+            "tp": 2,
+            "predicted": 3,
+            "gold": 3
+          },
+          "affects": {
+            "tp": 12,
+            "predicted": 44,
+            "gold": 22
+          },
+          "causes": {
+            "tp": 10,
+            "predicted": 20,
+            "gold": 22
+          },
+          "decrease": {
+            "tp": 14,
+            "predicted": 18,
+            "gold": 22
+          },
+          "experiences": {
+            "tp": 32,
+            "predicted": 33,
+            "gold": 34
+          },
+          "improve": {
+            "tp": 6,
+            "predicted": 12,
+            "gold": 18
+          },
+          "increase": {
+            "tp": 30,
+            "predicted": 43,
+            "gold": 44
+          },
+          "part_of": {
+            "tp": 38,
+            "predicted": 45,
+            "gold": 42
+          },
+          "possible": {
+            "tp": 0,
+            "predicted": 4,
+            "gold": 7
+          },
+          "prevents": {
+            "tp": 4,
+            "predicted": 7,
+            "gold": 6
+          },
+          "reveals": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 2
+          },
+          "start": {
+            "tp": 16,
+            "predicted": 17,
+            "gold": 19
+          },
+          "treats": {
+            "tp": 0,
+            "predicted": 4,
+            "gold": 2
+          },
+          "worsen": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.5368,
+        "metric": "accuracy",
+        "accuracy": 0.6751,
+        "correct": 293,
+        "pairs": 434,
+        "summary": "accuracy 0.675 (293 of 434 pairs), macro-F1 0.537",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 10,
+      "based_on": 4,
+      "text": "# Task\nParagraphs from articles on the human microbiome. You are given a paragraph of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- Disease\n- Species\n- Chemical\n- Cellline\n- Gene\n- Mutation\n\n# Relation types\n- None\n- affects\n- Associated_with\n- part_of\n- increase\n- Location_of\n- causes\n- decrease\n- start\n- experiences\n- improve\n- Interacts_with\n- possible\n- worsen\n- prevents\n- Marker/Mechanism\n- Physically_related_to\n- Negative_correlation\n- treats\n- complicates\n- presence\n- stop\n- reveals\n\n# How to decide: general method\nRecord a relation when a predicate in the same sentence or clause connects the two entities, or when a pronoun in the immediately following sentence resolves to a named entity in the preceding sentence. A specific entity of the same type mentioned within a paragraph whose topic is a broader category of that type receives Associated_with to the category entity. Do not infer relations from background knowledge. A clause's grammatical subject may be linked to the ultimate outcome stated in that clause; entities appearing only as intermediate steps in a sequential causal chain are not linked to the outcome, but each item in a parallel list followed by a shared outcome is a direct cause of that outcome.\n\n# How to decide: conventions of this dataset\nIn a title, record the relation stated by the main finding; do not record relations for modifiers, species qualifiers, or interrogative phrasing.\nMap the specific verb to its corresponding type rather than defaulting to Associated_with: \"In [disease], the [adjective] [X]\" gives disease→X as \"affects\"; \"increased before onset of [disease]\" gives disease→chemical as \"decrease\"; \"biosynthesize\" or \"activates\" gives \"start\"; \"positively influences,\" \"promote the activity of,\" \"stimulates the development of,\" or \"involved in the development of\" gives \"increase\"; \"regulating the homeostasis of X\" or \"prevents [negative state] of X\" gives \"improve\"; \"attenuates\" or \"reduces\" gives \"decrease\"; \"have an impact on\" gives \"affects\"; when \"stimulates\" targets a substrate within a process name, record \"affects\" to the substrate, not \"start\" to the process.\nWhen a decreased species level is linked to a disease via \"might aggravate/stimulate/damage,\" record Negative_correlation (species→disease), not a causal type. When a species overgrowth is \"related to\" a list of conditions, record increase (condition→species), not Associated_with.\nRecord \"positively correlated with\" as Associated_with in the stated direction; do not invert the correlation to Negative_correlation.\nRecord 'possible' only when the text questions whether a relation exists at all; a stated effect with a hedging verb ('could cause,' 'might increase the risk of') takes the specific relation type, not 'possible.'\nWhen a predicate lists specific entities as components or examples of its object, each listed entity inherits the predicate's relation to the subject.\nRecord Interacts_with for mutual or maintenance relationships, for predicates spanning multiple distinct processes, for pathway-mediated interactions (\"through the [pathway]\"), and for a species or microbiome actively metabolizing or transforming a chemical; do not use Marker/Mechanism for \"due to\" (record causes) or for sub-components inside a mechanism clause that explains a top-level relation.",
+      "analysis": "The dominant error pattern is the Extractor requiring an explicit sentence-level predicate to record a relation, while the annotators also record Associated_with based on paragraph-level topical framing (6 errors, X1-X6). The second pattern is the Extractor defaulting to Associated_with or affects when the text uses directional or investigative language: 'involved in the development of' should be increase (3 errors), and 'investigated the correlation' should be possible (3 errors). The third pattern is the Extractor using affects for metabolic/transformative interactions that the annotators label Interacts_with (2-3 errors; the type has 0 right out of 4 in reference). The 'affects' over-reporting (11 reported, 2 right) is driven by these two sub-patterns plus 'regulating' being treated as direction-neutral.",
+      "changes": [
+        {
+          "change": "Added to general method: 'A specific entity of the same type mentioned within a paragraph whose topic is a broader category of that type receives Associated_with to the category entity.'",
+          "why": "Addresses X1-X6 (6 errors): the Extractor required an explicit predicate, but the annotators record Associated_when a specific disease is listed within a paragraph framed around a broader disease category."
+        },
+        {
+          "change": "Added 'involved in the development of' to the increase mapping in the verb-mapping statement.",
+          "why": "Addresses X13, X17, X19 (3 errors): the Extractor mapped this phrase to Associated_with, but the annotators treat it as a directional increase in disease risk."
+        },
+        {
+          "change": "Added 'and for a species or microbiome actively metabolizing or transforming a chemical' to the Interacts_with rule.",
+          "why": "Addresses X22, X27 (2 errors) and helps with X35: the Extractor used affects for metabolic transformation, but the annotators use Interacts_with. The type had 0 right out of 4 in reference."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 48,
+        "score": 0.6567,
+        "per_relation": {
+          "Associated_with": {
+            "tp": 29,
+            "predicted": 42,
+            "gold": 43
+          },
+          "Interacts_with": {
+            "tp": 4,
+            "predicted": 8,
+            "gold": 12
+          },
+          "Location_of": {
+            "tp": 12,
+            "predicted": 17,
+            "gold": 13
+          },
+          "Marker/Mechanism": {
+            "tp": 5,
+            "predicted": 10,
+            "gold": 9
+          },
+          "Negative_correlation": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "None": {
+            "tp": 72,
+            "predicted": 105,
+            "gold": 104
+          },
+          "Physically_related_to": {
+            "tp": 0,
+            "predicted": 3,
+            "gold": 3
+          },
+          "affects": {
+            "tp": 11,
+            "predicted": 48,
+            "gold": 22
+          },
+          "causes": {
+            "tp": 13,
+            "predicted": 25,
+            "gold": 22
+          },
+          "decrease": {
+            "tp": 13,
+            "predicted": 17,
+            "gold": 22
+          },
+          "experiences": {
+            "tp": 31,
+            "predicted": 32,
+            "gold": 34
+          },
+          "improve": {
+            "tp": 6,
+            "predicted": 11,
+            "gold": 18
+          },
+          "increase": {
+            "tp": 27,
+            "predicted": 38,
+            "gold": 44
+          },
+          "part_of": {
+            "tp": 36,
+            "predicted": 39,
+            "gold": 42
+          },
+          "possible": {
+            "tp": 0,
+            "predicted": 4,
+            "gold": 7
+          },
+          "prevents": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "reveals": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 2
+          },
+          "start": {
+            "tp": 16,
+            "predicted": 18,
+            "gold": 19
+          },
+          "treats": {
+            "tp": 0,
+            "predicted": 7,
+            "gold": 2
+          },
+          "worsen": {
+            "tp": 2,
+            "predicted": 2,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.5332,
+        "metric": "accuracy",
+        "accuracy": 0.6567,
+        "correct": 285,
+        "pairs": 434,
+        "summary": "accuracy 0.657 (285 of 434 pairs), macro-F1 0.533",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.6751 -> 0.6567, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "classify",
+        "items": 48,
+        "score": 0.6751,
+        "per_relation": {
+          "Associated_with": {
+            "tp": 28,
+            "predicted": 37,
+            "gold": 43
+          },
+          "Interacts_with": {
+            "tp": 4,
+            "predicted": 7,
+            "gold": 12
+          },
+          "Location_of": {
+            "tp": 12,
+            "predicted": 15,
+            "gold": 13
+          },
+          "Marker/Mechanism": {
+            "tp": 6,
+            "predicted": 10,
+            "gold": 9
+          },
+          "Negative_correlation": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "None": {
+            "tp": 75,
+            "predicted": 111,
+            "gold": 104
+          },
+          "Physically_related_to": {
+            "tp": 2,
+            "predicted": 3,
+            "gold": 3
+          },
+          "affects": {
+            "tp": 12,
+            "predicted": 44,
+            "gold": 22
+          },
+          "causes": {
+            "tp": 10,
+            "predicted": 20,
+            "gold": 22
+          },
+          "decrease": {
+            "tp": 14,
+            "predicted": 18,
+            "gold": 22
+          },
+          "experiences": {
+            "tp": 32,
+            "predicted": 33,
+            "gold": 34
+          },
+          "improve": {
+            "tp": 6,
+            "predicted": 12,
+            "gold": 18
+          },
+          "increase": {
+            "tp": 30,
+            "predicted": 43,
+            "gold": 44
+          },
+          "part_of": {
+            "tp": 38,
+            "predicted": 45,
+            "gold": 42
+          },
+          "possible": {
+            "tp": 0,
+            "predicted": 4,
+            "gold": 7
+          },
+          "prevents": {
+            "tp": 4,
+            "predicted": 7,
+            "gold": 6
+          },
+          "reveals": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 2
+          },
+          "start": {
+            "tp": 16,
+            "predicted": 17,
+            "gold": 19
+          },
+          "treats": {
+            "tp": 0,
+            "predicted": 4,
+            "gold": 2
+          },
+          "worsen": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.5368,
+        "metric": "accuracy",
+        "accuracy": 0.6751,
+        "correct": 293,
+        "pairs": 434,
+        "summary": "accuracy 0.675 (293 of 434 pairs), macro-F1 0.537",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 11,
+      "based_on": 4,
+      "text": "# Task\nParagraphs from articles on the human microbiome. You are given a paragraph of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- Disease\n- Species\n- Chemical\n- Cellline\n- Gene\n- Mutation\n\n# Relation types\n- None\n- affects\n- Associated_with\n- part_of\n- increase\n- Location_of\n- causes\n- decrease\n- start\n- experiences\n- improve\n- Interacts_with\n- possible\n- worsen\n- prevents\n- Marker/Mechanism\n- Physically_related_to\n- Negative_correlation\n- treats\n- complicates\n- presence\n- stop\n- reveals\n\n# How to decide: general method\nRecord a relation when a predicate in the same sentence or clause connects the two entities, or when a pronoun in the immediately following sentence resolves to a named entity in the preceding sentence. Do not infer relations from background knowledge. A clause's grammatical subject may be linked to the ultimate outcome stated in that clause; entities appearing only as intermediate steps in a sequential causal chain are not linked to the outcome, but each item in a parallel list followed by a shared outcome is a direct cause of that outcome.\n\n# How to decide: conventions of this dataset\nIn a title, record the relation stated by the main finding; do not record relations for scope modifiers ('in [X] patients'), descriptive findings (signatures, profiles), species qualifiers, or interrogative phrasing. A colon-separated listing (Topic: Review on A, B, C) gives Associated_with between the topic and each listed item, not part_of.\nMap the specific verb to its corresponding type rather than defaulting to Associated_with: \"In [disease], the [adjective] [X]\" gives disease→X as \"affects\"; \"increased before onset of [disease]\" gives disease→chemical as \"decrease\"; \"biosynthesize\" or \"activates\" gives \"start\"; \"positively influences,\" \"promote the activity of,\" or \"stimulates the development of\" gives \"increase\"; \"regulating the homeostasis of X\" or \"prevents [negative state] of X\" gives \"improve\"; \"attenuates\" or \"reduces\" gives \"decrease\"; \"have an impact on\" gives \"affects\"; when \"stimulates\" targets a substrate within a process name, record \"affects\" to the substrate, not \"start\" to the process.\nWhen a decreased species level is linked to a disease via \"might aggravate/stimulate/damage,\" record Negative_correlation (species→disease), not a causal type. When a species overgrowth is \"related to\" a list of conditions, record increase (condition→species), not Associated_with.\nRecord \"positively correlated with\" as Associated_with in the stated direction; do not invert the correlation to Negative_correlation.\nRecord 'possible' only when the text questions whether a relation exists at all; a stated effect with a hedging verb ('could cause,' 'might increase the risk of') takes the specific relation type, not 'possible.'\nWhen a predicate lists specific entities as components or examples of its object, each listed entity inherits the predicate's relation to the subject.\nRecord Interacts_with for mutual or maintenance relationships, for predicates spanning multiple distinct processes, for pathway-mediated interactions (\"through the [pathway]\"), and for direct physical or biochemical action on a substrate (digest, absorb, enzyme acting on); record Physically_related_to when one chemical is derived from or converted into another; do not use Marker/Mechanism for \"due to\" (record causes) or for sub-components inside a mechanism clause that explains a top-level relation.\nRecord presence when the text uses 'have' or 'possess' to state that one entity is present in or carried by another; do not default to Associated_with for these constructions.",
+      "analysis": "The dominant error pattern is title parsing: the Extractor records part_of for colon-separated title listings (4 errors, X14-X17) by importing external taxonomic knowledge, and records relations for scope modifiers or descriptive findings in titles (X1, X13). The second pattern is mislabeling direct physical/biochemical actions (digest, absorb, enzyme on substrate) as 'affects' instead of 'Interacts_with' (3 errors, X5/X8/X12), and 'derived from' as 'Associated_with' instead of 'Physically_related_to' (X9). The third is defaulting to 'Associated_with' for 'have/possess' constructions that should be 'presence' (X7, X11). The 'possible' vs 'treats' errors (X3, X4) involve future-tense speculative therapeutic claims that the current rule doesn't cover, but broadening 'possible' was previously rejected, so I leave those for memory.",
+      "changes": [
+        {
+          "change": "Reworded the title statement: replaced 'modifiers, species qualifiers' with 'scope modifiers (in [X] patients), descriptive findings (signatures, profiles), species qualifiers' and added a second sentence: 'A colon-separated listing (Topic: Review on A, B, C) gives Associated_with between the topic and each listed item, not part_of.'",
+          "why": "Addresses X14-X17 (part_of over-recording from title listings, 4 errors) and X1/X13 (scope modifiers and descriptive findings in titles recorded as relations, 2 errors). The old 'modifiers' was too vague to stop the Extractor from parsing 'in Parkinson's Patients' as a relation or 'have distinct signatures of' as a causal claim."
+        },
+        {
+          "change": "Expanded the Interacts_with statement: added 'and for direct physical or biochemical action on a substrate (digest, absorb, enzyme acting on)' to the list of Interacts_with conditions, and added 'record Physically_related_to when one chemical is derived from or converted into another' as a new clause.",
+          "why": "Addresses X5, X8, X12 (direct physical action labeled 'affects' instead of 'Interacts_with', 3 errors) and X9 ('derived from' labeled 'Associated_with' instead of 'Physically_related_to', 1 error). The old statement only listed mutual/maintenance, multi-process, and pathway-mediated conditions, leaving direct substrate action unmapped."
+        },
+        {
+          "change": "Added new statement: 'Record presence when the text uses have or possess to state that one entity is present in or carried by another; do not default to Associated_with for these constructions.'",
+          "why": "Addresses X7 and X11 ('have BSH activity', 'have CYP7A1' labeled 'Associated_with' instead of 'presence', 2 errors). No existing statement mapped 'have/possess' to 'presence', so the Extractor fell back to the generic 'Associated_with'."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 48,
+        "score": 0.6659,
+        "per_relation": {
+          "Associated_with": {
+            "tp": 25,
+            "predicted": 35,
+            "gold": 43
+          },
+          "Interacts_with": {
+            "tp": 8,
+            "predicted": 12,
+            "gold": 12
+          },
+          "Location_of": {
+            "tp": 12,
+            "predicted": 12,
+            "gold": 13
+          },
+          "Marker/Mechanism": {
+            "tp": 7,
+            "predicted": 15,
+            "gold": 9
+          },
+          "Negative_correlation": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "None": {
+            "tp": 90,
+            "predicted": 136,
+            "gold": 104
+          },
+          "Physically_related_to": {
+            "tp": 3,
+            "predicted": 6,
+            "gold": 3
+          },
+          "affects": {
+            "tp": 10,
+            "predicted": 41,
+            "gold": 22
+          },
+          "causes": {
+            "tp": 12,
+            "predicted": 23,
+            "gold": 22
+          },
+          "decrease": {
+            "tp": 13,
+            "predicted": 17,
+            "gold": 22
+          },
+          "experiences": {
+            "tp": 24,
+            "predicted": 25,
+            "gold": 34
+          },
+          "improve": {
+            "tp": 5,
+            "predicted": 10,
+            "gold": 18
+          },
+          "increase": {
+            "tp": 24,
+            "predicted": 31,
+            "gold": 44
+          },
+          "part_of": {
+            "tp": 36,
+            "predicted": 38,
+            "gold": 42
+          },
+          "possible": {
+            "tp": 0,
+            "predicted": 7,
+            "gold": 7
+          },
+          "presence": {
+            "tp": 0,
+            "predicted": 2,
+            "gold": 0
+          },
+          "prevents": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "reveals": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 2
+          },
+          "start": {
+            "tp": 12,
+            "predicted": 12,
+            "gold": 19
+          },
+          "treats": {
+            "tp": 0,
+            "predicted": 3,
+            "gold": 2
+          },
+          "worsen": {
+            "tp": 0,
+            "predicted": 1,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.5435,
+        "metric": "accuracy",
+        "accuracy": 0.6659,
+        "correct": 289,
+        "pairs": 434,
+        "summary": "accuracy 0.666 (289 of 434 pairs), macro-F1 0.543",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.6751 -> 0.6659, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "classify",
+        "items": 48,
+        "score": 0.6751,
+        "per_relation": {
+          "Associated_with": {
+            "tp": 28,
+            "predicted": 37,
+            "gold": 43
+          },
+          "Interacts_with": {
+            "tp": 4,
+            "predicted": 7,
+            "gold": 12
+          },
+          "Location_of": {
+            "tp": 12,
+            "predicted": 15,
+            "gold": 13
+          },
+          "Marker/Mechanism": {
+            "tp": 6,
+            "predicted": 10,
+            "gold": 9
+          },
+          "Negative_correlation": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "None": {
+            "tp": 75,
+            "predicted": 111,
+            "gold": 104
+          },
+          "Physically_related_to": {
+            "tp": 2,
+            "predicted": 3,
+            "gold": 3
+          },
+          "affects": {
+            "tp": 12,
+            "predicted": 44,
+            "gold": 22
+          },
+          "causes": {
+            "tp": 10,
+            "predicted": 20,
+            "gold": 22
+          },
+          "decrease": {
+            "tp": 14,
+            "predicted": 18,
+            "gold": 22
+          },
+          "experiences": {
+            "tp": 32,
+            "predicted": 33,
+            "gold": 34
+          },
+          "improve": {
+            "tp": 6,
+            "predicted": 12,
+            "gold": 18
+          },
+          "increase": {
+            "tp": 30,
+            "predicted": 43,
+            "gold": 44
+          },
+          "part_of": {
+            "tp": 38,
+            "predicted": 45,
+            "gold": 42
+          },
+          "possible": {
+            "tp": 0,
+            "predicted": 4,
+            "gold": 7
+          },
+          "prevents": {
+            "tp": 4,
+            "predicted": 7,
+            "gold": 6
+          },
+          "reveals": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 2
+          },
+          "start": {
+            "tp": 16,
+            "predicted": 17,
+            "gold": 19
+          },
+          "treats": {
+            "tp": 0,
+            "predicted": 4,
+            "gold": 2
+          },
+          "worsen": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.5368,
+        "metric": "accuracy",
+        "accuracy": 0.6751,
+        "correct": 293,
+        "pairs": 434,
+        "summary": "accuracy 0.675 (293 of 434 pairs), macro-F1 0.537",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 12,
+      "based_on": 4,
+      "text": "# Task\nParagraphs from articles on the human microbiome. You are given a paragraph of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- Disease\n- Species\n- Chemical\n- Cellline\n- Gene\n- Mutation\n\n# Relation types\n- None\n- affects\n- Associated_with\n- part_of\n- increase\n- Location_of\n- causes\n- decrease\n- start\n- experiences\n- improve\n- Interacts_with\n- possible\n- worsen\n- prevents\n- Marker/Mechanism\n- Physically_related_to\n- Negative_correlation\n- treats\n- complicates\n- presence\n- stop\n- reveals\n\n# How to decide: general method\nRecord a relation when a predicate in the same sentence or clause connects the two entities, or when a pronoun in the immediately following sentence resolves to a named entity in the preceding sentence. Do not infer relations from background knowledge. A clause's grammatical subject may be linked to the ultimate outcome stated in that clause; entities appearing only as intermediate steps in a sequential causal chain are not linked to the outcome, but each item in a parallel list followed by a shared outcome is a direct cause of that outcome.\n\n# How to decide: conventions of this dataset\nIn a title, record the relation stated by the main finding; do not record relations for modifiers, species qualifiers, or interrogative phrasing.\nMap the specific verb to its corresponding type rather than defaulting to Associated_with: \"In [disease], the [adjective] [X]\" gives disease→X as \"affects\"; \"increased before onset of [disease]\" gives disease→chemical as \"decrease\"; \"biosynthesize\" or \"activates\" gives \"start\"; \"positively influences,\" \"promote the activity of,\" or \"stimulates the development of\" gives \"increase\"; \"regulating the homeostasis of X\" or \"prevents [negative state] of X\" gives \"improve\"; \"attenuates\" or \"reduces\" gives \"decrease\"; \"have an impact on\" or \"may have an influence on\" gives \"affects\" unless the target is a pathological condition with a directional worsening modifier (increased, enhanced, exacerbated), in which case record \"increase\"; \"triggering via [pathway/molecule]\" gives \"causes\"; when \"stimulates\" targets a substrate within a process name, record \"affects\" to the substrate, not \"start\" to the process.\nWhen a decreased species level is linked to a disease via \"might aggravate/stimulate/damage,\" record Negative_correlation (species→disease), not a causal type. When a species overgrowth is \"related to\" a list of conditions, record increase (condition→species), not Associated_with.\nRecord \"positively correlated with\" as Associated_with in the stated direction; do not invert the correlation to Negative_correlation.\nRecord 'possible' only when the text questions whether a relation exists at all; a stated effect with a hedging verb ('could cause,' 'might increase the risk of') takes the specific relation type, not 'possible.'\nWhen a predicate lists specific entities as components or examples of its object, each listed entity inherits the predicate's relation to the subject.\nRecord Interacts_with for mutual or maintenance relationships, for predicates spanning multiple distinct processes, and for pathway-mediated interactions (\"through the [pathway]\"); do not use Marker/Mechanism for \"due to\" (record causes) or for sub-components inside a mechanism clause that explains a top-level relation.\nRecord \"complicates\" when a condition or species \"contributes to the progression of\" a disease, or when a species \"aggravates\" disease symptoms; do not use \"increase\" or \"worsen\" for these constructions.\nRecord \"worsen\" (disease→species) when bacteria are enumerated in a disease-specific NGS or alteration sentence without an explicit causal verb; record \"worsen\" for \"increased [barrier] leakage\" or \"increasing [physiological state]\" where the elevation represents pathological deterioration of a protective function.",
+      "analysis": "The dominant error pattern is the Extractor defaulting to 'affects' when the text describes worsening of pathological conditions with directional modifiers (increased, enhanced) — 10 errors in this batch, and 'affects' is over-reported by 12 overall. Second, 'complicates' is completely missed (6 in reference, 0 reported): the Extractor maps 'contribute to the progression of' to 'increase' and species 'aggravates' to 'worsen.' Third, 'worsen' is completely missed (8 in reference, 0 right): the Extractor fails to record relations for bacteria merely listed in disease-specific NGS/alteration sentences, and maps 'increased BBB leakage' or 'increasing intestinal permeability' to 'affects' or 'increase' instead of 'worsen.' Smaller patterns include 'triggering via [pathway]' being read as 'start' instead of 'causes,' and specific chemicals mentioned as examples inheriting directional verbs instead of receiving 'Interacts_with.'",
+      "changes": [
+        {
+          "change": "In the verb-mapping statement, expanded the 'have an impact on' clause to include 'may have an influence on' and added a condition: when the target is a pathological condition with a directional worsening modifier (increased, enhanced, exacerbated), record 'increase' instead of 'affects.' Also added 'triggering via [pathway/molecule]' gives 'causes.'",
+          "why": "Addresses the 10 errors where the Extractor used 'affects' for 'may have an influence on pathological symptoms such as increased/enhanced X' (X42-X57) and the 2 errors where 'triggering via [pathway]' was mapped to 'start' instead of 'causes' (X2, X8)."
+        },
+        {
+          "change": "Added new statement: Record 'complicates' when a condition or species 'contributes to the progression of' a disease, or when a species 'aggravates' disease symptoms; do not use 'increase' or 'worsen' for these constructions.",
+          "why": "Addresses X5, X6, X18 (contribute to progression → complicates, not increase) and X13, X22 (species aggravates symptoms → complicates, not worsen). 'complicates' had 0 reported vs 6 in reference."
+        },
+        {
+          "change": "Added new statement: Record 'worsen' (disease→species) when bacteria are enumerated in a disease-specific NGS or alteration sentence without an explicit causal verb; record 'worsen' for 'increased [barrier] leakage' or 'increasing [physiological state]' where the elevation represents pathological deterioration of a protective function.",
+          "why": "Addresses X15, X16, X24, X25, X30 (NGS listing → worsen, not None) and X48, X50 (increased BBB leakage → worsen, not affects) and X1 (increasing intestinal permeability → worsen, not increase). 'worsen' had 0 right vs 8 in reference."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 48,
+        "score": 0.6244,
+        "per_relation": {
+          "Associated_with": {
+            "tp": 23,
+            "predicted": 36,
+            "gold": 43
+          },
+          "Interacts_with": {
+            "tp": 5,
+            "predicted": 10,
+            "gold": 12
+          },
+          "Location_of": {
+            "tp": 12,
+            "predicted": 16,
+            "gold": 13
+          },
+          "Marker/Mechanism": {
+            "tp": 8,
+            "predicted": 12,
+            "gold": 9
+          },
+          "Negative_correlation": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "None": {
+            "tp": 79,
+            "predicted": 111,
+            "gold": 104
+          },
+          "Physically_related_to": {
+            "tp": 0,
+            "predicted": 1,
+            "gold": 3
+          },
+          "affects": {
+            "tp": 15,
+            "predicted": 54,
+            "gold": 22
+          },
+          "causes": {
+            "tp": 11,
+            "predicted": 26,
+            "gold": 22
+          },
+          "decrease": {
+            "tp": 4,
+            "predicted": 8,
+            "gold": 22
+          },
+          "experiences": {
+            "tp": 29,
+            "predicted": 29,
+            "gold": 34
+          },
+          "improve": {
+            "tp": 4,
+            "predicted": 7,
+            "gold": 18
+          },
+          "increase": {
+            "tp": 24,
+            "predicted": 34,
+            "gold": 44
+          },
+          "part_of": {
+            "tp": 37,
+            "predicted": 43,
+            "gold": 42
+          },
+          "possible": {
+            "tp": 0,
+            "predicted": 5,
+            "gold": 7
+          },
+          "prevents": {
+            "tp": 4,
+            "predicted": 7,
+            "gold": 6
+          },
+          "reveals": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 2
+          },
+          "start": {
+            "tp": 12,
+            "predicted": 14,
+            "gold": 19
+          },
+          "treats": {
+            "tp": 0,
+            "predicted": 5,
+            "gold": 2
+          },
+          "worsen": {
+            "tp": 0,
+            "predicted": 12,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.4675,
+        "metric": "accuracy",
+        "accuracy": 0.6244,
+        "correct": 271,
+        "pairs": 434,
+        "summary": "accuracy 0.624 (271 of 434 pairs), macro-F1 0.468",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.6751 -> 0.6244, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "classify",
+        "items": 48,
+        "score": 0.6751,
+        "per_relation": {
+          "Associated_with": {
+            "tp": 28,
+            "predicted": 37,
+            "gold": 43
+          },
+          "Interacts_with": {
+            "tp": 4,
+            "predicted": 7,
+            "gold": 12
+          },
+          "Location_of": {
+            "tp": 12,
+            "predicted": 15,
+            "gold": 13
+          },
+          "Marker/Mechanism": {
+            "tp": 6,
+            "predicted": 10,
+            "gold": 9
+          },
+          "Negative_correlation": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "None": {
+            "tp": 75,
+            "predicted": 111,
+            "gold": 104
+          },
+          "Physically_related_to": {
+            "tp": 2,
+            "predicted": 3,
+            "gold": 3
+          },
+          "affects": {
+            "tp": 12,
+            "predicted": 44,
+            "gold": 22
+          },
+          "causes": {
+            "tp": 10,
+            "predicted": 20,
+            "gold": 22
+          },
+          "decrease": {
+            "tp": 14,
+            "predicted": 18,
+            "gold": 22
+          },
+          "experiences": {
+            "tp": 32,
+            "predicted": 33,
+            "gold": 34
+          },
+          "improve": {
+            "tp": 6,
+            "predicted": 12,
+            "gold": 18
+          },
+          "increase": {
+            "tp": 30,
+            "predicted": 43,
+            "gold": 44
+          },
+          "part_of": {
+            "tp": 38,
+            "predicted": 45,
+            "gold": 42
+          },
+          "possible": {
+            "tp": 0,
+            "predicted": 4,
+            "gold": 7
+          },
+          "prevents": {
+            "tp": 4,
+            "predicted": 7,
+            "gold": 6
+          },
+          "reveals": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 2
+          },
+          "start": {
+            "tp": 16,
+            "predicted": 17,
+            "gold": 19
+          },
+          "treats": {
+            "tp": 0,
+            "predicted": 4,
+            "gold": 2
+          },
+          "worsen": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.5368,
+        "metric": "accuracy",
+        "accuracy": 0.6751,
+        "correct": 293,
+        "pairs": 434,
+        "summary": "accuracy 0.675 (293 of 434 pairs), macro-F1 0.537",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 13,
+      "based_on": 4,
+      "text": "# Task\nParagraphs from articles on the human microbiome. You are given a paragraph of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- Disease\n- Species\n- Chemical\n- Cellline\n- Gene\n- Mutation\n\n# Relation types\n- None\n- affects\n- Associated_with\n- part_of\n- increase\n- Location_of\n- causes\n- decrease\n- start\n- experiences\n- improve\n- Interacts_with\n- possible\n- worsen\n- prevents\n- Marker/Mechanism\n- Physically_related_to\n- Negative_correlation\n- treats\n- complicates\n- presence\n- stop\n- reveals\n\n# How to decide: general method\nRecord a relation when a predicate in the same sentence or clause connects the two entities, or when a pronoun in the immediately following sentence resolves to a named entity in the preceding sentence. Do not infer relations from background knowledge. A clause's grammatical subject may be linked to the ultimate outcome stated in that clause; entities appearing only as intermediate steps in a sequential causal chain are not linked to the outcome, but each item in a parallel list followed by a shared outcome is a direct cause of that outcome.\n\n# How to decide: conventions of this dataset\nIn a title, record the relation stated by the main finding; do not record relations for modifiers, species qualifiers, or interrogative phrasing. A symmetric topic label (\"Crosstalk Between X and Y\") records None; a directional but unasserted link (\"Role of X in Y,\" \"with Emphasis on Y\") records possible.\nMap the specific verb to its corresponding type rather than defaulting to Associated_with: \"In [disease], the [adjective] [X]\" gives disease→X as \"affects\"; \"increased before onset of [disease]\" gives disease→chemical as \"decrease\"; \"biosynthesize\" or \"activates\" gives \"start\"; \"positively influences,\" \"promote the activity of,\" or \"stimulates the development of\" gives \"increase\"; \"regulating the homeostasis of X,\" \"prevents [negative state] of X,\" or \"protective effect against [pathogen]\" gives \"improve\"; \"attenuates\" or \"reduces\" gives \"decrease\"; \"have an impact on\" gives \"affects\"; \"implicated in\" gives \"causes\"; when \"stimulates\" targets a substrate within a process name, record \"affects\" to the substrate, not \"start\" to the process.\nWhen a decreased species level is linked to a disease via \"might aggravate/stimulate/damage,\" record Negative_correlation (species→disease), not a causal type. When a species overgrowth is \"related to\" a list of conditions, record increase (condition→species), not Associated_with.\nRecord \"positively correlated with\" as Associated_with in the stated direction; do not invert the correlation to Negative_correlation.\nRecord 'possible' only when the text questions whether a relation exists at all; a stated effect with a hedging verb ('could cause,' 'might increase the risk of') takes the specific relation type, not 'possible.'\nWhen a predicate lists specific entities as components or examples of its object, each listed entity inherits the predicate's relation to the subject.\nRecord Interacts_with for mutual or maintenance relationships, for predicates spanning multiple distinct processes, and for pathway-mediated interactions (\"through the [pathway]\"); do not use Marker/Mechanism for \"due to\" (record causes) or for sub-components inside a mechanism clause that explains a top-level relation.\nRecord Physically_related_to (product→precursor or subtype→parent) when one chemical is a metabolic product, decomposition product, or chemical subtype of another; do not use part_of for chemical transformation or subtype relationships.",
+      "analysis": "The dominant error pattern (12 of 36) is the Extractor labeling metabolic products, decomposition products, and chemical subtypes as part_of when the annotators consistently use Physically_related_to for any chemical transformation or subtype relationship. The second major pattern (6 errors, all fixed) is 'implicated in' being mapped to Associated_with instead of causes. The third (3 errors, still wrong) is 'protective effect against [pathogen]' being mapped to prevents instead of improve. Title errors (6) show the Extractor over-interpreting topic-framing constructions as assertions or under-interpreting directional suggestions as None.",
+      "changes": [
+        {
+          "change": "Added a new statement: 'Record Physically_related_to (product→precursor or subtype→parent) when one chemical is a metabolic product, decomposition product, or chemical subtype of another; do not use part_of for chemical transformation or subtype relationships.'",
+          "why": "Addresses 12 errors (X9, X11, X12, X13, X15, X17, X20, X21, X22, X27, X30, X36) where the Extractor systematically labeled metabolic/chemical transformation pairs as part_of instead of Physically_related_to. The reference has 9 Physically_related_to relations, 0 recorded correctly."
+        },
+        {
+          "change": "Reworded the verb-mapping statement: added 'implicated in' gives 'causes' and expanded the improve clause to include 'protective effect against [pathogen]'.",
+          "why": "Addresses 6 errors (X27, X29, X30, X31, X34, X35) where 'implicated in' was mapped to Associated_with instead of causes, and 3 errors (X26, X33, X36) where 'protective effect against' was mapped to prevents instead of improve."
+        },
+        {
+          "change": "Expanded the title statement: added 'A symmetric topic label (\"Crosstalk Between X and Y\") records None; a directional but unasserted link (\"Role of X in Y,\" \"with Emphasis on Y\") records possible.'",
+          "why": "Addresses X1 (Crosstalk Between → None, still wrong), X7 (Role of X in Modulation of Y → possible, still wrong), and X8 (with Emphasis on Y → possible, still wrong). The original title rule only excluded modifiers and interrogatives, not topic-framing constructions."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 48,
+        "score": 0.6267,
+        "per_relation": {
+          "Associated_with": {
+            "tp": 23,
+            "predicted": 26,
+            "gold": 43
+          },
+          "Interacts_with": {
+            "tp": 5,
+            "predicted": 10,
+            "gold": 12
+          },
+          "Location_of": {
+            "tp": 12,
+            "predicted": 15,
+            "gold": 13
+          },
+          "Marker/Mechanism": {
+            "tp": 4,
+            "predicted": 5,
+            "gold": 9
+          },
+          "Negative_correlation": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "None": {
+            "tp": 78,
+            "predicted": 115,
+            "gold": 104
+          },
+          "Physically_related_to": {
+            "tp": 3,
+            "predicted": 12,
+            "gold": 3
+          },
+          "affects": {
+            "tp": 11,
+            "predicted": 40,
+            "gold": 22
+          },
+          "causes": {
+            "tp": 11,
+            "predicted": 34,
+            "gold": 22
+          },
+          "decrease": {
+            "tp": 12,
+            "predicted": 18,
+            "gold": 22
+          },
+          "experiences": {
+            "tp": 30,
+            "predicted": 31,
+            "gold": 34
+          },
+          "improve": {
+            "tp": 6,
+            "predicted": 14,
+            "gold": 18
+          },
+          "increase": {
+            "tp": 28,
+            "predicted": 38,
+            "gold": 44
+          },
+          "part_of": {
+            "tp": 31,
+            "predicted": 36,
+            "gold": 42
+          },
+          "possible": {
+            "tp": 2,
+            "predicted": 20,
+            "gold": 7
+          },
+          "presence": {
+            "tp": 0,
+            "predicted": 1,
+            "gold": 0
+          },
+          "prevents": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 6
+          },
+          "reveals": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 2
+          },
+          "start": {
+            "tp": 12,
+            "predicted": 12,
+            "gold": 19
+          },
+          "treats": {
+            "tp": 0,
+            "predicted": 2,
+            "gold": 2
+          },
+          "worsen": {
+            "tp": 0,
+            "predicted": 1,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.4754,
+        "metric": "accuracy",
+        "accuracy": 0.6267,
+        "correct": 272,
+        "pairs": 434,
+        "summary": "accuracy 0.627 (272 of 434 pairs), macro-F1 0.475",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.6751 -> 0.6267, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "classify",
+        "items": 48,
+        "score": 0.6751,
+        "per_relation": {
+          "Associated_with": {
+            "tp": 28,
+            "predicted": 37,
+            "gold": 43
+          },
+          "Interacts_with": {
+            "tp": 4,
+            "predicted": 7,
+            "gold": 12
+          },
+          "Location_of": {
+            "tp": 12,
+            "predicted": 15,
+            "gold": 13
+          },
+          "Marker/Mechanism": {
+            "tp": 6,
+            "predicted": 10,
+            "gold": 9
+          },
+          "Negative_correlation": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "None": {
+            "tp": 75,
+            "predicted": 111,
+            "gold": 104
+          },
+          "Physically_related_to": {
+            "tp": 2,
+            "predicted": 3,
+            "gold": 3
+          },
+          "affects": {
+            "tp": 12,
+            "predicted": 44,
+            "gold": 22
+          },
+          "causes": {
+            "tp": 10,
+            "predicted": 20,
+            "gold": 22
+          },
+          "decrease": {
+            "tp": 14,
+            "predicted": 18,
+            "gold": 22
+          },
+          "experiences": {
+            "tp": 32,
+            "predicted": 33,
+            "gold": 34
+          },
+          "improve": {
+            "tp": 6,
+            "predicted": 12,
+            "gold": 18
+          },
+          "increase": {
+            "tp": 30,
+            "predicted": 43,
+            "gold": 44
+          },
+          "part_of": {
+            "tp": 38,
+            "predicted": 45,
+            "gold": 42
+          },
+          "possible": {
+            "tp": 0,
+            "predicted": 4,
+            "gold": 7
+          },
+          "prevents": {
+            "tp": 4,
+            "predicted": 7,
+            "gold": 6
+          },
+          "reveals": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 2
+          },
+          "start": {
+            "tp": 16,
+            "predicted": 17,
+            "gold": 19
+          },
+          "treats": {
+            "tp": 0,
+            "predicted": 4,
+            "gold": 2
+          },
+          "worsen": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.5368,
+        "metric": "accuracy",
+        "accuracy": 0.6751,
+        "correct": 293,
+        "pairs": 434,
+        "summary": "accuracy 0.675 (293 of 434 pairs), macro-F1 0.537",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 14,
+      "based_on": 4,
+      "text": "# Task\nParagraphs from articles on the human microbiome. You are given a paragraph of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- Disease\n- Species\n- Chemical\n- Cellline\n- Gene\n- Mutation\n\n# Relation types\n- None\n- affects\n- Associated_with\n- part_of\n- increase\n- Location_of\n- causes\n- decrease\n- start\n- experiences\n- improve\n- Interacts_with\n- possible\n- worsen\n- prevents\n- Marker/Mechanism\n- Physically_related_to\n- Negative_correlation\n- treats\n- complicates\n- presence\n- stop\n- reveals\n\n# How to decide: general method\nRecord a relation when a predicate in the same sentence or clause connects the two entities, or when a pronoun in the immediately following sentence resolves to a named entity in the preceding sentence. Do not infer relations from background knowledge. A clause's grammatical subject may be linked to the ultimate outcome stated in that clause; entities appearing only as intermediate steps in a sequential causal chain are not linked to the outcome, but each item in a parallel list followed by a shared outcome is a direct cause of that outcome.\n\n# How to decide: conventions of this dataset\nIn a title, record the relation stated by the main finding; do not record relations for modifiers, species qualifiers, or interrogative phrasing.\nMap the specific verb to its corresponding type rather than defaulting to Associated_with: \"In [disease], the [adjective] [X]\" gives disease→X as \"affects\"; \"increased before onset of [disease]\" gives disease→chemical as \"decrease\"; \"biosynthesize\" or \"activates\" gives \"start\"; \"positively influences,\" \"promote the activity of,\" or \"stimulates the development of\" gives \"increase\"; \"regulating the homeostasis of X,\" \"prevents [negative state] of X,\" or an action framed as therapeutic or protective (treatment context, supporting a physiological function, reducing a harmful level) gives \"improve\" rather than affects or prevents; \"attenuates\" or \"reduces\" gives \"decrease\"; \"have an impact on\" gives \"affects\"; when \"stimulates\" targets a substrate within a process name, record \"affects\" to the substrate, not \"start\" to the process.\nWhen a decreased species level is linked to a disease via \"might aggravate/stimulate/damage,\" record Negative_correlation (species→disease), not a causal type. When a species overgrowth is \"related to\" a list of conditions, record increase (condition→species), not Associated_with.\nRecord \"positively correlated with\" as Associated_with in the stated direction; do not invert the correlation to Negative_correlation.\nRecord 'possible' only when the text questions whether a relation exists at all; a stated effect with a hedging verb ('could cause,' 'might increase the risk of') takes the specific relation type, not 'possible.'\nWhen a predicate lists specific entities as components or examples of its object, each listed entity inherits the predicate's relation to the subject.\nRecord Interacts_with for mutual or maintenance relationships, for predicates spanning multiple distinct processes, and for pathway-mediated interactions (\"through the [pathway]\"); do not use Marker/Mechanism for \"due to\" (record causes) or for sub-components inside a mechanism clause that explains a top-level relation.\nBetween two Chemical entities, record Physically_related_to for subtype, conversion, by-product, or precursor relationships; do not use part_of for these.\nDo not record Location_of for \"in [organism]\" in a title (record treats if an agent is administered, or None if merely contextual), for \"synthesized/produced in [cell]\" (record start), or for a possessive locative where the possessor is not the spatial site.",
+      "analysis": "Three dominant error patterns: (1) 'improve' is completely missed (0 reported, 6 in reference) because the instruction only lists narrow triggers ('regulating homeostasis,' 'prevents negative state') while the annotators use it broadly for any action framed as therapeutic, protective, or functionally beneficial; (2) Physically_related_to is completely missed (0 reported, 4 in reference) because the instruction has no statement for chemical-to-chemical subtype/conversion/precursor relationships, so the Extractor defaults to part_of or None; (3) Location_of is over-recorded (6 reported, 1 right) because the instruction does not say when NOT to use it—'in [organism]' in titles, 'synthesized in [cell],' and possessive locatives are all being misread as spatial predicates.",
+      "changes": [
+        {
+          "change": "Broadened the 'improve' clause in the verb-mapping statement: added 'or an action framed as therapeutic or protective (treatment context, supporting a physiological function, reducing a harmful level) gives improve rather than affects or prevents'",
+          "why": "Addresses X2, X8, X9, X13, X15, X18 (6 errors) where the Extractor used affects or prevents for actions the annotators label improve because of the beneficial/therapeutic framing"
+        },
+        {
+          "change": "Added new statement: 'Between two Chemical entities, record Physically_related_to for subtype, conversion, by-product, or precursor relationships; do not use part_of for these.'",
+          "why": "Addresses X12, X16, X19, X21 (4 errors) where chemical-to-chemical subtype/conversion/precursor links were recorded as part_of or None instead of Physically_related_to"
+        },
+        {
+          "change": "Added new statement: 'Do not record Location_of for in [organism] in a title (record treats if an agent is administered, or None if merely contextual), for synthesized/produced in [cell] (record start), or for a possessive locative where the possessor is not the spatial site.'",
+          "why": "Addresses X1, X3, X4, X17, X23 (5 errors) where Location_of was over-recorded for experimental-context phrases, synthesis sites, and possessive locatives"
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 48,
+        "score": 0.6544,
+        "per_relation": {
+          "Associated_with": {
+            "tp": 24,
+            "predicted": 38,
+            "gold": 43
+          },
+          "Interacts_with": {
+            "tp": 6,
+            "predicted": 7,
+            "gold": 12
+          },
+          "Location_of": {
+            "tp": 11,
+            "predicted": 13,
+            "gold": 13
+          },
+          "Marker/Mechanism": {
+            "tp": 4,
+            "predicted": 6,
+            "gold": 9
+          },
+          "Negative_correlation": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "None": {
+            "tp": 80,
+            "predicted": 125,
+            "gold": 104
+          },
+          "Physically_related_to": {
+            "tp": 3,
+            "predicted": 11,
+            "gold": 3
+          },
+          "affects": {
+            "tp": 14,
+            "predicted": 53,
+            "gold": 22
+          },
+          "causes": {
+            "tp": 13,
+            "predicted": 24,
+            "gold": 22
+          },
+          "decrease": {
+            "tp": 16,
+            "predicted": 20,
+            "gold": 22
+          },
+          "experiences": {
+            "tp": 24,
+            "predicted": 25,
+            "gold": 34
+          },
+          "improve": {
+            "tp": 9,
+            "predicted": 18,
+            "gold": 18
+          },
+          "increase": {
+            "tp": 27,
+            "predicted": 30,
+            "gold": 44
+          },
+          "part_of": {
+            "tp": 34,
+            "predicted": 38,
+            "gold": 42
+          },
+          "possible": {
+            "tp": 0,
+            "predicted": 4,
+            "gold": 7
+          },
+          "prevents": {
+            "tp": 1,
+            "predicted": 1,
+            "gold": 6
+          },
+          "reveals": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 2
+          },
+          "start": {
+            "tp": 14,
+            "predicted": 14,
+            "gold": 19
+          },
+          "treats": {
+            "tp": 0,
+            "predicted": 2,
+            "gold": 2
+          },
+          "worsen": {
+            "tp": 0,
+            "predicted": 1,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.5129,
+        "metric": "accuracy",
+        "accuracy": 0.6544,
+        "correct": 284,
+        "pairs": 434,
+        "summary": "accuracy 0.654 (284 of 434 pairs), macro-F1 0.513",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.6751 -> 0.6544, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "classify",
+        "items": 48,
+        "score": 0.6751,
+        "per_relation": {
+          "Associated_with": {
+            "tp": 28,
+            "predicted": 37,
+            "gold": 43
+          },
+          "Interacts_with": {
+            "tp": 4,
+            "predicted": 7,
+            "gold": 12
+          },
+          "Location_of": {
+            "tp": 12,
+            "predicted": 15,
+            "gold": 13
+          },
+          "Marker/Mechanism": {
+            "tp": 6,
+            "predicted": 10,
+            "gold": 9
+          },
+          "Negative_correlation": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "None": {
+            "tp": 75,
+            "predicted": 111,
+            "gold": 104
+          },
+          "Physically_related_to": {
+            "tp": 2,
+            "predicted": 3,
+            "gold": 3
+          },
+          "affects": {
+            "tp": 12,
+            "predicted": 44,
+            "gold": 22
+          },
+          "causes": {
+            "tp": 10,
+            "predicted": 20,
+            "gold": 22
+          },
+          "decrease": {
+            "tp": 14,
+            "predicted": 18,
+            "gold": 22
+          },
+          "experiences": {
+            "tp": 32,
+            "predicted": 33,
+            "gold": 34
+          },
+          "improve": {
+            "tp": 6,
+            "predicted": 12,
+            "gold": 18
+          },
+          "increase": {
+            "tp": 30,
+            "predicted": 43,
+            "gold": 44
+          },
+          "part_of": {
+            "tp": 38,
+            "predicted": 45,
+            "gold": 42
+          },
+          "possible": {
+            "tp": 0,
+            "predicted": 4,
+            "gold": 7
+          },
+          "prevents": {
+            "tp": 4,
+            "predicted": 7,
+            "gold": 6
+          },
+          "reveals": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 2
+          },
+          "start": {
+            "tp": 16,
+            "predicted": 17,
+            "gold": 19
+          },
+          "treats": {
+            "tp": 0,
+            "predicted": 4,
+            "gold": 2
+          },
+          "worsen": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.5368,
+        "metric": "accuracy",
+        "accuracy": 0.6751,
+        "correct": 293,
+        "pairs": 434,
+        "summary": "accuracy 0.675 (293 of 434 pairs), macro-F1 0.537",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    }
+  ]
+}

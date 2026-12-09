@@ -1,0 +1,394 @@
+[2026-12-07T03:09:19+00:00] Qwen3.8-27B structured-output preflight, reasoning=medium, thinking budget=16384, max output=32768, fallback max output=49152.
+DiMB-RE: 126 update texts, 2 test texts; instruction v0, 0 memory cases
+test before this run: micro-F1 0.485 (precision 0.421, recall 0.571; 16 right of 38 reported, 28 in the reference)
+step 1: batch 0.583 (after hint 1.000), 5 errors, 5 fixed after hint | kept (both): test 0.4848 -> 0.6349 | instruction v1, 2 cases, 168.5s
+{
+  "dataset": "DiMB-RE",
+  "steps": 1,
+  "stopped": "paused (max steps of this run)",
+  "instruction_version": 1,
+  "memory_cases": 2,
+  "versions": [
+    {
+      "version": 0,
+      "step": 0,
+      "valid": 0.4848
+    },
+    {
+      "version": 1,
+      "step": 1,
+      "valid": 0.6349
+    }
+  ],
+  "rejected_rewrites": 0
+}
+validation: micro-F1 0.635 (precision 0.571, recall 0.714; 20 right of 35 reported, 28 in the reference)
+results in /tmp/evore-qwen-json-a5j0obfo/Qwen3.8-27B_medium/dimbre/validation
+[2026-12-07T03:13:03+00:00] Preflight passed. Full test-set selection starts.
+[2026-12-07T03:13:03+00:00] dimbre training
+DiMB-RE: 126 update texts, 37 test texts; instruction v0, 0 memory cases
+test before this run: micro-F1 0.582 (precision 0.517, recall 0.665; 335 right of 648 reported, 504 in the reference)
+step 1: batch 0.678 (after hint 0.884), 78 errors, 62 fixed after hint | kept (both): test 0.5816 -> 0.6165 | instruction v1, 5 cases, 504.8s
+step 2: batch 0.681 (after hint 0.883), 78 errors, 59 fixed after hint | dropped: test 0.6165 -> 0.5610, not kept (rule delta, threshold 0.003) | instruction v1, 5 cases, 519.3s
+step 3: batch 0.372 (after hint 0.649), 105 errors, 65 fixed after hint | dropped: test 0.6165 -> 0.5618, not kept (rule delta, threshold 0.003) | instruction v1, 5 cases, 693.8s
+step 4: batch 0.613 (after hint 0.859), 133 errors, 110 fixed after hint | dropped: test 0.6165 -> 0.6133, not kept (rule delta, threshold 0.003) | instruction v1, 5 cases, 682.4s
+step 5: batch 0.513 (after hint 0.786), 92 errors, 68 fixed after hint | kept (both): test 0.6165 -> 0.6230 | instruction v2, 11 cases, 597.1s
+step 6: batch 0.775 (after hint 0.952), 86 errors, 75 fixed after hint | dropped: test 0.6230 -> 0.6030, not kept (rule delta, threshold 0.003) | instruction v2, 11 cases, 588.5s
+step 7: batch 0.696 (after hint 0.922), 66 errors, 56 fixed after hint | kept (both): test 0.6230 -> 0.6417 | instruction v3, 17 cases, 575.0s
+step 8: batch 0.650 (after hint 0.771), 86 errors, 54 fixed after hint | kept (both): test 0.6417 -> 0.6685 | instruction v4, 23 cases, 743.5s
+step 9: batch 0.667 (after hint 0.842), 59 errors, 42 fixed after hint | dropped: test 0.6685 -> 0.6463, not kept (rule delta, threshold 0.003) | instruction v4, 23 cases, 563.2s
+step 10: batch 0.779 (after hint 0.884), 63 errors, 43 fixed after hint | dropped: test 0.6685 -> 0.6298, not kept (rule delta, threshold 0.003) | instruction v4, 23 cases, 761.6s
+step 11: batch 0.635 (after hint 0.782), 85 errors, 54 fixed after hint | dropped: test 0.6685 -> 0.6146, not kept (rule delta, threshold 0.003) | instruction v4, 23 cases, 626.8s
+step 12: batch 0.513 (after hint 0.772), 105 errors, 78 fixed after hint | dropped: test 0.6685 -> 0.6366, not kept (rule delta, threshold 0.003) | instruction v4, 23 cases, 671.0s
+step 13: batch 0.766 (after hint 0.924), 84 errors, 66 fixed after hint | dropped: test 0.6685 -> 0.6247, not kept (rule delta, threshold 0.003) | instruction v4, 23 cases, 664.4s
+step 14: batch 0.662 (after hint 0.822), 77 errors, 55 fixed after hint | dropped: test 0.6685 -> 0.6306, not kept (rule delta, threshold 0.003) | instruction v4, 23 cases, 759.9s
+{
+  "dataset": "DiMB-RE",
+  "steps": 14,
+  "stopped": "6 steps in a row without anything kept",
+  "instruction_version": 4,
+  "memory_cases": 23,
+  "versions": [
+    {
+      "version": 0,
+      "step": 0,
+      "valid": 0.5816
+    },
+    {
+      "version": 1,
+      "step": 1,
+      "valid": 0.6165
+    },
+    {
+      "version": 2,
+      "step": 5,
+      "valid": 0.623
+    },
+    {
+      "version": 3,
+      "step": 7,
+      "valid": 0.6417
+    },
+    {
+      "version": 4,
+      "step": 8,
+      "valid": 0.6685
+    }
+  ],
+  "rejected_rewrites": 10
+}
+validation: micro-F1 0.668 (precision 0.622, recall 0.722; 364 right of 585 reported, 504 in the reference)
+results in /mnt/32T/miliang/haochuan_h/results_new/Qwen3.8-27B_medium/dimbre/testsel1
+[2026-12-07T05:45:30+00:00] dimbre evaluating v0 with empty memory
+dimbre test (37 items), instruction v0, 0 memory cases: micro-F1 0.582 (precision 0.517, recall 0.665; 335 right of 648 reported, 504 in the reference); 95% interval [0.5066, 0.6431]
+written to /mnt/32T/miliang/haochuan_h/results_new/Qwen3.8-27B_medium/dimbre/testsel1/eval_test_v0_nomemory
+[2026-12-07T05:45:30+00:00] dimbre evaluating the final instruction and memory
+dimbre test (37 items), instruction v4, 23 memory cases: micro-F1 0.668 (precision 0.622, recall 0.722; 364 right of 585 reported, 504 in the reference); 95% interval [0.6148, 0.7241]
+written to /mnt/32T/miliang/haochuan_h/results_new/Qwen3.8-27B_medium/dimbre/testsel1/eval_test_v4
+[2026-12-07T05:45:30+00:00] dimbre complete: micro_f1 0.5816 -> 0.6685
+[2026-12-07T05:45:30+00:00] gutbrainie training
+GutBrainIE 2026: 596 update texts, 80 test texts; instruction v0, 0 memory cases
+test before this run: micro-F1 0.483 (precision 0.422, recall 0.564; 642 right of 1520 reported, 1139 in the reference)
+step 1: batch 0.488 (after hint 0.772), 297 errors, 231 fixed after hint | dropped: test 0.4829 -> 0.4664, not kept (rule delta, threshold 0.003) | instruction v0, 0 cases, 1008.5s
+step 2: batch 0.655 (after hint 0.905), 194 errors, 171 fixed after hint | dropped: test 0.4829 -> 0.4614, not kept (rule delta, threshold 0.003) | instruction v0, 0 cases, 948.8s
+step 3: batch 0.431 (after hint 0.815), 319 errors, 278 fixed after hint | kept (both): test 0.4829 -> 0.4906 | instruction v1, 6 cases, 1288.9s
+step 4: batch 0.455 (after hint 0.737), 270 errors, 214 fixed after hint | dropped: test 0.4906 -> 0.4759, not kept (rule delta, threshold 0.003) | instruction v1, 6 cases, 1240.7s
+step 5: batch 0.438 (after hint 0.820), 235 errors, 197 fixed after hint | dropped: test 0.4906 -> 0.4033, not kept (rule delta, threshold 0.003) (0 test calls failed, 1 answered by the fast setting) | instruction v1, 6 cases, 1438.4s
+step 6: batch 0.536 (after hint 0.696), 201 errors, 134 fixed after hint | dropped: test 0.4906 -> 0.4685, not kept (rule delta, threshold 0.003) | instruction v1, 6 cases, 1118.6s
+step 7: batch 0.433 (after hint 0.738), 228 errors, 180 fixed after hint | dropped: test 0.4906 -> 0.4480, not kept (rule delta, threshold 0.003) | instruction v1, 6 cases, 1095.9s
+step 8: batch 0.462 (after hint 0.765), 177 errors, 144 fixed after hint | dropped: test 0.4906 -> 0.4028, not kept (rule delta, threshold 0.003) | instruction v1, 6 cases, 1146.4s
+step 9: batch 0.415 (after hint 0.690), 237 errors, 179 fixed after hint | dropped: test 0.4906 -> 0.4631, not kept (rule delta, threshold 0.003) | instruction v1, 6 cases, 1139.9s
+{
+  "dataset": "GutBrainIE 2026",
+  "steps": 9,
+  "stopped": "6 steps in a row without anything kept",
+  "instruction_version": 1,
+  "memory_cases": 6,
+  "versions": [
+    {
+      "version": 0,
+      "step": 0,
+      "valid": 0.4829
+    },
+    {
+      "version": 1,
+      "step": 3,
+      "valid": 0.4906
+    }
+  ],
+  "rejected_rewrites": 8
+}
+validation: micro-F1 0.491 (precision 0.490, recall 0.491; 559 right of 1140 reported, 1139 in the reference)
+results in /mnt/32T/miliang/haochuan_h/results_new/Qwen3.8-27B_medium/gutbrainie/testsel1
+[2026-12-07T08:48:51+00:00] gutbrainie evaluating v0 with empty memory
+gutbrainie test (80 items), instruction v0, 0 memory cases: micro-F1 0.483 (precision 0.422, recall 0.564; 642 right of 1520 reported, 1139 in the reference); 95% interval [0.4448, 0.5239]
+written to /mnt/32T/miliang/haochuan_h/results_new/Qwen3.8-27B_medium/gutbrainie/testsel1/eval_test_v0_nomemory
+[2026-12-07T08:48:52+00:00] gutbrainie evaluating the final instruction and memory
+gutbrainie test (80 items), instruction v1, 6 memory cases: micro-F1 0.491 (precision 0.490, recall 0.491; 559 right of 1140 reported, 1139 in the reference); 95% interval [0.4465, 0.5332]
+written to /mnt/32T/miliang/haochuan_h/results_new/Qwen3.8-27B_medium/gutbrainie/testsel1/eval_test_v1
+[2026-12-07T08:48:52+00:00] gutbrainie complete: micro_f1 0.4829 -> 0.4906
+[2026-12-07T08:48:52+00:00] microbiorel training
+MicrobioRel-cur: 191 update texts, 48 test texts; instruction v0, 0 memory cases
+test before this run: accuracy 0.574 (249 of 434 pairs), macro-F1 0.436
+step 1: batch 0.652 (after hint 0.775), 31 errors, 11 fixed after hint | kept (both): test 0.5737 -> 0.6198 | instruction v1, 5 cases, 366.0s
+step 2: batch 0.564 (after hint 0.782), 44 errors, 22 fixed after hint | dropped: test 0.6198 -> 0.5991, not kept (rule delta, threshold 0.003) | instruction v1, 5 cases, 441.2s
+step 3: batch 0.661 (after hint 0.875), 19 errors, 12 fixed after hint | dropped: test 0.6198 -> 0.5714, not kept (rule delta, threshold 0.003) | instruction v1, 5 cases, 317.7s
+step 4: batch 0.663 (after hint 0.819), 28 errors, 13 fixed after hint | kept (both): test 0.6198 -> 0.6406 | instruction v2, 10 cases, 506.9s
+step 5: batch 0.398 (after hint 0.634), 56 errors, 22 fixed after hint | dropped: test 0.6406 -> 0.6406, not kept (rule delta, threshold 0.003) | instruction v2, 10 cases, 439.6s
+step 6: batch 0.518 (after hint 0.741), 41 errors, 19 fixed after hint | dropped: test 0.6406 -> 0.6037, not kept (rule delta, threshold 0.003) | instruction v2, 10 cases, 434.2s
+step 7: batch 0.590 (after hint 0.795), 34 errors, 17 fixed after hint | kept (both): test 0.6406 -> 0.6659 | instruction v3, 16 cases, 471.8s
+step 8: batch 0.657 (after hint 0.815), 37 errors, 17 fixed after hint | kept (both): test 0.6659 -> 0.6751 | instruction v4, 22 cases, 423.9s
+step 9: batch 0.488 (after hint 0.791), 22 errors, 13 fixed after hint | dropped: test 0.6751 -> 0.6567, not kept (rule delta, threshold 0.003) | instruction v4, 22 cases, 354.6s
+step 10: batch 0.593 (after hint 0.714), 37 errors, 11 fixed after hint | dropped: test 0.6751 -> 0.6567, not kept (rule delta, threshold 0.003) | instruction v4, 22 cases, 451.8s
+step 11: batch 0.614 (after hint 0.727), 17 errors, 5 fixed after hint | dropped: test 0.6751 -> 0.6659, not kept (rule delta, threshold 0.003) | instruction v4, 22 cases, 365.0s
+step 12: batch 0.529 (after hint 0.696), 65 errors, 23 fixed after hint | dropped: test 0.6751 -> 0.6244, not kept (rule delta, threshold 0.003) | instruction v4, 22 cases, 465.1s
+step 13: batch 0.513 (after hint 0.689), 36 errors, 13 fixed after hint | dropped: test 0.6751 -> 0.6267, not kept (rule delta, threshold 0.003) | instruction v4, 22 cases, 441.7s
+step 14: batch 0.758 (after hint 0.838), 24 errors, 8 fixed after hint | dropped: test 0.6751 -> 0.6544, not kept (rule delta, threshold 0.003) | instruction v4, 22 cases, 413.6s
+{
+  "dataset": "MicrobioRel-cur",
+  "steps": 14,
+  "stopped": "6 steps in a row without anything kept",
+  "instruction_version": 4,
+  "memory_cases": 22,
+  "versions": [
+    {
+      "version": 0,
+      "step": 0,
+      "valid": 0.5737
+    },
+    {
+      "version": 1,
+      "step": 1,
+      "valid": 0.6198
+    },
+    {
+      "version": 2,
+      "step": 4,
+      "valid": 0.6406
+    },
+    {
+      "version": 3,
+      "step": 7,
+      "valid": 0.6659
+    },
+    {
+      "version": 4,
+      "step": 8,
+      "valid": 0.6751
+    }
+  ],
+  "rejected_rewrites": 10
+}
+validation: accuracy 0.675 (293 of 434 pairs), macro-F1 0.537
+results in /mnt/32T/miliang/haochuan_h/results_new/Qwen3.8-27B_medium/microbiorel/testsel1
+[2026-12-07T10:28:58+00:00] microbiorel evaluating v0 with empty memory
+microbiorel test (48 items), instruction v0, 0 memory cases: accuracy 0.574 (249 of 434 pairs), macro-F1 0.436; 95% interval [0.4526, 0.6623]
+written to /mnt/32T/miliang/haochuan_h/results_new/Qwen3.8-27B_medium/microbiorel/testsel1/eval_test_v0_nomemory
+[2026-12-07T10:28:58+00:00] microbiorel evaluating the final instruction and memory
+microbiorel test (48 items), instruction v4, 22 memory cases: accuracy 0.675 (293 of 434 pairs), macro-F1 0.537; 95% interval [0.5909, 0.7466]
+written to /mnt/32T/miliang/haochuan_h/results_new/Qwen3.8-27B_medium/microbiorel/testsel1/eval_test_v4
+[2026-12-07T10:28:58+00:00] microbiorel complete: accuracy 0.5737 -> 0.6751
+[2026-12-07T10:28:58+00:00] recode training
+RECoDe: 352 update texts, 374 test texts; instruction v0, 0 memory cases
+test before this run: accuracy 0.712 (992 of 1393 pairs), macro-F1 0.714
+step 1: batch 0.632 (after hint 0.794), 25 errors, 11 fixed after hint | kept (both): test 0.7121 -> 0.7344 | instruction v1, 5 cases, 494.9s
+step 2: batch 0.707 (after hint 0.879), 17 errors, 10 fixed after hint | kept (both): test 0.7344 -> 0.7566 | instruction v2, 9 cases, 568.6s
+step 3: batch 0.871 (after hint 0.929), 9 errors, 4 fixed after hint | dropped: test 0.7566 -> 0.7085, not kept (rule delta, threshold 0.003) | instruction v2, 9 cases, 581.7s
+step 4: batch 0.809 (after hint 0.838), 13 errors, 2 fixed after hint | dropped: test 0.7566 -> 0.7538, not kept (rule delta, threshold 0.003) | instruction v2, 9 cases, 549.2s
+step 5: batch 0.632 (after hint 0.829), 28 errors, 15 fixed after hint | dropped: test 0.7566 -> 0.7200, not kept (rule delta, threshold 0.003) | instruction v2, 9 cases, 596.0s
+step 6: batch 0.547 (after hint 0.958), 43 errors, 39 fixed after hint | dropped: test 0.7566 -> 0.7157, not kept (rule delta, threshold 0.003) | instruction v2, 9 cases, 573.5s
+step 7: batch 0.740 (after hint 0.920), 13 errors, 9 fixed after hint | dropped: test 0.7566 -> 0.7243, not kept (rule delta, threshold 0.003) | instruction v2, 9 cases, 608.7s
+step 8: batch 0.686 (after hint 0.914), 11 errors, 8 fixed after hint | kept (both): test 0.7566 -> 0.7638 | instruction v3, 14 cases, 531.6s
+step 9: batch 0.781 (after hint 0.943), 23 errors, 17 fixed after hint | dropped: test 0.7638 -> 0.7164, not kept (rule delta, threshold 0.003) | instruction v3, 14 cases, 549.1s
+step 10: batch 0.757 (after hint 0.851), 18 errors, 7 fixed after hint | dropped: test 0.7638 -> 0.7416, not kept (rule delta, threshold 0.003) | instruction v3, 14 cases, 637.9s
+step 11: batch 0.557 (after hint 0.800), 31 errors, 17 fixed after hint | dropped: test 0.7638 -> 0.7452, not kept (rule delta, threshold 0.003) | instruction v3, 14 cases, 691.2s
+step 12: batch 0.638 (after hint 0.851), 34 errors, 20 fixed after hint | dropped: test 0.7638 -> 0.7294, not kept (rule delta, threshold 0.003) | instruction v3, 14 cases, 583.2s
+step 13: batch 0.885 (after hint 0.967), 7 errors, 5 fixed after hint | dropped: test 0.7638 -> 0.7387, not kept (rule delta, threshold 0.003) | instruction v3, 14 cases, 522.8s
+step 14: batch 0.678 (after hint 0.881), 19 errors, 12 fixed after hint | dropped: test 0.7638 -> 0.7509, not kept (rule delta, threshold 0.003) | instruction v3, 14 cases, 601.4s
+{
+  "dataset": "RECoDe",
+  "steps": 14,
+  "stopped": "6 steps in a row without anything kept",
+  "instruction_version": 3,
+  "memory_cases": 14,
+  "versions": [
+    {
+      "version": 0,
+      "step": 0,
+      "valid": 0.7121
+    },
+    {
+      "version": 1,
+      "step": 1,
+      "valid": 0.7344
+    },
+    {
+      "version": 2,
+      "step": 2,
+      "valid": 0.7566
+    },
+    {
+      "version": 3,
+      "step": 8,
+      "valid": 0.7638
+    }
+  ],
+  "rejected_rewrites": 11
+}
+validation: accuracy 0.764 (1064 of 1393 pairs), macro-F1 0.781
+results in /mnt/32T/miliang/haochuan_h/results_new/Qwen3.8-27B_medium/recode/testsel1
+[2026-12-07T12:49:10+00:00] recode evaluating v0 with empty memory
+recode test (374 items), instruction v0, 0 memory cases: accuracy 0.712 (992 of 1393 pairs), macro-F1 0.714; 95% interval [0.6659, 0.7556]
+written to /mnt/32T/miliang/haochuan_h/results_new/Qwen3.8-27B_medium/recode/testsel1/eval_test_v0_nomemory
+[2026-12-07T12:49:11+00:00] recode evaluating the final instruction and memory
+recode test (374 items), instruction v3, 14 memory cases: accuracy 0.764 (1064 of 1393 pairs), macro-F1 0.781; 95% interval [0.7208, 0.8034]
+written to /mnt/32T/miliang/haochuan_h/results_new/Qwen3.8-27B_medium/recode/testsel1/eval_test_v3
+[2026-12-07T12:49:11+00:00] recode complete: accuracy 0.7121 -> 0.7638
+[2026-12-07T12:49:11+00:00] midred training
+MiDRED: 1935 update texts, 679 test texts; instruction v0, 0 memory cases
+test before this run: micro-F1 0.285 (precision 0.219, recall 0.407; 186 right of 849 reported, 457 in the reference)
+step 1: batch 0.512 (after hint 0.950), 12 errors, 11 fixed after hint | kept (both): test 0.2848 -> 0.6330 | instruction v1, 5 cases, 595.8s
+step 2: batch 0.944 (after hint 0.944), 2 errors, 1 fixed after hint | dropped: test 0.6330 -> 0.6309, not kept (rule delta, threshold 0.003) | instruction v1, 5 cases, 616.9s
+step 3: batch 0.941 (after hint 1.000), 2 errors, 2 fixed after hint | dropped: test 0.6330 -> 0.5742, not kept (rule delta, threshold 0.003) | instruction v1, 5 cases, 617.7s
+step 4: batch 0.588 (after hint 0.882), 9 errors, 7 fixed after hint | dropped: test 0.6330 -> 0.6281, not kept (rule delta, threshold 0.003) | instruction v1, 5 cases, 683.2s
+step 5: batch 0.769 (after hint 0.947), 6 errors, 5 fixed after hint | dropped: test 0.6330 -> 0.6010, not kept (rule delta, threshold 0.003) | instruction v1, 5 cases, 637.9s
+step 6: batch 0.444 (after hint 0.950), 16 errors, 15 fixed after hint | kept (both): test 0.6330 -> 0.6589 | instruction v2, 8 cases, 709.7s
+step 7: batch 0.686 (after hint 0.941), 6 errors, 5 fixed after hint | kept (both): test 0.6589 -> 0.6947 | instruction v3, 11 cases, 695.5s
+step 8: batch 0.769 (after hint 0.950), 7 errors, 6 fixed after hint | kept (both): test 0.6947 -> 0.7144 | instruction v4, 16 cases, 716.6s
+step 9: batch 0.769 (after hint 1.000), 6 errors, 6 fixed after hint | dropped: test 0.7144 -> 0.6887, not kept (rule delta, threshold 0.003) | instruction v4, 16 cases, 743.1s
+step 10: batch 0.833 (after hint 1.000), 4 errors, 4 fixed after hint | dropped: test 0.7144 -> 0.6790, not kept (rule delta, threshold 0.003) | instruction v4, 16 cases, 728.4s
+step 11: batch 0.967 (after hint 1.000), 2 errors, 2 fixed after hint | dropped: test 0.7144 -> 0.6797, not kept (rule delta, threshold 0.003) | instruction v4, 16 cases, 699.2s
+step 12: batch 0.872 (after hint 1.000), 3 errors, 3 fixed after hint | dropped: test 0.7144 -> 0.6577, not kept (rule delta, threshold 0.003) | instruction v4, 16 cases, 707.8s
+step 13: batch 0.905 (after hint 1.000), 2 errors, 2 fixed after hint | kept (both): test 0.7144 -> 0.7217 | instruction v5, 17 cases, 659.3s
+step 14: batch 0.800 (after hint 0.947), 7 errors, 6 fixed after hint | dropped: test 0.7217 -> 0.6919, not kept (rule delta, threshold 0.003) | instruction v5, 17 cases, 726.4s
+step 15: batch 0.941 (after hint 1.000), 1 errors, 1 fixed after hint | dropped: test 0.7217 -> 0.6919, not kept (rule delta, threshold 0.003) | instruction v5, 17 cases, 642.0s
+step 16: batch 0.968 (after hint 1.000), 1 errors, 1 fixed after hint | dropped: test 0.7217 -> 0.6822, not kept (rule delta, threshold 0.003) | instruction v5, 17 cases, 648.2s
+step 17: batch 0.909 (after hint 0.930), 3 errors, 2 fixed after hint | dropped: test 0.7217 -> 0.6945, not kept (rule delta, threshold 0.003) | instruction v5, 17 cases, 709.5s
+step 18: batch 0.750 (after hint 1.000), 7 errors, 7 fixed after hint | dropped: test 0.7217 -> 0.5980, not kept (rule delta, threshold 0.003) | instruction v5, 17 cases, 774.4s
+step 19: batch 0.895 (after hint 1.000), 2 errors, 2 fixed after hint | dropped: test 0.7217 -> 0.7068, not kept (rule delta, threshold 0.003) | instruction v5, 17 cases, 675.0s
+{
+  "dataset": "MiDRED",
+  "steps": 19,
+  "stopped": "6 steps in a row without anything kept",
+  "instruction_version": 5,
+  "memory_cases": 17,
+  "versions": [
+    {
+      "version": 0,
+      "step": 0,
+      "valid": 0.2848
+    },
+    {
+      "version": 1,
+      "step": 1,
+      "valid": 0.633
+    },
+    {
+      "version": 2,
+      "step": 6,
+      "valid": 0.6589
+    },
+    {
+      "version": 3,
+      "step": 7,
+      "valid": 0.6947
+    },
+    {
+      "version": 4,
+      "step": 8,
+      "valid": 0.7144
+    },
+    {
+      "version": 5,
+      "step": 13,
+      "valid": 0.7217
+    }
+  ],
+  "rejected_rewrites": 14
+}
+validation: micro-F1 0.722 (precision 0.626, recall 0.851; 389 right of 621 reported, 457 in the reference)
+results in /mnt/32T/miliang/haochuan_h/results_new/Qwen3.8-27B_medium/midred/testsel1
+[2026-12-07T16:31:17+00:00] midred evaluating v0 with empty memory
+midred test (679 items), instruction v0, 0 memory cases: micro-F1 0.285 (precision 0.219, recall 0.407; 186 right of 849 reported, 457 in the reference); 95% interval [0.2463, 0.3234]
+written to /mnt/32T/miliang/haochuan_h/results_new/Qwen3.8-27B_medium/midred/testsel1/eval_test_v0_nomemory
+[2026-12-07T16:31:18+00:00] midred evaluating the final instruction and memory
+midred test (679 items), instruction v5, 17 memory cases: micro-F1 0.722 (precision 0.626, recall 0.851; 389 right of 621 reported, 457 in the reference); 95% interval [0.6815, 0.7589]
+written to /mnt/32T/miliang/haochuan_h/results_new/Qwen3.8-27B_medium/midred/testsel1/eval_test_v5
+[2026-12-07T16:31:18+00:00] midred complete: micro_f1 0.2848 -> 0.7217
+[2026-12-07T16:31:18+00:00] biored training
+BioRED: 493 update texts, 100 test texts; instruction v0, 0 memory cases
+test before this run: micro-F1 0.290 (precision 0.262, recall 0.324; 377 right of 1440 reported, 1163 in the reference)
+step 1: batch 0.321 (after hint 0.619), 226 errors, 149 fixed after hint | kept (both): test 0.2897 -> 0.3512 | instruction v1, 6 cases, 735.5s
+step 2: batch 0.412 (after hint 0.697), 126 errors, 81 fixed after hint | kept (both): test 0.3512 -> 0.4030 | instruction v2, 12 cases, 977.4s
+step 3: batch 0.479 (after hint 0.653), 93 errors, 48 fixed after hint | kept (both): test 0.4030 -> 0.4725 | instruction v3, 18 cases, 852.3s
+step 4: batch 0.353 (after hint 0.732), 152 errors, 106 fixed after hint | dropped: test 0.4725 -> 0.4472, not kept (rule delta, threshold 0.003) | instruction v3, 18 cases, 1047.3s
+step 5: batch 0.437 (after hint 0.620), 111 errors, 51 fixed after hint | kept (both): test 0.4725 -> 0.4847 | instruction v4, 24 cases, 995.5s
+step 6: batch 0.541 (after hint 0.865), 107 errors, 84 fixed after hint | dropped: test 0.4847 -> 0.4270, not kept (rule delta, threshold 0.003) | instruction v4, 24 cases, 901.4s
+step 7: batch 0.511 (after hint 0.812), 103 errors, 77 fixed after hint | dropped: test 0.4847 -> 0.4367, not kept (rule delta, threshold 0.003) | instruction v4, 24 cases, 1105.9s
+step 8: batch 0.385 (after hint 0.582), 158 errors, 71 fixed after hint | dropped: test 0.4847 -> 0.4532, not kept (rule delta, threshold 0.003) | instruction v4, 24 cases, 1232.6s
+step 9: batch 0.550 (after hint 0.782), 124 errors, 83 fixed after hint | dropped: test 0.4847 -> 0.4691, not kept (rule delta, threshold 0.003) | instruction v4, 24 cases, 1126.7s
+step 10: batch 0.354 (after hint 0.521), 182 errors, 71 fixed after hint | kept (both): test 0.4847 -> 0.5123 | instruction v5, 30 cases, 1069.0s
+step 11: batch 0.570 (after hint 0.731), 87 errors, 50 fixed after hint | dropped: test 0.5123 -> 0.5010, not kept (rule delta, threshold 0.003) | instruction v5, 30 cases, 1067.0s
+step 12: batch 0.503 (after hint 0.761), 130 errors, 88 fixed after hint | dropped: test 0.5123 -> 0.4835, not kept (rule delta, threshold 0.003) | instruction v5, 30 cases, 926.5s
+step 13: batch 0.488 (after hint 0.800), 68 errors, 51 fixed after hint | kept (both): test 0.5123 -> 0.5295 | instruction v6, 36 cases, 971.8s
+step 14: batch 0.452 (after hint 0.680), 97 errors, 55 fixed after hint | dropped: test 0.5295 -> 0.5140, not kept (rule delta, threshold 0.003) | instruction v6, 36 cases, 1106.4s
+step 15: batch 0.419 (after hint 0.805), 146 errors, 119 fixed after hint | dropped: test 0.5295 -> 0.5029, not kept (rule delta, threshold 0.003) | instruction v6, 36 cases, 1011.6s
+step 16: batch 0.551 (after hint 0.844), 76 errors, 54 fixed after hint | dropped: test 0.5295 -> 0.5305, not kept (rule delta, threshold 0.003) | instruction v6, 36 cases, 1145.6s
+step 17: batch 0.564 (after hint 0.692), 101 errors, 50 fixed after hint | dropped: test 0.5295 -> 0.4870, not kept (rule delta, threshold 0.003) | instruction v6, 36 cases, 1085.5s
+step 18: batch 0.420 (after hint 0.688), 148 errors, 88 fixed after hint | dropped: test 0.5295 -> 0.5253, not kept (rule delta, threshold 0.003) | instruction v6, 36 cases, 1140.0s
+step 19: batch 0.566 (after hint 0.733), 109 errors, 66 fixed after hint | dropped: test 0.5295 -> 0.5325, not kept (rule delta, threshold 0.003) | instruction v6, 36 cases, 975.2s
+{
+  "dataset": "BioRED",
+  "steps": 19,
+  "stopped": "6 steps in a row without anything kept",
+  "instruction_version": 6,
+  "memory_cases": 36,
+  "versions": [
+    {
+      "version": 0,
+      "step": 0,
+      "valid": 0.2897
+    },
+    {
+      "version": 1,
+      "step": 1,
+      "valid": 0.3512
+    },
+    {
+      "version": 2,
+      "step": 2,
+      "valid": 0.403
+    },
+    {
+      "version": 3,
+      "step": 3,
+      "valid": 0.4725
+    },
+    {
+      "version": 4,
+      "step": 5,
+      "valid": 0.4847
+    },
+    {
+      "version": 5,
+      "step": 10,
+      "valid": 0.5123
+    },
+    {
+      "version": 6,
+      "step": 13,
+      "valid": 0.5295
+    }
+  ],
+  "rejected_rewrites": 13
+}
+validation: micro-F1 0.529 (precision 0.612, recall 0.467; 543 right of 888 reported, 1163 in the reference)
+results in /mnt/32T/miliang/haochuan_h/results_new/Qwen3.8-27B_medium/biored/testsel1
+[2026-12-07T22:00:50+00:00] biored evaluating v0 with empty memory
+biored test (100 items), instruction v0, 0 memory cases: micro-F1 0.290 (precision 0.262, recall 0.324; 377 right of 1440 reported, 1163 in the reference); 95% interval [0.2415, 0.3402]
+written to /mnt/32T/miliang/haochuan_h/results_new/Qwen3.8-27B_medium/biored/testsel1/eval_test_v0_nomemory
+[2026-12-07T22:00:51+00:00] biored evaluating the final instruction and memory
+biored test (100 items), instruction v6, 36 memory cases: micro-F1 0.529 (precision 0.612, recall 0.467; 543 right of 888 reported, 1163 in the reference); 95% interval [0.4592, 0.5949]
+written to /mnt/32T/miliang/haochuan_h/results_new/Qwen3.8-27B_medium/biored/testsel1/eval_test_v6
+[2026-12-07T22:00:51+00:00] biored complete: micro_f1 0.2897 -> 0.5295
+[2026-12-07T22:00:51+00:00] All six datasets finished.

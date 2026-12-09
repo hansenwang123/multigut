@@ -1,0 +1,32 @@
+# Task
+Titles and abstracts of PubMed articles, annotated with relations between genes, diseases, chemicals, variants, species and cell lines. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.
+
+# Entity types
+- GeneOrGeneProduct
+- DiseaseOrPhenotypicFeature
+- ChemicalEntity
+- OrganismTaxon
+- SequenceVariant
+- CellLine
+
+# Relation types
+- Association (holds in both directions; report it once)
+- Positive_Correlation (holds in both directions; report it once)
+- Negative_Correlation (holds in both directions; report it once)
+- Bind (holds in both directions; report it once)
+- Cotreatment (holds in both directions; report it once)
+- Comparison (holds in both directions; report it once)
+- Drug_Interaction (holds in both directions; report it once)
+- Conversion (holds in both directions; report it once)
+
+# Permitted combinations
+Any relation type may hold between entities of any two types.
+
+# How to decide: general method
+(Nothing has been learned yet.)
+
+# How to decide: conventions of this dataset
+- Use Negative_Correlation when a chemical is described as an inhibitor, antagonist, or blocker of a gene product or another chemical. Use Positive_Correlation for SequenceVariant-Disease links when the text reports an Odds Ratio > 1, or explicitly states the variant is the cause or responsible for the disease. Use Association for other gene/variant-disease links, including when the variant is found in patients with the disease.
+- Record Association between every ChemicalEntity or GeneOrGeneProduct investigated in a study and the broad DiseaseOrPhenotypicFeature model entity mentioned in the title or purpose, even if the results focus on specific sub-phenotypes. Do not record a relation between a SequenceVariant and individual phenotypic features or symptoms of a syndrome unless the text explicitly links the variant to that specific feature as a primary finding; link the variant to the syndrome or disease entity instead.
+- Do not record a direct relation between a Gene and specific phenotypic features or symptoms; these features are linked to the Disease entity, not the Gene. Do not record a relation between a gene and its specific sequence variants, nor between a disease and its phenotypic features or symptoms, unless the text explicitly links the gene to the specific feature as a causal outcome of its dysfunction.
+- Do not record a relation if the text explicitly negates the association, or if the link is merely contextual (e.g., background statements, secondary outcomes, or experimental model descriptions) rather than a direct primary finding of the study.

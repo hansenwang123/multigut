@@ -1,0 +1,3256 @@
+{
+  "versions": [
+    {
+      "version": 0,
+      "text": "# Task\nSingle sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- diseasePhenotype\n- foodRelated\n- metabolites\n- microbiome\n- dietMethod\n- proteinEnzyme\n- geneSNP\n- unsureCoDiet\n\n# Relation types\n- association\n- consists\n- causalEffect\n- decreaseAssociation\n- increaseAssociation\n- Unrelated\n- NoAssociation\n- positiveCorrelation\n- negativeCorrelation\n- substitution\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n(Nothing has been learned yet.)",
+      "step": 0,
+      "analysis": "generated from the dataset spec",
+      "changes": [],
+      "valid": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.71,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 107,
+            "predicted": 126,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 49,
+            "predicted": 132,
+            "gold": 57
+          },
+          "association": {
+            "tp": 165,
+            "predicted": 238,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 124,
+            "predicted": 214,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 221,
+            "predicted": 257,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 157,
+            "predicted": 182,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 131,
+            "predicted": 198,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 11,
+            "predicted": 20,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 24,
+            "predicted": 26,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.5955,
+        "metric": "accuracy",
+        "accuracy": 0.71,
+        "correct": 989,
+        "pairs": 1393,
+        "summary": "accuracy 0.710 (989 of 1393 pairs), macro-F1 0.596",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "version": 1,
+      "text": "# Task\nSingle sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- diseasePhenotype\n- foodRelated\n- metabolites\n- microbiome\n- dietMethod\n- proteinEnzyme\n- geneSNP\n- unsureCoDiet\n\n# Relation types\n- association\n- consists\n- causalEffect\n- decreaseAssociation\n- increaseAssociation\n- Unrelated\n- NoAssociation\n- positiveCorrelation\n- negativeCorrelation\n- substitution\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n- Use 'association' for general dependencies, necessity ('essential for'), or correlational links ('related to') that do not specify a directional trend or explicit mechanistic causality.\n- Use 'decreaseAssociation' for relationships involving negative functional outcomes (e.g., 'disruption', 'dysfunction', 'suppression') or downward trends, even if causal language is used.\n- Use 'consists' when food items or components are listed as constituting a nutrient, diet profile, or functional definition, rather than treating them as unrelated or merely associated.",
+      "step": 1,
+      "analysis": "The Extractor over-uses 'causalEffect' for general associations, negative trends, and functional disruptions, while under-using 'decreaseAssociation' and 'increaseAssociation' for directional trends. It also fails to recognize 'consists' in compositional lists (e.g., diet components linked to a nutrient) and misinterprets 'Unrelated' vs 'NoAssociation' in treatment/prevention contexts. The 'still wrong' errors highlight a persistent confusion between causal language and the dataset's specific convention of mapping negative outcomes or dependencies to 'decreaseAssociation' or 'causalEffect' based on subtle cues like 'disruption' or 'dependent on'.",
+      "changes": [
+        {
+          "change": "Added a statement to the 'conventions' section clarifying that 'essential for', 'related to', and general dependency language map to 'association', not 'causalEffect'.",
+          "why": "Addresses X2, X3, X4, X6, X7, X8, X9 where the Extractor incorrectly labeled general associations as causal effects."
+        },
+        {
+          "change": "Added a statement to the 'conventions' section specifying that 'decreaseAssociation' is used for negative functional outcomes (e.g., 'disruption', 'dysfunction', 'suppression') and downward trends, even if causal language is present.",
+          "why": "Addresses X5, X22, X23, X24 where the Extractor labeled negative outcomes as 'causalEffect' instead of 'decreaseAssociation'."
+        },
+        {
+          "change": "Added a statement to the 'conventions' section stating that food items listed as sources or components of a nutrient/diet profile are linked via 'consists', not 'Unrelated'.",
+          "why": "Addresses X13-X18 where the Extractor failed to link diet components to the nutrient entity they constitute."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7157,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 99,
+            "predicted": 113,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 47,
+            "predicted": 102,
+            "gold": 57
+          },
+          "association": {
+            "tp": 211,
+            "predicted": 363,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 80,
+            "predicted": 106,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 209,
+            "predicted": 245,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 169,
+            "predicted": 210,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 140,
+            "predicted": 199,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 14,
+            "predicted": 22,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 28,
+            "predicted": 33,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6128,
+        "metric": "accuracy",
+        "accuracy": 0.7157,
+        "correct": 997,
+        "pairs": 1393,
+        "summary": "accuracy 0.716 (997 of 1393 pairs), macro-F1 0.613",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "version": 2,
+      "text": "# Task\nSingle sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- diseasePhenotype\n- foodRelated\n- metabolites\n- microbiome\n- dietMethod\n- proteinEnzyme\n- geneSNP\n- unsureCoDiet\n\n# Relation types\n- association\n- consists\n- causalEffect\n- decreaseAssociation\n- increaseAssociation\n- Unrelated\n- NoAssociation\n- positiveCorrelation\n- negativeCorrelation\n- substitution\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n- Use 'association' for general dependencies, necessity ('essential for'), or correlational links ('related to', 'defined on the basis of') that do not specify a directional trend or explicit mechanistic causality.\n- Use 'decreaseAssociation' for relationships involving negative functional outcomes (e.g., 'disruption', 'dysfunction', 'suppression') or downward trends, even if causal language is used.\n- Use 'consists' when food items or components are listed as constituting a nutrient, diet profile, or functional definition, rather than treating them as unrelated or merely associated. Do not use 'consists' for diagnostic criteria or metabolic supply.\n- Use 'causalEffect' for explicit or implied mechanistic influence, including pathways ('leading to', 'by affecting'), intermediate links in causal chains, and agent-patient transformations ('converted by', 'influenced by'), even if the direction is not specified as increase or decrease.\n- Do not label pairs as 'Unrelated' if they are linked by prepositional phrases defining scope or location (e.g., 'diversity in LAB') or by experimental context (e.g., 'system indicates response').",
+      "step": 2,
+      "analysis": "The primary error pattern is the under-recording of 'causalEffect' (14 in reference, only 5 right). The Extractor treats 'causalEffect' as requiring explicit directional verbs (increase/decrease) or direct agent-patient syntax, missing implied causality in pathways (e.g., 'leading to', 'by affecting', 'influenced by') and intermediate links in causal chains. A secondary pattern is the over-recording of 'Unrelated' (8 reported, 0 right) when entities are linked via prepositional phrases ('diversity in LAB') or experimental contexts ('PBMC system indicates ATRA response'). Finally, 'consists' is over-applied to diagnostic definitions ('defined on the basis of') and metabolic supply ('supplies'), which should be 'association' or 'increaseAssociation' respectively.",
+      "changes": [
+        {
+          "change": "Reworded the 'association' statement to explicitly exclude diagnostic definitions and added a condition for 'consists' to exclude them.",
+          "why": "Addresses X5 and X6 where 'defined on the basis of' was incorrectly labeled 'consists' instead of 'association'."
+        },
+        {
+          "change": "Added a statement defining 'causalEffect' to include implied causality in pathways, mechanisms, and intermediate links, not just direct agent-patient actions.",
+          "why": "Addresses X2, X9, X10, X13, X14, X15, X16, X17, X18 where causal links were missed or labeled 'association'/'Unrelated' due to lack of explicit directional verbs or direct syntax."
+        },
+        {
+          "change": "Added a statement clarifying that 'Unrelated' should not be used when entities are linked by prepositional phrases defining scope/location or experimental context.",
+          "why": "Addresses X3, X4, X12 where 'Unrelated' was incorrectly assigned to pairs linked by 'in [location]' or 'system indicates [response]'."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7516,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 98,
+            "predicted": 102,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 46,
+            "predicted": 94,
+            "gold": 57
+          },
+          "association": {
+            "tp": 203,
+            "predicted": 317,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 126,
+            "predicted": 206,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 205,
+            "predicted": 234,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 164,
+            "predicted": 197,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 131,
+            "predicted": 158,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 18,
+            "predicted": 26,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 56,
+            "predicted": 59,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6752,
+        "metric": "accuracy",
+        "accuracy": 0.7516,
+        "correct": 1047,
+        "pairs": 1393,
+        "summary": "accuracy 0.752 (1047 of 1393 pairs), macro-F1 0.675",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "step": 3,
+      "based_on": 2,
+      "text": "# Task\nSingle sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- diseasePhenotype\n- foodRelated\n- metabolites\n- microbiome\n- dietMethod\n- proteinEnzyme\n- geneSNP\n- unsureCoDiet\n\n# Relation types\n- association\n- consists\n- causalEffect\n- decreaseAssociation\n- increaseAssociation\n- Unrelated\n- NoAssociation\n- positiveCorrelation\n- negativeCorrelation\n- substitution\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n- Use 'association' for general dependencies, necessity ('essential for'), or correlational links ('related to', 'defined on the basis of') that do not specify a directional trend or explicit mechanistic causality. Also use 'association' when a variable is mentioned in the context of an intervention's effects, even if the text states 'no change' or 'absence of changes'.\n- Use 'decreaseAssociation' for relationships involving negative functional outcomes (e.g., 'disruption', 'dysfunction', 'suppression') or downward trends, even if causal language is used. Use this for therapeutic indications where the outcome is a reduction in a condition (e.g., 'option for weight loss').\n- Use 'consists' when food items or components are listed as constituting a nutrient, diet profile, or functional definition, rather than treating them as unrelated or merely associated. Do not use 'consists' for diagnostic criteria or metabolic supply.\n- Use 'causalEffect' for explicit or implied mechanistic influence, including pathways ('leading to', 'by affecting'), intermediate links in causal chains, and agent-patient transformations ('converted by', 'influenced by'), even if the direction is not specified as increase or decrease. Do not use 'causalEffect' for therapeutic indications ('used for', 'option for') which are 'association' or 'decreaseAssociation'.\n- Use 'increaseAssociation' when a modifier like 'increased' or a causal chain implies a rise in a variable, even if the direct link is indirect (e.g., compromised production leading to increased cost).\n- Do not label pairs as 'Unrelated' if they are linked by prepositional phrases defining scope or location (e.g., 'diversity in LAB') or by experimental context (e.g., 'system indicates response').",
+      "analysis": "The Extractor consistently fails to distinguish between 'NoAssociation' (semantic lack of link) and 'association' (contextual mention of a variable in a study, even if the result is null). It also misses 'increaseAssociation' when a modifier like 'increased' or a causal chain implies a rise in a variable, defaulting to generic 'association' or 'Unrelated'. Finally, it over-uses 'causalEffect' for therapeutic indications ('used for', 'option for') where the dataset prefers 'association' or 'decreaseAssociation' based on the direction of the outcome.",
+      "changes": [
+        {
+          "change": "Added a statement clarifying that variables mentioned in the context of an intervention's effects are 'association' even if the text reports 'no change' or 'absence of changes'.",
+          "why": "Addresses X1 and X2, where the Extractor incorrectly labeled null results as 'NoAssociation' instead of 'association'."
+        },
+        {
+          "change": "Added a statement specifying that 'increased' modifiers or causal chains leading to higher values require 'increaseAssociation', not generic 'association' or 'Unrelated'.",
+          "why": "Addresses X5, X8, and X9, where the Extractor missed the directional increase in nutritional demands and economic costs."
+        },
+        {
+          "change": "Refined the 'causalEffect' statement to exclude therapeutic indications ('used for', 'option for') which should be 'association' or 'decreaseAssociation' depending on the outcome direction.",
+          "why": "Addresses X4 and X6, where the Extractor over-applied 'causalEffect' to drug indications that the dataset treats as associations or directional decreases."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.6992,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 54,
+            "predicted": 62,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 46,
+            "predicted": 87,
+            "gold": 57
+          },
+          "association": {
+            "tp": 200,
+            "predicted": 363,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 122,
+            "predicted": 189,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 199,
+            "predicted": 227,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 166,
+            "predicted": 192,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 137,
+            "predicted": 213,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 22,
+            "predicted": 30,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 28,
+            "predicted": 30,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6172,
+        "metric": "accuracy",
+        "accuracy": 0.6992,
+        "correct": 974,
+        "pairs": 1393,
+        "summary": "accuracy 0.699 (974 of 1393 pairs), macro-F1 0.617",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.7516 -> 0.6992, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7516,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 98,
+            "predicted": 102,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 46,
+            "predicted": 94,
+            "gold": 57
+          },
+          "association": {
+            "tp": 203,
+            "predicted": 317,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 126,
+            "predicted": 206,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 205,
+            "predicted": 234,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 164,
+            "predicted": 197,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 131,
+            "predicted": 158,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 18,
+            "predicted": 26,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 56,
+            "predicted": 59,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6752,
+        "metric": "accuracy",
+        "accuracy": 0.7516,
+        "correct": 1047,
+        "pairs": 1393,
+        "summary": "accuracy 0.752 (1047 of 1393 pairs), macro-F1 0.675",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 4,
+      "based_on": 2,
+      "text": "# Task\nSingle sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- diseasePhenotype\n- foodRelated\n- metabolites\n- microbiome\n- dietMethod\n- proteinEnzyme\n- geneSNP\n- unsureCoDiet\n\n# Relation types\n- association\n- consists\n- causalEffect\n- decreaseAssociation\n- increaseAssociation\n- Unrelated\n- NoAssociation\n- positiveCorrelation\n- negativeCorrelation\n- substitution\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n- Use 'association' for general dependencies, necessity ('essential for'), or correlational links ('related to', 'defined on the basis of') that do not specify a directional trend or explicit mechanistic causality.\n- Use 'decreaseAssociation' for relationships involving negative functional outcomes (e.g., 'disruption', 'dysfunction', 'suppression') or downward trends, even if causal language is used.\n- Use 'consists' when food items or components are listed as constituting a nutrient, diet profile, or functional definition, rather than treating them as unrelated or merely associated. Do not use 'consists' for diagnostic criteria or metabolic supply.\n- Use 'causalEffect' for explicit or implied mechanistic influence, including pathways ('leading to', 'by affecting'), intermediate links in causal chains, and agent-patient transformations ('converted by', 'influenced by'), even if the direction is not specified as increase or decrease.\n- Do not label pairs as 'Unrelated' if they are linked by prepositional phrases defining scope or location (e.g., 'diversity in LAB') or by experimental context (e.g., 'system indicates response').\n- When 'associated with' is combined with directional modifiers ('higher', 'lower', 'increased', 'decreased'), label as 'increaseAssociation' or 'decreaseAssociation' respectively, not generic 'association'.\n- Negated or qualified explanatory claims (e.g., 'cannot be explained by', 'insufficient to account for') should be labeled 'NoAssociation', as they do not assert a positive relationship.\n- If a sentence contains both a significant finding (e.g., 'significantly higher') and a null result (e.g., 'no significant difference'), label based on the significant finding if it establishes a directional trend relative to a baseline.",
+      "analysis": "The batch reveals three main error patterns. First, the Extractor fails to propagate directional modifiers ('higher', 'lower') in 'associated with' constructions to the specific 'increaseAssociation' or 'decreaseAssociation' labels, defaulting to generic 'association' (X6-X17). Second, it misinterprets negated or qualified explanatory claims ('cannot be completely explained by') as positive associations, whereas the reference labels them 'NoAssociation' (X19-X24). Third, it struggles with complex sentences where a primary finding (e.g., 'significantly higher') is followed by a null result (e.g., 'no significant difference'), incorrectly prioritizing the null result to assign 'NoAssociation' instead of the positive correlation indicated by the primary finding (X25). The 'still wrong' errors (X1, X2, X9, X18, X25) suggest that simple rule additions are insufficient for cases involving subtle distinctions between statistical association and causal increase, or where the primary signal is obscured by secondary clauses.",
+      "changes": [
+        {
+          "change": "Added a statement to the 'How to decide: conventions of this dataset' section specifying that 'associated with' combined with directional modifiers ('higher', 'lower', 'increased', 'decreased') must be labeled as 'increaseAssociation' or 'decreaseAssociation', not generic 'association'.",
+          "why": "Addresses the high volume of errors (X6-X17) where the Extractor defaulted to 'association' despite clear directional modifiers in the text."
+        },
+        {
+          "change": "Added a statement to the 'How to decide: conventions of this dataset' section stating that negated or qualified explanatory claims (e.g., 'cannot be explained by', 'insufficient to account for') should be labeled 'NoAssociation', as they do not assert a positive relationship.",
+          "why": "Addresses errors X19-X24 where the Extractor incorrectly inferred a general association from statements about the limitations of an explanation."
+        },
+        {
+          "change": "Added a statement to the 'How to decide: conventions of this dataset' section clarifying that when a sentence contains both a significant finding (e.g., 'significantly higher') and a null result (e.g., 'no significant difference'), the label should reflect the significant finding if it establishes a directional trend relative to a baseline.",
+          "why": "Addresses error X25 where the Extractor focused on the null result between two groups, ignoring the primary finding that both were higher than the normal group, which indicated a positive correlation."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7365,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 104,
+            "predicted": 107,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 46,
+            "predicted": 90,
+            "gold": 57
+          },
+          "association": {
+            "tp": 186,
+            "predicted": 268,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 136,
+            "predicted": 231,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 204,
+            "predicted": 235,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 158,
+            "predicted": 193,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 154,
+            "predicted": 219,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 14,
+            "predicted": 22,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 24,
+            "predicted": 28,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6306,
+        "metric": "accuracy",
+        "accuracy": 0.7365,
+        "correct": 1026,
+        "pairs": 1393,
+        "summary": "accuracy 0.737 (1026 of 1393 pairs), macro-F1 0.631",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.7516 -> 0.7365, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7516,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 98,
+            "predicted": 102,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 46,
+            "predicted": 94,
+            "gold": 57
+          },
+          "association": {
+            "tp": 203,
+            "predicted": 317,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 126,
+            "predicted": 206,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 205,
+            "predicted": 234,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 164,
+            "predicted": 197,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 131,
+            "predicted": 158,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 18,
+            "predicted": 26,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 56,
+            "predicted": 59,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6752,
+        "metric": "accuracy",
+        "accuracy": 0.7516,
+        "correct": 1047,
+        "pairs": 1393,
+        "summary": "accuracy 0.752 (1047 of 1393 pairs), macro-F1 0.675",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 5,
+      "based_on": 2,
+      "text": "# Task\nSingle sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- diseasePhenotype\n- foodRelated\n- metabolites\n- microbiome\n- dietMethod\n- proteinEnzyme\n- geneSNP\n- unsureCoDiet\n\n# Relation types\n- association\n- consists\n- causalEffect\n- decreaseAssociation\n- increaseAssociation\n- Unrelated\n- NoAssociation\n- positiveCorrelation\n- negativeCorrelation\n- substitution\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n- Use 'association' for general dependencies, necessity ('essential for'), or correlational links ('related to', 'defined on the basis of') that do not specify a directional trend or explicit mechanistic causality. Note that 'related to' combined with directional adjectives (e.g., 'higher level') remains 'association' unless an explicit causal mechanism or trend verb is present.\n- Use 'decreaseAssociation' for relationships involving negative functional outcomes (e.g., 'disruption', 'dysfunction', 'suppression') or downward trends, even if causal language is used.\n- Use 'consists' when food items or components are listed as constituting a nutrient, diet profile, or functional definition, rather than treating them as unrelated or merely associated. Do not use 'consists' for diagnostic criteria or metabolic supply. Specifically, use 'consists' for 'found in', 'contained in', or 'composed of' relationships between food/nutrient entities.\n- Use 'causalEffect' for explicit or implied mechanistic influence, including pathways ('leading to', 'by affecting'), intermediate links in causal chains, and agent-patient transformations ('converted by', 'influenced by'), even if the direction is not specified as increase or decrease.\n- Do not label pairs as 'Unrelated' if they are linked by prepositional phrases defining scope or location (e.g., 'diversity in LAB') or by experimental context (e.g., 'system indicates response').\n- Use 'positiveCorrelation' for 'correlated with' relationships that are explicitly stated to have statistical significance, rather than labeling them as generic 'association'.\n- Use 'NoAssociation' for explicit negations of a link (e.g., 'independent of', 'not associated with'), distinguishing it from 'Unrelated' which implies no connection at all.",
+      "analysis": "The batch reveals three main patterns of error. First, the Extractor over-uses 'association' for relationships that are explicitly compositional ('found in', 'contained in') or statistically significant correlations ('correlated with... significance'), which the dataset labels as 'consists' and 'positiveCorrelation' respectively. Second, the Extractor misinterprets 'related to' combined with directional adjectives (e.g., 'higher level') as 'increaseAssociation', whereas the dataset treats 'related to' as a neutral 'association' unless a specific causal mechanism or explicit trend verb is present. Third, the Extractor fails to distinguish 'NoAssociation' (explicit negation/independence) from 'Unrelated' (no link) and misses causal chains where an intermediate outcome leads to a final state (e.g., weight gain leading to obesity).",
+      "changes": [
+        {
+          "change": "Added a statement specifying that 'found in', 'contained in', or 'composed of' between food/nutrient entities indicates 'consists', not 'association'.",
+          "why": "Addresses X5, X10-X18 where compositional links were labeled 'association' or 'Unrelated'."
+        },
+        {
+          "change": "Added a statement specifying that 'correlated with' accompanied by statistical significance indicates 'positiveCorrelation', not 'association'.",
+          "why": "Addresses X26-X29 where significant correlations were labeled 'association'."
+        },
+        {
+          "change": "Refined the 'association' statement to clarify that 'related to' with directional adjectives (e.g., 'higher') remains 'association' unless explicit causal mechanism or trend verb is present.",
+          "why": "Addresses X1-X4 where 'related to higher' was incorrectly labeled 'increaseAssociation'."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7243,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 101,
+            "predicted": 108,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 45,
+            "predicted": 91,
+            "gold": 57
+          },
+          "association": {
+            "tp": 202,
+            "predicted": 323,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 126,
+            "predicted": 213,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 203,
+            "predicted": 235,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 159,
+            "predicted": 194,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 123,
+            "predicted": 167,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 14,
+            "predicted": 22,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 36,
+            "predicted": 40,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6324,
+        "metric": "accuracy",
+        "accuracy": 0.7243,
+        "correct": 1009,
+        "pairs": 1393,
+        "summary": "accuracy 0.724 (1009 of 1393 pairs), macro-F1 0.632; 0 calls failed, 1 answered by the fast setting",
+        "failed_calls": 0,
+        "fallback_calls": 1
+      },
+      "why": "test 0.7516 -> 0.7243, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7516,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 98,
+            "predicted": 102,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 46,
+            "predicted": 94,
+            "gold": 57
+          },
+          "association": {
+            "tp": 203,
+            "predicted": 317,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 126,
+            "predicted": 206,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 205,
+            "predicted": 234,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 164,
+            "predicted": 197,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 131,
+            "predicted": 158,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 18,
+            "predicted": 26,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 56,
+            "predicted": 59,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6752,
+        "metric": "accuracy",
+        "accuracy": 0.7516,
+        "correct": 1047,
+        "pairs": 1393,
+        "summary": "accuracy 0.752 (1047 of 1393 pairs), macro-F1 0.675",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 6,
+      "based_on": 2,
+      "text": "# Task\nSingle sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- diseasePhenotype\n- foodRelated\n- metabolites\n- microbiome\n- dietMethod\n- proteinEnzyme\n- geneSNP\n- unsureCoDiet\n\n# Relation types\n- association\n- consists\n- causalEffect\n- decreaseAssociation\n- increaseAssociation\n- Unrelated\n- NoAssociation\n- positiveCorrelation\n- negativeCorrelation\n- substitution\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n- Use 'association' for general dependencies, necessity ('essential for'), correlational links ('related to', 'defined on the basis of'), or probabilistic/indirect claims ('may have', 'mediated by') that do not specify a directional trend or explicit direct mechanistic causality.\n- Use 'decreaseAssociation' for relationships involving negative functional outcomes (e.g., 'disruption', 'dysfunction', 'suppression'), downward trends, or hyphenated modifiers implying inhibition (e.g., 'endocrine-disrupting').\n- Use 'consists' when food items or components are listed as constituting a nutrient, diet profile, or functional definition, or when a substance is described as 'found in' or 'present in' a source. Do not use 'consists' for clinical characteristics ('characterized by') or diagnostic criteria.\n- Use 'causalEffect' for explicit, direct mechanistic influence (e.g., 'causes', 'leads to', 'prevents') without probabilistic qualifiers or indirect mediation.\n- Use 'increaseAssociation' for positive directional trends, beneficial outcomes ('benefits', 'improvement'), or activation/stimulation ('agonistic activity', 'stimulate production').\n- Do not label pairs as 'Unrelated' if they are linked by prepositional phrases defining scope or location (e.g., 'diversity in LAB') or by experimental context (e.g., 'system indicates response').",
+      "analysis": "The batch reveals three main patterns of error. First, the Extractor over-uses 'consists' for clinical definitions (e.g., 'characterized by'), which the annotators label as 'association'. Second, the Extractor under-uses 'increaseAssociation' for positive outcomes (e.g., 'benefits', 'stimulate production', 'agonistic activity') and 'consists' for containment (e.g., 'found in'), defaulting to 'association' or 'causalEffect' instead. Third, the Extractor misinterprets probabilistic or indirect causal language ('may have', 'mediated by') as 'causalEffect' when it should be 'association', and fails to recognize hyphenated modifiers ('endocrine-disrupting') as 'decreaseAssociation'.",
+      "changes": [
+        {
+          "change": "Reworded the 'consists' statement to explicitly exclude clinical characteristics ('characterized by') and include containment ('found in', 'present in').",
+          "why": "Addresses X2, X3 (missed 'consists' for containment) and X7-X10, X13 (over-recorded 'consists' for 'characterized by')."
+        },
+        {
+          "change": "Added a statement for 'increaseAssociation' covering positive outcomes ('benefits', 'improvement') and activation/stimulation ('agonistic', 'stimulate production').",
+          "why": "Addresses X6, X11, X12, X14, X15 (missed 'increaseAssociation' for positive trends or activation)."
+        },
+        {
+          "change": "Refined the 'causalEffect' statement to exclude probabilistic ('may have') and indirect/mediated links, and added a statement for 'decreaseAssociation' covering hyphenated modifiers implying disruption.",
+          "why": "Addresses X1, X5 (over-recorded 'causalEffect' for indirect/probabilistic links) and X4 (missed 'decreaseAssociation' for hyphenated modifiers)."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7222,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 96,
+            "predicted": 112,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 45,
+            "predicted": 90,
+            "gold": 57
+          },
+          "association": {
+            "tp": 200,
+            "predicted": 322,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 71,
+            "predicted": 103,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 209,
+            "predicted": 246,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 166,
+            "predicted": 202,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 169,
+            "predicted": 258,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 18,
+            "predicted": 26,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 32,
+            "predicted": 34,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6283,
+        "metric": "accuracy",
+        "accuracy": 0.7222,
+        "correct": 1006,
+        "pairs": 1393,
+        "summary": "accuracy 0.722 (1006 of 1393 pairs), macro-F1 0.628",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.7516 -> 0.7222, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7516,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 98,
+            "predicted": 102,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 46,
+            "predicted": 94,
+            "gold": 57
+          },
+          "association": {
+            "tp": 203,
+            "predicted": 317,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 126,
+            "predicted": 206,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 205,
+            "predicted": 234,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 164,
+            "predicted": 197,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 131,
+            "predicted": 158,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 18,
+            "predicted": 26,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 56,
+            "predicted": 59,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6752,
+        "metric": "accuracy",
+        "accuracy": 0.7516,
+        "correct": 1047,
+        "pairs": 1393,
+        "summary": "accuracy 0.752 (1047 of 1393 pairs), macro-F1 0.675",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 7,
+      "based_on": 2,
+      "text": "# Task\nSingle sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- diseasePhenotype\n- foodRelated\n- metabolites\n- microbiome\n- dietMethod\n- proteinEnzyme\n- geneSNP\n- unsureCoDiet\n\n# Relation types\n- association\n- consists\n- causalEffect\n- decreaseAssociation\n- increaseAssociation\n- Unrelated\n- NoAssociation\n- positiveCorrelation\n- negativeCorrelation\n- substitution\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n- Use 'causalEffect' for explicit mechanistic influence, including verbs like 'suppresses', 'influenced by', 'maintains', 'leads to', or 'by affecting'. This applies even if the outcome is a decrease or if the direction is not explicitly quantified as increase/decrease.\n- Use 'increaseAssociation' for explicit positive trends ('increased', 'with increasing quartile') or when a metric rises relative to a normalization factor (e.g., 'μg/gm creatinine' with increasing values).\n- Use 'decreaseAssociation' for relationships involving negative functional outcomes or downward trends that are not described as direct mechanistic actions (e.g., 'tended to decrease' in a correlational context, or 'reduced' without a causal verb like 'suppresses').\n- Use 'association' for general dependencies, necessity ('essential for'), or correlational links ('related to') that do not specify a directional trend or explicit mechanistic causality.\n- Use 'consists' when food items or components are listed as constituting a nutrient, diet profile, or functional definition. Do not use 'consists' for diagnostic criteria, metabolic supply, or 'contributors to' intake.\n- Use 'Unrelated' when the text does not describe any relationship between the entities (e.g., a control item compared to an outcome where only the intervention's effect is stated). Use 'NoAssociation' for contextual bypasses (e.g., 'bypassing enzyme') or explicit null findings.\n- Do not label pairs as 'Unrelated' if they are linked by prepositional phrases defining scope or location (e.g., 'diversity in LAB') or by experimental context (e.g., 'system indicates response').",
+      "analysis": "The primary error pattern is the confusion between 'causalEffect' and 'decreaseAssociation' (or 'association') when the text uses strong mechanistic verbs like 'suppresses', 'influenced by', or 'maintains'. The Extractor treats these as directional trends or general links, but the annotators classify them as causal mechanisms. A secondary pattern involves 'increaseAssociation' being missed when the text describes a positive trend (e.g., 'increased', 'with increasing quartile') or a normalization context where the value rises. Finally, there is a distinction between 'Unrelated' (no link described, e.g., control vs outcome) and 'NoAssociation' (link described but null, or contextual bypass like 'bypassing enzyme').",
+      "changes": [
+        {
+          "change": "Reworded the 'causalEffect' statement to explicitly include verbs like 'suppresses', 'influenced by', and 'maintains' as causal mechanisms, distinguishing them from mere trends.",
+          "why": "Addresses X2, X4, X5, X8, X12, X13, X14 where the Extractor labeled causal verbs as decreaseAssociation or association."
+        },
+        {
+          "change": "Added a statement for 'increaseAssociation' covering explicit positive trends ('increased', 'with increasing') and normalization contexts where the metric rises.",
+          "why": "Addresses X3, X9, X10 where the Extractor labeled positive trends or normalized increases as generic association."
+        },
+        {
+          "change": "Refined the 'Unrelated' vs 'NoAssociation' guidance to specify that 'Unrelated' applies when no relationship is described (e.g., control vs outcome), while 'NoAssociation' applies to contextual bypasses or null findings.",
+          "why": "Addresses X6, X7, X11 where the Extractor confused contextual bypasses (NoAssociation) with control comparisons (Unrelated)."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.6956,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 88,
+            "predicted": 90,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 45,
+            "predicted": 135,
+            "gold": 57
+          },
+          "association": {
+            "tp": 203,
+            "predicted": 316,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 116,
+            "predicted": 200,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 201,
+            "predicted": 229,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 140,
+            "predicted": 167,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 130,
+            "predicted": 198,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 18,
+            "predicted": 27,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 28,
+            "predicted": 31,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6053,
+        "metric": "accuracy",
+        "accuracy": 0.6956,
+        "correct": 969,
+        "pairs": 1393,
+        "summary": "accuracy 0.696 (969 of 1393 pairs), macro-F1 0.605",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.7516 -> 0.6956, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7516,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 98,
+            "predicted": 102,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 46,
+            "predicted": 94,
+            "gold": 57
+          },
+          "association": {
+            "tp": 203,
+            "predicted": 317,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 126,
+            "predicted": 206,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 205,
+            "predicted": 234,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 164,
+            "predicted": 197,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 131,
+            "predicted": 158,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 18,
+            "predicted": 26,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 56,
+            "predicted": 59,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6752,
+        "metric": "accuracy",
+        "accuracy": 0.7516,
+        "correct": 1047,
+        "pairs": 1393,
+        "summary": "accuracy 0.752 (1047 of 1393 pairs), macro-F1 0.675",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 8,
+      "based_on": 2,
+      "text": "# Task\nSingle sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- diseasePhenotype\n- foodRelated\n- metabolites\n- microbiome\n- dietMethod\n- proteinEnzyme\n- geneSNP\n- unsureCoDiet\n\n# Relation types\n- association\n- consists\n- causalEffect\n- decreaseAssociation\n- increaseAssociation\n- Unrelated\n- NoAssociation\n- positiveCorrelation\n- negativeCorrelation\n- substitution\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n- Use 'association' for general dependencies, necessity ('essential for'), or correlational links ('related to', 'defined on the basis of') that do not specify a directional trend or explicit mechanistic causality. This includes probabilistic side effects ('can occur') and statistical interactions ('enhanced associations').\n- Use 'decreaseAssociation' for relationships involving negative functional outcomes (e.g., 'disruption', 'dysfunction', 'suppression', 'inhibition') or downward trends, even if causal language is used.\n- Use 'consists' when food items or components are listed as constituting a nutrient, diet profile, or functional definition, rather than treating them as unrelated or merely associated. Do not use 'consists' for diagnostic criteria or metabolic supply.\n- Use 'causalEffect' for direct, deterministic mechanistic influence (e.g., 'inhibits', 'converts', 'developed during' a process). Do not use it for probabilistic outcomes ('can occur'), observational results ('resulted in'), or statistical modulations ('enhanced associations').\n- Use 'increaseAssociation' for correlational links where the entity is modified by a directional adjective indicating a positive trend (e.g., 'elevated', 'high', 'increased') in relation to the other entity.\n- Do not label pairs as 'Unrelated' if they are linked by prepositional phrases defining scope or location (e.g., 'diversity in LAB') or by experimental context (e.g., 'system indicates response').",
+      "analysis": "The primary error pattern is the over-use of 'causalEffect' for probabilistic, observational, or statistical interactions (e.g., 'can occur', 'resulted in', 'enhanced associations'). The Extractor treats any link as causal if a mechanism is implied, but the dataset reserves 'causalEffect' for direct, deterministic mechanistic actions (like 'inhibits' or 'developed during' a process). Conversely, 'decreaseAssociation' is under-used for specific functional reductions like 'inhibition', which the Extractor mislabels as generic causal effects. Additionally, 'increaseAssociation' is missed when directional adjectives (e.g., 'elevated') modify the entity in a correlational context.",
+      "changes": [
+        {
+          "change": "Reworded the 'causalEffect' statement to exclude probabilistic/observational links ('can occur', 'resulted in', 'enhanced associations') and restrict it to direct mechanistic actions or process-driven development.",
+          "why": "Addresses X2, X3, X4, X5, X7 where the Extractor incorrectly labeled probabilistic or statistical links as causal."
+        },
+        {
+          "change": "Refined the 'decreaseAssociation' statement to explicitly include 'inhibition' of enzymes or functions, distinguishing it from generic causal effects.",
+          "why": "Addresses X1 where 'inhibitor' was labeled as causalEffect instead of decreaseAssociation."
+        },
+        {
+          "change": "Added a statement for 'increaseAssociation' to cover correlational links where the entity is modified by a directional adjective (e.g., 'elevated', 'high') indicating a positive trend.",
+          "why": "Addresses X9 where 'elevated UA' linked to hypertension was labeled as generic association instead of increaseAssociation."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7078,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 96,
+            "predicted": 104,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 46,
+            "predicted": 96,
+            "gold": 57
+          },
+          "association": {
+            "tp": 214,
+            "predicted": 369,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 88,
+            "predicted": 139,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 196,
+            "predicted": 225,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 162,
+            "predicted": 192,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 138,
+            "predicted": 213,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 22,
+            "predicted": 30,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 24,
+            "predicted": 25,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6248,
+        "metric": "accuracy",
+        "accuracy": 0.7078,
+        "correct": 986,
+        "pairs": 1393,
+        "summary": "accuracy 0.708 (986 of 1393 pairs), macro-F1 0.625",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.7516 -> 0.7078, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7516,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 98,
+            "predicted": 102,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 46,
+            "predicted": 94,
+            "gold": 57
+          },
+          "association": {
+            "tp": 203,
+            "predicted": 317,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 126,
+            "predicted": 206,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 205,
+            "predicted": 234,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 164,
+            "predicted": 197,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 131,
+            "predicted": 158,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 18,
+            "predicted": 26,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 56,
+            "predicted": 59,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6752,
+        "metric": "accuracy",
+        "accuracy": 0.7516,
+        "correct": 1047,
+        "pairs": 1393,
+        "summary": "accuracy 0.752 (1047 of 1393 pairs), macro-F1 0.675",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 9,
+      "based_on": 2,
+      "text": "# Task\nSingle sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- diseasePhenotype\n- foodRelated\n- metabolites\n- microbiome\n- dietMethod\n- proteinEnzyme\n- geneSNP\n- unsureCoDiet\n\n# Relation types\n- association\n- consists\n- causalEffect\n- decreaseAssociation\n- increaseAssociation\n- Unrelated\n- NoAssociation\n- positiveCorrelation\n- negativeCorrelation\n- substitution\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n- Use 'association' for general dependencies, necessity ('essential for'), or correlational links ('related to', 'defined on the basis of') that do not specify a directional trend or explicit mechanistic causality. Also use 'association' for variables co-occurring in a study context (e.g., markers and interventions in the same sentence) without explicit causal links.\n- Use 'decreaseAssociation' for relationships involving negative functional outcomes (e.g., 'disruption', 'dysfunction', 'suppression') or downward trends, even if causal language is used. Do not use 'consists' for metabolic processes like catabolism or breakdown, which imply consumption or reduction.\n- Use 'consists' when food items or components are listed as constituting a nutrient, diet profile, or functional definition (e.g., 'combination of X and Y', 'source of X'). Do not use 'consists' for diagnostic criteria, metabolic supply, or metabolic processes.\n- Use 'causalEffect' for explicit or implied mechanistic influence, including pathways ('leading to', 'by affecting'), intermediate links in causal chains, and agent-patient transformations ('converted by', 'influenced by'), even if the direction is not specified as increase or decrease.\n- Use 'increaseAssociation' for explicit increases across ordered groups (e.g., 'increased across quartiles', 'higher levels') rather than generic positive correlations.\n- Do not label pairs as 'Unrelated' if they are linked by prepositional phrases defining scope or location (e.g., 'diversity in LAB') or by experimental context (e.g., 'system indicates response'). Do not label treatment-target relationships (e.g., intervention for disease) as 'association'; use 'NoAssociation' if no direct biological link is stated.",
+      "analysis": "The Extractor exhibits three main failure patterns. First, it over-applies 'consists' to metabolic processes (catabolism) and under-applies it to compositional definitions (combinations/sources), leading to misses in 'consists' and false positives. Second, it is too strict on 'association', requiring explicit causal or functional links, and thus misses associations based on co-occurrence in a study context (e.g., markers and interventions in the same sentence). Third, it confuses 'positiveCorrelation' with 'increaseAssociation' when the text explicitly describes an increase across ordered groups (quartiles). Additionally, it mislabels treatment-target relationships as 'association' instead of 'NoAssociation'.",
+      "changes": [
+        {
+          "change": "Reworded the 'consists' statement to exclude metabolic processes (catabolism, breakdown) and include compositional definitions (combinations, sources).",
+          "why": "Addresses X1-X3 (catabolism is not consists) and X5-X7 (combinations/sources are consists)."
+        },
+        {
+          "change": "Added a statement for 'association' covering co-occurring variables in a study context (markers, parameters, interventions) without explicit causal links.",
+          "why": "Addresses X8-X14 (co-occurrence in study scope is association)."
+        },
+        {
+          "change": "Added a statement for 'increaseAssociation' covering explicit increases across ordered groups (quartiles, levels).",
+          "why": "Addresses X18-X19 (increase across quartiles is increaseAssociation, not positiveCorrelation)."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7071,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 98,
+            "predicted": 134,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 42,
+            "predicted": 76,
+            "gold": 57
+          },
+          "association": {
+            "tp": 194,
+            "predicted": 308,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 138,
+            "predicted": 227,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 196,
+            "predicted": 227,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 152,
+            "predicted": 188,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 123,
+            "predicted": 180,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 14,
+            "predicted": 22,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 28,
+            "predicted": 31,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6097,
+        "metric": "accuracy",
+        "accuracy": 0.7071,
+        "correct": 985,
+        "pairs": 1393,
+        "summary": "accuracy 0.707 (985 of 1393 pairs), macro-F1 0.610",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.7516 -> 0.7071, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7516,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 98,
+            "predicted": 102,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 46,
+            "predicted": 94,
+            "gold": 57
+          },
+          "association": {
+            "tp": 203,
+            "predicted": 317,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 126,
+            "predicted": 206,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 205,
+            "predicted": 234,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 164,
+            "predicted": 197,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 131,
+            "predicted": 158,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 18,
+            "predicted": 26,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 56,
+            "predicted": 59,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6752,
+        "metric": "accuracy",
+        "accuracy": 0.7516,
+        "correct": 1047,
+        "pairs": 1393,
+        "summary": "accuracy 0.752 (1047 of 1393 pairs), macro-F1 0.675",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 10,
+      "based_on": 2,
+      "text": "# Task\nSingle sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- diseasePhenotype\n- foodRelated\n- metabolites\n- microbiome\n- dietMethod\n- proteinEnzyme\n- geneSNP\n- unsureCoDiet\n\n# Relation types\n- association\n- consists\n- causalEffect\n- decreaseAssociation\n- increaseAssociation\n- Unrelated\n- NoAssociation\n- positiveCorrelation\n- negativeCorrelation\n- substitution\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n- Use 'association' for general dependencies, necessity ('essential for'), or correlational links ('related to', 'defined on the basis of') that do not specify a directional trend or explicit mechanistic causality. Do not use 'increaseAssociation' or 'decreaseAssociation' solely because a phenotype is modified by a directional adjective (e.g., 'elevated', 'decreased'); label these as 'association' unless the text explicitly describes a causal trend or change.\n- Use 'decreaseAssociation' for relationships involving negative functional outcomes (e.g., 'disruption', 'dysfunction', 'suppression') or downward trends, even if causal language is used.\n- Use 'consists' when food items or components are listed as constituting a nutrient, diet profile, or functional definition. Also use 'consists' when a substance is described as present in or a source of a food item (e.g., 'exposure through [food] consumption'), or when a phenotype is defined by its cellular or biological location (e.g., 'biosynthesis in [cell type]'). Do not use 'consists' for diagnostic criteria or metabolic supply.\n- Use 'causalEffect' for explicit mechanistic influence, including pathways ('leading to', 'by affecting') and agent-patient transformations ('converted by'). Do not use 'causalEffect' for observational findings, temporal sequences ('found... following'), or facilitative language ('facilitating an effect') without an explicit mechanistic claim; label these as 'association'.\n- Do not label pairs as 'Unrelated' if they are linked by prepositional phrases defining scope or location (e.g., 'diversity in LAB') or by experimental context (e.g., 'system indicates response').",
+      "analysis": "The primary error pattern is the over-use of 'causalEffect' for observational findings (e.g., 'found... following', 'facilitating an effect') which the annotators label as 'association'. The second major pattern is the under-use of 'consists' for containment relationships, specifically when a substance is present in a food source ('exposure through [food]') or when a phenotype is defined by its cellular location ('in [cell type]'). The third pattern is the over-use of 'increaseAssociation' based on directional adjectives (e.g., 'elevated') modifying the phenotype, where the annotators prefer the neutral 'association'.",
+      "changes": [
+        {
+          "change": "Reworded the 'causalEffect' statement to exclude observational findings and temporal sequences, restricting it to explicit mechanistic actions.",
+          "why": "Addresses X7-X12 (causalEffect -> association) and X17 (causalEffect -> association) where 'found following' or 'facilitating' was incorrectly treated as causality."
+        },
+        {
+          "change": "Expanded the 'consists' statement to include containment of substances in food sources and phenotypes defined by cellular location.",
+          "why": "Addresses X1, X2 (food contains contaminant), X5, X6 (phenotype in cell type), and X13-X15 (diet includes food sources) where 'consists' was missed in favor of 'association' or 'Unrelated'."
+        },
+        {
+          "change": "Added a statement to the 'association' section clarifying that directional adjectives on phenotypes do not imply 'increaseAssociation' without explicit causal or trend language.",
+          "why": "Addresses X3, X4 (increaseAssociation -> association) where 'elevated' was misinterpreted as a directional relation type."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7028,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 94,
+            "predicted": 98,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 46,
+            "predicted": 97,
+            "gold": 57
+          },
+          "association": {
+            "tp": 210,
+            "predicted": 386,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 94,
+            "predicted": 140,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 208,
+            "predicted": 246,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 157,
+            "predicted": 189,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 124,
+            "predicted": 180,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 18,
+            "predicted": 26,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 28,
+            "predicted": 31,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6195,
+        "metric": "accuracy",
+        "accuracy": 0.7028,
+        "correct": 979,
+        "pairs": 1393,
+        "summary": "accuracy 0.703 (979 of 1393 pairs), macro-F1 0.620",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.7516 -> 0.7028, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7516,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 98,
+            "predicted": 102,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 46,
+            "predicted": 94,
+            "gold": 57
+          },
+          "association": {
+            "tp": 203,
+            "predicted": 317,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 126,
+            "predicted": 206,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 205,
+            "predicted": 234,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 164,
+            "predicted": 197,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 131,
+            "predicted": 158,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 18,
+            "predicted": 26,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 56,
+            "predicted": 59,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6752,
+        "metric": "accuracy",
+        "accuracy": 0.7516,
+        "correct": 1047,
+        "pairs": 1393,
+        "summary": "accuracy 0.752 (1047 of 1393 pairs), macro-F1 0.675",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 11,
+      "based_on": 2,
+      "text": "# Task\nSingle sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- diseasePhenotype\n- foodRelated\n- metabolites\n- microbiome\n- dietMethod\n- proteinEnzyme\n- geneSNP\n- unsureCoDiet\n\n# Relation types\n- association\n- consists\n- causalEffect\n- decreaseAssociation\n- increaseAssociation\n- Unrelated\n- NoAssociation\n- positiveCorrelation\n- negativeCorrelation\n- substitution\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n- Use 'association' for general dependencies, necessity ('essential for'), or correlational links ('related to', 'defined on the basis of') that do not specify a directional trend or explicit mechanistic causality. Also use 'association' for general importance statements ('important for', 'influence of') or documented observational links without explicit mechanism.\n- Use 'decreaseAssociation' only when the text explicitly describes a reduction, loss, suppression, or negative change in the entity. Do not use 'decreaseAssociation' for general impact verbs like 'affect' or 'improve' unless the direction of decrease is explicitly stated.\n- Use 'consists' when food items or components are listed as constituting a nutrient, diet profile, or functional definition, rather than treating them as unrelated or merely associated. Do not use 'consists' for diagnostic criteria or metabolic supply.\n- Use 'causalEffect' for explicit or implied mechanistic influence, including pathways ('leading to', 'by affecting'), intermediate links in causal chains, and agent-patient transformations ('converted by', 'influenced by'), even if the direction is not specified as increase or decrease. Do not use 'causalEffect' for general importance, documented influence, or observational links without explicit mechanism.\n- Use 'increaseAssociation' when the text explicitly states a high quantity, large amount, or addition of significant amounts (e.g., 'much', 'high', 'added large amounts').\n- Use 'NoAssociation' when the text explicitly states independence or null effects (e.g., 'regardless of', 'independent of', 'no effect').\n- Do not label pairs as 'Unrelated' if they are linked by prepositional phrases defining scope or location (e.g., 'diversity in LAB') or by experimental context (e.g., 'system indicates response').",
+      "analysis": "The Extractor over-uses 'decreaseAssociation' by inferring negative direction from general impact verbs like 'affect' or 'improve' (X20-X27, X13), and over-uses 'causalEffect' for observational or general importance statements (X1, X17-X19). It also misses 'increaseAssociation' when high quantity is explicitly stated (X5-X7) and fails to recognize 'NoAssociation' for explicit independence (X8). The current instruction is too broad in defining 'decreaseAssociation' and 'causalEffect', leading to these errors.",
+      "changes": [
+        {
+          "change": "Reworded the 'decreaseAssociation' statement to require explicit textual evidence of reduction, loss, or negative change, and explicitly exclude general impact verbs like 'affect' or 'improve' which should be labeled 'causalEffect' or 'association'.",
+          "why": "Addresses X20-X27 (decreaseAssociation -> causalEffect) and X13 (decreaseAssociation -> association) by clarifying that general impact without explicit direction is not a decrease."
+        },
+        {
+          "change": "Reworded the 'causalEffect' statement to exclude general importance, documented influence, or observational links, restricting it to explicit mechanistic actions or direct causal pathways.",
+          "why": "Addresses X1, X17-X19 (causalEffect -> association) by clarifying that 'influence' or 'important for' without explicit mechanism is a general association."
+        },
+        {
+          "change": "Added a statement for 'increaseAssociation' to cover explicit high quantity or addition of large amounts (e.g., 'much', 'high', 'added large amounts'), and added a statement for 'NoAssociation' to cover explicit independence or null effects (e.g., 'regardless of', 'independent of').",
+          "why": "Addresses X5-X7 (association -> increaseAssociation) and X8 (Unrelated -> NoAssociation) by providing specific cues for these labels."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7035,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 104,
+            "predicted": 108,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 44,
+            "predicted": 92,
+            "gold": 57
+          },
+          "association": {
+            "tp": 210,
+            "predicted": 350,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 120,
+            "predicted": 206,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 174,
+            "predicted": 194,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 146,
+            "predicted": 168,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 128,
+            "predicted": 210,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 22,
+            "predicted": 30,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 32,
+            "predicted": 35,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.635,
+        "metric": "accuracy",
+        "accuracy": 0.7035,
+        "correct": 980,
+        "pairs": 1393,
+        "summary": "accuracy 0.704 (980 of 1393 pairs), macro-F1 0.635",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.7516 -> 0.7035, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7516,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 98,
+            "predicted": 102,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 46,
+            "predicted": 94,
+            "gold": 57
+          },
+          "association": {
+            "tp": 203,
+            "predicted": 317,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 126,
+            "predicted": 206,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 205,
+            "predicted": 234,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 164,
+            "predicted": 197,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 131,
+            "predicted": 158,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 18,
+            "predicted": 26,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 56,
+            "predicted": 59,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6752,
+        "metric": "accuracy",
+        "accuracy": 0.7516,
+        "correct": 1047,
+        "pairs": 1393,
+        "summary": "accuracy 0.752 (1047 of 1393 pairs), macro-F1 0.675",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 12,
+      "based_on": 2,
+      "text": "# Task\nSingle sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- diseasePhenotype\n- foodRelated\n- metabolites\n- microbiome\n- dietMethod\n- proteinEnzyme\n- geneSNP\n- unsureCoDiet\n\n# Relation types\n- association\n- consists\n- causalEffect\n- decreaseAssociation\n- increaseAssociation\n- Unrelated\n- NoAssociation\n- positiveCorrelation\n- negativeCorrelation\n- substitution\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n- Use 'association' for general dependencies, necessity ('essential for'), or correlational links ('related to', 'defined on the basis of') that do not specify a directional trend or explicit mechanistic causality. Also use 'association' for co-occurring entities with inverse changes (e.g., one increases, one decreases) or general statements of possessing/enhancing effects (e.g., 'has effects', 'enhances', 'characterized by').\n- Use 'decreaseAssociation' for relationships involving negative functional outcomes (e.g., 'disruption', 'dysfunction', 'suppression') or downward trends, even if causal language is used.\n- Use 'consists' when food items or components are listed as constituting a nutrient, diet profile, or functional definition, rather than treating them as unrelated or merely associated. Do not use 'consists' for diagnostic criteria or metabolic supply.\n- Use 'causalEffect' for explicit or implied mechanistic influence, including pathways ('leading to', 'by affecting'), intermediate links in causal chains, and agent-patient transformations ('converted by', 'influenced by'), even if the direction is not specified as increase or decrease. Do not use 'causalEffect' for general statements of possessing or enhancing effects (e.g., 'has effects', 'enhances', 'characterized by') or for factors linked to 'increased risk'.\n- Use 'increaseAssociation' for entities described as factors for 'increased risk' of a disease or items listed as 'more abundant' in a comparison context.\n- Do not label pairs as 'Unrelated' if they are linked by prepositional phrases defining scope or location (e.g., 'diversity in LAB') or by experimental context (e.g., 'system indicates response').",
+      "analysis": "The batch reveals three main error patterns. First, the Extractor over-uses 'causalEffect' for general statements of effect or property (e.g., 'has effects', 'enhances', 'characterized by'), which the dataset labels as 'association'. Second, it under-uses 'increaseAssociation' for factors linked to 'increased risk' or explicitly 'more abundant' items, defaulting to 'association' or 'Unrelated'. Third, it incorrectly infers 'negativeCorrelation' from inverse changes in co-occurring entities (e.g., one increases, one decreases), which the dataset labels as 'association' (or directional association based on the source entity's change, not the inverse relationship). The previous rejected revisions show that restricting 'causalEffect' too broadly or adding specific 'increaseAssociation' rules for ordered groups hurt performance, so the new rules must be precise about the specific linguistic cues ('risk', 'abundant', 'has/enhances') rather than broad categories.",
+      "changes": [
+        {
+          "change": "Reworded the 'causalEffect' statement to exclude general statements of possessing or enhancing effects (e.g., 'has effects', 'enhances', 'characterized by'), reserving it for explicit mechanistic pathways or direct causal actions.",
+          "why": "Addresses X10-X13 and X18, where the Extractor labeled general effect statements as 'causalEffect' instead of 'association'."
+        },
+        {
+          "change": "Added a statement for 'increaseAssociation' covering entities described as factors for 'increased risk' or items listed as 'more abundant' in a comparison.",
+          "why": "Addresses X7-X9 and X19, where the Extractor missed 'increaseAssociation' for risk factors and abundant taxa, labeling them as 'association' or 'Unrelated'."
+        },
+        {
+          "change": "Added a statement for 'association' covering co-occurring entities with inverse changes (e.g., one increases, one decreases), specifying that 'negativeCorrelation' should not be used for such co-occurrences.",
+          "why": "Addresses X15, where the Extractor labeled inverse changes in leptin and adiponectin as 'negativeCorrelation' instead of 'association'."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7136,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 94,
+            "predicted": 104,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 45,
+            "predicted": 90,
+            "gold": 57
+          },
+          "association": {
+            "tp": 198,
+            "predicted": 331,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 119,
+            "predicted": 207,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 195,
+            "predicted": 221,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 154,
+            "predicted": 188,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 123,
+            "predicted": 176,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 14,
+            "predicted": 22,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 52,
+            "predicted": 54,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6373,
+        "metric": "accuracy",
+        "accuracy": 0.7136,
+        "correct": 994,
+        "pairs": 1393,
+        "summary": "accuracy 0.714 (994 of 1393 pairs), macro-F1 0.637",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.7516 -> 0.7136, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7516,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 98,
+            "predicted": 102,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 46,
+            "predicted": 94,
+            "gold": 57
+          },
+          "association": {
+            "tp": 203,
+            "predicted": 317,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 126,
+            "predicted": 206,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 205,
+            "predicted": 234,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 164,
+            "predicted": 197,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 131,
+            "predicted": 158,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 18,
+            "predicted": 26,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 56,
+            "predicted": 59,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6752,
+        "metric": "accuracy",
+        "accuracy": 0.7516,
+        "correct": 1047,
+        "pairs": 1393,
+        "summary": "accuracy 0.752 (1047 of 1393 pairs), macro-F1 0.675",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 13,
+      "based_on": 2,
+      "text": "# Task\nSingle sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- diseasePhenotype\n- foodRelated\n- metabolites\n- microbiome\n- dietMethod\n- proteinEnzyme\n- geneSNP\n- unsureCoDiet\n\n# Relation types\n- association\n- consists\n- causalEffect\n- decreaseAssociation\n- increaseAssociation\n- Unrelated\n- NoAssociation\n- positiveCorrelation\n- negativeCorrelation\n- substitution\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n- Use 'association' for general dependencies, necessity ('essential for'), or correlational links ('related to', 'defined on the basis of', 'positive association') that do not specify a directional trend or explicit mechanistic causality. Do not use 'positiveCorrelation' for general 'positive association' statements.\n- Use 'decreaseAssociation' for relationships involving negative functional outcomes (e.g., 'disruption', 'dysfunction', 'suppression') or downward trends, even if causal language is used.\n- Use 'consists' when food items or components are listed as constituting a nutrient, diet profile, or functional definition, or when a process is contained 'within' a cellular or structural entity. Do not use 'consists' for diagnostic criteria or metabolic supply.\n- Use 'causalEffect' only for explicit mechanistic influence, including pathways ('leading to', 'by affecting'), intermediate links in causal chains, and agent-patient transformations ('converted by', 'influenced by'). Do not use 'causalEffect' for observational reports, group-level symptom occurrences, or modifiers of statistical associations (e.g., 'enhancement of association').\n- Do not label pairs as 'Unrelated' if they are linked by prepositional phrases defining scope or location (e.g., 'diversity in LAB') or by experimental context (e.g., 'system indicates response').",
+      "analysis": "The primary error pattern is the over-use of 'causalEffect' for observational reports (e.g., symptoms in a group) and for modifiers of associations (e.g., 'enhancement of association'). The Extractor infers causality from context or group membership where the text only reports co-occurrence or statistical links. A secondary pattern is the misclassification of 'positive association' as 'positiveCorrelation' and the failure to recognize 'within' as a compositional ('consists') relationship rather than a locative one. The instruction needs to strictly limit 'causalEffect' to explicit mechanistic verbs, clarify that 'positive association' maps to 'association', and define 'consists' for containment.",
+      "changes": [
+        {
+          "change": "Reworded the 'causalEffect' statement to exclude observational reports, group-level findings, and modifiers of statistical associations, restricting it to explicit mechanistic actions or pathways.",
+          "why": "Addresses X3, X8, X9, X10 where the Extractor incorrectly labeled observational or associative links as causal."
+        },
+        {
+          "change": "Added a condition to the 'association' statement specifying that 'positive association' or 'positive correlation' in the text maps to 'association' unless specific statistical correlation metrics are cited, and that 'within' indicating containment maps to 'consists'.",
+          "why": "Addresses X7 (positive association -> association) and X2 (within -> consists)."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7071,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 95,
+            "predicted": 103,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 46,
+            "predicted": 119,
+            "gold": 57
+          },
+          "association": {
+            "tp": 200,
+            "predicted": 332,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 115,
+            "predicted": 185,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 207,
+            "predicted": 239,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 156,
+            "predicted": 191,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 128,
+            "predicted": 176,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 14,
+            "predicted": 22,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 24,
+            "predicted": 26,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.604,
+        "metric": "accuracy",
+        "accuracy": 0.7071,
+        "correct": 985,
+        "pairs": 1393,
+        "summary": "accuracy 0.707 (985 of 1393 pairs), macro-F1 0.604",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.7516 -> 0.7071, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7516,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 98,
+            "predicted": 102,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 46,
+            "predicted": 94,
+            "gold": 57
+          },
+          "association": {
+            "tp": 203,
+            "predicted": 317,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 126,
+            "predicted": 206,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 205,
+            "predicted": 234,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 164,
+            "predicted": 197,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 131,
+            "predicted": 158,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 18,
+            "predicted": 26,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 56,
+            "predicted": 59,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6752,
+        "metric": "accuracy",
+        "accuracy": 0.7516,
+        "correct": 1047,
+        "pairs": 1393,
+        "summary": "accuracy 0.752 (1047 of 1393 pairs), macro-F1 0.675",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 14,
+      "based_on": 2,
+      "text": "# Task\nSingle sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- diseasePhenotype\n- foodRelated\n- metabolites\n- microbiome\n- dietMethod\n- proteinEnzyme\n- geneSNP\n- unsureCoDiet\n\n# Relation types\n- association\n- consists\n- causalEffect\n- decreaseAssociation\n- increaseAssociation\n- Unrelated\n- NoAssociation\n- positiveCorrelation\n- negativeCorrelation\n- substitution\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n- Use 'association' for general dependencies, necessity ('essential for'), or correlational links ('related to', 'defined on the basis of') that do not specify a directional trend or explicit mechanistic causality. Also use 'association' for study-objective contexts ('investigated the effect of', 'examined the impact of') where causality is not established.\n- Use 'decreaseAssociation' for relationships involving negative functional outcomes (e.g., 'disruption', 'dysfunction', 'suppression') or downward trends, even if causal language is used.\n- Use 'consists' when food items or components are listed as constituting a nutrient, diet profile, or functional definition, including 'found in', 'present in', or 'contained in' constructions where the container consists of the content. Do not use 'consists' for diagnostic criteria or metabolic supply.\n- Use 'causalEffect' for explicit or implied mechanistic influence, including pathways ('leading to', 'by affecting'), intermediate links in causal chains, agent-patient transformations ('converted by', 'influenced by'), and strong modulatory language ('strongest modulator', 'primary driver'), even if the direction is not specified as increase or decrease.\n- Use 'increaseAssociation' for comparative structures where both entities are described as higher, increased, or elevated (e.g., 'higher X in Y with higher Z'). Use 'positiveCorrelation' only for explicit statistical correlation metrics (e.g., r, p-value).\n- Do not label pairs as 'Unrelated' if they are linked by prepositional phrases defining scope or location (e.g., 'diversity in LAB') or by experimental context (e.g., 'system indicates response').",
+      "analysis": "The Extractor over-uses 'causalEffect' for strong modulatory language ('strongest modulator') and under-uses it for explicit mechanistic verbs, while also failing to distinguish 'consists' (containment via 'found in') from 'association'. It also confuses 'positiveCorrelation' with 'increaseAssociation' for comparative 'higher/higher' structures. The 'consists' errors (4 of 11) and 'causalEffect' misclassifications (3 of 11) are the dominant patterns. The 'positiveCorrelation' vs 'increaseAssociation' confusion (2 of 11) is a clear boundary issue. The 'decreaseAssociation' vs 'causalEffect' error (1 of 11) is a single case that can go to memory.",
+      "changes": [
+        {
+          "change": "Reworded the 'causalEffect' statement to include strong modulatory language ('strongest modulator', 'primary driver') as causal, and to exclude study-objective contexts ('investigated the effect of') which map to 'association'.",
+          "why": "Addresses X1, X2 (modulator = causal) and X4 (study objective = association). The previous statement was too narrow, missing strong modulatory language, and too broad, capturing study objectives."
+        },
+        {
+          "change": "Reworded the 'consists' statement to explicitly include 'found in', 'present in', and 'contained in' as compositional markers, and to clarify that the container consists of the content.",
+          "why": "Addresses X6, X7, X8, X9 (4 errors). The previous statement was too narrow, not covering 'found in' as a compositional marker."
+        },
+        {
+          "change": "Added a statement for 'increaseAssociation' covering comparative 'higher/higher' or 'increased/increased' structures, and specified that 'positiveCorrelation' is reserved for explicit statistical correlation metrics (e.g., r, p-value).",
+          "why": "Addresses X10, X11 (2 errors). The Extractor was using 'positiveCorrelation' for comparative structures that should be 'increaseAssociation'."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7157,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 94,
+            "predicted": 97,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 46,
+            "predicted": 100,
+            "gold": 57
+          },
+          "association": {
+            "tp": 198,
+            "predicted": 329,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 118,
+            "predicted": 190,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 212,
+            "predicted": 247,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 159,
+            "predicted": 195,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 126,
+            "predicted": 180,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 14,
+            "predicted": 22,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 30,
+            "predicted": 33,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6197,
+        "metric": "accuracy",
+        "accuracy": 0.7157,
+        "correct": 997,
+        "pairs": 1393,
+        "summary": "accuracy 0.716 (997 of 1393 pairs), macro-F1 0.620",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.7516 -> 0.7157, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7516,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 98,
+            "predicted": 102,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 46,
+            "predicted": 94,
+            "gold": 57
+          },
+          "association": {
+            "tp": 203,
+            "predicted": 317,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 126,
+            "predicted": 206,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 205,
+            "predicted": 234,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 164,
+            "predicted": 197,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 131,
+            "predicted": 158,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 18,
+            "predicted": 26,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 56,
+            "predicted": 59,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6752,
+        "metric": "accuracy",
+        "accuracy": 0.7516,
+        "correct": 1047,
+        "pairs": 1393,
+        "summary": "accuracy 0.752 (1047 of 1393 pairs), macro-F1 0.675",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 15,
+      "based_on": 2,
+      "text": "# Task\nSingle sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- diseasePhenotype\n- foodRelated\n- metabolites\n- microbiome\n- dietMethod\n- proteinEnzyme\n- geneSNP\n- unsureCoDiet\n\n# Relation types\n- association\n- consists\n- causalEffect\n- decreaseAssociation\n- increaseAssociation\n- Unrelated\n- NoAssociation\n- positiveCorrelation\n- negativeCorrelation\n- substitution\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n- Use 'association' for general dependencies, necessity ('essential for'), correlational links ('related to', 'defined on the basis of'), or epidemiological risk factors ('risk factor for') that do not specify a directional trend or explicit mechanistic causality. Do not use 'consists' for clinical characteristics or diagnostic criteria (e.g., 'characterised by', 'symptoms of'); these are associations.\n- Use 'decreaseAssociation' for relationships involving negative functional outcomes (e.g., 'disruption', 'dysfunction', 'suppression') or downward trends, even if causal language is used.\n- Use 'consists' when food items or components are listed as constituting a nutrient, diet profile, or functional definition, or when a chemical/metabolite is contained in or found in a food item (e.g., 'exposure through [food]', 'contains'). Do not use 'consists' for diagnostic criteria, metabolic supply, or clinical symptoms.\n- Use 'causalEffect' for explicit or implied mechanistic influence, including pathways ('leading to', 'by affecting'), intermediate links in causal chains, and agent-patient transformations ('converted by', 'influenced by'), even if the direction is not specified as increase or decrease. Do not use 'causalEffect' for general risk factors or statistical associations.\n- Do not label pairs as 'Unrelated' if they are linked by prepositional phrases defining scope or location (e.g., 'diversity in LAB') or by experimental context (e.g., 'system indicates response').",
+      "analysis": "The batch reveals three main patterns of error. First, the Extractor over-applies 'consists' to clinical descriptions where a disease is 'characterised by' symptoms (X3, X4, X5); the annotators treat these as 'association' (clinical link) rather than physical composition. Second, the Extractor under-applies 'consists' to food-chemical relationships where a contaminant is found in a food item (X6), interpreting it as a general 'association' or exposure context. Third, the Extractor misclassifies 'risk factor' statements as 'causalEffect' (X2), whereas the dataset convention treats epidemiological risk factors as 'association' (statistical likelihood) rather than direct mechanistic causality. The 'causalEffect' label was also applied to 'adaptations to' (X1), which the annotators view as a causal response, but this is a minor point compared to the 'consists' and 'risk factor' errors.",
+      "changes": [
+        {
+          "change": "Reworded the 'consists' statement to exclude clinical/diagnostic characteristics ('characterised by', 'symptoms of') and include food-chemical containment ('found in', 'contains', 'exposure through [food]').",
+          "why": "Addresses X3, X4, X5 (over-recording 'consists' for clinical features) and X6 (under-recording 'consists' for food contaminants)."
+        },
+        {
+          "change": "Added a condition to the 'association' statement specifying that 'risk factor' denotes a statistical association, not a direct mechanistic causal effect.",
+          "why": "Addresses X2 (mislabeling 'risk factor' as 'causalEffect')."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7222,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 94,
+            "predicted": 105,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 45,
+            "predicted": 89,
+            "gold": 57
+          },
+          "association": {
+            "tp": 198,
+            "predicted": 341,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 130,
+            "predicted": 216,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 191,
+            "predicted": 220,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 160,
+            "predicted": 196,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 118,
+            "predicted": 145,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 14,
+            "predicted": 22,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 56,
+            "predicted": 59,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6466,
+        "metric": "accuracy",
+        "accuracy": 0.7222,
+        "correct": 1006,
+        "pairs": 1393,
+        "summary": "accuracy 0.722 (1006 of 1393 pairs), macro-F1 0.647",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.7516 -> 0.7222, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7516,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 98,
+            "predicted": 102,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 46,
+            "predicted": 94,
+            "gold": 57
+          },
+          "association": {
+            "tp": 203,
+            "predicted": 317,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 126,
+            "predicted": 206,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 205,
+            "predicted": 234,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 164,
+            "predicted": 197,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 131,
+            "predicted": 158,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 18,
+            "predicted": 26,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 56,
+            "predicted": 59,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6752,
+        "metric": "accuracy",
+        "accuracy": 0.7516,
+        "correct": 1047,
+        "pairs": 1393,
+        "summary": "accuracy 0.752 (1047 of 1393 pairs), macro-F1 0.675",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 16,
+      "based_on": 2,
+      "text": "# Task\nSingle sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- diseasePhenotype\n- foodRelated\n- metabolites\n- microbiome\n- dietMethod\n- proteinEnzyme\n- geneSNP\n- unsureCoDiet\n\n# Relation types\n- association\n- consists\n- causalEffect\n- decreaseAssociation\n- increaseAssociation\n- Unrelated\n- NoAssociation\n- positiveCorrelation\n- negativeCorrelation\n- substitution\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n- Use 'association' for general dependencies, necessity ('essential for'), or correlational links ('related to', 'defined on the basis of') that do not specify a directional trend or explicit mechanistic causality. Do not use 'association' if the text contains explicit directional cues like 'increased', 'higher', or 'high in', which map to 'increaseAssociation' or 'positiveCorrelation'.\n- Use 'decreaseAssociation' for relationships involving negative functional outcomes (e.g., 'disruption', 'dysfunction', 'suppression') or downward trends, even if causal language is used.\n- Use 'consists' when food items or components are listed as constituting a nutrient, diet profile, or functional definition, rather than treating them as unrelated or merely associated. Do not use 'consists' for diagnostic criteria or metabolic supply.\n- Use 'causalEffect' for explicit or implied mechanistic influence, including pathways ('leading to', 'by affecting'), intermediate links in causal chains, and agent-patient transformations ('converted by', 'influenced by'). Do not use 'causalEffect' for hedged mechanistic language ('likely involve', 'pathogenic mechanisms') which maps to 'association'. Use 'causalEffect' for disease-to-system links described as 'associated with' when a causal pathway is implied.\n- Use 'NoAssociation' when the text explicitly refutes the utility or robustness of a marker or relationship (e.g., 'not a robust marker').\n- Do not label pairs as 'Unrelated' if they are linked by prepositional phrases defining scope or location (e.g., 'diversity in LAB') or by experimental context (e.g., 'system indicates response').",
+      "analysis": "The Extractor consistently fails to distinguish between 'association' and directional labels ('increaseAssociation', 'positiveCorrelation') when the text contains explicit directional cues like 'increased with', 'higher prevalence', or 'high in'. It also over-applies 'causalEffect' to hedged mechanistic language ('likely involve', 'pathogenic mechanisms') and under-applies it to disease-system links described as 'associated with' but implying a causal pathway. Finally, it misses 'NoAssociation' when a text explicitly refutes a marker's utility (e.g., 'not a robust marker').",
+      "changes": [
+        {
+          "change": "Reworded the 'association' statement to exclude cases with explicit directional cues ('increased', 'higher', 'high in') which map to 'increaseAssociation' or 'positiveCorrelation'.",
+          "why": "Addresses X3, X4, X6, X7, X11, X12, X13, X14, X15, X16 where the Extractor used 'association' despite clear directional language."
+        },
+        {
+          "change": "Reworded the 'causalEffect' statement to exclude hedged mechanistic language ('likely involve', 'pathogenic mechanisms') which maps to 'association', and to include disease-to-system links described as 'associated with' when a causal pathway is implied.",
+          "why": "Addresses X25, X27, X28 (over-reporting causalEffect for hedged language) and X26, X29, X30 (under-reporting causalEffect for disease-system links)."
+        },
+        {
+          "change": "Added a statement for 'NoAssociation' to be used when the text explicitly refutes the utility or robustness of a marker or relationship.",
+          "why": "Addresses X9, X10 where the Extractor used 'association' despite the text stating the ratio was 'not a robust marker'."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7294,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 98,
+            "predicted": 99,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 46,
+            "predicted": 90,
+            "gold": 57
+          },
+          "association": {
+            "tp": 202,
+            "predicted": 305,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 132,
+            "predicted": 216,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 195,
+            "predicted": 225,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 162,
+            "predicted": 195,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 135,
+            "predicted": 208,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 18,
+            "predicted": 26,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 28,
+            "predicted": 29,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6403,
+        "metric": "accuracy",
+        "accuracy": 0.7294,
+        "correct": 1016,
+        "pairs": 1393,
+        "summary": "accuracy 0.729 (1016 of 1393 pairs), macro-F1 0.640",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.7516 -> 0.7294, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7516,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 98,
+            "predicted": 102,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 46,
+            "predicted": 94,
+            "gold": 57
+          },
+          "association": {
+            "tp": 203,
+            "predicted": 317,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 126,
+            "predicted": 206,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 205,
+            "predicted": 234,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 164,
+            "predicted": 197,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 131,
+            "predicted": 158,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 18,
+            "predicted": 26,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 56,
+            "predicted": 59,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6752,
+        "metric": "accuracy",
+        "accuracy": 0.7516,
+        "correct": 1047,
+        "pairs": 1393,
+        "summary": "accuracy 0.752 (1047 of 1393 pairs), macro-F1 0.675",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 17,
+      "based_on": 2,
+      "text": "# Task\nSingle sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- diseasePhenotype\n- foodRelated\n- metabolites\n- microbiome\n- dietMethod\n- proteinEnzyme\n- geneSNP\n- unsureCoDiet\n\n# Relation types\n- association\n- consists\n- causalEffect\n- decreaseAssociation\n- increaseAssociation\n- Unrelated\n- NoAssociation\n- positiveCorrelation\n- negativeCorrelation\n- substitution\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n- Use 'association' for general dependencies, necessity ('essential for'), correlational links ('related to', 'defined on the basis of'), or epidemiological risk factors ('is a risk factor for') that do not specify a directional trend or explicit mechanistic causality.\n- Use 'decreaseAssociation' for relationships involving negative functional outcomes, downward trends, or reduction, including verbs like 'reduces', 'ameliorates', 'improves', 'deficiency', 'disruption', 'dysfunction', 'suppression', and enzymatic substrate consumption (e.g., 'cleaves', 'consumes').\n- Use 'consists' when entities are linked by part-whole, compositional, or definitional relationships, such as 'active metabolite of', 'metabolic potential of', symptoms or deficits 'in' a disease phenotype, or food items constituting a nutrient. Do not use 'consists' for diagnostic criteria or metabolic supply.\n- Use 'causalEffect' for explicit mechanistic influence that does not specify a directional trend (increase/decrease) or outcome-based reduction, such as pathways ('leading to', 'by affecting') or agent-patient transformations ('converted by', 'influenced by'). Do not use 'causalEffect' for 'risk factor' or verbs indicating reduction/improvement.\n- Do not label pairs as 'Unrelated' if they are linked by prepositional phrases defining scope or location (e.g., 'diversity in LAB') or by experimental context (e.g., 'system indicates response').",
+      "analysis": "The dominant error pattern is the over-use of 'causalEffect' for relationships that the annotators classify as 'decreaseAssociation' (e.g., 'reduces', 'ameliorates', 'deficiency', enzymatic cleavage) or 'association' (e.g., 'risk factor'). The current instruction defines 'causalEffect' broadly to include 'implied mechanistic influence', which leads the Extractor to ignore directional or outcome-based cues like reduction or improvement. Additionally, 'consists' is under-used for part-whole or definitional relationships (e.g., 'metabolic potential of', 'active metabolite of', symptoms 'in' a disease), where the Extractor defaults to 'association' or 'causalEffect'. The instruction needs to explicitly restrict 'causalEffect' to non-directional mechanisms and expand 'decreaseAssociation' and 'consists' to cover these specific linguistic patterns.",
+      "changes": [
+        {
+          "change": "Reworded the 'causalEffect' statement to exclude verbs indicating reduction, improvement, or depletion (e.g., 'reduces', 'ameliorates', 'deficiency', 'cleaves') which map to 'decreaseAssociation', and to exclude epidemiological links like 'risk factor' which map to 'association'.",
+          "why": "Addresses the 15+ errors where 'causalEffect' was used instead of 'decreaseAssociation' (X1, X3, X6, X7, X13-X26) or 'association' (X4, X5). The previous broad definition of 'implied mechanistic influence' was too permissive."
+        },
+        {
+          "change": "Expanded the 'decreaseAssociation' statement to explicitly include verbs like 'reduces', 'ameliorates', 'improves', and 'deficiency', as well as enzymatic substrate consumption, as indicators of a downward trend or negative functional outcome.",
+          "why": "Directly targets the most frequent error type (causalEffect -> decreaseAssociation) by providing the specific lexical cues the annotators use to identify this relation."
+        },
+        {
+          "change": "Expanded the 'consists' statement to include definitional or part-whole relationships such as 'active metabolite of', 'metabolic potential of', and symptoms/deficits 'in' a disease phenotype, distinguishing them from general associations.",
+          "why": "Addresses errors X2, X10, X16, X23 where 'consists' was missed in favor of 'association' or 'causalEffect'. Clarifies that compositional or definitional links are not just for food items."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7215,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 96,
+            "predicted": 100,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 50,
+            "predicted": 105,
+            "gold": 57
+          },
+          "association": {
+            "tp": 204,
+            "predicted": 338,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 99,
+            "predicted": 139,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 212,
+            "predicted": 254,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 169,
+            "predicted": 215,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 125,
+            "predicted": 186,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 22,
+            "predicted": 26,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 28,
+            "predicted": 30,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6443,
+        "metric": "accuracy",
+        "accuracy": 0.7215,
+        "correct": 1005,
+        "pairs": 1393,
+        "summary": "accuracy 0.722 (1005 of 1393 pairs), macro-F1 0.644",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.7516 -> 0.7215, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7516,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 98,
+            "predicted": 102,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 46,
+            "predicted": 94,
+            "gold": 57
+          },
+          "association": {
+            "tp": 203,
+            "predicted": 317,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 126,
+            "predicted": 206,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 205,
+            "predicted": 234,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 164,
+            "predicted": 197,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 131,
+            "predicted": 158,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 18,
+            "predicted": 26,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 56,
+            "predicted": 59,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6752,
+        "metric": "accuracy",
+        "accuracy": 0.7516,
+        "correct": 1047,
+        "pairs": 1393,
+        "summary": "accuracy 0.752 (1047 of 1393 pairs), macro-F1 0.675",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 18,
+      "based_on": 2,
+      "text": "# Task\nSingle sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- diseasePhenotype\n- foodRelated\n- metabolites\n- microbiome\n- dietMethod\n- proteinEnzyme\n- geneSNP\n- unsureCoDiet\n\n# Relation types\n- association\n- consists\n- causalEffect\n- decreaseAssociation\n- increaseAssociation\n- Unrelated\n- NoAssociation\n- positiveCorrelation\n- negativeCorrelation\n- substitution\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n- Use 'association' for general dependencies, necessity ('essential for'), correlational links ('related to'), functional usage ('used as', 'treats'), or co-occurring factors contributing to the same outcome. Also use 'association' for statistical effect estimates or coefficients, even if negative, unless the text explicitly describes the direction in words (e.g., 'decreased', 'lower').\n- Use 'decreaseAssociation' for relationships involving negative functional outcomes (e.g., 'disruption', 'dysfunction', 'suppression') or downward trends, including cases where a 'low' or 'decreased' subject is linked to a phenotype or outcome.\n- Use 'increaseAssociation' for relationships involving positive functional outcomes or upward trends, including cases where a 'high', 'heightened', or 'increased' subject is linked to a phenotype or outcome.\n- Use 'consists' when specific items (e.g., food components, bacterial genera, metabolites) are listed or enumerated as constituting a broader group, nutrient, diet profile, or functional definition. Do not use 'consists' for diagnostic criteria or metabolic supply.\n- Use 'causalEffect' for explicit mechanistic influence involving pathways ('leading to', 'by affecting') or agent-patient transformations ('converted by'). Do not use 'causalEffect' for functional usage, classification, or directional associations where the trend is explicitly described (use 'increaseAssociation' or 'decreaseAssociation' instead).\n- Do not label pairs as 'Unrelated' if they are linked by prepositional phrases defining scope or location (e.g., 'diversity in LAB') or by experimental context (e.g., 'system indicates response').",
+      "analysis": "The batch reveals three main patterns of error. First, the Extractor over-uses 'causalEffect' for relationships that are actually directional associations (e.g., 'low X suggests Y' -> decreaseAssociation, 'consequently heightened risk' -> increaseAssociation) or functional classifications (e.g., 'used as a drug' -> association). The current instruction defines 'causalEffect' too broadly, including 'implied mechanistic influence' which captures these cases. Second, the Extractor misses 'consists' relations when specific items (like bacterial genera) are enumerated as members of a broader group (e.g., 'differential bacteria'). The current instruction restricts 'consists' to food/nutrients, missing this microbiome context. Third, the Extractor incorrectly applies 'negativeCorrelation' to statistical effect estimates (coefficients) where the reference uses generic 'association', likely because the instruction does not distinguish between explicit textual directionality and statistical reporting.",
+      "changes": [
+        {
+          "change": "Reworded the 'causalEffect' statement to exclude functional usage/classification ('used as', 'treats') and directional associations where the trend is explicit (e.g., 'low... suggests', 'heightened risk'), reserving it for explicit mechanistic pathways.",
+          "why": "Addresses X1, X2, X3, X15, X16 where 'causalEffect' was wrongly applied to directional or functional links that should be 'decreaseAssociation', 'increaseAssociation', or 'association'."
+        },
+        {
+          "change": "Expanded the 'consists' statement to include enumerative part-whole relationships where specific items (e.g., genera, components) are listed as constituting a broader group or category, not just food/nutrients.",
+          "why": "Addresses X10, X11, X12, X13, X14 where specific bacteria were listed as part of a 'differential bacteria' group, which the Extractor missed as 'consists'."
+        },
+        {
+          "change": "Added a statement to the 'association' section specifying that statistical effect estimates or coefficients (even if negative) map to 'association' unless the text explicitly describes the direction in words (e.g., 'decreased', 'lower').",
+          "why": "Addresses X8, X9 where negative coefficients for fruit/vegetable consumption were labeled 'negativeCorrelation' but should be 'association'."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7229,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 95,
+            "predicted": 109,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 46,
+            "predicted": 93,
+            "gold": 57
+          },
+          "association": {
+            "tp": 203,
+            "predicted": 319,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 89,
+            "predicted": 116,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 196,
+            "predicted": 229,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 170,
+            "predicted": 208,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 166,
+            "predicted": 267,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 18,
+            "predicted": 26,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 24,
+            "predicted": 26,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6245,
+        "metric": "accuracy",
+        "accuracy": 0.7229,
+        "correct": 1007,
+        "pairs": 1393,
+        "summary": "accuracy 0.723 (1007 of 1393 pairs), macro-F1 0.625",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.7516 -> 0.7229, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7516,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 98,
+            "predicted": 102,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 46,
+            "predicted": 94,
+            "gold": 57
+          },
+          "association": {
+            "tp": 203,
+            "predicted": 317,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 126,
+            "predicted": 206,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 205,
+            "predicted": 234,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 164,
+            "predicted": 197,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 131,
+            "predicted": 158,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 18,
+            "predicted": 26,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 56,
+            "predicted": 59,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6752,
+        "metric": "accuracy",
+        "accuracy": 0.7516,
+        "correct": 1047,
+        "pairs": 1393,
+        "summary": "accuracy 0.752 (1047 of 1393 pairs), macro-F1 0.675",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 19,
+      "based_on": 2,
+      "text": "# Task\nSingle sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- diseasePhenotype\n- foodRelated\n- metabolites\n- microbiome\n- dietMethod\n- proteinEnzyme\n- geneSNP\n- unsureCoDiet\n\n# Relation types\n- association\n- consists\n- causalEffect\n- decreaseAssociation\n- increaseAssociation\n- Unrelated\n- NoAssociation\n- positiveCorrelation\n- negativeCorrelation\n- substitution\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n- Use 'association' for general dependencies, correlational links, or passive vulnerability ('susceptible to', 'linked to') that do not specify a direct mechanistic pathway or explicit directional trend. Do not use 'causalEffect' for indirect chains, speculative language ('possibly', 'would have'), or broad non-mechanistic links.\n- Use 'decreaseAssociation' for relationships involving negative functional outcomes, downward trends, or terms like 'ameliorated', 'reduced', or 'improved' when applied to disease states, ratios, or negative biomarkers, even if the text implies a positive health outcome.\n- Use 'consists' when food items or components are listed as constituting a diet or nutrient profile, including those with modifiers (e.g., 'low carbohydrates' in a diet definition). Do not use 'consists' for listed physiological outcomes or effects, which are 'association'.\n- Use 'causalEffect' only for explicit, direct mechanistic influence where the text describes a specific pathway or agent-patient transformation, excluding indirect dependencies and hypothetical scenarios.\n- Do not label pairs as 'Unrelated' if they are linked by prepositional phrases defining scope or location, or by experimental context.",
+      "analysis": "The Extractor over-uses 'causalEffect' for indirect, speculative, or passive links (X4, X8, X14, X16) and under-uses 'decreaseAssociation' for terms implying improvement or reduction in burden (X11-X13). It also misclassifies compositional definitions as directional associations (X1, X2) and confuses 'consists' with 'association' for listed outcomes (X5, X6). The main patterns are: 1) failing to distinguish direct mechanistic causality from general association or indirect chains; 2) failing to map 'amelioration' or 'reduction' of a negative state to 'decreaseAssociation'; 3) failing to recognize 'consists' for diet components despite modifiers like 'low'.",
+      "changes": [
+        {
+          "change": "Reworded 'causalEffect' to exclude indirect chains, speculative language, and passive vulnerability, reserving it for direct mechanistic influence.",
+          "why": "Addresses X4, X8, X14, X16 where the Extractor incorrectly labeled indirect or hypothetical links as causal."
+        },
+        {
+          "change": "Expanded 'decreaseAssociation' to include terms like 'ameliorated' or 'reduced' when applied to disease states, ratios, or negative outcomes.",
+          "why": "Addresses X11, X12, X13 where 'ameliorated' was mislabeled as 'association' instead of 'decreaseAssociation'."
+        },
+        {
+          "change": "Clarified 'consists' to include diet components defined by modifiers (e.g., 'low carbohydrates') and distinguished it from 'association' for listed physiological outcomes.",
+          "why": "Addresses X1, X2 (compositional vs directional) and X5, X6 (outcomes vs components)."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7401,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 96,
+            "predicted": 104,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 46,
+            "predicted": 112,
+            "gold": 57
+          },
+          "association": {
+            "tp": 219,
+            "predicted": 364,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 91,
+            "predicted": 133,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 213,
+            "predicted": 242,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 166,
+            "predicted": 197,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 126,
+            "predicted": 156,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 18,
+            "predicted": 26,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 56,
+            "predicted": 59,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6597,
+        "metric": "accuracy",
+        "accuracy": 0.7401,
+        "correct": 1031,
+        "pairs": 1393,
+        "summary": "accuracy 0.740 (1031 of 1393 pairs), macro-F1 0.660",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.7516 -> 0.7401, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7516,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 98,
+            "predicted": 102,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 46,
+            "predicted": 94,
+            "gold": 57
+          },
+          "association": {
+            "tp": 203,
+            "predicted": 317,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 126,
+            "predicted": 206,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 205,
+            "predicted": 234,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 164,
+            "predicted": 197,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 131,
+            "predicted": 158,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 18,
+            "predicted": 26,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 56,
+            "predicted": 59,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6752,
+        "metric": "accuracy",
+        "accuracy": 0.7516,
+        "correct": 1047,
+        "pairs": 1393,
+        "summary": "accuracy 0.752 (1047 of 1393 pairs), macro-F1 0.675",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 20,
+      "based_on": 2,
+      "text": "# Task\nSingle sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- diseasePhenotype\n- foodRelated\n- metabolites\n- microbiome\n- dietMethod\n- proteinEnzyme\n- geneSNP\n- unsureCoDiet\n\n# Relation types\n- association\n- consists\n- causalEffect\n- decreaseAssociation\n- increaseAssociation\n- Unrelated\n- NoAssociation\n- positiveCorrelation\n- negativeCorrelation\n- substitution\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n- Use 'association' for general dependencies, necessity ('essential for'), correlational links ('related to', 'defined on the basis of'), statistical associations (even with directional coefficients), therapeutic applications ('used to treat'), and hedged claims ('may possess') that do not specify a direct mechanistic causality.\n- Use 'decreaseAssociation' for relationships involving negative functional outcomes (e.g., 'disruption', 'dysfunction', 'suppression', 'dysregulation', 'reductions') or downward trends, even if causal language is used.\n- Use 'consists' when food items or components are explicitly listed as constituting a nutrient, diet profile, or functional definition. Do not use 'consists' for 'characterized by', diagnostic criteria, or metabolic supply.\n- Use 'causalEffect' for explicit or implied mechanistic influence, including pathways ('leading to', 'by affecting'), intermediate links in causal chains, and agent-patient transformations ('converted by', 'influenced by'). Record transitive causal chains (A causes B, B causes C) as causalEffect between A and C. Do not use 'causalEffect' for statistical associations, therapeutic usage, or hedged claims.\n- Do not label pairs as 'Unrelated' if they are linked by prepositional phrases defining scope or location (e.g., 'diversity in LAB') or by experimental context (e.g., 'system indicates response').",
+      "analysis": "The primary errors involve over-using 'causalEffect' for statistical associations (X1), therapeutic applications (X2), and hedged claims (X3, X4), as well as under-using 'decreaseAssociation' for 'dysregulation' (X15-X18) and 'reductions' (X7). The Extractor also fails to recognize transitive causal chains (X5, X6, X13) and misclassifies 'characterized by' as 'consists' (X21, X22). The instruction needs to tighten the definition of 'causalEffect' to exclude statistical/therapeutic/hedged links, expand 'decreaseAssociation' to cover dysregulation, and clarify that 'consists' requires explicit composition, not just characterization.",
+      "changes": [
+        {
+          "change": "Reworded 'causalEffect' to exclude statistical associations, therapeutic usage, and hedged claims, reserving it for explicit mechanistic influence or transitive causal chains.",
+          "why": "Addresses X1, X2, X3, X4 (over-use of causalEffect) and X5, X6, X13 (missed transitive chains)."
+        },
+        {
+          "change": "Expanded 'decreaseAssociation' to explicitly include 'dysregulation' and 'reductions' as indicators of negative functional outcomes.",
+          "why": "Addresses X7, X15, X16, X17, X18 (missed decreaseAssociation)."
+        },
+        {
+          "change": "Tightened 'consists' to require explicit compositional listing, excluding 'characterized by' which maps to 'association'.",
+          "why": "Addresses X21, X22 (misclassification of 'characterized by')."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7315,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 98,
+            "predicted": 100,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 46,
+            "predicted": 100,
+            "gold": 57
+          },
+          "association": {
+            "tp": 216,
+            "predicted": 377,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 123,
+            "predicted": 190,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 182,
+            "predicted": 207,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 159,
+            "predicted": 192,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 121,
+            "predicted": 142,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 18,
+            "predicted": 26,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 56,
+            "predicted": 59,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.664,
+        "metric": "accuracy",
+        "accuracy": 0.7315,
+        "correct": 1019,
+        "pairs": 1393,
+        "summary": "accuracy 0.732 (1019 of 1393 pairs), macro-F1 0.664",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.7516 -> 0.7315, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7516,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 98,
+            "predicted": 102,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 46,
+            "predicted": 94,
+            "gold": 57
+          },
+          "association": {
+            "tp": 203,
+            "predicted": 317,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 126,
+            "predicted": 206,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 205,
+            "predicted": 234,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 164,
+            "predicted": 197,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 131,
+            "predicted": 158,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 18,
+            "predicted": 26,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 56,
+            "predicted": 59,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6752,
+        "metric": "accuracy",
+        "accuracy": 0.7516,
+        "correct": 1047,
+        "pairs": 1393,
+        "summary": "accuracy 0.752 (1047 of 1393 pairs), macro-F1 0.675",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 21,
+      "based_on": 2,
+      "text": "# Task\nSingle sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- diseasePhenotype\n- foodRelated\n- metabolites\n- microbiome\n- dietMethod\n- proteinEnzyme\n- geneSNP\n- unsureCoDiet\n\n# Relation types\n- association\n- consists\n- causalEffect\n- decreaseAssociation\n- increaseAssociation\n- Unrelated\n- NoAssociation\n- positiveCorrelation\n- negativeCorrelation\n- substitution\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n- Use 'association' for general dependencies, necessity ('essential for'), correlational links ('related to', 'defined on the basis of'), or general influence statements ('can affect', 'control', 'improve') that do not specify a directional trend or explicit mechanistic causality. Also use 'association' for indirect links where one entity is connected to another via an intermediate (e.g., 'genes targeted by X are involved in pathways associated with Y').\n- Use 'decreaseAssociation' for relationships involving negative functional outcomes (e.g., 'disruption', 'dysfunction', 'suppression') or explicit downward trends, even if causal language is used. Do not use 'decreaseAssociation' for dietary exclusions or restrictions (e.g., 'privation from', 'excluded from'), which are defining constraints of the diet protocol and should be labeled 'NoAssociation'.\n- Use 'consists' when food items or components are listed as constituting a nutrient, diet profile, or functional definition, or when one entity is a taxonomic classification ('belonging to') or an alias/abbreviation of the other. Do not use 'consists' for diagnostic criteria or metabolic supply.\n- Use 'causalEffect' for explicit or implied mechanistic influence, including pathways ('leading to', 'by affecting'), intermediate links in causal chains, and agent-patient transformations ('converted by', 'influenced by'), even if the direction is not specified as increase or decrease. Do not use 'causalEffect' for general influence verbs ('control', 'affect', 'improve') or indirect links via intermediates; these are 'association' or 'increaseAssociation'.\n- Do not label pairs as 'Unrelated' if they are linked by prepositional phrases defining scope or location (e.g., 'diversity in LAB') or by experimental context (e.g., 'system indicates response').",
+      "analysis": "The primary error pattern is the over-use of 'causalEffect' for general influence verbs ('control', 'affect', 'improve') and indirect links ('involved in pathways associated with'), which the annotators label as 'association' or 'increaseAssociation'. The second major pattern is the misclassification of dietary exclusions ('privation from', 'excluded from') as 'decreaseAssociation', when they are actually 'NoAssociation' (defining constraints rather than functional effects). The third pattern is the under-recognition of 'consists' for taxonomic or alias relationships (e.g., 'belonging to', abbreviation definitions).",
+      "changes": [
+        {
+          "change": "Reworded the 'causalEffect' statement to exclude general influence verbs ('control', 'affect', 'improve') and indirect links via intermediates, reserving it for explicit mechanistic pathways or direct agent-patient transformations.",
+          "why": "Addresses X1-X3, X13-X20, X22-X30 where 'causalEffect' was used for 'control', 'improve', 'affect', or indirect pathway links that should be 'association' or 'increaseAssociation'."
+        },
+        {
+          "change": "Added a statement to the 'NoAssociation' section specifying that dietary exclusions or restrictions (e.g., 'privation from', 'excluded from') are defining constraints of the diet protocol, not functional associations between the diet and the excluded item.",
+          "why": "Addresses X4-X11 where exclusions from a vegan diet were incorrectly labeled as 'decreaseAssociation' instead of 'NoAssociation'."
+        },
+        {
+          "change": "Expanded the 'consists' statement to include taxonomic classification ('belonging to') and alias/abbreviation definitions, not just food components.",
+          "why": "Addresses X12 and X21 where 'consists' was missed for an abbreviation alias and a taxonomic subfamily relationship."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7301,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 98,
+            "predicted": 123,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 44,
+            "predicted": 77,
+            "gold": 57
+          },
+          "association": {
+            "tp": 196,
+            "predicted": 331,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 109,
+            "predicted": 181,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 206,
+            "predicted": 246,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 155,
+            "predicted": 178,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 133,
+            "predicted": 170,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 18,
+            "predicted": 26,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 58,
+            "predicted": 61,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6617,
+        "metric": "accuracy",
+        "accuracy": 0.7301,
+        "correct": 1017,
+        "pairs": 1393,
+        "summary": "accuracy 0.730 (1017 of 1393 pairs), macro-F1 0.662",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.7516 -> 0.7301, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7516,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 98,
+            "predicted": 102,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 46,
+            "predicted": 94,
+            "gold": 57
+          },
+          "association": {
+            "tp": 203,
+            "predicted": 317,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 126,
+            "predicted": 206,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 205,
+            "predicted": 234,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 164,
+            "predicted": 197,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 131,
+            "predicted": 158,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 18,
+            "predicted": 26,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 56,
+            "predicted": 59,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6752,
+        "metric": "accuracy",
+        "accuracy": 0.7516,
+        "correct": 1047,
+        "pairs": 1393,
+        "summary": "accuracy 0.752 (1047 of 1393 pairs), macro-F1 0.675",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 22,
+      "based_on": 2,
+      "text": "# Task\nSingle sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- diseasePhenotype\n- foodRelated\n- metabolites\n- microbiome\n- dietMethod\n- proteinEnzyme\n- geneSNP\n- unsureCoDiet\n\n# Relation types\n- association\n- consists\n- causalEffect\n- decreaseAssociation\n- increaseAssociation\n- Unrelated\n- NoAssociation\n- positiveCorrelation\n- negativeCorrelation\n- substitution\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n- Use 'association' for general dependencies, necessity ('essential for'), or correlational links ('related to', 'defined on the basis of') that do not specify a directional trend or explicit mechanistic causality.\n- Use 'decreaseAssociation' for relationships involving negative functional outcomes (e.g., 'disruption', 'dysfunction', 'suppression') or downward trends, even if causal language is used.\n- Use 'consists' when food items or components are listed as constituting a nutrient, diet profile, or functional definition, rather than treating them as unrelated or merely associated. Do not use 'consists' for diagnostic criteria or metabolic supply.\n- Use 'causalEffect' for explicit or implied mechanistic influence, including pathways ('leading to', 'by affecting'), intermediate links in causal chains, and agent-patient transformations ('converted by', 'influenced by'), even if the direction is not specified as increase or decrease.\n- Do not label pairs as 'Unrelated' if they are linked by prepositional phrases defining scope or location (e.g., 'diversity in LAB') or by experimental context (e.g., 'system indicates response').\n- Use 'increaseAssociation' for statements indicating a directional increase, higher prevalence, or beneficial impact (e.g., 'prevalence is higher', 'increases with', 'positive relationship' in health contexts). Do not use 'positiveCorrelation' for these directional or prevalence-based statements.\n- Use 'NoAssociation' when the text describes a general property or mechanism (e.g., 'resistant to degradation by') or when the result is explicitly stated as statistically insignificant, rather than recording a specific functional association or trend.",
+      "analysis": "The primary error pattern is the confusion between 'positiveCorrelation' and 'increaseAssociation'. The Extractor consistently maps directional statements (e.g., 'prevalence is higher', 'increases with', 'positive relationship' in a health context) to 'positiveCorrelation', whereas the annotators use 'increaseAssociation' for any statement indicating a rise, higher prevalence, or beneficial directional impact. 'positiveCorrelation' appears to be rarely used or reserved for specific statistical contexts not present in these errors. A secondary pattern involves 'NoAssociation' being missed when the text describes a general property or mechanism (e.g., 'resistant to degradation by enzyme') or when the result is explicitly 'insignificant'. The Extractor treats these as functional associations or directional trends, but the dataset convention is to leave them out if no specific, significant, or direct interaction is asserted.",
+      "changes": [
+        {
+          "change": "Added a statement clarifying that 'increaseAssociation' is used for directional increases, higher prevalence, or beneficial impacts, and that 'positiveCorrelation' should not be used for these cases.",
+          "why": "Addresses errors X9, X10, X11, X12, X13 where 'positiveCorrelation' was incorrectly used instead of 'increaseAssociation'."
+        },
+        {
+          "change": "Added a statement specifying that 'NoAssociation' is used when the text describes a general property, mechanism, or statistically insignificant result, rather than a specific significant interaction.",
+          "why": "Addresses errors X3, X4, X5, X6, X7, X8 where 'association' or 'decreaseAssociation' was incorrectly used for general properties or insignificant findings."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7143,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 104,
+            "predicted": 123,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 44,
+            "predicted": 83,
+            "gold": 57
+          },
+          "association": {
+            "tp": 191,
+            "predicted": 293,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 124,
+            "predicted": 207,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 197,
+            "predicted": 226,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 157,
+            "predicted": 193,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 138,
+            "predicted": 218,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 14,
+            "predicted": 22,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 26,
+            "predicted": 28,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6158,
+        "metric": "accuracy",
+        "accuracy": 0.7143,
+        "correct": 995,
+        "pairs": 1393,
+        "summary": "accuracy 0.714 (995 of 1393 pairs), macro-F1 0.616",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.7516 -> 0.7143, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "classify",
+        "items": 374,
+        "score": 0.7516,
+        "per_relation": {
+          "NoAssociation": {
+            "tp": 98,
+            "predicted": 102,
+            "gold": 117
+          },
+          "Unrelated": {
+            "tp": 46,
+            "predicted": 94,
+            "gold": 57
+          },
+          "association": {
+            "tp": 203,
+            "predicted": 317,
+            "gold": 301
+          },
+          "causalEffect": {
+            "tp": 126,
+            "predicted": 206,
+            "gold": 172
+          },
+          "consists": {
+            "tp": 205,
+            "predicted": 234,
+            "gold": 253
+          },
+          "decreaseAssociation": {
+            "tp": 164,
+            "predicted": 197,
+            "gold": 194
+          },
+          "increaseAssociation": {
+            "tp": 131,
+            "predicted": 158,
+            "gold": 190
+          },
+          "negativeCorrelation": {
+            "tp": 18,
+            "predicted": 26,
+            "gold": 28
+          },
+          "positiveCorrelation": {
+            "tp": 56,
+            "predicted": 59,
+            "gold": 77
+          },
+          "substitution": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          }
+        },
+        "macro_f1": 0.6752,
+        "metric": "accuracy",
+        "accuracy": 0.7516,
+        "correct": 1047,
+        "pairs": 1393,
+        "summary": "accuracy 0.752 (1047 of 1393 pairs), macro-F1 0.675",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    }
+  ]
+}

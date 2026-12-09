@@ -1,0 +1,1473 @@
+{
+  "versions": [
+    {
+      "version": 0,
+      "text": "# Task\nSingle sentences from PubMed abstracts that mention bacteria and diseases. You are given one sentence of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Bacteria\n- Disease\n\n# Relation types\n- pathogen\n- connecting\n- contrasting\n\n# Permitted combinations (head type -> tail type: relation types)\n- Bacteria -> Disease: pathogen / connecting / contrasting\nNo other combination is ever recorded.\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n(Nothing has been learned yet.)",
+      "step": 0,
+      "analysis": "generated from the dataset spec",
+      "changes": [],
+      "valid": {
+        "task": "extract",
+        "items": 679,
+        "score": 0.2848,
+        "per_relation": {
+          "connecting": {
+            "tp": 29,
+            "predicted": 178,
+            "gold": 272
+          },
+          "contrasting": {
+            "tp": 8,
+            "predicted": 63,
+            "gold": 32
+          },
+          "pathogen": {
+            "tp": 149,
+            "predicted": 608,
+            "gold": 153
+          }
+        },
+        "macro_f1": 0.2296,
+        "metric": "micro_f1",
+        "precision": 0.2191,
+        "recall": 0.407,
+        "f1": 0.2848,
+        "tp": 186,
+        "predicted": 849,
+        "gold": 457,
+        "summary": "micro-F1 0.285 (precision 0.219, recall 0.407; 186 right of 849 reported, 457 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "version": 1,
+      "text": "# Task\nSingle sentences from PubMed abstracts that mention bacteria and diseases. You are given one sentence of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Bacteria\n- Disease\n\n# Relation types\n- pathogen\n- connecting\n- contrasting\n\n# Permitted combinations (head type -> tail type: relation types)\n- Bacteria -> Disease: pathogen / connecting / contrasting\nNo other combination is ever recorded.\n\n# How to decide: general method\nRecord a relation only when the sentence contains an explicit link between the two entities (an effect, association, role, or clinical-context statement); when the entities merely co-occur in a study design or population description without such a link, record no relation.\n\n# How to decide: conventions of this dataset\nRecord 'pathogen' only when the text directly and explicitly asserts that the bacterium causes or is the pathogen of the disease; statistical associations, treatment or eradication outcomes, indirect causal chains through an intermediate condition, vague role descriptions, and newly reported links are all 'connecting'.\nRecord no relation when the text states a bacterium has no effect on a disease, regardless of any contrast structure; the word 'pathogen' used as a descriptive label for a bacterium does not make the relation type 'pathogen'.",
+      "step": 1,
+      "analysis": "The dominant error (9 of 12) is over-recording 'pathogen' where the reference says 'connecting'. The Extractor treats statistical associations, treatment outcomes, indirect causal chains, vague role descriptions, and novel links as direct causal claims. The second pattern (3 errors) is recording spurious relations: 'no effect' in a contrast structure creates no relation, and a study's subject matter (measuring pathogen status in patients) does not create a relation. The under-recording of 'connecting' (5 reported vs 13 in reference) is the flip side of the over-recording of 'pathogen'.",
+      "changes": [
+        {
+          "change": "Added a general-method statement: record a relation only when the sentence contains an explicit link between the two entities; mere co-occurrence in a study design or population description creates no relation.",
+          "why": "Addresses X12 (spurious connecting from study-population context) and provides a general guard against inferring relations from co-occurrence alone."
+        },
+        {
+          "change": "Added a conventions statement defining the pathogen/connecting boundary: 'pathogen' requires a direct, explicit causal assertion; statistical associations, treatment outcomes, indirect chains, vague role descriptions, and newly reported links are 'connecting'.",
+          "why": "Addresses X1–X6, X9–X11 (9 errors where pathogen was recorded but connecting was correct) and the under-recording of connecting (5 reported vs 13 in reference)."
+        },
+        {
+          "change": "Added a conventions statement: a 'no effect' statement creates no relation regardless of contrast structure, and the word 'pathogen' used as a descriptive label for a bacterium does not determine the relation type.",
+          "why": "Addresses X7 and X8 (spurious contrasting from 'no effects' + 'whereas') and X6 (descriptive 'periodontal pathogen' misread as the relation type)."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 679,
+        "score": 0.633,
+        "per_relation": {
+          "connecting": {
+            "tp": 214,
+            "predicted": 406,
+            "gold": 272
+          },
+          "contrasting": {
+            "tp": 0,
+            "predicted": 7,
+            "gold": 32
+          },
+          "pathogen": {
+            "tp": 112,
+            "predicted": 160,
+            "gold": 153
+          }
+        },
+        "macro_f1": 0.449,
+        "metric": "micro_f1",
+        "precision": 0.5689,
+        "recall": 0.7133,
+        "f1": 0.633,
+        "tp": 326,
+        "predicted": 573,
+        "gold": 457,
+        "summary": "micro-F1 0.633 (precision 0.569, recall 0.713; 326 right of 573 reported, 457 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "version": 2,
+      "text": "# Task\nSingle sentences from PubMed abstracts that mention bacteria and diseases. You are given one sentence of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Bacteria\n- Disease\n\n# Relation types\n- pathogen\n- connecting\n- contrasting\n\n# Permitted combinations (head type -> tail type: relation types)\n- Bacteria -> Disease: pathogen / connecting / contrasting\nNo other combination is ever recorded.\n\n# How to decide: general method\nRecord a relation only when the sentence contains an explicit link between the two entities (an effect, association, role, or clinical-context statement); when the entities merely co-occur in a study design or population description without such a link, record no relation.\n\n# How to decide: conventions of this dataset\nRecord 'pathogen' when the text explicitly labels the bacterium as a pathogen of the disease (a tentative qualifier does not change this), directly asserts it causes the disease, or uses the bacterium name as a direct modifier of the disease name in a compound noun. Record 'connecting' when the disease is one item in a range of outcomes, when the causal link is embedded as a modifier in a sentence whose main assertion concerns research or mechanisms, or in statistical associations, treatment outcomes, indirect causal chains, vague role descriptions, or newly reported links.\nRecord 'contrasting' when the text states the bacterium is protective against, reduces, or otherwise opposes the occurrence of the disease.\nRecord no relation when the text states a bacterium has no effect on a disease, regardless of any contrast structure; the word 'pathogen' used as a descriptive label for a bacterium does not make the relation type 'pathogen'.\nRecord no relation when the bacterium's stated effect targets an intermediate entity (a mechanism, a process, a different condition) and the disease appears only as the context or mechanism for that effect, or when the disease is embedded as a modifier within a compound condition name.",
+      "step": 6,
+      "analysis": "The dominant error pattern is the complete absence of a contrasting rule: 4 relations in the reference (X8, X14, X15, X16) where the bacterium is 'protective against' or 'reduces' a disease were all recorded as connecting. The second pattern is pathogen/connecting confusion in both directions: the Extractor over-applies pathogen to embedded modifiers in research sentences (X1) and spectrum constructions (X10), while under-applying it to explicit 'putative pathogen' labels (X3, X4, X5). The third pattern is spurious relations where the disease entity is not the direct target of the bacterium's stated effect but appears as a mechanism clause, a modifier in a compound condition name, or the context for an intermediate process (X11, X12, X13). The missed X7 (compound noun 'C. difficile diarrhea' = pathogen) was still wrong after the hint, indicating the instruction needs to name this pattern explicitly.",
+      "changes": [
+        {
+          "change": "Reworded the pathogen/connecting rule: added that a tentative qualifier does not change a pathogen label, added bacterium-as-direct-modifier-of-disease in a compound noun as a pathogen trigger, and added 'disease is one item in a range of outcomes' and 'causal link embedded as a modifier in a sentence whose main assertion concerns research or mechanisms' to the connecting side.",
+          "why": "Addresses X3/X4/X5 (putative pathogen label should be pathogen), X1 (embedded modifier in research sentence should be connecting), X10 (range/spectrum should be connecting), and X7 (compound noun bacterium+disease should be pathogen, still wrong after hint)."
+        },
+        {
+          "change": "Added a contrasting rule: 'Record contrasting when the text states the bacterium is protective against, reduces, or otherwise opposes the occurrence of the disease.'",
+          "why": "Addresses X8, X14, X15, X16 (4 missed contrasting relations, 0 reported in the batch). The current instruction has no contrasting rule at all."
+        },
+        {
+          "change": "Added a no-relation rule: 'Record no relation when the bacterium's stated effect targets an intermediate entity (a mechanism, a process, a different condition) and the disease appears only as the context or mechanism for that effect, or when the disease is embedded as a modifier within a compound condition name.'",
+          "why": "Addresses X11 (due-to mechanism clause), X12 (diarrhea as modifier in compound name), X13 (action on immune response, not on colitis). These 3 of 6 spurious relations share the pattern that the disease is not the direct target of the stated effect."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 679,
+        "score": 0.6589,
+        "per_relation": {
+          "connecting": {
+            "tp": 192,
+            "predicted": 357,
+            "gold": 272
+          },
+          "contrasting": {
+            "tp": 23,
+            "predicted": 27,
+            "gold": 32
+          },
+          "pathogen": {
+            "tp": 124,
+            "predicted": 188,
+            "gold": 153
+          }
+        },
+        "macro_f1": 0.7058,
+        "metric": "micro_f1",
+        "precision": 0.5927,
+        "recall": 0.7418,
+        "f1": 0.6589,
+        "tp": 339,
+        "predicted": 572,
+        "gold": 457,
+        "summary": "micro-F1 0.659 (precision 0.593, recall 0.742; 339 right of 572 reported, 457 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "version": 3,
+      "text": "# Task\nSingle sentences from PubMed abstracts that mention bacteria and diseases. You are given one sentence of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Bacteria\n- Disease\n\n# Relation types\n- pathogen\n- connecting\n- contrasting\n\n# Permitted combinations (head type -> tail type: relation types)\n- Bacteria -> Disease: pathogen / connecting / contrasting\nNo other combination is ever recorded.\n\n# How to decide: general method\nRecord a relation only when the sentence contains an explicit link between the two entities (an effect, association, role, or clinical-context statement); when the entities merely co-occur in a study design or population description without such a link, record no relation.\n\n# How to decide: conventions of this dataset\nRecord 'pathogen' when the text explicitly labels the bacterium as a pathogen of the disease (a tentative qualifier does not change this), directly asserts it causes the disease, or uses the bacterium name as a direct modifier of the disease name in a compound noun. A hedged role description (e.g., 'plays a role in pathogenesis' with a caveat) is connecting, not pathogen. Record 'connecting' when the disease is one item in a range of outcomes, when the causal link is embedded as a modifier in a sentence whose main assertion concerns research or mechanisms, provided the embedded clause does not itself contain an explicit causal assertion (e.g., 'to cause disease'), or in statistical associations, treatment outcomes, indirect causal chains, vague role descriptions, or newly reported links.\nRecord 'contrasting' when the text states the bacterium is protective against, reduces, or otherwise opposes the disease, or when the text reports an explicitly inverse association between the bacterium and the disease, or when a group comparison shows the disease group has a reduced level of the bacterium.\nRecord no relation when the text states a bacterium has no effect on a disease, regardless of any contrast structure; the word 'pathogen' used as a descriptive label for a bacterium does not make the relation type 'pathogen'.\nRecord no relation when the bacterium's stated effect targets an intermediate entity (a mechanism, a process, a different condition) and the disease appears only as the context or mechanism for that effect, or when the disease is embedded as a modifier within a compound condition name.",
+      "step": 7,
+      "analysis": "The dominant error pattern is under-recording of 'contrasting' (0 reported vs 3 in reference). All three contrasting cases involve the bacterium's effect running against the disease: a therapeutic reduction (X1), an explicitly inverse association (X2), and a group comparison showing reduced bacterium levels in the disease group (X5). The current contrasting rule only covers 'protective against, reduces, or otherwise opposes the occurrence of the disease,' which misses inverse associations and comparative structures. The second pattern is the pathogen/connecting boundary: X6 shows that an explicit causal assertion ('to cause disease') embedded in a research-gap sentence is still pathogen, but the current connecting rule's 'embedded as a modifier' clause captures it incorrectly. X4 shows the reverse: a hedged role description ('plays an important role in pathogenesis' with a caveat) is connecting, not pathogen, but the extractor read it as a direct causal assertion. X3 is a spurious relation from a subordinate mechanistic step, already partially covered by the existing intermediate-entity rule.",
+      "changes": [
+        {
+          "change": "Expanded the contrasting rule to add two conditions: an explicitly inverse association between the bacterium and the disease, and a group comparison showing the disease group has a reduced level of the bacterium. Also removed 'the occurrence of' before 'the disease' to tighten the existing clause.",
+          "why": "Addresses X1 (therapeutic reduction misread as connecting), X2 (inverse association misread as connecting), and X5 (group comparison misread as connecting). The 0/3 contrasting recall is the largest gap in this batch."
+        },
+        {
+          "change": "Added a proviso to the connecting 'embedded as a modifier' clause: it does not apply when the embedded clause itself contains an explicit causal assertion (e.g., 'to cause disease').",
+          "why": "Addresses X6, where 'E. faecalis to cause disease in the urinary tract' was embedded in a research-gap sentence and was downgraded to connecting. The explicit causal assertion should keep it as pathogen regardless of the surrounding sentence's main topic."
+        },
+        {
+          "change": "Added a sentence after the pathogen rule: a hedged role description (e.g., 'plays a role in pathogenesis' with a caveat) is connecting, not pathogen.",
+          "why": "Addresses X4, where 'plays an important role in the pathogenesis' with an explicit caveat was misread as a direct causal assertion (pathogen) instead of a vague role description (connecting). The existing 'vague role descriptions' in the connecting list was not specific enough for the extractor."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 679,
+        "score": 0.6947,
+        "per_relation": {
+          "connecting": {
+            "tp": 184,
+            "predicted": 306,
+            "gold": 272
+          },
+          "contrasting": {
+            "tp": 28,
+            "predicted": 39,
+            "gold": 32
+          },
+          "pathogen": {
+            "tp": 143,
+            "predicted": 220,
+            "gold": 153
+          }
+        },
+        "macro_f1": 0.7307,
+        "metric": "micro_f1",
+        "precision": 0.6283,
+        "recall": 0.7768,
+        "f1": 0.6947,
+        "tp": 355,
+        "predicted": 565,
+        "gold": 457,
+        "summary": "micro-F1 0.695 (precision 0.628, recall 0.777; 355 right of 565 reported, 457 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "version": 4,
+      "text": "# Task\nSingle sentences from PubMed abstracts that mention bacteria and diseases. You are given one sentence of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Bacteria\n- Disease\n\n# Relation types\n- pathogen\n- connecting\n- contrasting\n\n# Permitted combinations (head type -> tail type: relation types)\n- Bacteria -> Disease: pathogen / connecting / contrasting\nNo other combination is ever recorded.\n\n# How to decide: general method\nRecord a relation only when the sentence contains an explicit link between the two entities (a causal claim, a stated association, or a clinical-context statement); mere detection or presence of the bacterium in a location, or an indirect description of a mechanism in which the bacterium is one component, is not a link.\n\n# How to decide: conventions of this dataset\nRecord 'pathogen' when the text explicitly labels the bacterium as a pathogen of the disease (a tentative qualifier does not change this), directly asserts it causes the disease, or uses the bacterium name as a direct modifier of the disease name in a compound noun. A compound modifier containing an associative qualifier (e.g., 'related') is connecting, not pathogen. A hedged role description (e.g., 'plays a role in pathogenesis' with a caveat) is connecting, not pathogen. Record 'connecting' when the disease is one item in a range of outcomes, when the causal link is embedded as a modifier in a sentence whose main assertion concerns research or mechanisms, provided the embedded clause does not itself contain an explicit causal assertion (e.g., 'to cause disease'), or in statistical associations, treatment outcomes, indirect causal chains, vague role descriptions, experimental protocols in which the bacterium is an agent (challenge, infection model), prepositional source phrases ('bacteria from [disease]'), or newly reported links.\nRecord 'contrasting' when the text states the bacterium is protective against, reduces, or otherwise opposes the disease, or when the text reports an explicitly inverse association between the bacterium and the disease, or when a group comparison shows the disease group has a reduced level of the bacterium.\nRecord no relation when the text states a bacterium has no effect on a disease, regardless of any contrast structure; the word 'pathogen' used as a descriptive label for a bacterium does not make the relation type 'pathogen'.\nRecord no relation when the bacterium's stated effect targets an intermediate entity (a mechanism, a process, a different condition) and the disease appears only as the context or mechanism for that effect, or when the disease is embedded as a modifier within a compound condition name.",
+      "step": 8,
+      "analysis": "Three patterns dominate: (1) The Extractor records 'connecting' for mere presence/detection ('found in') and indirect mechanistic descriptions ('helps to seed'), which the annotators exclude — the general method's word 'role' is too permissive. (2) The pathogen/connecting boundary is blurred: 'H. pylori-related' (associative qualifier) and experimental protocols (oral challenge) are recorded as pathogen but should be connecting. (3) A simple prepositional source link ('Ps aeruginosa from burns') is missed entirely — this is the only 'still wrong' error, showing the instruction lacks coverage for this pattern. Precision (0.628) is the weaker side on held-out, so the spurious-reduction changes are most important, but the prepositional source addition is narrow enough to not hurt precision.",
+      "changes": [
+        {
+          "change": "Reworded the general method: replaced 'an effect, association, role, or clinical-context statement' with 'a causal claim, a stated association, or a clinical-context statement' and replaced the second clause with an explicit exclusion of mere detection/presence and indirect mechanistic descriptions where the bacterium is one component.",
+          "why": "Addresses X4 (spurious: 'helps to seed biofilm development') and X7 (spurious: 'has been found in dental plaque'). The old word 'role' was too broad and pulled in mechanistic descriptions; 'detection or presence' was not explicitly excluded."
+        },
+        {
+          "change": "Added to the pathogen rule: 'A compound modifier containing an associative qualifier (e.g., \"related\") is connecting, not pathogen.'",
+          "why": "Addresses X6 (relation_type: 'H. pylori-related peptic ulcer' recorded as pathogen, should be connecting). The old rule said 'direct modifier of the disease name in a compound noun' which covered 'H. pylori-related' but did not distinguish it from a bare compound like 'H. pylori peptic ulcer'."
+        },
+        {
+          "change": "Added to the connecting list: 'experimental protocols in which the bacterium is an agent (challenge, infection model), prepositional source phrases (\"bacteria from [disease]\")'.",
+          "why": "Addresses X2 (relation_type: oral challenge protocol recorded as pathogen, should be connecting) and X5 (missed, still wrong: 'Ps aeruginosa from burns' not recorded). The experimental protocol case was not covered by the existing 'embedded as a modifier' clause because the causal result is the main assertion. The prepositional source case had no coverage at all."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 679,
+        "score": 0.7144,
+        "per_relation": {
+          "connecting": {
+            "tp": 226,
+            "predicted": 417,
+            "gold": 272
+          },
+          "contrasting": {
+            "tp": 27,
+            "predicted": 37,
+            "gold": 32
+          },
+          "pathogen": {
+            "tp": 136,
+            "predicted": 178,
+            "gold": 153
+          }
+        },
+        "macro_f1": 0.7535,
+        "metric": "micro_f1",
+        "precision": 0.6155,
+        "recall": 0.8512,
+        "f1": 0.7144,
+        "tp": 389,
+        "predicted": 632,
+        "gold": 457,
+        "summary": "micro-F1 0.714 (precision 0.616, recall 0.851; 389 right of 632 reported, 457 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "version": 5,
+      "text": "# Task\nSingle sentences from PubMed abstracts that mention bacteria and diseases. You are given one sentence of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Bacteria\n- Disease\n\n# Relation types\n- pathogen\n- connecting\n- contrasting\n\n# Permitted combinations (head type -> tail type: relation types)\n- Bacteria -> Disease: pathogen / connecting / contrasting\nNo other combination is ever recorded.\n\n# How to decide: general method\nRecord a relation only when the sentence contains an explicit link between the two entities (a causal claim, a stated association, or a clinical-context statement); mere detection or presence of the bacterium in a location, or an indirect description of a mechanism in which the bacterium is one component, is not a link.\n\n# How to decide: conventions of this dataset\nRecord 'pathogen' when the text explicitly labels the bacterium as a pathogen of the disease (a tentative qualifier does not change this), directly asserts it causes the disease, or uses the bacterium name as a direct modifier of the disease name in a compound noun. A causal assertion in which the bacterium is the deliberately administered experimental agent (infusion, injection, challenge) is connecting, not pathogen. A compound modifier containing an associative qualifier (e.g., 'related') is connecting, not pathogen. A hedged role description (e.g., 'plays a role in pathogenesis' with a caveat) is connecting, not pathogen. Record 'connecting' when the disease is one item in a range of outcomes, when the causal link is embedded as a modifier in a sentence whose main assertion concerns research or mechanisms, provided the embedded clause does not itself contain an explicit causal assertion (e.g., 'to cause disease'), or in statistical associations, treatment outcomes, indirect causal chains, vague role descriptions, experimental protocols in which the bacterium is an agent (challenge, infection model), prepositional source phrases ('bacteria from [disease]'), or newly reported links.\nRecord 'contrasting' when the text states the bacterium is protective against, reduces, or otherwise opposes the disease, or when the text reports an explicitly inverse association between the bacterium and the disease, or when a group comparison shows the disease group has a reduced level of the bacterium.\nRecord no relation when the text states a bacterium has no effect on a disease, regardless of any contrast structure; the word 'pathogen' used as a descriptive label for a bacterium does not make the relation type 'pathogen'.\nRecord no relation when the bacterium's stated effect targets an intermediate entity (a mechanism, a process, a different condition) and the disease appears only as the context or mechanism for that effect, or when the disease is embedded as a modifier within a compound condition name.",
+      "step": 13,
+      "analysis": "Both errors are the same pattern: the Extractor treats 'E. coli infusion induced sepsis/AKI' as a direct causal claim warranting 'pathogen', but the annotators reserve 'pathogen' for clinical/natural contexts and use 'connecting' when the bacterium is deliberately administered as an experimental tool. The current instruction already lists 'experimental protocols in which the bacterium is an agent (challenge, infection model)' under connecting, but the pathogen rule's 'directly asserts it causes the disease' is triggered by the word 'induced' and overrides the experimental context. The fix is a narrow exclusion in the pathogen rule: when the bacterium is the deliberately administered experimental agent, causal language does not make it pathogen. This is much narrower than the rejected revision 3 (which excluded any 'treatment, intervention, or external factor' and cut recall by 5 points).",
+      "changes": [
+        {
+          "change": "Added one sentence to the pathogen rule: 'A causal assertion in which the bacterium is the deliberately administered experimental agent (infusion, injection, challenge) is connecting, not pathogen.'",
+          "why": "Addresses X1 and X2: the Extractor applied 'directly asserts it causes the disease' to 'E. coli infusion induced sepsis/AKI' without checking the experimental-administration context. The existing connecting rule mentions experimental protocols but the pathogen rule's causal-assertion clause was overriding it. This narrow exclusion (bacterium as administered agent) avoids the over-broad restriction of rejected revision 3."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 679,
+        "score": 0.7217,
+        "per_relation": {
+          "connecting": {
+            "tp": 224,
+            "predicted": 404,
+            "gold": 272
+          },
+          "contrasting": {
+            "tp": 28,
+            "predicted": 38,
+            "gold": 32
+          },
+          "pathogen": {
+            "tp": 137,
+            "predicted": 179,
+            "gold": 153
+          }
+        },
+        "macro_f1": 0.7627,
+        "metric": "micro_f1",
+        "precision": 0.6264,
+        "recall": 0.8512,
+        "f1": 0.7217,
+        "tp": 389,
+        "predicted": 621,
+        "gold": 457,
+        "summary": "micro-F1 0.722 (precision 0.626, recall 0.851; 389 right of 621 reported, 457 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "step": 2,
+      "based_on": 1,
+      "text": "# Task\nSingle sentences from PubMed abstracts that mention bacteria and diseases. You are given one sentence of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Bacteria\n- Disease\n\n# Relation types\n- pathogen\n- connecting\n- contrasting\n\n# Permitted combinations (head type -> tail type: relation types)\n- Bacteria -> Disease: pathogen / connecting / contrasting\nNo other combination is ever recorded.\n\n# How to decide: general method\nRecord a relation only when the sentence contains an explicit link between the two entities (an effect, association, role, or clinical-context statement); when the entities merely co-occur in a study design or population description without such a link, record no relation.\n\n# How to decide: conventions of this dataset\nRecord 'pathogen' only when the text directly and explicitly asserts that the bacterium causes or is the pathogen of the disease; statistical associations, treatment or eradication outcomes, indirect causal chains through an intermediate condition, vague role descriptions, and newly reported links are all 'connecting'. In the standard medical construction where a bacterium name directly precedes a disease name in a patient or condition description, this is an explicit pathogen assertion, not mere co-occurrence.\nRecord no relation when the text states a bacterium has no effect on a disease, regardless of any contrast structure; the word 'pathogen' used as a descriptive label for a bacterium does not make the relation type 'pathogen'.\nAn entity appearing solely as an attributive modifier of another entity is not a participant in a relation with a third entity; the relation belongs to the entity it modifies.",
+      "analysis": "Two errors in this small batch: (1) a missed pathogen where the standard medical construction 'patients with [bacterium] [disease]' was treated as mere co-occurrence in a population description rather than an explicit pathogen assertion; (2) a spurious connecting where a disease entity appearing only as an attributive modifier of a bacterial strain ('GBS-associated C. jejuni') was treated as a participant in a relation with a third entity. The held-out precision (0.569) is weaker than recall (0.713), so the modifier restriction (which cuts spurious relations) is well-timed, while the pathogen construction rule is narrowly scoped to a specific syntactic pattern to avoid inflating false positives.",
+      "changes": [
+        {
+          "change": "Added to the pathogen rule: 'In the standard medical construction where a bacterium name directly precedes a disease name in a patient or condition description, this is an explicit pathogen assertion, not mere co-occurrence.'",
+          "why": "Addresses X1 (missed pathogen, still wrong after hint): the Extractor treated 'patients with S. aureus SA' as a population description with no explicit link, but the bacterium-name-before-disease-name construction is the conventional way to assert pathogenicity."
+        },
+        {
+          "change": "Added new rule: 'An entity appearing solely as an attributive modifier of another entity is not a participant in a relation with a third entity; the relation belongs to the entity it modifies.'",
+          "why": "Addresses X2 (spurious connecting): GBS appeared only as a modifier of C. jejuni, not as a participant in the immunization/cross-reaction event. This general principle should reduce over-reporting on held-out texts where precision is the weaker side."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 679,
+        "score": 0.6309,
+        "per_relation": {
+          "connecting": {
+            "tp": 184,
+            "predicted": 343,
+            "gold": 272
+          },
+          "contrasting": {
+            "tp": 0,
+            "predicted": 2,
+            "gold": 32
+          },
+          "pathogen": {
+            "tp": 139,
+            "predicted": 222,
+            "gold": 153
+          }
+        },
+        "macro_f1": 0.4466,
+        "metric": "micro_f1",
+        "precision": 0.5697,
+        "recall": 0.7068,
+        "f1": 0.6309,
+        "tp": 323,
+        "predicted": 567,
+        "gold": 457,
+        "summary": "micro-F1 0.631 (precision 0.570, recall 0.707; 323 right of 567 reported, 457 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.6330 -> 0.6309, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 679,
+        "score": 0.633,
+        "per_relation": {
+          "connecting": {
+            "tp": 214,
+            "predicted": 406,
+            "gold": 272
+          },
+          "contrasting": {
+            "tp": 0,
+            "predicted": 7,
+            "gold": 32
+          },
+          "pathogen": {
+            "tp": 112,
+            "predicted": 160,
+            "gold": 153
+          }
+        },
+        "macro_f1": 0.449,
+        "metric": "micro_f1",
+        "precision": 0.5689,
+        "recall": 0.7133,
+        "f1": 0.633,
+        "tp": 326,
+        "predicted": 573,
+        "gold": 457,
+        "summary": "micro-F1 0.633 (precision 0.569, recall 0.713; 326 right of 573 reported, 457 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 3,
+      "based_on": 1,
+      "text": "# Task\nSingle sentences from PubMed abstracts that mention bacteria and diseases. You are given one sentence of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Bacteria\n- Disease\n\n# Relation types\n- pathogen\n- connecting\n- contrasting\n\n# Permitted combinations (head type -> tail type: relation types)\n- Bacteria -> Disease: pathogen / connecting / contrasting\nNo other combination is ever recorded.\n\n# How to decide: general method\nRecord a relation only when the sentence contains an explicit link between the two entities (an effect, association, role, or clinical-context statement); when the entities merely co-occur in a study design or population description without such a link, record no relation.\n\n# How to decide: conventions of this dataset\nRecord 'pathogen' only when the text uses an explicit causal assertion (causes, induces, produces, is the pathogen of) linking the bacterium to the disease; compound modifiers ('X-related Y', 'X-associated Y'), statistical associations, treatment outcomes, indirect causal chains, and newly reported links are all 'connecting'.\nRecord no relation when the text states a bacterium has no effect on a disease, regardless of any contrast structure; the word 'pathogen' used as a descriptive label for a bacterium does not make the relation type 'pathogen'.\nWhen a disease is introduced as an example or specification of the predicate's object (via 'namely', 'such as', 'including'), record the relation only to the head noun, not to the listed examples.",
+      "analysis": "Two error patterns: (1) transitive inference to examples — the Extractor records a relation to a disease that is merely an appositive example ('namely sinusitis') of the predicate's head noun, when annotators only record to the head noun; (2) compound modifiers over-interpreted as causal — 'H. pylori-related ulcer' was labeled pathogen instead of connecting, because the Extractor imported external knowledge rather than restricting to the surface linguistic form. The held-out score (F1 0.633, precision 0.569) is much worse than the batch (0.941), suggesting these patterns are frequent. Both errors are over-reporting or wrong-type, so narrowing the pathogen rule and adding a restriction on examples should help precision without cutting true relations.",
+      "changes": [
+        {
+          "change": "Reworded the pathogen rule: replaced 'directly and explicitly asserts that the bacterium causes or is the pathogen of' with 'uses an explicit causal assertion (causes, induces, produces, is the pathogen of)'; replaced 'vague role descriptions' with the more specific 'compound modifiers (X-related Y, X-associated Y)' in the connecting list.",
+          "why": "X2: the Extractor read 'H. pylori-related ulcer' as an explicit causal assertion. The old wording 'vague role descriptions' was too abstract; naming the compound-modifier pattern directly makes the boundary actionable."
+        },
+        {
+          "change": "Added a new rule: when a disease is introduced as an example or specification of the predicate's object (via 'namely', 'such as', 'including'), record the relation only to the head noun, not to the listed examples.",
+          "why": "X1: the Extractor made a transitive inference (bacteria cause RTIs, RTIs include sinusitis, therefore bacteria cause sinusitis) and recorded a spurious pathogen relation to sinusitis. Annotators record only to the direct object of the predicate."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 679,
+        "score": 0.5742,
+        "per_relation": {
+          "connecting": {
+            "tp": 225,
+            "predicted": 468,
+            "gold": 272
+          },
+          "contrasting": {
+            "tp": 0,
+            "predicted": 2,
+            "gold": 32
+          },
+          "pathogen": {
+            "tp": 69,
+            "predicted": 97,
+            "gold": 153
+          }
+        },
+        "macro_f1": 0.3867,
+        "metric": "micro_f1",
+        "precision": 0.5185,
+        "recall": 0.6433,
+        "f1": 0.5742,
+        "tp": 294,
+        "predicted": 567,
+        "gold": 457,
+        "summary": "micro-F1 0.574 (precision 0.518, recall 0.643; 294 right of 567 reported, 457 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.6330 -> 0.5742, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 679,
+        "score": 0.633,
+        "per_relation": {
+          "connecting": {
+            "tp": 214,
+            "predicted": 406,
+            "gold": 272
+          },
+          "contrasting": {
+            "tp": 0,
+            "predicted": 7,
+            "gold": 32
+          },
+          "pathogen": {
+            "tp": 112,
+            "predicted": 160,
+            "gold": 153
+          }
+        },
+        "macro_f1": 0.449,
+        "metric": "micro_f1",
+        "precision": 0.5689,
+        "recall": 0.7133,
+        "f1": 0.633,
+        "tp": 326,
+        "predicted": 573,
+        "gold": 457,
+        "summary": "micro-F1 0.633 (precision 0.569, recall 0.713; 326 right of 573 reported, 457 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 4,
+      "based_on": 1,
+      "text": "# Task\nSingle sentences from PubMed abstracts that mention bacteria and diseases. You are given one sentence of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Bacteria\n- Disease\n\n# Relation types\n- pathogen\n- connecting\n- contrasting\n\n# Permitted combinations (head type -> tail type: relation types)\n- Bacteria -> Disease: pathogen / connecting / contrasting\nNo other combination is ever recorded.\n\n# How to decide: general method\nRecord a relation only when the sentence contains an explicit link between the two entities (an effect, association, role, or clinical-context statement); when the entities merely co-occur in a study design or population description without such a link, record no relation. A disease mentioned only as a finding within the same patient cohort as the bacterium, without a direct assertion linking the two, is not a relation.\n\n# How to decide: conventions of this dataset\nRecord 'pathogen' only when the text directly and explicitly asserts that the bacterium causes or is the pathogen of the disease, including the standard collocation 'X positive Y' in a patient or condition description; statistical associations, treatment or eradication outcomes, causal claims mediated by an intermediate mechanism or hedged with uncertainty, vague role descriptions, compound modifiers ('X-associated Y'), and newly reported links are all 'connecting'. Record 'contrasting' when the sentence presents the bacterium in a protective or therapeutic role that opposes its canonical pathogenic association with the disease, or when the sentence's primary structure is a direct group-to-group comparison of a disease outcome. Record no relation when the text states a bacterium has no effect on a disease, regardless of any contrast structure; the word 'pathogen' used as a descriptive label for a bacterium does not make the relation type 'pathogen'.",
+      "analysis": "Three main error patterns: (1) 'contrasting' is completely unaddressed in the instruction, so both contrasting relations in the reference were missed (X1: bacterium presented as protective against its canonical disease; X2: group-to-group comparison structure). (2) The pathogen/connecting boundary is inconsistently applied: the Extractor downgrades 'H pylori positive chronic gastritis' to connecting (X4) while upgrading 'induced by P. gingivalis challenge through sustained inflammation' with hedging to pathogen (X7, X8), and treats 'C. difficile-associated diarrhoea' as pathogen (X9). The current instruction's 'intermediate condition' is too narrow for mediated mechanisms, and 'vague role descriptions' doesn't clearly cover compound modifiers. (3) Shared-cohort findings (atrophy, metaplasia in the same 45 patients) are misread as direct relations (X5, X6).",
+      "changes": [
+        {
+          "change": "Added to general method: 'A disease mentioned only as a finding within the same patient cohort as the bacterium, without a direct assertion linking the two, is not a relation.'",
+          "why": "Addresses X5 and X6 where the Extractor recorded H. pylori→atrophy and H. pylori→metaplasia solely because both appeared in the same 45-patient cohort after eradication, with no direct assertion linking the bacterium to those findings."
+        },
+        {
+          "change": "Reworded the pathogen rule: added 'including the standard collocation X positive Y in a patient or condition description' to the pathogen side; replaced 'indirect causal chains through an intermediate condition' with 'causal claims mediated by an intermediate mechanism or hedged with uncertainty'; added 'compound modifiers (X-associated Y)' to the connecting list.",
+          "why": "Addresses X4 (H pylori positive chronic gastritis should be pathogen, not downgraded by later treatment context), X7/X8 (induced by...through sustained inflammation with 'may' hedging is connecting, not pathogen), and X9 (C. difficile-associated diarrhoea is a compound modifier, hence connecting, not pathogen)."
+        },
+        {
+          "change": "Added contrasting rule: 'Record contrasting when the sentence presents the bacterium in a protective or therapeutic role that opposes its canonical pathogenic association with the disease, or when the sentence's primary structure is a direct group-to-group comparison of a disease outcome.'",
+          "why": "Addresses X1 (E. coli reducing UTI risk in SCI patients, opposing its canonical UTI-pathogen role) and X2 (more diarrhoea-free children in L. reuteri than control group, a group-to-group comparison). Both were 'still wrong' after the hint, showing the instruction provided no guidance at all."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 679,
+        "score": 0.6281,
+        "per_relation": {
+          "connecting": {
+            "tp": 219,
+            "predicted": 435,
+            "gold": 272
+          },
+          "contrasting": {
+            "tp": 4,
+            "predicted": 10,
+            "gold": 32
+          },
+          "pathogen": {
+            "tp": 108,
+            "predicted": 152,
+            "gold": 153
+          }
+        },
+        "macro_f1": 0.5061,
+        "metric": "micro_f1",
+        "precision": 0.5544,
+        "recall": 0.7243,
+        "f1": 0.6281,
+        "tp": 331,
+        "predicted": 597,
+        "gold": 457,
+        "summary": "micro-F1 0.628 (precision 0.554, recall 0.724; 331 right of 597 reported, 457 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.6330 -> 0.6281, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 679,
+        "score": 0.633,
+        "per_relation": {
+          "connecting": {
+            "tp": 214,
+            "predicted": 406,
+            "gold": 272
+          },
+          "contrasting": {
+            "tp": 0,
+            "predicted": 7,
+            "gold": 32
+          },
+          "pathogen": {
+            "tp": 112,
+            "predicted": 160,
+            "gold": 153
+          }
+        },
+        "macro_f1": 0.449,
+        "metric": "micro_f1",
+        "precision": 0.5689,
+        "recall": 0.7133,
+        "f1": 0.633,
+        "tp": 326,
+        "predicted": 573,
+        "gold": 457,
+        "summary": "micro-F1 0.633 (precision 0.569, recall 0.713; 326 right of 573 reported, 457 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 5,
+      "based_on": 1,
+      "text": "# Task\nSingle sentences from PubMed abstracts that mention bacteria and diseases. You are given one sentence of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Bacteria\n- Disease\n\n# Relation types\n- pathogen\n- connecting\n- contrasting\n\n# Permitted combinations (head type -> tail type: relation types)\n- Bacteria -> Disease: pathogen / connecting / contrasting\nNo other combination is ever recorded.\n\n# How to decide: general method\nRecord a relation only when the sentence contains an explicit link between the two entities (an effect, association, role, or clinical-context statement); when the entities merely co-occur in a study design or population description without such a link, record no relation.\n\n# How to decide: conventions of this dataset\nRecord 'pathogen' only when the text directly and explicitly asserts that the bacterium causes or is the pathogen of the disease; statistical associations, treatment or eradication outcomes, indirect causal chains through an intermediate condition, and vague role descriptions are all 'connecting'. Novelty qualifiers and attribution of the claim to a group's belief do not change the relation type.\nRecord no relation when a bacterium name is embedded directly as a modifier within a compound disease name, or when the text states a bacterium has no effect on a disease; the word 'pathogen' used as a descriptive label for a bacterium does not make the relation type 'pathogen'.\nRecord 'contrasting' when the text states an inverse or negative association between the bacterium and the disease.",
+      "analysis": "Three main error patterns: (1) The pathogen rule's 'newly reported links are all connecting' clause causes the Extractor to downgrade genuine causal assertions ('new etiological agent') and to treat epistemic hedges ('Some clinicians believe that...causes') as weakening the relation type (X1, X5). (2) Compound disease names where the bacterium is embedded as a direct modifier ('enterococcus pneumonia', 'enterococcus faecium lung abscess') are being recorded as pathogen relations when the annotators record nothing (X2, X3). (3) The instruction has no guidance on 'contrasting' at all, so 'inversely associated' is recorded as 'connecting' (X6). X4 (cross-reference from subordinate clause species to main-clause disease) is too specific for a rule and goes to memory.",
+      "changes": [
+        {
+          "change": "Removed 'newly reported links' from the connecting list in the pathogen rule and added: 'Novelty qualifiers and attribution of the claim to a group's belief do not change the relation type.'",
+          "why": "Addresses X1 ('new etiological agent' should be pathogen) and X5 ('Some clinicians believe that...causes' should be pathogen). The old 'newly reported links' clause was too broad and caused the Extractor to treat any novelty or attribution language as a hedge."
+        },
+        {
+          "change": "Added to the 'record no relation' sentence: 'when a bacterium name is embedded directly as a modifier within a compound disease name'",
+          "why": "Addresses X2 and X3 where 'enterococcus pneumonia' and 'enterococcus faecium lung abscess' are compound disease labels, not causal assertions. The first rejected revision went the opposite direction (saying compounds ARE pathogens) and barely moved the score; this is the correct direction for precision."
+        },
+        {
+          "change": "Added: 'Record contrasting when the text states an inverse or negative association between the bacterium and the disease.'",
+          "why": "Addresses X6 ('associated inversely with' = contrasting, not connecting). The third rejected revision's contrasting rule was too broad (protective/therapeutic role, group comparison) and hurt precision; this is narrowly scoped to inverse/negative association language."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 679,
+        "score": 0.601,
+        "per_relation": {
+          "connecting": {
+            "tp": 203,
+            "predicted": 375,
+            "gold": 272
+          },
+          "contrasting": {
+            "tp": 10,
+            "predicted": 20,
+            "gold": 32
+          },
+          "pathogen": {
+            "tp": 77,
+            "predicted": 113,
+            "gold": 153
+          }
+        },
+        "macro_f1": 0.5303,
+        "metric": "micro_f1",
+        "precision": 0.5709,
+        "recall": 0.6346,
+        "f1": 0.601,
+        "tp": 290,
+        "predicted": 508,
+        "gold": 457,
+        "summary": "micro-F1 0.601 (precision 0.571, recall 0.635; 290 right of 508 reported, 457 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.6330 -> 0.6010, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 679,
+        "score": 0.633,
+        "per_relation": {
+          "connecting": {
+            "tp": 214,
+            "predicted": 406,
+            "gold": 272
+          },
+          "contrasting": {
+            "tp": 0,
+            "predicted": 7,
+            "gold": 32
+          },
+          "pathogen": {
+            "tp": 112,
+            "predicted": 160,
+            "gold": 153
+          }
+        },
+        "macro_f1": 0.449,
+        "metric": "micro_f1",
+        "precision": 0.5689,
+        "recall": 0.7133,
+        "f1": 0.633,
+        "tp": 326,
+        "predicted": 573,
+        "gold": 457,
+        "summary": "micro-F1 0.633 (precision 0.569, recall 0.713; 326 right of 573 reported, 457 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 9,
+      "based_on": 4,
+      "text": "# Task\nSingle sentences from PubMed abstracts that mention bacteria and diseases. You are given one sentence of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Bacteria\n- Disease\n\n# Relation types\n- pathogen\n- connecting\n- contrasting\n\n# Permitted combinations (head type -> tail type: relation types)\n- Bacteria -> Disease: pathogen / connecting / contrasting\nNo other combination is ever recorded.\n\n# How to decide: general method\nRecord a relation only when the sentence contains an explicit link between the two entities (a causal claim, a stated association, or a clinical-context statement); mere detection or presence of the bacterium in a location, or an indirect description of a mechanism in which the bacterium is one component, is not a link.\n\n# How to decide: conventions of this dataset\nRecord 'pathogen' when the text explicitly labels the bacterium as a pathogen of the disease (a tentative qualifier does not change this), directly asserts it causes the disease, or uses the bacterium name as a direct modifier of the disease name in a compound noun. The causal or associative assertion must have the specific disease as its direct object; when the disease is an example of a broader term or appears in a secondary participial clause, record connecting. A compound modifier containing an associative or mechanistic qualifier (e.g., 'related', 'induced') is connecting, not pathogen. A hedged role description (e.g., 'plays a role in pathogenesis' with a caveat) is connecting, not pathogen. Record 'connecting' when the disease is one item in a range of outcomes, when the causal link is embedded as a modifier in a sentence whose main assertion concerns research or mechanisms, provided the embedded clause does not itself contain an explicit causal assertion (e.g., 'to cause disease'), or in statistical associations, treatment outcomes, causal claims where the text itself describes a mediated path between the two entities, vague role descriptions, experimental protocols in which the bacterium is an agent (challenge, infection model), prepositional source phrases ('bacteria from [disease]'), or newly reported links.\nRecord 'contrasting' when the text states the bacterium is protective against, reduces, or otherwise opposes the disease, or when the text reports an explicitly inverse association between the bacterium and the disease, or when a group comparison shows the disease group has a reduced level of the bacterium.\nRecord no relation when the text states a bacterium has no effect on a disease, regardless of any contrast structure; the word 'pathogen' used as a descriptive label for a bacterium does not make the relation type 'pathogen'.\nRecord no relation when the bacterium's stated effect targets an intermediate entity (a mechanism, a process, a different condition) and the disease appears only as the context or mechanism for that effect, or when the disease is embedded as a modifier within a compound condition name.",
+      "analysis": "Three error patterns dominate: (1) transitive inference through intermediate entities (X1, X4) where the Extractor chains two separate clauses to create a relation that the text never directly states; (2) over-application of 'pathogen' when the causal/associative assertion targets a broader category or appears in a secondary clause rather than directly targeting the specific disease (X2, X5), and when the bacterium is part of a multi-element clinical subtype name (X3); (3) a minority-percentage association recorded as a relation when it is too weak (X6). The current instruction's 'indirect causal chains' in the connecting list is being misread as permission to chain clauses, and the pathogen rule's 'direct modifier in a compound noun' is too broad for multi-element clinical subtype names.",
+      "changes": [
+        {
+          "change": "Reworded 'indirect causal chains' in the connecting list to 'causal claims where the text itself describes a mediated path between the two entities'",
+          "why": "X1 and X4: the Extractor was chaining two separate clauses (E1→E2→E3) and recording E1→E3 as connecting. The rewording makes clear the text must itself describe the mediated link between the two named entities, not that the Extractor can infer one."
+        },
+        {
+          "change": "Added to the pathogen rule: 'The causal or associative assertion must have the specific disease as its direct object; when the disease is an example of a broader term or appears in a secondary participial clause, record connecting.'",
+          "why": "X2 ('such as gastric atrophy' as example of 'severe gastric damage') and X5 (participial 'affecting virtually all cases of pseudomembranous colitis' secondary to the main clause about 'intestinal infection'): the assertion's direct object is not the specific disease, so it is connecting not pathogen."
+        },
+        {
+          "change": "Extended the compound-modifier exception from 'an associative qualifier (e.g., related)' to 'an associative or mechanistic qualifier (e.g., related, induced)'",
+          "why": "X3: 'H. pylori-induced enlarged fold gastritis' was coded pathogen because 'induced' was read as a causal assertion, but it is a mechanistic qualifier making the compound a clinical subtype name, which is connecting."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 679,
+        "score": 0.6887,
+        "per_relation": {
+          "connecting": {
+            "tp": 229,
+            "predicted": 444,
+            "gold": 272
+          },
+          "contrasting": {
+            "tp": 26,
+            "predicted": 34,
+            "gold": 32
+          },
+          "pathogen": {
+            "tp": 120,
+            "predicted": 154,
+            "gold": 153
+          }
+        },
+        "macro_f1": 0.7365,
+        "metric": "micro_f1",
+        "precision": 0.5934,
+        "recall": 0.8206,
+        "f1": 0.6887,
+        "tp": 375,
+        "predicted": 632,
+        "gold": 457,
+        "summary": "micro-F1 0.689 (precision 0.593, recall 0.821; 375 right of 632 reported, 457 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.7144 -> 0.6887, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 679,
+        "score": 0.7144,
+        "per_relation": {
+          "connecting": {
+            "tp": 226,
+            "predicted": 417,
+            "gold": 272
+          },
+          "contrasting": {
+            "tp": 27,
+            "predicted": 37,
+            "gold": 32
+          },
+          "pathogen": {
+            "tp": 136,
+            "predicted": 178,
+            "gold": 153
+          }
+        },
+        "macro_f1": 0.7535,
+        "metric": "micro_f1",
+        "precision": 0.6155,
+        "recall": 0.8512,
+        "f1": 0.7144,
+        "tp": 389,
+        "predicted": 632,
+        "gold": 457,
+        "summary": "micro-F1 0.714 (precision 0.616, recall 0.851; 389 right of 632 reported, 457 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 10,
+      "based_on": 4,
+      "text": "# Task\nSingle sentences from PubMed abstracts that mention bacteria and diseases. You are given one sentence of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Bacteria\n- Disease\n\n# Relation types\n- pathogen\n- connecting\n- contrasting\n\n# Permitted combinations (head type -> tail type: relation types)\n- Bacteria -> Disease: pathogen / connecting / contrasting\nNo other combination is ever recorded.\n\n# How to decide: general method\nRecord a relation only when the sentence contains an explicit link between the two entities (a causal claim, a stated association, or a clinical-context statement); mere detection or presence of the bacterium in a location, or an indirect description of a mechanism in which the bacterium is one component, is not a link.\n\n# How to decide: conventions of this dataset\nRecord 'pathogen' when the text explicitly labels the bacterium as a pathogen of the disease (a tentative qualifier does not change this), directly asserts it causes the disease, or uses the bacterium name as a direct modifier of the disease name in a compound noun. A causal-participle compound (bacterium + causal participle + disease) is pathogen and takes precedence over the research-context condition in the connecting rule. A compound modifier containing an associative qualifier (e.g., 'related') is connecting, not pathogen. A hedged role description (e.g., 'plays a role in pathogenesis' with a caveat) is connecting, not pathogen.\nRecord 'connecting' when the disease is one item in a range of outcomes, when the causal link is embedded as a modifier in a sentence whose main assertion concerns research or mechanisms, provided the embedded clause does not itself contain an explicit causal assertion (e.g., 'to cause disease'), or in statistical associations, treatment outcomes, indirect causal chains, vague role descriptions, experimental protocols in which the bacterium is an agent (challenge, infection model), prepositional phrases situating the bacterium in a disease context ('bacteria from [disease]', 'in patients with [disease]'), or newly reported links, or when the grammatical subject of the causal or associative claim is a study or body of evidence rather than the bacterium itself.\nRecord 'contrasting' when the text states the bacterium is protective against, reduces, or otherwise opposes the disease, or when the text reports an explicitly inverse association between the bacterium and the disease, or when a group comparison shows the disease group has a reduced level of the bacterium.\nRecord no relation when the text states a bacterium has no effect on a disease, regardless of any contrast structure; the word 'pathogen' used as a descriptive label for a bacterium does not make the relation type 'pathogen'.\nRecord no relation when the bacterium's stated effect targets an intermediate entity (a mechanism, a process, a different condition) and the disease appears only as the context or mechanism for that effect, or when the disease is embedded as a modifier within a compound condition name.",
+      "analysis": "Three patterns emerge: (1) X3 shows the Extractor applies the 'embedded modifier in a research sentence' connecting rule even when the modifier is a direct causal compound (X-induced Y), which the pathogen rule already covers but the Extractor doesn't prioritize; (2) X1 shows the Extractor treats a study-mediated causal claim ('studies have established a causal relationship') as a direct pathogen assertion, when the annotators reserve pathogen for the bacterium itself being the grammatical subject of the causal claim; (3) X2 shows a missed connecting where a patient-population prepositional phrase ('In patients with [disease]') situates the bacterium within that disease context, a pattern the current 'prepositional source phrases' item doesn't cover. X4 (spurious) is a coordinated-list boundary: the compound modifier 'H. pylori-induced' applies only to the immediately adjacent noun, not to a subsequent list item.",
+      "changes": [
+        {
+          "change": "Added to the pathogen rule: 'A causal-participle compound (bacterium + causal participle + disease) is pathogen and takes precedence over the research-context condition in the connecting rule.'",
+          "why": "X3: the Extractor called 'H. pylori-induced gastric inflammation' connecting because the sentence's main clause was about research/mechanisms, ignoring that the compound modifier is a direct causal assertion. The existing proviso in the connecting rule was not being applied; making the precedence explicit in the pathogen rule closes the gap."
+        },
+        {
+          "change": "Added to the connecting rule: 'or when the grammatical subject of the causal or associative claim is a study or body of evidence rather than the bacterium itself.'",
+          "why": "X1: 'Epidemiological studies have established a strong causal relationship' was recorded as pathogen because the causal language was strong, but the annotators treat study-mediated claims as connecting. The current pathogen rule says 'directly asserts it causes the disease' but does not specify that the bacterium must be the agent/subject of the assertion."
+        },
+        {
+          "change": "Broadened 'prepositional source phrases (bacteria from [disease])' to 'prepositional phrases situating the bacterium in a disease context (bacteria from [disease], in patients with [disease]).'",
+          "why": "X2: the missed connecting between H. pylori and peptic ulcer diseases arose from the 'In patients with peptic ulcer diseases' framing, which the old 'bacteria from [disease]' phrasing did not cover. The annotators record a connecting whenever the bacterium is discussed as a factor within a named disease population."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 679,
+        "score": 0.679,
+        "per_relation": {
+          "connecting": {
+            "tp": 225,
+            "predicted": 462,
+            "gold": 272
+          },
+          "contrasting": {
+            "tp": 27,
+            "predicted": 35,
+            "gold": 32
+          },
+          "pathogen": {
+            "tp": 132,
+            "predicted": 177,
+            "gold": 153
+          }
+        },
+        "macro_f1": 0.7397,
+        "metric": "micro_f1",
+        "precision": 0.5697,
+        "recall": 0.8403,
+        "f1": 0.679,
+        "tp": 384,
+        "predicted": 674,
+        "gold": 457,
+        "summary": "micro-F1 0.679 (precision 0.570, recall 0.840; 384 right of 674 reported, 457 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.7144 -> 0.6790, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 679,
+        "score": 0.7144,
+        "per_relation": {
+          "connecting": {
+            "tp": 226,
+            "predicted": 417,
+            "gold": 272
+          },
+          "contrasting": {
+            "tp": 27,
+            "predicted": 37,
+            "gold": 32
+          },
+          "pathogen": {
+            "tp": 136,
+            "predicted": 178,
+            "gold": 153
+          }
+        },
+        "macro_f1": 0.7535,
+        "metric": "micro_f1",
+        "precision": 0.6155,
+        "recall": 0.8512,
+        "f1": 0.7144,
+        "tp": 389,
+        "predicted": 632,
+        "gold": 457,
+        "summary": "micro-F1 0.714 (precision 0.616, recall 0.851; 389 right of 632 reported, 457 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 11,
+      "based_on": 4,
+      "text": "# Task\nSingle sentences from PubMed abstracts that mention bacteria and diseases. You are given one sentence of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Bacteria\n- Disease\n\n# Relation types\n- pathogen\n- connecting\n- contrasting\n\n# Permitted combinations (head type -> tail type: relation types)\n- Bacteria -> Disease: pathogen / connecting / contrasting\nNo other combination is ever recorded.\n\n# How to decide: general method\nRecord a relation only when the sentence contains an explicit link between the two entities (a causal claim, a stated association, or a clinical-context statement); mere detection or presence of the bacterium in a location, or an indirect description of a mechanism in which the bacterium is one component, is not a link.\n\n# How to decide: conventions of this dataset\nRecord 'pathogen' when the text explicitly labels the bacterium as a pathogen of the disease (a tentative qualifier does not change this), directly asserts it causes the disease, or uses the bacterium name as a direct modifier of the disease name in a compound noun. A compound modifier containing an associative qualifier (e.g., 'related') is connecting, not pathogen. A hedged role description (e.g., 'plays a role in pathogenesis' with a caveat) is connecting, not pathogen. Record 'connecting' when the disease is one item in a range of outcomes, when the causal link is embedded as a modifier in a sentence whose main assertion concerns research or mechanisms, provided the embedded clause does not itself contain an explicit causal assertion (e.g., 'to cause disease'), or in statistical associations, treatment outcomes, indirect causal chains, vague role descriptions, experimental protocols in which the bacterium is an agent (challenge, infection model), source phrases situating the bacterium in a disease context (prepositional: 'bacteria from [disease]'; attributive: the disease name directly modifies the bacterium name or vice versa within a compound noun phrase), or newly reported links.\nRecord 'contrasting' when the text states the bacterium is protective against, reduces, or otherwise opposes the disease, or when the text reports an explicitly inverse association between the bacterium and the disease, or when a group comparison shows the disease group has a reduced level of the bacterium.\nRecord no relation when the text states a bacterium has no effect on a disease, regardless of any contrast structure; the word 'pathogen' used as a descriptive label for a bacterium does not make the relation type 'pathogen'.\nRecord no relation when the bacterium's stated effect targets an intermediate entity (a mechanism, a process, a different condition) and the disease appears only as the context or mechanism for that effect, or when the disease is embedded as a modifier within a compound condition name.",
+      "analysis": "Both errors are the same pattern: a disease name and a bacterium name appear as co-modifiers in a compound noun phrase (e.g., 'CAAP S. pneumoniae isolates', 'H pylori-positive duodenal ulcer patients'), and the Extractor misses the bacteria-disease link because it focuses on the main predicate or comparison structure. The current connecting rule covers 'prepositional source phrases (bacteria from [disease])' but not the attributive/juxtapositional version where the disease directly modifies the bacterium name (or vice versa) within a shared noun phrase. Both were fixed after the hint, confirming the link was within reach but not triggered by the current wording. Held-out precision (0.616) is the weaker side, so the fix must be narrow: only the specific compound-noun-phrase pattern, not a broad 'patient context' broadening (which was rejected previously).",
+      "changes": [
+        {
+          "change": "Extended 'prepositional source phrases (bacteria from [disease])' in the connecting rule to also cover attributive source phrases where the disease name directly modifies the bacterium name or vice versa within a compound noun phrase.",
+          "why": "Addresses X1 and X2: the Extractor missed connecting relations where the disease and bacterium are co-modifiers of a shared noun (isolates, patients). The existing 'prepositional source phrases' wording only covers the 'from' construction, not the attributive juxtaposition."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 679,
+        "score": 0.6797,
+        "per_relation": {
+          "connecting": {
+            "tp": 226,
+            "predicted": 459,
+            "gold": 272
+          },
+          "contrasting": {
+            "tp": 28,
+            "predicted": 38,
+            "gold": 32
+          },
+          "pathogen": {
+            "tp": 129,
+            "predicted": 173,
+            "gold": 153
+          }
+        },
+        "macro_f1": 0.7366,
+        "metric": "micro_f1",
+        "precision": 0.5716,
+        "recall": 0.8381,
+        "f1": 0.6797,
+        "tp": 383,
+        "predicted": 670,
+        "gold": 457,
+        "summary": "micro-F1 0.680 (precision 0.572, recall 0.838; 383 right of 670 reported, 457 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.7144 -> 0.6797, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 679,
+        "score": 0.7144,
+        "per_relation": {
+          "connecting": {
+            "tp": 226,
+            "predicted": 417,
+            "gold": 272
+          },
+          "contrasting": {
+            "tp": 27,
+            "predicted": 37,
+            "gold": 32
+          },
+          "pathogen": {
+            "tp": 136,
+            "predicted": 178,
+            "gold": 153
+          }
+        },
+        "macro_f1": 0.7535,
+        "metric": "micro_f1",
+        "precision": 0.6155,
+        "recall": 0.8512,
+        "f1": 0.7144,
+        "tp": 389,
+        "predicted": 632,
+        "gold": 457,
+        "summary": "micro-F1 0.714 (precision 0.616, recall 0.851; 389 right of 632 reported, 457 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 12,
+      "based_on": 4,
+      "text": "# Task\nSingle sentences from PubMed abstracts that mention bacteria and diseases. You are given one sentence of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Bacteria\n- Disease\n\n# Relation types\n- pathogen\n- connecting\n- contrasting\n\n# Permitted combinations (head type -> tail type: relation types)\n- Bacteria -> Disease: pathogen / connecting / contrasting\nNo other combination is ever recorded.\n\n# How to decide: general method\nRecord a relation only when the sentence contains an explicit link between the two entities (a causal claim, a stated association, or a clinical-context statement); mere detection or presence of the bacterium in a location, or an indirect description of a mechanism in which the bacterium is one component, is not a link.\n\n# How to decide: conventions of this dataset\nRecord 'pathogen' when the text explicitly labels the bacterium as a pathogen of the disease (a tentative qualifier does not change this), directly asserts it causes the disease, or uses the bacterium name as a direct modifier of the disease name in a compound noun; in each case the bacterium must be the asserted causal agent, so when the sentence's causal or preventive agent is a treatment, intervention, or external factor, record connecting. A compound modifier containing an associative qualifier (e.g., 'related') is connecting, not pathogen. A hedged role description (e.g., 'plays a role in pathogenesis' with a caveat) is connecting, not pathogen. Record 'connecting' when the disease is one item in a range of outcomes, when the causal link is embedded as a modifier in a sentence whose main assertion concerns research or mechanisms, provided the embedded clause does not itself contain an explicit causal assertion (e.g., 'to cause disease'), or in statistical associations, treatment outcomes, indirect causal chains, vague role descriptions, experimental protocols in which the bacterium is an agent (challenge, infection model), prepositional source phrases ('bacteria from [disease]'), or newly reported links.\nRecord 'contrasting' when the text states the bacterium is protective against, reduces, or otherwise opposes the disease, or when the text reports an explicitly inverse association between the bacterium and the disease, or when a group comparison shows the disease group has a reduced level of the bacterium.\nRecord no relation when the text states a bacterium has no effect on a disease, regardless of any contrast structure; the word 'pathogen' used as a descriptive label for a bacterium does not make the relation type 'pathogen'.\nRecord no relation when the bacterium's stated effect targets an intermediate entity (a mechanism, a process, a different condition) and the disease appears only as the context or mechanism for that effect, or when the disease is embedded as a modifier within a compound condition name.",
+      "analysis": "Two of the three errors are pathogen→connecting misclassifications where the sentence's causal or preventive agent is a treatment/intervention (eradication, refrigeration) rather than the bacterium itself. The Extractor latched onto causal verbs or compound nouns without checking who the actual agent is. The third error (spurious) involves a disease subtype embedded in a compound condition name, which the existing rule already covers but the Extractor failed to apply. The held-out precision (0.616) is the weaker side, so the fix should narrow pathogen recording without adding new recording conditions.",
+      "changes": [
+        {
+          "change": "Added to the pathogen rule: 'in each case the bacterium must be the asserted causal agent, so when the sentence's causal or preventive agent is a treatment, intervention, or external factor, record connecting.'",
+          "why": "Addresses X2 (eradication is the agent, not H. pylori) and X3 (refrigeration is the agent, not S. aureus). The Extractor treated causal verbs and compound nouns as sufficient for pathogen without checking whether the bacterium is actually the causal agent."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 679,
+        "score": 0.6577,
+        "per_relation": {
+          "connecting": {
+            "tp": 220,
+            "predicted": 453,
+            "gold": 272
+          },
+          "contrasting": {
+            "tp": 26,
+            "predicted": 39,
+            "gold": 32
+          },
+          "pathogen": {
+            "tp": 120,
+            "predicted": 164,
+            "gold": 153
+          }
+        },
+        "macro_f1": 0.6988,
+        "metric": "micro_f1",
+        "precision": 0.5579,
+        "recall": 0.8009,
+        "f1": 0.6577,
+        "tp": 366,
+        "predicted": 656,
+        "gold": 457,
+        "summary": "micro-F1 0.658 (precision 0.558, recall 0.801; 366 right of 656 reported, 457 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.7144 -> 0.6577, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 679,
+        "score": 0.7144,
+        "per_relation": {
+          "connecting": {
+            "tp": 226,
+            "predicted": 417,
+            "gold": 272
+          },
+          "contrasting": {
+            "tp": 27,
+            "predicted": 37,
+            "gold": 32
+          },
+          "pathogen": {
+            "tp": 136,
+            "predicted": 178,
+            "gold": 153
+          }
+        },
+        "macro_f1": 0.7535,
+        "metric": "micro_f1",
+        "precision": 0.6155,
+        "recall": 0.8512,
+        "f1": 0.7144,
+        "tp": 389,
+        "predicted": 632,
+        "gold": 457,
+        "summary": "micro-F1 0.714 (precision 0.616, recall 0.851; 389 right of 632 reported, 457 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 14,
+      "based_on": 5,
+      "text": "# Task\nSingle sentences from PubMed abstracts that mention bacteria and diseases. You are given one sentence of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Bacteria\n- Disease\n\n# Relation types\n- pathogen\n- connecting\n- contrasting\n\n# Permitted combinations (head type -> tail type: relation types)\n- Bacteria -> Disease: pathogen / connecting / contrasting\nNo other combination is ever recorded.\n\n# How to decide: general method\nRecord a relation only when the sentence contains an explicit link between the two entities (a causal claim, a stated association, or a clinical-context statement); mere detection or presence of the bacterium in a location, or an indirect description of a mechanism in which the bacterium is one component, is not a link.\n\n# How to decide: conventions of this dataset\nRecord 'pathogen' when the text explicitly labels the bacterium as a pathogen of the disease (a tentative qualifier does not change this), directly asserts it causes the disease, or uses the bacterium name as a direct modifier of the disease name in a compound noun. A causal assertion in which the bacterium is the deliberately administered experimental agent (infusion, injection, challenge) is connecting, not pathogen. A compound modifier containing an associative qualifier (e.g., 'related') is connecting, not pathogen. A hedged role description (e.g., 'plays a role in pathogenesis' with a caveat) is connecting, not pathogen. Record 'connecting' when the disease is one item in a range of outcomes, when the causal link is embedded as a modifier in a sentence whose main assertion concerns research or mechanisms, provided the embedded clause does not itself contain an explicit causal assertion (e.g., 'to cause disease'), or in statistical associations, conditions that modify treatment applicability (a disease whose presence or absence determines whether treatment is useful), indirect causal chains, vague role descriptions, experimental protocols in which the bacterium is an agent (challenge, infection model), prepositional source phrases ('bacteria from [disease]'), or newly reported links.\nRecord 'contrasting' when the text states the bacterium is protective against, reduces, or otherwise opposes the disease, or when the text reports an explicitly inverse association between the bacterium and the disease, or when a group comparison shows the disease group has a reduced level of the bacterium, or when a disease is stated to develop after eradication or elimination of the bacterium.\nRecord no relation when the text states a bacterium has no effect on a disease, regardless of any contrast structure; the word 'pathogen' used as a descriptive label for a bacterium does not make the relation type 'pathogen'.\nRecord no relation when the bacterium's stated effect targets an intermediate entity (a mechanism, a process, a different condition) and the disease appears only as the context or mechanism for that effect rather than as a stated characteristic or downstream consequence of the intermediate, or when the disease is embedded as a modifier within a compound condition name, or when the disease is a compound noun whose causal modifier is a different bacterium.",
+      "analysis": "The main error pattern is in treatment/eradication contexts: the Extractor records connecting to the disease being treated (X5, spurious) while missing connecting to the conditions that modify treatment applicability (X6, X7, missed) and missing contrasting when a disease develops after eradication (X1, still wrong). A second pattern is the intermediate-entity rule being too broad: the Extractor fails to record connecting when the disease is a stated characteristic of the intermediate (X2). A third pattern is recording a relation to a disease that is a compound noun with a different bacterium as its causal modifier (X4, spurious). Precision is the weaker side on held-out (0.626), so the changes should narrow over-recording while adding the specific missed patterns.",
+      "changes": [
+        {
+          "change": "Replaced 'treatment outcomes' in the connecting rule with 'conditions that modify treatment applicability (a disease whose presence or absence determines whether treatment is useful)'",
+          "why": "X5 (spurious connecting to gastric cancer as treatment target) and X6/X7 (missed connecting to atrophic gastritis and metaplasia as modifying conditions) show the Extractor treats the treatment→disease-outcome link as connecting. The annotators record connecting only to the modifying conditions, not the disease being treated."
+        },
+        {
+          "change": "Added to the contrasting rule: 'or when a disease is stated to develop after eradication or elimination of the bacterium'",
+          "why": "X1 (still wrong after hint): oesophagitis developing after H. pylori eradication is recorded as contrasting. The current contrasting rule does not cover this post-eradication pattern."
+        },
+        {
+          "change": "Narrowed the intermediate-entity no-relation rule to exclude cases where the disease is a stated characteristic or downstream consequence of the intermediate, and added a clause for diseases that are compound nouns with a different bacterium as causal modifier",
+          "why": "X2 (missed): E. coli-mediated sepsis characterized by thrombocytopenia is connecting, but the current rule's 'context or mechanism' phrasing made the Extractor treat it as no-relation. X4 (spurious): H. hepaticus preventing H. bilis-induced colitis is no-relation because the disease is attributed to another bacterium."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 679,
+        "score": 0.6919,
+        "per_relation": {
+          "connecting": {
+            "tp": 212,
+            "predicted": 409,
+            "gold": 272
+          },
+          "contrasting": {
+            "tp": 28,
+            "predicted": 39,
+            "gold": 32
+          },
+          "pathogen": {
+            "tp": 135,
+            "predicted": 179,
+            "gold": 153
+          }
+        },
+        "macro_f1": 0.7415,
+        "metric": "micro_f1",
+        "precision": 0.5981,
+        "recall": 0.8206,
+        "f1": 0.6919,
+        "tp": 375,
+        "predicted": 627,
+        "gold": 457,
+        "summary": "micro-F1 0.692 (precision 0.598, recall 0.821; 375 right of 627 reported, 457 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.7217 -> 0.6919, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 679,
+        "score": 0.7217,
+        "per_relation": {
+          "connecting": {
+            "tp": 224,
+            "predicted": 404,
+            "gold": 272
+          },
+          "contrasting": {
+            "tp": 28,
+            "predicted": 38,
+            "gold": 32
+          },
+          "pathogen": {
+            "tp": 137,
+            "predicted": 179,
+            "gold": 153
+          }
+        },
+        "macro_f1": 0.7627,
+        "metric": "micro_f1",
+        "precision": 0.6264,
+        "recall": 0.8512,
+        "f1": 0.7217,
+        "tp": 389,
+        "predicted": 621,
+        "gold": 457,
+        "summary": "micro-F1 0.722 (precision 0.626, recall 0.851; 389 right of 621 reported, 457 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 15,
+      "based_on": 5,
+      "text": "# Task\nSingle sentences from PubMed abstracts that mention bacteria and diseases. You are given one sentence of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Bacteria\n- Disease\n\n# Relation types\n- pathogen\n- connecting\n- contrasting\n\n# Permitted combinations (head type -> tail type: relation types)\n- Bacteria -> Disease: pathogen / connecting / contrasting\nNo other combination is ever recorded.\n\n# How to decide: general method\nRecord a relation only when the sentence contains an explicit link between the two entities (a causal claim, a stated association, or a clinical-context statement); mere detection or presence of the bacterium in a location, or an indirect description of a mechanism in which the bacterium is one component, is not a link.\n\n# How to decide: conventions of this dataset\nRecord 'pathogen' when the text explicitly labels the bacterium as a pathogen of the disease (a tentative qualifier does not change this), directly asserts it causes the disease, or uses the bacterium name as a direct modifier of the disease name in a compound noun. A causal assertion in which the bacterium is the deliberately administered experimental agent (infusion, injection, challenge) is connecting, not pathogen. A compound modifier containing an associative qualifier (e.g., 'related') is connecting, not pathogen. A hedged role description (e.g., 'plays a role in pathogenesis' with a caveat) is connecting, not pathogen. Record 'connecting' when the disease is one item in a range of outcomes, when the causal link is embedded as a modifier in a sentence whose main assertion concerns research or mechanisms, provided the embedded clause does not itself contain an explicit causal assertion (e.g., 'to cause disease'), or in statistical associations, treatment outcomes, indirect causal chains, vague role descriptions, experimental protocols in which the bacterium is an agent (challenge, infection model), prepositional source phrases ('bacteria from [disease]'), descriptive clinical associations (the disease stated as a presentation or manifestation of the bacterium), or newly reported links.\nRecord 'contrasting' when the text states the bacterium is protective against, reduces, or otherwise opposes the disease, or when the text reports an explicitly inverse association between the bacterium and the disease, or when a group comparison shows the disease group has a reduced level of the bacterium.\nRecord no relation when the text states a bacterium has no effect on a disease, regardless of any contrast structure; the word 'pathogen' used as a descriptive label for a bacterium does not make the relation type 'pathogen'.\nRecord no relation when the bacterium's stated effect targets an intermediate entity (a mechanism, a process, a different condition) and the disease appears only as the context or mechanism for that effect, or when the disease is embedded as a modifier within a compound condition name.",
+      "analysis": "The single error in this batch is a pathogen/connecting confusion: the Extractor treated 'its most common presentation is lymphadenitis' as a direct causal assertion (pathogen), but the annotators classify descriptive clinical associations (stating a disease as a presentation or manifestation of the bacterium) as connecting. The held-out precision (0.626) is the weaker side, so narrowing pathogen over-recording is the right direction. The fix is to explicitly list descriptive clinical associations under connecting.",
+      "changes": [
+        {
+          "change": "Added 'descriptive clinical associations (the disease stated as a presentation or manifestation of the bacterium)' to the connecting rule's list of conditions.",
+          "why": "Addresses X1: 'most common presentation is' was misclassified as pathogen; the annotators treat such descriptive clinical links as connecting rather than explicit causal assertions."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 679,
+        "score": 0.6919,
+        "per_relation": {
+          "connecting": {
+            "tp": 220,
+            "predicted": 431,
+            "gold": 272
+          },
+          "contrasting": {
+            "tp": 29,
+            "predicted": 47,
+            "gold": 32
+          },
+          "pathogen": {
+            "tp": 135,
+            "predicted": 175,
+            "gold": 153
+          }
+        },
+        "macro_f1": 0.7278,
+        "metric": "micro_f1",
+        "precision": 0.5881,
+        "recall": 0.8403,
+        "f1": 0.6919,
+        "tp": 384,
+        "predicted": 653,
+        "gold": 457,
+        "summary": "micro-F1 0.692 (precision 0.588, recall 0.840; 384 right of 653 reported, 457 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.7217 -> 0.6919, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 679,
+        "score": 0.7217,
+        "per_relation": {
+          "connecting": {
+            "tp": 224,
+            "predicted": 404,
+            "gold": 272
+          },
+          "contrasting": {
+            "tp": 28,
+            "predicted": 38,
+            "gold": 32
+          },
+          "pathogen": {
+            "tp": 137,
+            "predicted": 179,
+            "gold": 153
+          }
+        },
+        "macro_f1": 0.7627,
+        "metric": "micro_f1",
+        "precision": 0.6264,
+        "recall": 0.8512,
+        "f1": 0.7217,
+        "tp": 389,
+        "predicted": 621,
+        "gold": 457,
+        "summary": "micro-F1 0.722 (precision 0.626, recall 0.851; 389 right of 621 reported, 457 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 16,
+      "based_on": 5,
+      "text": "# Task\nSingle sentences from PubMed abstracts that mention bacteria and diseases. You are given one sentence of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Bacteria\n- Disease\n\n# Relation types\n- pathogen\n- connecting\n- contrasting\n\n# Permitted combinations (head type -> tail type: relation types)\n- Bacteria -> Disease: pathogen / connecting / contrasting\nNo other combination is ever recorded.\n\n# How to decide: general method\nRecord a relation only when the sentence contains an explicit link between the two entities (a causal claim, a stated association, or a clinical-context statement); mere detection or presence of the bacterium in a location, or an indirect description of a mechanism in which the bacterium is one component, is not a link.\n\n# How to decide: conventions of this dataset\nRecord 'pathogen' when the text explicitly labels the bacterium as a pathogen of the disease (a tentative qualifier does not change this), directly asserts it causes the disease, or uses the bacterium name as a direct modifier of the disease name in a compound noun. A causal assertion in which the bacterium is the deliberately administered experimental agent (infusion, injection, challenge) is connecting, not pathogen. A compound modifier containing an associative qualifier (e.g., 'related') is connecting, not pathogen. A hedged role description (e.g., 'plays a role in pathogenesis' with a caveat) is connecting, not pathogen. Record 'connecting' when the disease is one item in a range of outcomes, when the causal link is embedded as a modifier in a sentence whose main assertion concerns research or mechanisms, provided the embedded clause does not itself contain an explicit causal assertion (e.g., 'to cause disease'), or in statistical associations, treatment outcomes, indirect causal chains, vague role descriptions, experimental protocols in which the bacterium is an agent (challenge, infection model), source or defining-characteristic phrases ('bacteria from [disease]', 'bacteria-positive [disease]'), or newly reported links.\nRecord 'contrasting' when the text states the bacterium is protective against, reduces, or otherwise opposes the disease, or when the text reports an explicitly inverse association between the bacterium and the disease, or when a group comparison shows the disease group has a reduced level of the bacterium.\nRecord no relation when the text states a bacterium has no effect on a disease, regardless of any contrast structure; the word 'pathogen' used as a descriptive label for a bacterium does not make the relation type 'pathogen'.\nRecord no relation when the bacterium's stated effect targets an intermediate entity (a mechanism, a process, a different condition) and the disease appears only as the context or mechanism for that effect, or when the disease is embedded as a modifier within a compound condition name.",
+      "analysis": "The single error in this batch is a missed 'connecting' relation where the bacterium appears as a hyphenated adjectival modifier of the disease ('H. pylori-positive duodenal ulcer patients'). The current instruction lists 'prepositional source phrases (bacteria from [disease])' as a connecting trigger but does not explicitly cover the adjectival/hyphenated form, which is the same semantic pattern (bacterium as a defining characteristic of the disease). The error was fixed after the hint, so it was within the Extractor's reach. Given that held-out precision is the weak side (0.626) and all three previous 'add more recording conditions' revisions were rejected for causing over-reporting, the safest fix is to reword the existing source-phrase item to also cover the adjectival form, rather than adding a new condition.",
+      "changes": [
+        {
+          "change": "Reworded 'prepositional source phrases (bacteria from [disease])' to 'source or defining-characteristic phrases (bacteria from [disease], bacteria-positive [disease])' in the connecting list",
+          "why": "Addresses X1: the hyphenated adjectival form (bacteria-positive disease) is the same semantic pattern as the prepositional form but was not explicitly covered, causing the Extractor to miss the relation."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 679,
+        "score": 0.6822,
+        "per_relation": {
+          "connecting": {
+            "tp": 215,
+            "predicted": 436,
+            "gold": 272
+          },
+          "contrasting": {
+            "tp": 28,
+            "predicted": 40,
+            "gold": 32
+          },
+          "pathogen": {
+            "tp": 137,
+            "predicted": 181,
+            "gold": 153
+          }
+        },
+        "macro_f1": 0.7352,
+        "metric": "micro_f1",
+        "precision": 0.5784,
+        "recall": 0.8315,
+        "f1": 0.6822,
+        "tp": 380,
+        "predicted": 657,
+        "gold": 457,
+        "summary": "micro-F1 0.682 (precision 0.578, recall 0.832; 380 right of 657 reported, 457 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.7217 -> 0.6822, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 679,
+        "score": 0.7217,
+        "per_relation": {
+          "connecting": {
+            "tp": 224,
+            "predicted": 404,
+            "gold": 272
+          },
+          "contrasting": {
+            "tp": 28,
+            "predicted": 38,
+            "gold": 32
+          },
+          "pathogen": {
+            "tp": 137,
+            "predicted": 179,
+            "gold": 153
+          }
+        },
+        "macro_f1": 0.7627,
+        "metric": "micro_f1",
+        "precision": 0.6264,
+        "recall": 0.8512,
+        "f1": 0.7217,
+        "tp": 389,
+        "predicted": 621,
+        "gold": 457,
+        "summary": "micro-F1 0.722 (precision 0.626, recall 0.851; 389 right of 621 reported, 457 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 17,
+      "based_on": 5,
+      "text": "# Task\nSingle sentences from PubMed abstracts that mention bacteria and diseases. You are given one sentence of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Bacteria\n- Disease\n\n# Relation types\n- pathogen\n- connecting\n- contrasting\n\n# Permitted combinations (head type -> tail type: relation types)\n- Bacteria -> Disease: pathogen / connecting / contrasting\nNo other combination is ever recorded.\n\n# How to decide: general method\nRecord a relation only when the sentence contains an explicit link between the two entities (a causal claim, a stated association, or a clinical-context statement); mere detection or presence of the bacterium in a location, or an indirect description of a mechanism in which the bacterium is one component, is not a link.\n\n# How to decide: conventions of this dataset\nRecord 'pathogen' when the text explicitly labels the bacterium as a pathogen of the disease (a tentative qualifier does not change this), directly asserts it causes the disease, or uses the bacterium name as a direct modifier of the disease name in a compound noun. A causal assertion in which the bacterium is the deliberately administered experimental agent (infusion, injection, challenge) is connecting, not pathogen. A compound modifier containing an associative qualifier (e.g., 'related') is connecting, not pathogen. A role description ('plays a role in', 'dominant role in', 'key role in') is connecting, not pathogen, unless the text explicitly states the bacterium causes the disease or is its pathogen. Record 'connecting' when the disease is one item in a range of outcomes, when the causal link is embedded as a modifier in a sentence whose main assertion concerns research or mechanisms, provided the embedded clause does not itself contain an explicit causal assertion (e.g., 'to cause disease'), or in statistical associations, treatment outcomes, indirect causal chains, vague role descriptions, experimental protocols in which the bacterium is an agent (challenge, infection model), prepositional source phrases ('bacteria from [disease]'), or newly reported links. When a bacterium is a modifier in a compound condition name and that condition is stated to lead to or cause a marked disease, record connecting from the bacterium to that disease.\nRecord 'contrasting' when the text states the bacterium is protective against, reduces, or otherwise opposes the disease, or when the text reports an explicitly inverse association between the bacterium and the disease, or when a group comparison shows the disease group has a reduced level of the bacterium.\nRecord no relation when the text states a bacterium has no effect on a disease, regardless of any contrast structure; the word 'pathogen' used as a descriptive label for a bacterium does not make the relation type 'pathogen'.\nRecord no relation when the bacterium's stated effect targets an intermediate entity (a mechanism, a process, a different condition) and the disease appears only as the context or mechanism for that effect, or when the disease is embedded as a modifier within a compound condition name. In a coordinated list ('A and B caused by C'), a post-modifier establishes a relation only with the nearest conjunct.",
+      "analysis": "Three error patterns: (1) 'dominant role in [disease]' was over-classified as pathogen when it should be connecting — the current rule only exempts 'hedged' role descriptions, leaving strong-sounding role phrases open to pathogen; (2) a bacterium embedded as a modifier in a compound condition name (H. pylori gastritis) was not given its own connecting relation to the downstream disease it causally links to; (3) in a coordinated noun phrase ('pyelonephritis and cystitis caused by M. chelonei'), the post-modifier was incorrectly generalized to all conjuncts rather than attaching only to the nearest one. The held-out precision (0.626) is well below recall (0.851), so changes should narrow over-reporting (X1, X3) while the one missed-relation fix (X2) must be tightly scoped.",
+      "changes": [
+        {
+          "change": "Reworded 'A hedged role description (e.g., plays a role in pathogenesis with a caveat) is connecting, not pathogen' to 'A role description (plays a role in, dominant role in, key role in) is connecting, not pathogen, unless the text explicitly states the bacterium causes the disease or is its pathogen.'",
+          "why": "X1: 'dominant role in duodenal ulcer disease' was recorded as pathogen; the old rule only exempted hedged/caveated role descriptions, so strong-sounding role phrases slipped through as pathogen."
+        },
+        {
+          "change": "Added to the connecting rule: 'When a bacterium is a modifier in a compound condition name and that condition is stated to lead to or cause a marked disease, record connecting from the bacterium to that disease.'",
+          "why": "X2: H. pylori in 'H. pylori gastritis … leading to duodenal ulcer' was missed; the Extractor treated the compound as indivisible and did not give the bacterium its own relation to the downstream disease."
+        },
+        {
+          "change": "Added to the no-relation section: 'In a coordinated list (A and B caused by C), a post-modifier establishes a relation only with the nearest conjunct.'",
+          "why": "X3: 'pyelonephritis and cystitis caused by M. chelonei' produced a spurious pathogen to pyelonephritis; the modifier should attach only to the nearest conjunct (cystitis)."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 679,
+        "score": 0.6945,
+        "per_relation": {
+          "connecting": {
+            "tp": 216,
+            "predicted": 413,
+            "gold": 272
+          },
+          "contrasting": {
+            "tp": 27,
+            "predicted": 42,
+            "gold": 32
+          },
+          "pathogen": {
+            "tp": 131,
+            "predicted": 165,
+            "gold": 153
+          }
+        },
+        "macro_f1": 0.7281,
+        "metric": "micro_f1",
+        "precision": 0.6032,
+        "recall": 0.8184,
+        "f1": 0.6945,
+        "tp": 374,
+        "predicted": 620,
+        "gold": 457,
+        "summary": "micro-F1 0.695 (precision 0.603, recall 0.818; 374 right of 620 reported, 457 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.7217 -> 0.6945, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 679,
+        "score": 0.7217,
+        "per_relation": {
+          "connecting": {
+            "tp": 224,
+            "predicted": 404,
+            "gold": 272
+          },
+          "contrasting": {
+            "tp": 28,
+            "predicted": 38,
+            "gold": 32
+          },
+          "pathogen": {
+            "tp": 137,
+            "predicted": 179,
+            "gold": 153
+          }
+        },
+        "macro_f1": 0.7627,
+        "metric": "micro_f1",
+        "precision": 0.6264,
+        "recall": 0.8512,
+        "f1": 0.7217,
+        "tp": 389,
+        "predicted": 621,
+        "gold": 457,
+        "summary": "micro-F1 0.722 (precision 0.626, recall 0.851; 389 right of 621 reported, 457 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 18,
+      "based_on": 5,
+      "text": "# Task\nSingle sentences from PubMed abstracts that mention bacteria and diseases. You are given one sentence of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Bacteria\n- Disease\n\n# Relation types\n- pathogen\n- connecting\n- contrasting\n\n# Permitted combinations (head type -> tail type: relation types)\n- Bacteria -> Disease: pathogen / connecting / contrasting\nNo other combination is ever recorded.\n\n# How to decide: general method\nRecord a relation only when the sentence contains an explicit link between the two entities (a causal claim, a stated association, or a clinical-context statement); mere detection or presence of the bacterium in a location, or an indirect description of a mechanism in which the bacterium is one component, is not a link.\n\n# How to decide: conventions of this dataset\nRecord 'pathogen' when the text explicitly labels the bacterium as a pathogen of the disease (a tentative qualifier does not change this) or directly asserts it causes the disease; a causal assertion where the disease is an example of a broader category, or the bacterium name as a modifier in a compound noun, is connecting, not pathogen. A causal assertion in which the bacterium is the deliberately administered experimental agent (infusion, injection, challenge) is connecting, not pathogen. A compound modifier containing an associative qualifier (e.g., 'related') is connecting, not pathogen. A hedged role description (e.g., 'plays a role in pathogenesis' with a caveat) is connecting, not pathogen. Record 'connecting' when the disease is one item in a range of outcomes, when the causal link is embedded as a modifier in a sentence whose main assertion concerns research or mechanisms, provided the embedded clause does not itself contain an explicit causal assertion (e.g., 'to cause disease'), or in statistical associations, treatment outcomes, indirect causal chains, vague role descriptions, experimental protocols in which the bacterium is an agent (challenge, infection model), prepositional source phrases ('bacteria from [disease]'), a contrastive construction where one entity's association with the disease is negated implying the other's, or newly reported links.\nRecord 'contrasting' when the text states the bacterium is protective against, reduces, or otherwise opposes the disease, or when the text reports an explicitly inverse association between the bacterium and the disease, or when a group comparison shows the disease group has a reduced level of the bacterium.\nRecord no relation when the text states a bacterium has no effect on a disease, regardless of any contrast structure; the word 'pathogen' used as a descriptive label for a bacterium does not make the relation type 'pathogen'.\nRecord no relation when the bacterium's stated effect targets an intermediate entity (a mechanism, a process, a different condition) and the disease appears only as the context or mechanism for that effect, or when the disease is embedded as a modifier within a compound condition name, or when the bacterium is a modifier within a compound condition name and the disease is linked to that compound only through an intermediate concept rather than a direct association in the same clause.",
+      "analysis": "Three main error patterns: (1) The pathogen rule's 'compound noun modifier' condition causes over-recording of pathogen where annotators use connecting (X2, X7) or where the disease is merely an example of a broader category (X4). (2) Spurious relations arise when the bacterium is embedded in a compound condition and the disease is linked only through an intermediate concept (X1, X5), but the Extractor bridges the gap. (3) Missed connecting relations: a contrastive construction implies the negated entity's association (X3), and a disease directly associated with a compound condition containing the bacterium should yield a transitive connecting link (X6). Precision (0.626) is the weaker side on held-out, so narrowing pathogen is the priority.",
+      "changes": [
+        {
+          "change": "Reworded the pathogen rule: removed 'or uses the bacterium name as a direct modifier of the disease name in a compound noun' and added 'a causal assertion where the disease is an example of a broader category, or the bacterium name as a modifier in a compound noun, is connecting, not pathogen.'",
+          "why": "Addresses X2 (C. difficile infection → connecting not pathogen), X7 (H. pylori-positive gastritis → connecting not pathogen), and X4 (meningitis as 'such as' example of purulent infections → connecting not pathogen). The compound-noun condition was the main source of pathogen over-recording (3 of 7 reported pathogen were wrong)."
+        },
+        {
+          "change": "Extended the no-relation rule: added 'or when the bacterium is a modifier within a compound condition name and the disease is linked to that compound only through an intermediate concept rather than a direct association in the same clause.'",
+          "why": "Addresses X1 (C. difficile infection + diarrhea in separate clause, no direct link) and X5 (H. pylori gastritis + gastric carcinoma linked only through risk indicators). The existing rule covered disease-in-compound but not bacterium-in-compound with an indirect link to a separate disease."
+        },
+        {
+          "change": "Added to the connecting list: 'a contrastive construction where one entity's association with the disease is negated implying the other's.'",
+          "why": "Addresses X3: 'Unlike Campylobacter jejuni, C. fetus has not been associated with gastroenteritis' implies C. jejuni IS associated with gastroenteritis (connecting). The Extractor missed this implicature; it was fixed after the hint, showing it was within reach but not covered by the instruction."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 679,
+        "score": 0.598,
+        "per_relation": {
+          "connecting": {
+            "tp": 220,
+            "predicted": 487,
+            "gold": 272
+          },
+          "contrasting": {
+            "tp": 28,
+            "predicted": 38,
+            "gold": 32
+          },
+          "pathogen": {
+            "tp": 77,
+            "predicted": 105,
+            "gold": 153
+          }
+        },
+        "macro_f1": 0.6589,
+        "metric": "micro_f1",
+        "precision": 0.5159,
+        "recall": 0.7112,
+        "f1": 0.598,
+        "tp": 325,
+        "predicted": 630,
+        "gold": 457,
+        "summary": "micro-F1 0.598 (precision 0.516, recall 0.711; 325 right of 630 reported, 457 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.7217 -> 0.5980, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 679,
+        "score": 0.7217,
+        "per_relation": {
+          "connecting": {
+            "tp": 224,
+            "predicted": 404,
+            "gold": 272
+          },
+          "contrasting": {
+            "tp": 28,
+            "predicted": 38,
+            "gold": 32
+          },
+          "pathogen": {
+            "tp": 137,
+            "predicted": 179,
+            "gold": 153
+          }
+        },
+        "macro_f1": 0.7627,
+        "metric": "micro_f1",
+        "precision": 0.6264,
+        "recall": 0.8512,
+        "f1": 0.7217,
+        "tp": 389,
+        "predicted": 621,
+        "gold": 457,
+        "summary": "micro-F1 0.722 (precision 0.626, recall 0.851; 389 right of 621 reported, 457 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 19,
+      "based_on": 5,
+      "text": "# Task\nSingle sentences from PubMed abstracts that mention bacteria and diseases. You are given one sentence of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Bacteria\n- Disease\n\n# Relation types\n- pathogen\n- connecting\n- contrasting\n\n# Permitted combinations (head type -> tail type: relation types)\n- Bacteria -> Disease: pathogen / connecting / contrasting\nNo other combination is ever recorded.\n\n# How to decide: general method\nRecord a relation only when the sentence contains an explicit link between the two entities (a causal claim, a stated association, or a clinical-context statement); mere detection or presence of the bacterium in a location, or an indirect description of a mechanism in which the bacterium is one component, is not a link.\n\n# How to decide: conventions of this dataset\nRecord 'pathogen' when the text explicitly labels the bacterium as a pathogen of the disease (a tentative qualifier does not change this), directly asserts it causes the disease, or uses the bacterium name as a direct modifier of the disease name in a compound noun. A causal assertion in which the bacterium is the deliberately administered experimental agent (infusion, injection, challenge) is connecting, not pathogen. A compound modifier containing an associative qualifier (e.g., 'related') is connecting, not pathogen. A hedged role description (e.g., 'plays a role in pathogenesis' with a caveat) is connecting, not pathogen. A causal assertion softened by degree or severity qualifiers, or framed as a contribution rather than a direct cause, is connecting, not pathogen.\nRecord 'connecting' when the disease is one item in a range of outcomes, when the causal link is embedded as a modifier in a sentence whose main assertion concerns research or mechanisms, provided the embedded clause does not itself contain an explicit causal assertion (e.g., 'to cause disease'), or in statistical associations, treatment outcomes, indirect causal chains, vague role descriptions, experimental protocols in which the bacterium is an agent (challenge, infection model), prepositional source phrases ('bacteria from [disease]'), or newly reported links.\nRecord 'contrasting' when the text states the bacterium is protective against, reduces, or otherwise opposes the disease, or when the text reports an explicitly inverse association between the bacterium and the disease, or when a group comparison shows the disease group has a reduced level of the bacterium.\nRecord no relation when the text states a bacterium has no effect on a disease, regardless of any contrast structure; the word 'pathogen' used as a descriptive label for a bacterium does not make the relation type 'pathogen'.\nRecord no relation when the bacterium's stated effect targets an intermediate entity (a mechanism, a process, a different condition) and the disease appears only as the context or mechanism for that effect, or when the disease is embedded as a modifier within a compound condition name.",
+      "analysis": "Both errors are pathogen→connecting misclassifications where the Extractor treats softened or contribution-framed causal language as a direct pathogen assertion. X1: 'cause mostly uncomplicated diarrhea' was read as a direct causal claim, but the degree/severity qualifiers ('mostly', 'uncomplicated') downgrade it. X2: 'is a major contributor to progressive lung disease' was read as a direct cause, but the contribution framing (one factor among others in a specific clinical context) makes it connecting. The current pathogen rule says 'directly asserts it causes the disease' but does not draw the boundary at softened or contribution-framed causation. The batch table confirms: pathogen is over-reported (9 vs 7) and connecting is under-reported (8 vs 10).",
+      "changes": [
+        {
+          "change": "Added one sentence to the pathogen paragraph: 'A causal assertion softened by degree or severity qualifiers, or framed as a contribution rather than a direct cause, is connecting, not pathogen.'",
+          "why": "Addresses X1 (softened by 'mostly' and 'uncomplicated') and X2 (framed as 'major contributor to'). Closes the gap where the Extractor reads qualified or contribution-framed causation as a direct pathogen assertion."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 679,
+        "score": 0.7068,
+        "per_relation": {
+          "connecting": {
+            "tp": 223,
+            "predicted": 424,
+            "gold": 272
+          },
+          "contrasting": {
+            "tp": 28,
+            "predicted": 37,
+            "gold": 32
+          },
+          "pathogen": {
+            "tp": 131,
+            "predicted": 163,
+            "gold": 153
+          }
+        },
+        "macro_f1": 0.7605,
+        "metric": "micro_f1",
+        "precision": 0.6122,
+        "recall": 0.8359,
+        "f1": 0.7068,
+        "tp": 382,
+        "predicted": 624,
+        "gold": 457,
+        "summary": "micro-F1 0.707 (precision 0.612, recall 0.836; 382 right of 624 reported, 457 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.7217 -> 0.7068, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 679,
+        "score": 0.7217,
+        "per_relation": {
+          "connecting": {
+            "tp": 224,
+            "predicted": 404,
+            "gold": 272
+          },
+          "contrasting": {
+            "tp": 28,
+            "predicted": 38,
+            "gold": 32
+          },
+          "pathogen": {
+            "tp": 137,
+            "predicted": 179,
+            "gold": 153
+          }
+        },
+        "macro_f1": 0.7627,
+        "metric": "micro_f1",
+        "precision": 0.6264,
+        "recall": 0.8512,
+        "f1": 0.7217,
+        "tp": 389,
+        "predicted": 621,
+        "gold": 457,
+        "summary": "micro-F1 0.722 (precision 0.626, recall 0.851; 389 right of 621 reported, 457 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    }
+  ]
+}

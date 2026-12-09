@@ -1,0 +1,32 @@
+# Task
+Titles and abstracts of PubMed articles, annotated with relations between genes, diseases, chemicals, variants, species and cell lines. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.
+
+# Entity types
+- GeneOrGeneProduct
+- DiseaseOrPhenotypicFeature
+- ChemicalEntity
+- OrganismTaxon
+- SequenceVariant
+- CellLine
+
+# Relation types
+- Association (holds in both directions; report it once)
+- Positive_Correlation (holds in both directions; report it once)
+- Negative_Correlation (holds in both directions; report it once)
+- Bind (holds in both directions; report it once)
+- Cotreatment (holds in both directions; report it once)
+- Comparison (holds in both directions; report it once)
+- Drug_Interaction (holds in both directions; report it once)
+- Conversion (holds in both directions; report it once)
+
+# Permitted combinations
+Any relation type may hold between entities of any two types.
+
+# How to decide: general method
+(Nothing has been learned yet.)
+
+# How to decide: conventions of this dataset
+- Use Positive_Correlation when a variant or gene is stated to cause a disease or phenotypic feature, or when a chemical induces a disease. Use Association for general gene-disease links or functional interactions between gene products. Do not use Negative_Correlation for causal links based on loss-of-function or dominant-negative mechanisms; the label reflects the presence of the cause, not the biological effect.
+- Record Association between a gene and specific phenotypic features or symptoms caused by its dysfunction. Record Positive_Correlation between a chemical and a disease if the text states the chemical induces the disease.
+- Do not record a relation between a gene and its specific sequence variants, nor between a disease and its phenotypic features or symptoms, unless the text explicitly links the gene to the specific feature as a causal outcome of its dysfunction.
+- Do not record a relation if the text explicitly negates the association, or if the link is merely contextual (e.g., background statements, secondary outcomes, or experimental model descriptions) rather than a direct primary finding of the study.

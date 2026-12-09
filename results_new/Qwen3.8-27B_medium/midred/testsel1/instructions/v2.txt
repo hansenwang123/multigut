@@ -1,0 +1,24 @@
+# Task
+Single sentences from PubMed abstracts that mention bacteria and diseases. You are given one sentence of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.
+
+# Entity types
+- Bacteria
+- Disease
+
+# Relation types
+- pathogen
+- connecting
+- contrasting
+
+# Permitted combinations (head type -> tail type: relation types)
+- Bacteria -> Disease: pathogen / connecting / contrasting
+No other combination is ever recorded.
+
+# How to decide: general method
+Record a relation only when the sentence contains an explicit link between the two entities (an effect, association, role, or clinical-context statement); when the entities merely co-occur in a study design or population description without such a link, record no relation.
+
+# How to decide: conventions of this dataset
+Record 'pathogen' when the text explicitly labels the bacterium as a pathogen of the disease (a tentative qualifier does not change this), directly asserts it causes the disease, or uses the bacterium name as a direct modifier of the disease name in a compound noun. Record 'connecting' when the disease is one item in a range of outcomes, when the causal link is embedded as a modifier in a sentence whose main assertion concerns research or mechanisms, or in statistical associations, treatment outcomes, indirect causal chains, vague role descriptions, or newly reported links.
+Record 'contrasting' when the text states the bacterium is protective against, reduces, or otherwise opposes the occurrence of the disease.
+Record no relation when the text states a bacterium has no effect on a disease, regardless of any contrast structure; the word 'pathogen' used as a descriptive label for a bacterium does not make the relation type 'pathogen'.
+Record no relation when the bacterium's stated effect targets an intermediate entity (a mechanism, a process, a different condition) and the disease appears only as the context or mechanism for that effect, or when the disease is embedded as a modifier within a compound condition name.

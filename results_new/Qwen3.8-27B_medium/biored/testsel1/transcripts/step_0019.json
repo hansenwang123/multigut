@@ -1,0 +1,3669 @@
+[
+ {
+  "item": "19841052",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "The title and background state that smoking crack cocaine is a risk factor for HIV infection, indicating increased risk."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "The interpretation states smoking crack cocaine was found to be an independent risk factor for HIV seroconversion, with increasing hazard ratios over time."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "15198485",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The study investigated and reported a null association between the Lys198Asn polymorphism and plasma ET-1 levels, which still constitutes an Association per dataset conventions."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "A significant difference in ET-1 levels was found between individuals with 3A/3A and 3A/4A genotypes, indicating an association between the -134delA polymorphism and ET-1 levels."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "0 of your 2 relations are in the reference.\nNot in the reference, in either direction: E1 -[Association]-> E3; E2 -[Association]-> E3.\nThe reference has 4 relation(s) you did not report. Their head entities: E1 \"Lys198Asn\" (SequenceVariant), E3 \"endothelin-1\" (GeneOrGeneProduct).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "The Lys198Asn polymorphism 'showed a positive association with BP in overweight people,' linking the variant to overweight."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "The text states 'the interaction between the EDN1 Lys198Asn polymorphism and other factors such as obesity may be involved in the mechanisms elevating BP in vivo.'"
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "Polymorphisms in the ET-1 gene are reported to be associated with blood pressure, and the study measured ET-1 levels in hypertensive patients, linking the gene product to hypertension."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "The study examined the Lys198Asn polymorphism in hypertensive patients and reported a null finding (no difference in ET-1 levels), which still constitutes an Association per dataset conventions."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 2,
+  "errors": [
+   {
+    "id": "X1",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E3"
+    ],
+    "reference": null,
+    "reason": "The study investigated and reported a null association between the Lys198Asn polymorphism and plasma ET-1 levels, which still constitutes an Association per dataset conventions.",
+    "status": "fixed",
+    "comment": "The text explicitly reports a null finding: \"the plasma levels of ET-1 in 54 hypertensive patients having an amino acid substitution from Lys to Asn at position 198 were not different from those of hypertensives without the substitution.\" The Extractor incorrectly assumed that investigating a relationship and finding it null still constitutes an Association. The reference convention is that a null/negative result (no significant difference) does NOT warrant an Association relation. Additionally, the Association relation in this dataset appears to be reserved for links to DiseaseOrPhenotypicFeature entities, not between a variant and its own gene product."
+   },
+   {
+    "id": "X2",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Association",
+     "E3"
+    ],
+    "reference": null,
+    "reason": "A significant difference in ET-1 levels was found between individuals with 3A/3A and 3A/4A genotypes, indicating an association between the -134delA polymorphism and ET-1 levels.",
+    "status": "fixed",
+    "comment": "Although the text reports a significant difference in ET-1 levels between 3A/3A and 3A/4A genotypes, the reference does not record an Association between E2 and E3. The convention appears to be that Association is recorded between a variant/gene and a DiseaseOrPhenotypicFeature, not between a variant and its own gene product. Since -134delA is a polymorphism within the EDN1 gene, its effect on ET-1 expression is an inherent molecular relationship rather than a separate Association to be extracted."
+   },
+   {
+    "id": "X3",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E4"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The text explicitly states: \"One is the Lys198Asn polymorphism, which showed a positive association with BP in overweight people.\" This is a direct statement linking the Lys198Asn variant to the overweight phenotype (in the context of BP). The Extractor failed to recognize this as an Association relation between E1 and E4."
+   },
+   {
+    "id": "X4",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E7"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The text states: \"the interaction between the EDN1 Lys198Asn polymorphism and other factors such as obesity may be involved in the mechanisms elevating BP in vivo.\" This describes an interaction/association between the Lys198Asn polymorphism and obesity. The Extractor missed this as an Association between E1 and E7."
+   },
+   {
+    "id": "X5",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Association",
+     "E4"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text states that polymorphisms in the ET-1 gene \"have been reported to be associated with blood pressure (BP)\" and that Lys198Asn \"showed a positive association with BP in overweight people.\" The annotators recorded the gene product (ET-1) as associated with overweight, attributing the population-specific BP association to the gene itself. The Extractor failed to recognize that the gene/gene product carries the Association to the phenotype when its polymorphisms demonstrate the association in that population."
+   },
+   {
+    "id": "X6",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Association",
+     "E7"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text mentions \"the interaction between the EDN1 Lys198Asn polymorphism and other factors such as obesity may be involved in the mechanisms elevating BP in vivo.\" The annotators recorded E3 (endothelin-1, the product of EDN1) as associated with obesity. The Extractor failed to recognize that the gene/gene product is associated with obesity through this interaction statement, treating the mention of obesity as merely a secondary factor rather than a target of Association."
+   }
+  ]
+ },
+ {
+  "item": "25080425",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E4",
+     "reason": "Betaine attenuates isoproterenol-induced acute myocardial injury."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "Isoproterenol induces acute myocardial injury."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E6",
+     "reason": "Betaine pretreatment attenuated isoproterenol-induced acute myocardial ischemia."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "Acute myocardial ischemic injury was induced by subcutaneous injection of isoproterenol."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E7",
+     "reason": "Oral administration of betaine prevented left ventricular remodeling."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E7",
+     "reason": "Ventricular remodeling is observed in the isoproterenol-induced model and is attributed to the inducing agent."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E1",
+     "reason": "Isoproterenol-induced phosphorylation of STAT3 was maintained or further enhanced by betaine treatment."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E1",
+     "reason": "Isoproterenol induces phosphorylation of STAT3 in myocardium."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E8",
+     "reason": "Betaine treatment increased the ventricular expression of Bcl-2."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E9",
+     "reason": "Betaine treatment reduced the level of Bax."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "7 of your 10 relations are in the reference.\nNot in the reference, in either direction: E3 -[Positive_Correlation]-> E7.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Positive_Correlation]-> E2; E1 -[Positive_Correlation]-> E3.\nThe reference has 3 relation(s) you did not report. Their head entities: E1 \"signal transducer and activator of transcription 3\" (GeneOrGeneProduct), E2 \"betaine\" (ChemicalEntity).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E4",
+     "reason": "Betaine attenuates isoproterenol-induced acute myocardial injury."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "Isoproterenol induces acute myocardial injury."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E6",
+     "reason": "Betaine pretreatment attenuated isoproterenol-induced acute myocardial ischemia."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "Acute myocardial ischemic injury was induced by subcutaneous injection of isoproterenol."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E7",
+     "reason": "Oral administration of betaine prevented left ventricular remodeling."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "Betaine treatment maintained or further enhanced STAT3 phosphorylation in myocardium."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "Isoproterenol induces phosphorylation of STAT3 in myocardium."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E8",
+     "reason": "Betaine treatment increased the ventricular expression of Bcl-2."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E9",
+     "reason": "Betaine treatment reduced the level of Bax."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E3",
+     "reason": "Betaine pharmacodynamically antagonizes isoproterenol-induced cardiotoxic effects."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X7",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E2"
+    ],
+    "reason": "Isoproterenol-induced phosphorylation of STAT3 was maintained or further enhanced by betaine treatment.",
+    "status": "still wrong",
+    "comment": "The text states that betaine \"maintained or further enhanced\" STAT3 phosphorylation, which the Extractor interpreted as a Positive_Correlation. However, the annotators label this as a general Association. The convention appears to be that when a chemical is described as maintaining or enhancing a gene product's activity (phosphorylation), the annotators record a broad Association rather than a specific Positive_Correlation; Positive_Correlation seems reserved for explicit co-variation or correlation statements, not for mechanistic \"enhancement\" language."
+   },
+   {
+    "id": "X8",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E3"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E3"
+    ],
+    "reason": "Isoproterenol induces phosphorylation of STAT3 in myocardium.",
+    "status": "still wrong",
+    "comment": "The Extractor read \"isoproterenol-induced phosphorylation of STAT3\" as a Positive_Correlation between isoproterenol and STAT3. The annotators label this as Association. The convention here mirrors X7: when a chemical is described as inducing or causing a change in a gene product's state (e.g., phosphorylation), the annotators record a general Association rather than a Positive_Correlation. The word \"induces\" describes a causal/mechanistic effect, not a statistical correlation, so the annotators do not upgrade it to Positive_Correlation."
+   },
+   {
+    "id": "X9",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E3",
+     "Positive_Correlation",
+     "E7"
+    ],
+    "reference": null,
+    "reason": "Ventricular remodeling is observed in the isoproterenol-induced model and is attributed to the inducing agent.",
+    "status": "fixed",
+    "comment": "The Extractor inferred that isoproterenol causes ventricular remodeling because isoproterenol was used to induce the injury model in which remodeling was observed. However, the text never explicitly states that isoproterenol causes or induces ventricular remodeling; it only says betaine \"prevented left ventricular remodeling\" in the context of the isoproterenol model. The annotators do not record relations that require multi-step inference (isoproterenol → model → remodeling); they only record relations that are directly stated in the text."
+   },
+   {
+    "id": "X10",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E4"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The title sentence explicitly links STAT3 to myocardial injury: \"Regulation of signal transducer and activator of transcription 3 and apoptotic pathways by betaine attenuates isoproterenol-induced acute myocardial injury.\" The summary repeats this: \"attenuated isoproterenol-induced acute myocardial ischemia via the regulation of STAT3.\" The annotators record an Association between a gene product and a disease whenever the gene product's regulation is explicitly named as part of the mechanism affecting that disease, even though no direct causal verb connects the two. The Extractor failed to recognize that \"regulation of STAT3 ... attenuates myocardial injury\" constitutes a direct Association between E1 and E4."
+   },
+   {
+    "id": "X11",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E6"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "Similar to X10, the text explicitly links STAT3 to myocardial ischemia: the study focuses on \"regulation of STAT3 ... as the potential mechanism\" for the effect on \"acute myocardial ischemia,\" and the summary states betaine \"attenuated isoproterenol-induced acute myocardial ischemia via the regulation of STAT3.\" The annotators record an Association between a gene product and a disease when the gene product is named in the mechanism clause governing that disease. The Extractor missed this because it focused on the chemical-to-gene-product interactions rather than the gene-product-to-disease mechanistic links."
+   },
+   {
+    "id": "X12",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Negative_Correlation",
+     "E3"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The text states that betaine \"attenuates isoproterenol-induced acute myocardial injury\" and that \"betaine pretreatment attenuated isoproterenol-induced acute myocardial ischemia.\" The annotators record a Negative_Correlation between the protective agent (betaine) and the inducing agent (isoproterenol) when one is explicitly described as attenuating the effects of the other. The convention is: if drug A is said to attenuate or counteract the effects of drug B, the annotators encode a Negative_Correlation between A and B, treating the two chemicals as opposing forces in the text."
+   }
+  ]
+ },
+ {
+  "item": "24902786",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "STZ is stated to induce memory impairment (streptozotocin-induced memory impairment)."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E3",
+     "reason": "Testosterone is the primary drug under study and ameliorates (reverses) memory impairment."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E11",
+     "reason": "STZ administration markedly decreased STL1 (short memory) in passive avoidance tests."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E12",
+     "reason": "STZ administration markedly decreased STL2 (long memory) in passive avoidance tests."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E11",
+     "reason": "Testosterone replacement significantly prolonged STL1 in STZ-treated rats."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E12",
+     "reason": "Testosterone replacement significantly prolonged STL2 in STZ-treated rats."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "Flutamide administration significantly impaired memory in intact rats, causing memory impairment."
+    },
+    {
+     "head": "E10",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "Letrozole administration significantly impaired memory in intact rats, causing memory impairment."
+    },
+    {
+     "head": "E8",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "Tamoxifen administration significantly impaired memory in intact rats, causing memory impairment."
+    },
+    {
+     "head": "E6",
+     "relation": "Negative_Correlation",
+     "tail": "E1",
+     "reason": "Flutamide (androgen receptor antagonist) significantly attenuated testosterone's effect, representing pharmacodynamic antagonism."
+    },
+    {
+     "head": "E10",
+     "relation": "Negative_Correlation",
+     "tail": "E1",
+     "reason": "Letrozole (aromatase inhibitor) significantly attenuated testosterone's effect, representing pharmacodynamic antagonism."
+    },
+    {
+     "head": "E8",
+     "relation": "Negative_Correlation",
+     "tail": "E1",
+     "reason": "Tamoxifen (estrogen receptor antagonist) significantly attenuated testosterone's effect, representing pharmacodynamic antagonism."
+    },
+    {
+     "head": "E5",
+     "relation": "Bind",
+     "tail": "E6",
+     "reason": "Flutamide is described as the androgen receptor antagonist, indicating it binds to the androgen receptor."
+    },
+    {
+     "head": "E7",
+     "relation": "Bind",
+     "tail": "E8",
+     "reason": "Tamoxifen is described as the estrogen receptor antagonist, indicating it binds to the estrogen receptor."
+    },
+    {
+     "head": "E9",
+     "relation": "Bind",
+     "tail": "E10",
+     "reason": "Letrozole is described as the aromatase inhibitor, indicating it binds to aromatase."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "7 of your 15 relations are in the reference.\nNot in the reference, in either direction: E1 -[Negative_Correlation]-> E10; E1 -[Negative_Correlation]-> E6; E1 -[Negative_Correlation]-> E8.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Positive_Correlation]-> E11; E1 -[Positive_Correlation]-> E12; E5 -[Bind]-> E6; E7 -[Bind]-> E8; E9 -[Bind]-> E10.\nThe reference has 1 relation(s) you did not report. Their head entities: E1 \"Testosterone\" (ChemicalEntity).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "STZ is stated to induce memory impairment (streptozotocin-induced memory impairment)."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E3",
+     "reason": "Testosterone is the primary drug under study and ameliorates (reverses) memory impairment."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E11",
+     "reason": "STZ administration markedly decreased STL1 (short memory) in passive avoidance tests."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E12",
+     "reason": "STZ administration markedly decreased STL2 (long memory) in passive avoidance tests."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "Flutamide administration significantly impaired memory in intact rats, causing memory impairment."
+    },
+    {
+     "head": "E10",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "Letrozole administration significantly impaired memory in intact rats, causing memory impairment."
+    },
+    {
+     "head": "E8",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "Tamoxifen administration significantly impaired memory in intact rats, causing memory impairment."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E11",
+     "reason": "Testosterone replacement restored and prolonged STL1 in castrated and STZ-treated rats, a compensatory restorative effect."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E12",
+     "reason": "Testosterone replacement restored and prolonged STL2 in castrated and STZ-treated rats, a compensatory restorative effect."
+    },
+    {
+     "head": "E5",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "Flutamide is described as the androgen receptor antagonist, linking it functionally to the androgen receptor."
+    },
+    {
+     "head": "E7",
+     "relation": "Association",
+     "tail": "E8",
+     "reason": "Tamoxifen is described as the estrogen receptor antagonist, linking it functionally to the estrogen receptor."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "Letrozole is described as the aromatase inhibitor, linking it functionally to aromatase."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "Flutamide, an androgen receptor antagonist, attenuates testosterone's effect, experimentally linking testosterone to the androgen receptor."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 1,
+  "errors": [
+   {
+    "id": "X13",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E10"
+    ],
+    "reference": null,
+    "reason": "Letrozole (aromatase inhibitor) significantly attenuated testosterone's effect, representing pharmacodynamic antagonism.",
+    "status": "fixed",
+    "comment": "The text states that letrozole 'attenuated the testosterone replacement in improving STZ- and castration-induced memory impairment,' but the annotators did not record any direct relation between testosterone and letrozole. The Extractor's reasoning treated pharmacodynamic antagonism (one drug blocking another's therapeutic effect) as a Negative_Correlation between the two drugs, but the annotators' convention is that such indirect drug-drug interactions are not recorded as entity-entity relations; the relations are instead between each drug and the outcome (memory impairment)."
+   },
+   {
+    "id": "X14",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E6"
+    ],
+    "reference": null,
+    "reason": "Flutamide (androgen receptor antagonist) significantly attenuated testosterone's effect, representing pharmacodynamic antagonism.",
+    "status": "fixed",
+    "comment": "Same convention as X13: the text says flutamide 'attenuated the testosterone replacement,' but the annotators do not record a direct relation between testosterone and flutamide. The Extractor incorrectly mapped 'drug A attenuates drug B's effect' to a Negative_Correlation between A and B, when the annotators only record relations between each agent and the phenotypic outcome, not between the two pharmacological agents themselves."
+   },
+   {
+    "id": "X15",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E8"
+    ],
+    "reference": null,
+    "reason": "Tamoxifen (estrogen receptor antagonist) significantly attenuated testosterone's effect, representing pharmacodynamic antagonism.",
+    "status": "fixed",
+    "comment": "Same convention as X13/X14: tamoxifen 'attenuated the testosterone replacement,' but no direct testosterone–tamoxifen relation is recorded. The Extractor's error is treating a pharmacodynamic interaction described in the text as a direct entity-entity correlation, whereas the annotators reserve relations for agent-to-outcome links, not drug-to-drug antagonism."
+   },
+   {
+    "id": "X16",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E11"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E11"
+    ],
+    "reason": "Testosterone replacement significantly prolonged STL1 in STZ-treated rats.",
+    "status": "fixed",
+    "comment": "The text says testosterone 'significantly prolonged the STL1 in STZ-treated rats,' which the Extractor mapped to Positive_Correlation. The annotators instead label this as Association. This appears to be a convention: a treatment that 'prolongs' or 'restores' a measured parameter is recorded as a general Association, not as a Positive_Correlation, which the annotators seem to reserve for explicit statistical correlations rather than directional treatment effects."
+   },
+   {
+    "id": "X17",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E12"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E12"
+    ],
+    "reason": "Testosterone replacement significantly prolonged STL2 in STZ-treated rats.",
+    "status": "fixed",
+    "comment": "Same convention as X16: testosterone 'significantly prolonged the STL2,' but the annotators record this as Association rather than Positive_Correlation. The Extractor should learn that directional treatment effects (prolonging, restoring, improving a measure) are labeled Association in this annotation scheme, not Positive_Correlation."
+   },
+   {
+    "id": "X18",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E5",
+     "Bind",
+     "E6"
+    ],
+    "reference": [
+     "E5",
+     "Negative_Correlation",
+     "E6"
+    ],
+    "reason": "Flutamide is described as the androgen receptor antagonist, indicating it binds to the androgen receptor.",
+    "status": "still wrong",
+    "comment": "The text describes flutamide as 'the androgen receptor antagonist,' and the Extractor inferred a Bind relation from the word 'antagonist.' However, the annotators label this as Negative_Correlation. The convention here is that when a chemical is described as an 'antagonist' or 'inhibitor' of a gene product, the relation is Negative_Correlation (the chemical negatively modulates the gene product's function), not Bind (a physical molecular interaction). The annotators do not use Bind for pharmacological antagonism described in text."
+   },
+   {
+    "id": "X19",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E7",
+     "Bind",
+     "E8"
+    ],
+    "reference": [
+     "E7",
+     "Negative_Correlation",
+     "E8"
+    ],
+    "reason": "Tamoxifen is described as the estrogen receptor antagonist, indicating it binds to the estrogen receptor.",
+    "status": "still wrong",
+    "comment": "Same convention as X18: tamoxifen is described as 'the estrogen receptor antagonist,' and the annotators record Negative_Correlation between E7 and E8, not Bind. The Extractor should not infer a physical binding relation from the word 'antagonist'; the annotation scheme maps antagonist/inhibitor descriptions to Negative_Correlation between the gene product and the chemical."
+   },
+   {
+    "id": "X20",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E9",
+     "Bind",
+     "E10"
+    ],
+    "reference": [
+     "E9",
+     "Negative_Correlation",
+     "E10"
+    ],
+    "reason": "Letrozole is described as the aromatase inhibitor, indicating it binds to aromatase.",
+    "status": "still wrong",
+    "comment": "Same convention as X18/X19: letrozole is described as 'the aromatase inhibitor,' and the annotators record Negative_Correlation between E9 and E10, not Bind. The Extractor's reasoning that 'inhibitor' implies physical binding is incorrect under this annotation scheme; the convention is that inhibitor/antagonist language maps to Negative_Correlation, not Bind."
+   },
+   {
+    "id": "X21",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Negative_Correlation",
+     "E2"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text states that 'Testosterone administration ameliorates STZ- and castration-induced memory impairment.' The annotators record a Negative_Correlation between testosterone (E1) and streptozotocin (E2) because testosterone counteracts/reverses the damage caused by STZ. The Extractor missed this because it focused on the drug-to-outcome relation (testosterone → memory impairment) rather than recognizing that ameliorating a condition caused by a specific agent constitutes a Negative_Correlation between the treatment and the causative agent."
+   }
+  ]
+ },
+ {
+  "item": "16277682",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "Mutations of the p62/SQSTM1 gene account for both sporadic and familial forms of Paget's disease of bone."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "The M404V mutation was identified in PDB patients and demonstrated to segregate with the polyostotic PDB phenotype in the family."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "2 of your 2 relations are in the reference.\nThe reference has 2 relation(s) you did not report. Their head entities: E1 \"M404V\" (SequenceVariant), E2 \"p62\" (GeneOrGeneProduct).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "Mutations of the p62/SQSTM1 gene account for both sporadic and familial forms of Paget's disease of bone."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "The M404V mutation was identified in PDB patients and demonstrated to segregate with the PDB phenotype in the family."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "The text states a genotype-phenotype correlation between the M404V mutation and a polyostotic form of PDB."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "The genotype-phenotype correlation links the p62/SQSTM1 gene to the polyostotic form of PDB."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X22",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E5"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "In the sentence 'except one patient with a single X-ray-assessed skeletal localization and one with a polyostotic disease who had died several years before the DNA analysis,' the entity E5 'polyostotic disease' is part of the same clinical description of the five ascertained affected members who were tested for the M404V mutation. The annotators treat this as an Association between M404V and polyostotic disease because the patient with polyostotic disease is one of the individuals whose mutation status is being discussed in the context of the M404V variant. The Extractor likely focused only on the more explicit 'polyostotic PDB' co-occurrences and failed to recognize that the standalone 'polyostotic disease' mention in the same mutation-analysis context also constitutes an Association with E1."
+   },
+   {
+    "id": "X23",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E5"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The text states 'genotype-phenotype correlation between the M404V mutation in the p62/SQSTM1 gene and a polyostotic form of PDB,' which directly links the p62 gene to the polyostotic disease phenotype. Additionally, since M404V is a mutation of p62 and M404V is associated with polyostotic disease, the annotators record a transitive Association between p62 (E2) and polyostotic disease (E5). The Extractor initially missed this because it did not propagate the gene-to-disease link through the mutation, treating the gene-disease association as only applicable to the explicitly named 'PDB' rather than to the more specific 'polyostotic disease' entity."
+   }
+  ]
+ },
+ {
+  "item": "18541230",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "Puromycin aminonucleoside induces nephrosis as stated in 'puromycin aminonucleoside-induced nephrosis'."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "Puromycin aminonucleoside induces nephrotic syndrome as stated in 'puromycin aminonucleoside-induced nephrotic syndrome'."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E7",
+     "reason": "Puromycin aminonucleoside induces hematological abnormalities as stated in 'puromycin aminonucleoside-induced hematological abnormalities'."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E8",
+     "reason": "Puromycin aminonucleoside induces renal dysfunction as stated in 'Puromycin aminonucleoside-induced renal dysfunction'."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E9",
+     "reason": "Puromycin aminonucleoside induces hyperlipidemia as stated in 'Puromycin aminonucleoside-induced...hyperlipidemia'."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E3",
+     "reason": "Antithrombin has protective effects on puromycin aminonucleoside nephrosis as stated in the title."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E6",
+     "reason": "Antithrombin treatment may be clinically effective in patients with nephrotic syndrome."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E7",
+     "reason": "Treatment with antithrombin attenuated the puromycin aminonucleoside-induced hematological abnormalities."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E8",
+     "reason": "Antithrombin treatment suppressed puromycin aminonucleoside-induced renal dysfunction."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E9",
+     "reason": "Antithrombin treatment suppressed puromycin aminonucleoside-induced hyperlipidemia."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "Nephrosis is described as an experimental model of human nephrotic syndrome."
+    },
+    {
+     "head": "E10",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "Thrombin plays an important role in the pathogenesis of puromycin aminonucleoside-induced nephrotic syndrome."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "11 of your 12 relations are in the reference.\nNot in the reference, in either direction: E3 -[Association]-> E6.\nThe reference has 2 relation(s) you did not report. Their head entities: E1 \"antithrombin\" (ChemicalEntity), E2 \"puromycin aminonucleoside\" (ChemicalEntity).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "Puromycin aminonucleoside induces nephrosis as stated in 'puromycin aminonucleoside-induced nephrosis'."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "Puromycin aminonucleoside induces nephrotic syndrome as stated in 'puromycin aminonucleoside-induced nephrotic syndrome'."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E7",
+     "reason": "Puromycin aminonucleoside induces hematological abnormalities as stated in 'puromycin aminonucleoside-induced hematological abnormalities'."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E8",
+     "reason": "Puromycin aminonucleoside induces renal dysfunction as stated in 'Puromycin aminonucleoside-induced renal dysfunction'."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E9",
+     "reason": "Puromycin aminonucleoside induces hyperlipidemia as stated in 'Puromycin aminonucleoside-induced...hyperlipidemia'."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E3",
+     "reason": "Antithrombin has protective effects on puromycin aminonucleoside nephrosis as stated in the title."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E6",
+     "reason": "Antithrombin treatment may be clinically effective in patients with nephrotic syndrome."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E7",
+     "reason": "Treatment with antithrombin attenuated the puromycin aminonucleoside-induced hematological abnormalities."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E8",
+     "reason": "Antithrombin treatment suppressed puromycin aminonucleoside-induced renal dysfunction."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E9",
+     "reason": "Antithrombin treatment suppressed puromycin aminonucleoside-induced hyperlipidemia."
+    },
+    {
+     "head": "E10",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "Thrombin plays an important role in the pathogenesis of puromycin aminonucleoside-induced nephrotic syndrome."
+    },
+    {
+     "head": "E1",
+     "relation": "Drug_Interaction",
+     "tail": "E2",
+     "reason": "Antithrombin was administered immediately after the injection of puromycin aminonucleoside in the experimental protocol."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X24",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E3",
+     "Association",
+     "E6"
+    ],
+    "reference": null,
+    "reason": "Nephrosis is described as an experimental model of human nephrotic syndrome.",
+    "status": "fixed",
+    "comment": "The text states that nephrosis 'is an experimental model of human nephrotic syndrome,' which is a meta-level description of what the animal model represents, not a direct biological association between two diseases. The annotators' convention appears to be that 'X is an experimental model of Y' does not constitute an Association relation between X and Y; it is merely a definitional framing of the study design rather than a reported biological interaction."
+   },
+   {
+    "id": "X25",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Negative_Correlation",
+     "E2"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text explicitly states that 'Treatment with antithrombin attenuated the puromycin aminonucleoside-induced hematological abnormalities' and that 'Puromycin aminonucleoside-induced renal dysfunction and hyperlipidemia were also suppressed.' This means antithrombin counteracts the effects of puromycin aminonucleoside, which is a Negative_Correlation between the two chemicals. The Extractor likely focused on the downstream disease effects (E7, E8, E9) and failed to recognize that the overall therapeutic relationship between the two ChemicalEntities themselves constitutes a Negative_Correlation."
+   },
+   {
+    "id": "X26",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E10"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The final sentence states 'thrombin plays an important role in the pathogenesis of puromycin aminonucleoside-induced nephrotic syndrome,' which directly links thrombin (E10) to the pathogenic mechanism triggered by puromycin aminonucleoside (E2). This is an Association between the two entities: thrombin is mechanistically involved in the disease process caused by puromycin aminonucleoside. The Extractor likely anchored on the disease entity (nephrotic syndrome) in the sentence and missed the direct chemical-to-gene association implied by 'plays an important role in the pathogenesis of [E2]-induced [disease].'"
+   }
+  ]
+ },
+ {
+  "item": "15042318",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "The text explicitly describes an 'unusual association between diffuse B-cell gastric lymphoma and myotonic dystrophy'."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E1",
+     "reason": "Sudden atrial fibrillation occurred following one cycle of doxorubicin-based chemotherapy, indicating doxorubicin induced the arrhythmia."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E7",
+     "reason": "Cardiac arrhythmias are described as unusual complications in patients treated with doxorubicin-based chemotherapy."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E8",
+     "reason": "Cardiac toxicity is described as intrinsically associated with the aggressive (doxorubicin-based) chemotherapy employed."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "3 of your 4 relations are in the reference.\nNot in the reference, in either direction: E2 -[Association]-> E4.\nThe reference has 2 relation(s) you did not report. Their head entities: E2 \"gastric lymphoma\" (DiseaseOrPhenotypicFeature), E5 \"muscular dystrophy\" (DiseaseOrPhenotypicFeature).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E1",
+     "reason": "Sudden atrial fibrillation occurred following one cycle of doxorubicin-based chemotherapy, indicating doxorubicin induced the arrhythmia."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E7",
+     "reason": "Cardiac arrhythmias are described as unusual complications in patients treated with doxorubicin-based chemotherapy."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E8",
+     "reason": "Cardiac toxicity is described as intrinsically associated with the aggressive doxorubicin-based chemotherapy employed."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "Doxorubicin-based chemotherapy was administered to treat the patient's gastric lymphoma."
+    },
+    {
+     "head": "E5",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "Myotonic dystrophy is described as the most common form of adult muscular dystrophy."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 1,
+  "errors": [
+   {
+    "id": "X27",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Association",
+     "E4"
+    ],
+    "reference": null,
+    "reason": "The text explicitly describes an 'unusual association between diffuse B-cell gastric lymphoma and myotonic dystrophy'.",
+    "status": "fixed",
+    "comment": "The phrase 'unusual association between diffuse B-cell gastric lymphoma and myotonic dystrophy' is a narrative description of co-occurrence in a single patient case report, not a statement of a generalizable biological or clinical relationship between the two diseases. The annotators' convention is that merely noting two conditions co-occur in one patient (even with the word 'association') does not constitute a recorded relation; the 'association' here is between the patient's comorbidities, not a disease-disease link."
+   },
+   {
+    "id": "X28",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Negative_Correlation",
+     "E6"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text states that doxorubicin-based chemotherapy caused atrial fibrillation (a negative cardiac event) in the context of treating gastric lymphoma, and that the cardiac toxicity is 'intrinsically associated with the aggressive chemotherapy employed.' The annotators record this as a Negative_Correlation between the disease being treated (gastric lymphoma) and the drug (doxorubicin), reflecting that the drug produced a harmful adverse effect in the context of that disease. The Extractor should recognize that when a drug used to treat a disease causes a significant adverse complication, the disease–drug pair is annotated as Negative_Correlation."
+   },
+   {
+    "id": "X29",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E5",
+     "Positive_Correlation",
+     "E6"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text explains that the patient's myotonic dystrophy (a form of muscular dystrophy) created a 'predisposed myocardium,' and that the doxorubicin-induced cardiac toxicity 'could function as a triggering factor for the arrhythmia' in that predisposed heart. The annotators record a Positive_Correlation between muscular dystrophy and doxorubicin because the two factors act together (predisposition + trigger) to produce the arrhythmia. The Extractor should recognize that when two entities are described as jointly contributing to a phenotype—one as a predisposing factor and the other as a triggering factor—they are annotated as positively correlated."
+   }
+  ]
+ },
+ {
+  "item": "20510337",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "Cisplatin induces acute nephrotoxicity."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E3",
+     "reason": "Coenzyme Q10 ameliorates acute cisplatin nephrotoxicity."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "Cisplatin induces acute renal injury."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E5",
+     "reason": "Coenzyme Q10 has a nephroprotective effect against acute renal injury."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "Cisplatin increased blood urea nitrogen levels."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E6",
+     "reason": "Coenzyme Q10 significantly reduced blood urea nitrogen levels."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E7",
+     "reason": "Cisplatin increased serum creatinine levels."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E7",
+     "reason": "Coenzyme Q10 significantly reduced serum creatinine levels."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E8",
+     "reason": "Cisplatin administration resulted in reduced glutathione level."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E8",
+     "reason": "Coenzyme Q10 compensated the deficit in glutathione level."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E9",
+     "reason": "Cisplatin administration resulted in reduced superoxide dismutase activity."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E9",
+     "reason": "Coenzyme Q10 compensated the deficit in superoxide dismutase activity."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E10",
+     "reason": "Cisplatin caused lipid peroxidation."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E10",
+     "reason": "Coenzyme Q10 suppressed lipid peroxidation."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E11",
+     "reason": "Cisplatin elevated tumor necrosis factor-alpha."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E11",
+     "reason": "Coenzyme Q10 decreased the elevation of tumor necrosis factor-alpha."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E12",
+     "reason": "Cisplatin elevated nitric oxide concentration."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E12",
+     "reason": "Coenzyme Q10 decreased the elevation of nitric oxide."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E13",
+     "reason": "Cisplatin elevated platinum ion concentration."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E13",
+     "reason": "Coenzyme Q10 decreased the elevation of platinum ion concentration."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E14",
+     "reason": "Cisplatin administration resulted in reduced selenium ions."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E14",
+     "reason": "Coenzyme Q10 attenuated the reduction of selenium ions."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E15",
+     "reason": "Cisplatin administration resulted in reduced zinc ions."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E15",
+     "reason": "Coenzyme Q10 attenuated the reduction of zinc ions."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E16",
+     "reason": "Cisplatin induced overexpression of inducible nitric oxide synthase."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E16",
+     "reason": "Coenzyme Q10 significantly decreased the cisplatin-induced overexpression of iNOS."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E17",
+     "reason": "Cisplatin induced overexpression of nuclear factor-kappaB."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E17",
+     "reason": "Coenzyme Q10 significantly decreased the cisplatin-induced overexpression of NF-kappaB."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E18",
+     "reason": "Cisplatin induced overexpression of caspase-3."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E18",
+     "reason": "Coenzyme Q10 significantly decreased the cisplatin-induced overexpression of caspase-3."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E19",
+     "reason": "Cisplatin induced overexpression of p53."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E19",
+     "reason": "Coenzyme Q10 significantly decreased the cisplatin-induced overexpression of p53."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "23 of your 32 relations are in the reference.\nNot in the reference, in either direction: E1 -[Negative_Correlation]-> E5; E2 -[Negative_Correlation]-> E8; E2 -[Negative_Correlation]-> E9; E2 -[Positive_Correlation]-> E10; E2 -[Positive_Correlation]-> E11; E2 -[Positive_Correlation]-> E12; E2 -[Positive_Correlation]-> E13.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Positive_Correlation]-> E8; E1 -[Positive_Correlation]-> E9.\nThe reference has 1 relation(s) you did not report. Their head entities: E1 \"Coenzyme Q10\" (ChemicalEntity).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "Cisplatin induces acute nephrotoxicity."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E3",
+     "reason": "Coenzyme Q10 treatment ameliorates acute cisplatin nephrotoxicity."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "Cisplatin induces acute renal injury."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "Cisplatin increased blood urea nitrogen levels."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E6",
+     "reason": "Coenzyme Q10 significantly reduced blood urea nitrogen levels."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E7",
+     "reason": "Cisplatin increased serum creatinine levels."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E7",
+     "reason": "Coenzyme Q10 significantly reduced serum creatinine levels."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E8",
+     "reason": "Coenzyme Q10 compensated the deficit in glutathione level through a compensatory mechanism."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E9",
+     "reason": "Coenzyme Q10 compensated the deficit in superoxide dismutase activity through a compensatory mechanism."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E10",
+     "reason": "Coenzyme Q10 suppressed lipid peroxidation."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E11",
+     "reason": "Coenzyme Q10 decreased the elevation of tumor necrosis factor-alpha."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E12",
+     "reason": "Coenzyme Q10 decreased the elevation of nitric oxide."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E13",
+     "reason": "Coenzyme Q10 decreased the elevation of platinum ion concentration."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E14",
+     "reason": "Cisplatin administration resulted in reduced selenium ions."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E14",
+     "reason": "Coenzyme Q10 attenuated the reduction of selenium ions."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E15",
+     "reason": "Cisplatin administration resulted in reduced zinc ions."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E15",
+     "reason": "Coenzyme Q10 attenuated the reduction of zinc ions."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E16",
+     "reason": "Cisplatin induced overexpression of inducible nitric oxide synthase."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E16",
+     "reason": "Coenzyme Q10 significantly decreased the cisplatin-induced overexpression of iNOS."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E17",
+     "reason": "Cisplatin induced overexpression of nuclear factor-kappaB."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E17",
+     "reason": "Coenzyme Q10 significantly decreased the cisplatin-induced overexpression of NF-kappaB."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E18",
+     "reason": "Cisplatin induced overexpression of caspase-3."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E18",
+     "reason": "Coenzyme Q10 significantly decreased the cisplatin-induced overexpression of caspase-3."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E19",
+     "reason": "Cisplatin induced overexpression of p53."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E19",
+     "reason": "Coenzyme Q10 significantly decreased the cisplatin-induced overexpression of p53."
+    },
+    {
+     "head": "E1",
+     "relation": "Cotreatment",
+     "tail": "E2",
+     "reason": "Coenzyme Q10 was co-administered with cisplatin starting 1 day before cisplatin administration."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X30",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E5"
+    ],
+    "reference": null,
+    "reason": "Coenzyme Q10 has a nephroprotective effect against acute renal injury.",
+    "status": "fixed",
+    "comment": "The text uses 'acute renal injury' (E5) only to describe the experimental model ('mice with acute renal injury induced by cisplatin'), while the disease/phenotype that CoQ10 is said to ameliorate is consistently 'nephrotoxicity' (E3) in the title and conclusion. The Extractor conflated the general condition label with the specific disease entity that is the target of treatment; the annotators only record the relation to the entity named as the therapeutic target."
+   },
+   {
+    "id": "X31",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E8"
+    ],
+    "reference": [
+     "E1",
+     "Negative_Correlation",
+     "E8"
+    ],
+    "reason": "Coenzyme Q10 compensated the deficit in glutathione level.",
+    "status": "still wrong",
+    "comment": "The reference codes CoQ10's 'compensation of deficits' in glutathione as Negative_Correlation, not Positive_Correlation. The annotators' convention appears to be that when a treatment counteracts a disease-induced reduction in a biomarker, the relation is coded as Negative_Correlation (the treatment is inversely associated with the biomarker's reduced/diseased state). The Extractor read 'compensated deficits' as a positive effect on the biomarker's absolute level, which is the intuitive reading but not the annotators' coding convention."
+   },
+   {
+    "id": "X32",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E9"
+    ],
+    "reference": [
+     "E1",
+     "Negative_Correlation",
+     "E9"
+    ],
+    "reason": "Coenzyme Q10 compensated the deficit in superoxide dismutase activity.",
+    "status": "still wrong",
+    "comment": "Same convention as X31: the annotators code a treatment's compensation of a disease-induced deficit in a biomarker (here, superoxide dismutase activity) as Negative_Correlation, not Positive_Correlation. The Extractor again interpreted 'compensated deficits' as a positive effect on the biomarker level rather than following the annotators' convention of coding the therapeutic counteraction as negative."
+   },
+   {
+    "id": "X33",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Negative_Correlation",
+     "E8"
+    ],
+    "reference": null,
+    "reason": "Cisplatin administration resulted in reduced glutathione level.",
+    "status": "fixed",
+    "comment": "Although the text states that the reduced glutathione level 'resulted from cisplatin administration,' the annotators do not record a relation between cisplatin (E2) and glutathione (E8). The convention appears to be that the disease-causing agent's individual biomarker effects are treated as background context for the therapeutic finding, not as independently extractable relations; only the treatment's (CoQ10's) effects on biomarkers and the treatment-vs.-disease-agent relation are recorded."
+   },
+   {
+    "id": "X34",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Negative_Correlation",
+     "E9"
+    ],
+    "reference": null,
+    "reason": "Cisplatin administration resulted in reduced superoxide dismutase activity.",
+    "status": "fixed",
+    "comment": "Same convention as X33: even though the text attributes the reduced superoxide dismutase activity to cisplatin administration, the annotators do not extract a cisplatin-to-biomarker relation. The annotators reserve extracted relations for the therapeutic agent's effects and the therapeutic antagonism, treating the disease agent's biomarker changes as descriptive context rather than independent relations."
+   },
+   {
+    "id": "X35",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Positive_Correlation",
+     "E10"
+    ],
+    "reference": null,
+    "reason": "Cisplatin caused lipid peroxidation.",
+    "status": "fixed",
+    "comment": "The text says CoQ10 'suppressed lipid peroxidation' in the context of cisplatin-induced injury, but the annotators do not record a cisplatin-to-lipid relation. Following the same convention as X33–X34, the disease-causing agent's role in producing the biomarker change is not extracted as a standalone relation; only the treatment's effect (CoQ10 suppressing peroxidation) is in scope."
+   },
+   {
+    "id": "X36",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Positive_Correlation",
+     "E11"
+    ],
+    "reference": null,
+    "reason": "Cisplatin elevated tumor necrosis factor-alpha.",
+    "status": "fixed",
+    "comment": "The annotators do not extract a cisplatin-to-TNF-alpha relation even though the text says the elevation 'resulted from cisplatin administration.' The convention is consistent with X33–X35: the disease agent's individual biomarker elevations are context, not independently recorded relations. The Extractor should not report cisplatin-to-biomarker relations in this therapeutic-study context."
+   },
+   {
+    "id": "X37",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Positive_Correlation",
+     "E12"
+    ],
+    "reference": null,
+    "reason": "Cisplatin elevated nitric oxide concentration.",
+    "status": "fixed",
+    "comment": "Same convention: the annotators do not record a cisplatin-to-nitric-oxide relation despite the text attributing the elevated NO concentration to cisplatin. The disease agent's biomarker effects are treated as background for the therapeutic finding and are not extracted as standalone relations."
+   },
+   {
+    "id": "X38",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Positive_Correlation",
+     "E13"
+    ],
+    "reference": null,
+    "reason": "Cisplatin elevated platinum ion concentration.",
+    "status": "fixed",
+    "comment": "Same convention: no cisplatin-to-platinum-ion relation is recorded by the annotators, even though the text links elevated platinum ion concentration to cisplatin administration. The Extractor should not extract relations from the disease-causing agent to individual biomarkers in this type of therapeutic study; only the treatment's effects and the treatment-vs.-disease-agent relation are in scope."
+   },
+   {
+    "id": "X39",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Negative_Correlation",
+     "E2"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The title states 'Coenzyme Q10 treatment ameliorates acute cisplatin nephrotoxicity' and the conclusion says CoQ10 'protects against acute cisplatin nephrotoxicity,' establishing a direct therapeutic antagonism between CoQ10 (E1) and cisplatin (E2) coded as Negative_Correlation. The Extractor focused on CoQ10's effects on downstream biomarkers and the disease entity but failed to identify the direct drug-vs.-drug therapeutic relation, which the annotators consider a primary extractable relation in this text."
+   }
+  ]
+ },
+ {
+  "item": "25119790",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "Maleate induces nephrotoxicity/renal injury as stated in the title and body."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E3",
+     "reason": "Curcumin prevents/attenuates maleate-induced nephrotoxicity."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "Tubular proteinuria was induced by a single injection of maleate."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E8",
+     "reason": "Maleate-induced renal injury included increase in urinary excretion of glucose."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E9",
+     "reason": "Maleate-induced renal injury included increase in urinary excretion of sodium."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E10",
+     "reason": "Maleate-induced renal injury included increase in urinary excretion of NGAL."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E11",
+     "reason": "Maleate-induced renal injury included increase in urinary excretion of NAG."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E13",
+     "reason": "Maleate-induced renal injury included upregulation of KIM-1."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E14",
+     "reason": "Maleate-induced renal injury included decrease in claudin-2 expression."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E15",
+     "reason": "Maleate-induced renal injury included necrosis and apoptosis of tubular cells."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E16",
+     "reason": "Oxidative stress induced by maleate was determined by measuring oxidation of lipids."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E17",
+     "reason": "Oxidative stress induced by maleate included diminution in renal Nrf2 levels."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E19",
+     "reason": "Maleate induced reactive oxygen species (ROS) production in LLC-PK1 cells."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E4",
+     "reason": "Maleate treatment reduced oxygen consumption in ADP-stimulated mitochondria."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E5",
+     "reason": "Maleate treatment diminished the activity of respiratory complex I."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E23",
+     "reason": "Maleate treatment diminished the activity of aconitase."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E6",
+     "reason": "All maleate-induced alterations including proteinuria increase were prevented by curcumin."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E8",
+     "reason": "All maleate-induced alterations including glucose excretion increase were prevented by curcumin."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E9",
+     "reason": "All maleate-induced alterations including sodium excretion increase were prevented by curcumin."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E10",
+     "reason": "All maleate-induced alterations including NGAL excretion increase were prevented by curcumin."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E11",
+     "reason": "All maleate-induced alterations including NAG excretion increase were prevented by curcumin."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E13",
+     "reason": "All maleate-induced alterations including KIM-1 upregulation were prevented by curcumin."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E14",
+     "reason": "Curcumin prevented the maleate-induced decrease in claudin-2 expression, maintaining its level."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E15",
+     "reason": "All maleate-induced alterations including necrosis and apoptosis were prevented by curcumin."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E16",
+     "reason": "Curcumin prevented the maleate-induced oxidation of lipids."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E17",
+     "reason": "Curcumin prevented the maleate-induced diminution in Nrf2 levels, preserving them."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E19",
+     "reason": "In vitro protection by curcumin was associated to the prevention of ROS production."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "In vivo protection by curcumin was associated to preservation of mitochondrial oxygen consumption."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "In vivo protection by curcumin was associated to preservation of respiratory complex I activity."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E23",
+     "reason": "All maleate-induced alterations including aconitase activity diminution were prevented by curcumin."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "7 of your 30 relations are in the reference.\nNot in the reference, in either direction: E1 -[Negative_Correlation]-> E10; E1 -[Negative_Correlation]-> E11; E1 -[Negative_Correlation]-> E13; E1 -[Negative_Correlation]-> E15; E1 -[Negative_Correlation]-> E16; E1 -[Negative_Correlation]-> E19; E1 -[Negative_Correlation]-> E6; E1 -[Negative_Correlation]-> E8; E1 -[Negative_Correlation]-> E9; E1 -[Positive_Correlation]-> E14; E1 -[Positive_Correlation]-> E17; E1 -[Positive_Correlation]-> E23; E1 -[Positive_Correlation]-> E4; E1 -[Positive_Correlation]-> E5; E2 -[Negative_Correlation]-> E17; E2 -[Negative_Correlation]-> E5; E2 -[Positive_Correlation]-> E11; E2 -[Positive_Correlation]-> E15; E2 -[Positive_Correlation]-> E16.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E2 -[Negative_Correlation]-> E4; E2 -[Positive_Correlation]-> E10; E2 -[Positive_Correlation]-> E8; E2 -[Positive_Correlation]-> E9.\nThe reference has 6 relation(s) you did not report. Their head entities: E1 \"Curcumin\" (ChemicalEntity), E3 \"nephrotoxicity\" (DiseaseOrPhenotypicFeature).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "Maleate induces nephrotoxicity/renal injury as stated in the title and body."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E3",
+     "reason": "Curcumin prevents/attenuates maleate-induced nephrotoxicity."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "Tubular proteinuria was directly induced by a single injection of maleate."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E8",
+     "reason": "Maleate-induced renal injury included increase in urinary excretion of glucose, linking maleate to glucose as a feature of the injury."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E9",
+     "reason": "Maleate-induced renal injury included increase in urinary excretion of sodium, linking maleate to sodium as a feature of the injury."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "Maleate-induced renal injury included increase in urinary excretion of NGAL, linking maleate to NGAL as a feature of the injury."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E13",
+     "reason": "Maleate-induced renal injury included upregulation of KIM-1."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E14",
+     "reason": "Maleate-induced renal injury included decrease in claudin-2 expression."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E19",
+     "reason": "Maleate induced reactive oxygen species (ROS) production in LLC-PK1 cells."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "Maleate treatment reduced oxygen consumption in ADP-stimulated mitochondria, an experimental measurement rather than a direct level change."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E23",
+     "reason": "Maleate treatment diminished the activity of aconitase."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E8",
+     "reason": "Maleate-induced renal injury included increase in urinary excretion of glucose, a feature of the nephrotoxicity."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E9",
+     "reason": "Maleate-induced renal injury included increase in urinary excretion of sodium, a feature of the nephrotoxicity."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "Maleate-induced renal injury included increase in urinary excretion of NGAL, a feature of the nephrotoxicity."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E11",
+     "reason": "Maleate-induced renal injury included increase in urinary excretion of NAG, a feature of the nephrotoxicity."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E13",
+     "reason": "Maleate-induced renal injury included upregulation of KIM-1, a feature of the nephrotoxicity."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E14",
+     "reason": "Maleate-induced renal injury included decrease in claudin-2 expression, a feature of the nephrotoxicity."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 1,
+  "errors": [
+   {
+    "id": "X40",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E10"
+    ],
+    "reference": null,
+    "reason": "All maleate-induced alterations including NGAL excretion increase were prevented by curcumin.",
+    "status": "fixed",
+    "comment": "The text states 'All the above-described alterations were prevented by curcumin,' but the reference convention is that curcumin's relation is to the causal agent (maleate, E2), not to each individual downstream biomarker. 'Prevents maleate-induced X' yields a relation between curcumin and maleate, not between curcumin and X. The Extractor incorrectly decomposed the protective effect into individual marker-level relations."
+   },
+   {
+    "id": "X41",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E11"
+    ],
+    "reference": null,
+    "reason": "All maleate-induced alterations including NAG excretion increase were prevented by curcumin.",
+    "status": "fixed",
+    "comment": "Same convention as X40: curcumin's protective effect is attributed to its counteraction of maleate (E1–E2), not to individual markers like NAG. The phrase 'prevented by curcumin' modifies the entire maleate-induced injury, not each component separately. The Extractor should not create E1–E11."
+   },
+   {
+    "id": "X42",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E13"
+    ],
+    "reference": null,
+    "reason": "All maleate-induced alterations including KIM-1 upregulation were prevented by curcumin.",
+    "status": "fixed",
+    "comment": "Same convention: the reference records curcumin's relation only to maleate (the cause it counteracts), not to KIM-1 or other individual markers of the injury. 'All alterations were prevented by curcumin' is a single statement about curcumin vs. maleate, not a set of curcumin-vs-marker relations."
+   },
+   {
+    "id": "X43",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E15"
+    ],
+    "reference": null,
+    "reason": "All maleate-induced alterations including necrosis and apoptosis were prevented by curcumin.",
+    "status": "fixed",
+    "comment": "Same convention: necrosis and apoptosis are components of maleate-induced nephrotoxicity, and curcumin's relation is to maleate (the cause), not to each pathological feature. The Extractor should not create E1–E15."
+   },
+   {
+    "id": "X44",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E16"
+    ],
+    "reference": null,
+    "reason": "Curcumin prevented the maleate-induced oxidation of lipids.",
+    "status": "fixed",
+    "comment": "Same convention: lipid oxidation is a measurement of oxidative stress within the maleate-induced injury. Curcumin's relation is to maleate, not to lipids. The Extractor should not create E1–E16."
+   },
+   {
+    "id": "X45",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E19"
+    ],
+    "reference": null,
+    "reason": "In vitro protection by curcumin was associated to the prevention of ROS production.",
+    "status": "fixed",
+    "comment": "Same convention: ROS production is a downstream effect of maleate that curcumin prevents, but the reference records the relation as E1–E2 (curcumin counteracts maleate), not E1–E19. The Extractor should not create E1–E19."
+   },
+   {
+    "id": "X46",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E6"
+    ],
+    "reference": null,
+    "reason": "All maleate-induced alterations including proteinuria increase were prevented by curcumin.",
+    "status": "fixed",
+    "comment": "Same convention: proteinuria is a marker of maleate-induced nephrotoxicity. Curcumin's relation is to maleate (the cause), not to proteinuria individually. The Extractor should not create E1–E6."
+   },
+   {
+    "id": "X47",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E8"
+    ],
+    "reference": null,
+    "reason": "All maleate-induced alterations including glucose excretion increase were prevented by curcumin.",
+    "status": "fixed",
+    "comment": "Same convention: glucose excretion is a component of the maleate-induced injury. Curcumin's relation is to maleate, not to glucose. The Extractor should not create E1–E8."
+   },
+   {
+    "id": "X48",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E9"
+    ],
+    "reference": null,
+    "reason": "All maleate-induced alterations including sodium excretion increase were prevented by curcumin.",
+    "status": "fixed",
+    "comment": "Same convention: sodium excretion is a component of the maleate-induced injury. Curcumin's relation is to maleate, not to sodium. The Extractor should not create E1–E9."
+   },
+   {
+    "id": "X49",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E14"
+    ],
+    "reference": null,
+    "reason": "Curcumin prevented the maleate-induced decrease in claudin-2 expression, maintaining its level.",
+    "status": "fixed",
+    "comment": "Same convention: claudin-2 expression is a marker of maleate-induced nephrotoxicity. Curcumin's relation is to maleate (the cause it counteracts), not to claudin-2. The Extractor should not create E1–E14."
+   },
+   {
+    "id": "X50",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E17"
+    ],
+    "reference": null,
+    "reason": "Curcumin prevented the maleate-induced diminution in Nrf2 levels, preserving them.",
+    "status": "fixed",
+    "comment": "Same convention: Nrf2 levels are a measurement of oxidative stress within the maleate-induced injury. Curcumin's relation is to maleate, not to Nrf2. The Extractor should not create E1–E17."
+   },
+   {
+    "id": "X51",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E23"
+    ],
+    "reference": null,
+    "reason": "All maleate-induced alterations including aconitase activity diminution were prevented by curcumin.",
+    "status": "fixed",
+    "comment": "Same convention: aconitase activity is a component of the maleate-induced mitochondrial damage. Curcumin's relation is to maleate, not to aconitase. The Extractor should not create E1–E23."
+   },
+   {
+    "id": "X52",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E4"
+    ],
+    "reference": null,
+    "reason": "In vivo protection by curcumin was associated to preservation of mitochondrial oxygen consumption.",
+    "status": "fixed",
+    "comment": "Same convention: mitochondrial oxygen consumption is a process affected by maleate and preserved by curcumin, but the reference records curcumin's relation only to maleate (E1–E2), not to oxygen. The Extractor should not create E1–E4."
+   },
+   {
+    "id": "X53",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E5"
+    ],
+    "reference": null,
+    "reason": "In vivo protection by curcumin was associated to preservation of respiratory complex I activity.",
+    "status": "fixed",
+    "comment": "Same convention: respiratory complex I activity is a component of the maleate-induced mitochondrial damage. Curcumin's relation is to maleate, not to complex I. The Extractor should not create E1–E5."
+   },
+   {
+    "id": "X54",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Negative_Correlation",
+     "E17"
+    ],
+    "reference": null,
+    "reason": "Oxidative stress induced by maleate included diminution in renal Nrf2 levels.",
+    "status": "fixed",
+    "comment": "The text describes the diminution in Nrf2 levels as a way to 'determine' oxidative stress ('Oxidative stress was determined by measuring... diminution in renal Nrf2 levels'). The reference convention appears to be that when a molecular change is described as a measurement or indicator of a broader phenomenon (oxidative stress), it is not recorded as a direct relation to the cause (maleate). The Extractor should not create E2–E17."
+   },
+   {
+    "id": "X55",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Negative_Correlation",
+     "E4"
+    ],
+    "reference": [
+     "E2",
+     "Association",
+     "E4"
+    ],
+    "reason": "Maleate treatment reduced oxygen consumption in ADP-stimulated mitochondria.",
+    "status": "fixed",
+    "comment": "The text says 'maleate treatment reduced oxygen consumption,' which the Extractor labeled Negative_Correlation. However, the reference uses Association. The convention appears to be that when a process or measurement (oxygen consumption) is described as being reduced, the relation is Association rather than Negative_Correlation. Negative_Correlation seems reserved for direct expression/level changes (e.g., 'decrease in claudin-2 expression')."
+   },
+   {
+    "id": "X56",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Negative_Correlation",
+     "E5"
+    ],
+    "reference": null,
+    "reason": "Maleate treatment diminished the activity of respiratory complex I.",
+    "status": "fixed",
+    "comment": "The text states 'The activities of both complex I and aconitase were also diminished' in the context of maleate treatment. However, the reference does not record E2–E5. This appears to be an annotation convention where only the primary/direct effect (oxygen consumption, E2–E4) is recorded, and mechanistic details like individual complex activities are not. The Extractor should not create E2–E5."
+   },
+   {
+    "id": "X57",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Positive_Correlation",
+     "E10"
+    ],
+    "reference": [
+     "E2",
+     "Association",
+     "E10"
+    ],
+    "reason": "Maleate-induced renal injury included increase in urinary excretion of NGAL.",
+    "status": "fixed",
+    "comment": "The text says 'Maleate-induced renal injury included increase in urinary excretion of... NGAL.' The Extractor labeled this Positive_Correlation, but the reference uses Association. The convention appears to be that 'increase in urinary excretion of X' (a functional measurement) yields Association, not Positive_Correlation. Positive_Correlation is reserved for direct molecular changes like 'upregulation of X' (as with KIM-1)."
+   },
+   {
+    "id": "X58",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Positive_Correlation",
+     "E11"
+    ],
+    "reference": null,
+    "reason": "Maleate-induced renal injury included increase in urinary excretion of NAG.",
+    "status": "fixed",
+    "comment": "The text lists NAG in the same 'urinary excretion' list as NGAL, glucose, and sodium. However, the reference records E2–E10 (NGAL) as Association but does not record E2–E11 (NAG). This appears to be an annotation inconsistency or a convention where not all items in a parallel list are individually annotated. The Extractor should not create E2–E11."
+   },
+   {
+    "id": "X59",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Positive_Correlation",
+     "E15"
+    ],
+    "reference": null,
+    "reason": "Maleate-induced renal injury included necrosis and apoptosis of tubular cells.",
+    "status": "fixed",
+    "comment": "The text states 'Maleate-induced renal injury included... necrosis and apoptosis of tubular cells.' The reference does not record E2–E15. This appears to be a convention where general pathological outcomes (necrosis, apoptosis) are not recorded as direct relations to the cause, perhaps because they are considered consequences of the overall injury rather than specific molecular interactions. The Extractor should not create E2–E15."
+   },
+   {
+    "id": "X60",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Positive_Correlation",
+     "E16"
+    ],
+    "reference": null,
+    "reason": "Oxidative stress induced by maleate was determined by measuring oxidation of lipids.",
+    "status": "fixed",
+    "comment": "The text says 'Oxidative stress was determined by measuring the oxidation of lipids and proteins.' The reference does not record E2–E16. The convention is that when a chemical change (lipid oxidation) is described as a measurement or indicator of a broader phenomenon (oxidative stress), it is not recorded as a direct relation to the cause. The Extractor should not create E2–E16."
+   },
+   {
+    "id": "X61",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Positive_Correlation",
+     "E8"
+    ],
+    "reference": [
+     "E2",
+     "Association",
+     "E8"
+    ],
+    "reason": "Maleate-induced renal injury included increase in urinary excretion of glucose.",
+    "status": "fixed",
+    "comment": "The text says 'Maleate-induced renal injury included increase in urinary excretion of... glucose.' The Extractor labeled this Positive_Correlation, but the reference uses Association. The convention is that 'increase in urinary excretion of X' (a functional measurement) yields Association, not Positive_Correlation."
+   },
+   {
+    "id": "X62",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Positive_Correlation",
+     "E9"
+    ],
+    "reference": [
+     "E2",
+     "Association",
+     "E9"
+    ],
+    "reason": "Maleate-induced renal injury included increase in urinary excretion of sodium.",
+    "status": "fixed",
+    "comment": "The text says 'Maleate-induced renal injury included increase in urinary excretion of... sodium.' The Extractor labeled this Positive_Correlation, but the reference uses Association. The convention is that 'increase in urinary excretion of X' (a functional measurement) yields Association, not Positive_Correlation."
+   },
+   {
+    "id": "X63",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Negative_Correlation",
+     "E2"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The title states 'Curcumin prevents maleate-induced nephrotoxicity' and the conclusion states 'curcumin is able to attenuate in vivo maleate-induced nephropathy.' This is a clear Negative_Correlation between curcumin (E1) and maleate (E2): curcumin counteracts maleate's toxic effects. The Extractor focused on decomposing the protective effect into individual marker relations and missed the primary drug-to-toxin relationship."
+   },
+   {
+    "id": "X64",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Association",
+     "E10"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The text states 'Maleate-induced renal injury included increase in... NGAL.' The reference records an Association between nephrotoxicity (E3) and NGAL (E10). The convention is that the disease/phenotype (nephrotoxicity) is associated with its diagnostic markers, in addition to the cause (maleate) being associated with them. The Extractor only considered the cause-to-marker relation and missed the disease-to-marker relation."
+   },
+   {
+    "id": "X65",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Association",
+     "E8"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The text states 'Maleate-induced renal injury included increase in urinary excretion of... glucose.' The reference records an Association between nephrotoxicity (E3) and glucose (E8). The disease/phenotype is associated with its markers, not just the causal agent. The Extractor missed this disease-to-marker relation."
+   },
+   {
+    "id": "X66",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Association",
+     "E9"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The text states 'Maleate-induced renal injury included increase in urinary excretion of... sodium.' The reference records an Association between nephrotoxicity (E3) and sodium (E9). The disease/phenotype is associated with its markers, not just the causal agent. The Extractor missed this disease-to-marker relation."
+   },
+   {
+    "id": "X67",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Negative_Correlation",
+     "E14"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text states 'Maleate-induced renal injury included... decrease in... claudin-2 expression.' The reference records a Negative_Correlation between nephrotoxicity (E3) and claudin-2 (E14), because the disease involves a decrease in claudin-2. The Extractor missed this disease-to-marker relation. Note that 'decrease in expression' yields Negative_Correlation (unlike 'increase in excretion' which yields Association)."
+   },
+   {
+    "id": "X68",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Positive_Correlation",
+     "E13"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text states 'Maleate-induced renal injury included... upregulation of kidney injury molecule (KIM)-1.' The reference records a Positive_Correlation between nephrotoxicity (E3) and KIM-1 (E13), because the disease involves upregulation of KIM-1. The Extractor missed this disease-to-marker relation. Note that 'upregulation' yields Positive_Correlation (unlike 'increase in excretion' which yields Association)."
+   }
+  ]
+ },
+ {
+  "item": "17634480",
+  "first": {
+   "relations": [
+    {
+     "head": "E15",
+     "relation": "Association",
+     "tail": "E18",
+     "reason": "rs713041 is stated to be associated with all-cause mortality (increased risk of death, HR 1.27)."
+    },
+    {
+     "head": "E16",
+     "relation": "Association",
+     "tail": "E18",
+     "reason": "rs757229 is stated to be associated with all-cause mortality (adjusted P = .0035)."
+    },
+    {
+     "head": "E15",
+     "relation": "Positive_Correlation",
+     "tail": "E16",
+     "reason": "The two SNPs are explicitly stated to be correlated with each other (r2 = 0.61)."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "The conclusion states that common variation in GPX4 is associated with prognosis after diagnosis of breast cancer."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "1 of your 4 relations are in the reference.\nNot in the reference, in either direction: E15 -[Positive_Correlation]-> E16; E16 -[Association]-> E18.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E15 -[Association]-> E18.\nThe reference has 4 relation(s) you did not report. Their head entities: E1 \"breast cancer\" (DiseaseOrPhenotypicFeature), E2 \"reactive oxygen species\" (ChemicalEntity), E9 \"GPX4\" (GeneOrGeneProduct).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "The conclusion states that common variation in GPX4 is associated with prognosis after a diagnosis of breast cancer."
+    },
+    {
+     "head": "E15",
+     "relation": "Positive_Correlation",
+     "tail": "E18",
+     "reason": "The rare allele of rs713041 is associated with an increased risk of death with a hazard ratio of 1.27, a statistical risk-level co-variation."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "ROS are thought to cause DNA damage and contribute to the pathogenesis of cancer."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E18",
+     "reason": "Two SNPs in GPX4 were associated with all-cause mortality after adjusting for multiple hypothesis testing."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "GPX4 is described as a gene involved in defense against reactive oxygen species (ROS)."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 1,
+  "errors": [
+   {
+    "id": "X69",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E15",
+     "Association",
+     "E18"
+    ],
+    "reference": [
+     "E15",
+     "Positive_Correlation",
+     "E18"
+    ],
+    "reason": "rs713041 is stated to be associated with all-cause mortality (increased risk of death, HR 1.27).",
+    "status": "fixed",
+    "comment": "The text states the rare allele of rs713041 is associated with an 'increased risk of death, with a hazard ratio of 1.27 per rare allele carried.' A hazard ratio greater than 1 specifies a directional (positive) effect, so the annotators recorded Positive_Correlation rather than the undirected Association. The Extractor should recognize that an explicit HR > 1 (or 'increased risk') converts a generic association into a Positive_Correlation."
+   },
+   {
+    "id": "X70",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E15",
+     "Positive_Correlation",
+     "E16"
+    ],
+    "reference": null,
+    "reason": "The two SNPs are explicitly stated to be correlated with each other (r2 = 0.61).",
+    "status": "fixed",
+    "comment": "The text says 'These SNPs are correlated with each other (r2 = 0.61),' but this is a measure of linkage disequilibrium between two sequence variants, not a biological relation between entities. The annotators' convention appears to be that LD/correlation between two SequenceVariant entities is a statistical property of the variants themselves and is not recorded as a relation. The Extractor should not extract a relation merely because two variants are in LD."
+   },
+   {
+    "id": "X71",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E16",
+     "Association",
+     "E18"
+    ],
+    "reference": null,
+    "reason": "rs757229 is stated to be associated with all-cause mortality (adjusted P = .0035).",
+    "status": "fixed",
+    "comment": "Although the text mentions both rs713041 and rs757229 as 'associated with all-cause mortality,' the detailed directional evidence (HR 1.27, 'increased risk of death') is only provided for rs713041. The annotators appear to record the variant–death relation only for the SNP that is explicitly characterized with a hazard ratio, treating the other SNP's association as subsumed by its LD with the primary SNP. The Extractor should not duplicate the relation for a second SNP that is only mentioned in passing as correlated with the primary one."
+   },
+   {
+    "id": "X72",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Positive_Correlation",
+     "E15"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The study context is survival in women with breast cancer, and rs713041 is found to increase risk of death in that population. The annotators' convention is to record a Positive_Correlation between the disease (breast cancer) and the variant when the variant's effect is established within that disease context. The Extractor focused only on the variant→death edge and failed to also link the disease context to the variant. After the hint it still missed this, so the instruction should explicitly state: when a variant is reported to affect an outcome in patients with a specific disease, also extract the disease–variant relation."
+   },
+   {
+    "id": "X73",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Positive_Correlation",
+     "E16"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "Same convention as X72: the annotators record a Positive_Correlation between breast cancer (E1) and rs757229 (E16) because the variant's association with mortality is established in the breast cancer cohort. The Extractor missed this disease-context link for the second SNP as well. The instruction should make clear that every variant whose effect is reported in a disease-specific study gets a relation to that disease, not just the primary variant."
+   },
+   {
+    "id": "X74",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Positive_Correlation",
+     "E3"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The text states 'ROS are thought to cause DNA damage and contribute to the pathogenesis of cancer.' The phrase 'contribute to the pathogenesis of' indicates a positive causal/correlational link from the chemical entity (ROS) to the disease (cancer). The Extractor should recognize 'contribute to the pathogenesis of' as a Positive_Correlation trigger between a ChemicalEntity and a DiseaseOrPhenotypicFeature, not merely a background statement."
+   },
+   {
+    "id": "X75",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E9",
+     "Association",
+     "E18"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The text reports that SNPs in GPX4 are associated with all-cause mortality and that the rare allele of rs713041 increases risk of death. The annotators' convention is to also record an Association between the gene (GPX4) and the outcome (death) when the gene's variants are shown to affect that outcome. The Extractor only extracted the variant-level relation and did not propagate it up to the gene level. The instruction should state: when specific variants of a gene are associated with an outcome, also extract the gene–outcome relation."
+   }
+  ]
+ },
+ {
+  "item": "28368537",
+  "first": {
+   "relations": [
+    {
+     "head": "E3",
+     "relation": "Bind",
+     "tail": "E1",
+     "reason": "The text explicitly states that LIF 'binds to the LIFR'."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "Loss of LIFR results in failure for STAT3 to translocate to LE nuclei, indicating LIFR positively enables STAT3 activation."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E7",
+     "reason": "Loss of LIFR results in a reduction in the expression of Msx1, indicating LIFR positively regulates Msx1."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E7",
+     "reason": "Msx1 is explicitly described as 'the LIF regulated gene,' indicating LIF positively regulates Msx1 expression."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "2 of your 4 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Positive_Correlation]-> E5; E3 -[Positive_Correlation]-> E7.\nThe reference has 4 relation(s) you did not report. Their head entities: E1 \"LIF Receptor\" (GeneOrGeneProduct), E3 \"leukemia inhibitory factor\" (GeneOrGeneProduct), E4 \"Janus kinase\" (GeneOrGeneProduct).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E3",
+     "relation": "Bind",
+     "tail": "E1",
+     "reason": "The text explicitly states that LIF 'binds to the LIFR'."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E7",
+     "reason": "The loss of LIFR results in a reduction in the expression of Msx1, indicating LIFR positively regulates Msx1."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "LIFR and STAT3 are linked through the JAK-STAT3 signaling pathway, an indirect relationship mediated by JAK."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "Msx1 is described as 'the LIF regulated gene,' a general regulatory descriptor rather than a specific experimental measurement."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "LIF binding to LIFR activates the Janus kinase-STAT3 signaling pathway, indicating LIFR positively activates JAK."
+    },
+    {
+     "head": "E4",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "The JAK-STAT3 signaling pathway indicates JAK positively activates STAT3."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "LIF binding to LIFR activates the Janus kinase-STAT3 pathway, indicating LIF positively activates JAK."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "LIF binding to LIFR activates the JAK-STAT3 signaling pathway, indicating LIF positively activates STAT3."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X76",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E5"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E5"
+    ],
+    "reason": "Loss of LIFR results in failure for STAT3 to translocate to LE nuclei, indicating LIFR positively enables STAT3 activation.",
+    "status": "fixed",
+    "comment": "The text describes LIFR activating the Jak-Stat3 signaling pathway (\"binds to the LIFR, activating the Janus kinase-signal transducer and activation of transcription (STAT) 3 (Jak-Stat3) signaling pathway\"), which is a mechanistic/functional interaction, not a statistical correlation. The annotators' convention appears to be that signaling-pathway activation or functional regulation between gene products is recorded as Association, not Positive_Correlation. The Extractor's reasoning correctly identified the direction of effect but misclassified the relation type by treating a mechanistic activation as a correlation."
+   },
+   {
+    "id": "X77",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E3",
+     "Positive_Correlation",
+     "E7"
+    ],
+    "reference": [
+     "E3",
+     "Association",
+     "E7"
+    ],
+    "reason": "Msx1 is explicitly described as 'the LIF regulated gene,' indicating LIF positively regulates Msx1 expression.",
+    "status": "fixed",
+    "comment": "The text states \"a reduction in the expression of the LIF regulated gene Msx1,\" which is a gene-regulation relationship. The annotators' convention is that direct regulatory or functional relationships between gene products (one gene product regulating the expression of another) are recorded as Association rather than Positive_Correlation. The Extractor correctly identified that LIF regulates Msx1 but again mislabeled a mechanistic regulatory interaction as a correlation."
+   },
+   {
+    "id": "X78",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E4"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text explicitly states that LIF binding to LIFR activates the \"Janus kinase-signal transducer and activation of transcription (STAT) 3 (Jak-Stat3) signaling pathway,\" directly linking LIFR (E1) to Jak (E4) as components of the same signaling cascade. The annotators record Association for all pairs of gene products that are described together as part of a signaling pathway. The Extractor failed to recognize that LIFR's role in activating the Jak-Stat3 pathway constitutes a reportable Association with Jak."
+   },
+   {
+    "id": "X79",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Association",
+     "E4"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text states \"LIF, secreted from the endometrial glands (GEs), binds to the LIFR, activating the Janus kinase-signal transducer and activation of transcription (STAT) 3 (Jak-Stat3) signaling pathway,\" placing LIF (E3) and Jak (E4) in the same signaling cascade. The annotators' convention is to record Association between any two gene products that are described as components of the same signaling pathway, even if the connection is indirect (LIF → LIFR → Jak). The Extractor missed this pathway-level association."
+   },
+   {
+    "id": "X80",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Association",
+     "E5"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text describes LIF (E3) as the ligand that, upon binding LIFR, activates the Jak-Stat3 pathway including Stat3 (E5). The annotators record Association for all gene-product pairs mentioned together within a single signaling pathway description. The Extractor failed to extend the pathway-level Association from LIF to Stat3, likely because it focused on the most proximal interaction (LIF→LIFR) and did not propagate the association to downstream pathway components."
+   },
+   {
+    "id": "X81",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "Association",
+     "E5"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text explicitly names the \"Janus kinase-signal transducer and activation of transcription (STAT) 3 (Jak-Stat3) signaling pathway\" and later refers to \"JAK-STAT activation,\" directly coupling Jak (E4) and Stat3 (E5) as a functional unit. The annotators record Association for this direct pathway-partner relationship. The Extractor missed this most explicit pairing, suggesting it did not treat the hyphenated compound name \"Jak-Stat3\" or the phrase \"JAK-STAT activation\" as evidence of a reportable Association between the two entities."
+   }
+  ]
+ },
+ {
+  "item": "17965424",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "Etoricoxib is the primary drug under study targeting rheumatoid arthritis."
+    },
+    {
+     "head": "E1",
+     "relation": "Comparison",
+     "tail": "E4",
+     "reason": "The study directly compares the GI tolerability, safety, and efficacy of etoricoxib and diclofenac."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E6",
+     "reason": "The cumulative discontinuation rate due to GI AEs was significantly lower with etoricoxib than diclofenac."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E8",
+     "reason": "The incidence of discontinuations for hypertension-related AEs was significantly higher with etoricoxib compared with diclofenac."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E9",
+     "reason": "The incidence of discontinuations for oedema-related AEs was significantly higher with etoricoxib compared with diclofenac."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "4 of your 5 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Negative_Correlation]-> E6.\nThe reference has 5 relation(s) you did not report. Their head entities: E2 \"rheumatoid arthritis\" (DiseaseOrPhenotypicFeature), E4 \"diclofenac sodium\" (ChemicalEntity).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "Etoricoxib is the primary drug under study targeting rheumatoid arthritis."
+    },
+    {
+     "head": "E1",
+     "relation": "Comparison",
+     "tail": "E4",
+     "reason": "The study directly compares the GI tolerability, safety, and efficacy of etoricoxib and diclofenac."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "Etoricoxib is associated with GI adverse experiences as a side effect, with a lower discontinuation rate than diclofenac."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E8",
+     "reason": "The incidence of discontinuations for hypertension-related AEs was significantly higher with etoricoxib compared with diclofenac."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E9",
+     "reason": "The incidence of discontinuations for oedema-related AEs was significantly higher with etoricoxib compared with diclofenac."
+    },
+    {
+     "head": "E4",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "Diclofenac is a comparator drug used to treat rheumatoid arthritis in this trial."
+    },
+    {
+     "head": "E4",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "Diclofenac is associated with GI adverse experiences as a side effect, with a higher discontinuation rate than etoricoxib."
+    },
+    {
+     "head": "E4",
+     "relation": "Negative_Correlation",
+     "tail": "E8",
+     "reason": "The incidence of discontinuations for hypertension-related AEs was significantly lower with diclofenac compared with etoricoxib."
+    },
+    {
+     "head": "E4",
+     "relation": "Negative_Correlation",
+     "tail": "E9",
+     "reason": "The incidence of discontinuations for oedema-related AEs was significantly lower with diclofenac compared with etoricoxib."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X82",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E6"
+    ],
+    "reference": [
+     "E1",
+     "Positive_Correlation",
+     "E6"
+    ],
+    "reason": "The cumulative discontinuation rate due to GI AEs was significantly lower with etoricoxib than diclofenac.",
+    "status": "still wrong",
+    "comment": "The text states etoricoxib has a lower GI AE rate than diclofenac (5.2 vs 8.5 per 100 patient-years), but etoricoxib still causes GI AEs. The annotators' convention is that a drug which causes/is associated with an adverse effect receives a Positive_Correlation with that effect, regardless of whether its rate is lower than a comparator. The Extractor incorrectly treated 'lower than diclofenac' as evidence of a negative correlation, but the fundamental association (etoricoxib → GI AEs) remains positive."
+   },
+   {
+    "id": "X83",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Negative_Correlation",
+     "E4"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text explicitly states that 4086 patients diagnosed with RA 'received diclofenac 75 mg twice daily,' establishing diclofenac as a treatment for rheumatoid arthritis. A drug used to treat a disease carries a Negative_Correlation with that disease (more drug → less disease). The Extractor failed to recognize this therapeutic relationship from the enrollment/treatment description."
+   },
+   {
+    "id": "X84",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Negative_Correlation",
+     "E5"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text states 'Use of gastroprotective agents and low-dose aspirin was allowed' within the context of an RA patient trial. The annotators appear to treat any drug mentioned as being used or permitted in a disease-specific trial as having a therapeutic (Negative_Correlation) relationship with that disease. The Extractor overlooked that aspirin's mention in the RA treatment protocol implies a treatment relationship with RA."
+   },
+   {
+    "id": "X85",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "Positive_Correlation",
+     "E6"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text explicitly reports that the cumulative discontinuation rate due to GI AEs was 8.5 per 100 patient-years with diclofenac (higher than etoricoxib's 5.2), making this a clear Positive_Correlation between diclofenac and GI AEs. The Extractor missed this straightforward association, likely because it focused on the comparative framing ('lower with etoricoxib than diclofenac') rather than recognizing that diclofenac independently causes GI AEs at a measurable rate."
+   },
+   {
+    "id": "X86",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "Positive_Correlation",
+     "E8"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text reports that diclofenac produced hypertension-related AEs at 1.5% (lower than etoricoxib's 2.5%, but still a non-zero rate with a significant p-value). Under the annotators' convention, any drug that causes an adverse effect has a Positive_Correlation with that effect, even if the rate is lower than a comparator. The Extractor missed this because it focused on the comparative statement (etoricoxib higher) and did not register diclofenac's own association with hypertension."
+   },
+   {
+    "id": "X87",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "Positive_Correlation",
+     "E9"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text reports oedema-related AEs at 0.4% with diclofenac (lower than etoricoxib's 1.1%, p<0.01). As with hypertension, diclofenac still causes oedema as an adverse effect, warranting a Positive_Correlation under the annotators' convention that any drug associated with an adverse effect is positively correlated with it, irrespective of relative rate versus a comparator. The Extractor missed this for the same reason as X86."
+   }
+  ]
+ },
+ {
+  "item": "15649253",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "The title and text state that p14 gene has frequent abnormalities and inactivation in primary malignant lymphoma of the brain."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "The L50R missense mutation was detected in a patient with PCNSL, identifying the variant in a patient diagnosed with the disease."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "The text reports that p14 gene abnormalities and inactivation were infrequent in systemic lymphoma, linking the gene to this disease."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "p14 is described as a tumor suppressor gene and its exon 1beta mutation is discussed in the context of various tumors."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "2 of your 4 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Positive_Correlation]-> E4; E2 -[Association]-> E3.\nThe reference has 1 relation(s) you did not report. Their head entities: E2 \"p14\" (GeneOrGeneProduct).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "The title and text state that p14 gene has frequent abnormalities and inactivation in primary malignant lymphoma of the brain."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "The L50R missense mutation was detected in one PCNSL case but is not described as causing the disease, so it is an association rather than a causal link."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "The text reports that p14 gene abnormalities and inactivation were infrequent in systemic lymphoma, linking the gene to this disease."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E3",
+     "reason": "p14 is explicitly described as a tumor suppressor gene, meaning its normal function suppresses tumor development."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "The text links frequent p14 inactivation to a difference in carcinogenesis between PCNSL and systemic lymphoma."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X88",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E4"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E4"
+    ],
+    "reason": "The L50R missense mutation was detected in a patient with PCNSL, identifying the variant in a patient diagnosed with the disease.",
+    "status": "fixed",
+    "comment": "The text simply states that the L50R mutation was 'detected in one case' with PCNSL — this is a co-occurrence/detection, not evidence that the variant positively correlates with or increases risk of the disease. The Extractor's own justification ('identifying the variant in a patient diagnosed with the disease') actually describes a plain Association, not a Positive_Correlation, which would require language indicating the variant increases disease likelihood or is positively linked to disease occurrence."
+   },
+   {
+    "id": "X89",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Association",
+     "E3"
+    ],
+    "reference": [
+     "E2",
+     "Negative_Correlation",
+     "E3"
+    ],
+    "reason": "p14 is described as a tumor suppressor gene and its exon 1beta mutation is discussed in the context of various tumors.",
+    "status": "fixed",
+    "comment": "The text explicitly calls p14 a 'tumor suppressor gene.' The term 'tumor suppressor' encodes a functional negative relationship: the gene suppresses tumor formation, so p14 negatively correlates with tumor. The Extractor treated the co-occurrence of p14 and 'tumor' in the text as a neutral Association, missing that the modifier 'suppressor' defines the direction of the relationship as negative."
+   },
+   {
+    "id": "X90",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E6"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The sentence 'Our observation of frequent p14 gene abnormalities (90%) and inactivation (40-60%) was in striking contrast to... systemic lymphoma in which p14 gene abnormalities and inactivation were infrequent, suggesting a difference in carcinogenesis between PCNSL and systemic lymphoma' directly links p14 abnormalities to carcinogenesis — the p14 gene's role in carcinogenesis is the subject of the comparison. The Extractor likely focused on the PCNSL-vs-systemic-lymphoma contrast and failed to see that p14 is the gene whose behavior underlies the carcinogenesis difference, which constitutes an Association between E2 and E6."
+   }
+  ]
+ },
+ {
+  "item": "16369751",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "5-FU is explicitly stated to induce cardiotoxicity (5-FU-induced cardiotoxicity)."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "The title states cardiotoxicity is induced by alpha-fluoro-beta-alanine, and the text concludes FBAL is related to 5-FU-induced cardiotoxicity."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E4",
+     "reason": "5-FU is described as treatment for malignancies, the primary drug under study targeting the disease."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E6",
+     "reason": "5-FU was administered as chemotherapy for the patient's colon cancer."
+    },
+    {
+     "head": "E10",
+     "relation": "Negative_Correlation",
+     "tail": "E11",
+     "reason": "S-1 has a strong inhibitory effect on dihydropyrimidine dehydrogenase."
+    },
+    {
+     "head": "E1",
+     "relation": "Conversion",
+     "tail": "E3",
+     "reason": "Dihydropyrimidine dehydrogenase catalyzes the degradation of 5-FU into FBAL."
+    },
+    {
+     "head": "E11",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "Dihydropyrimidine dehydrogenase catalyzes the degradation of 5-FU, linking the enzyme to its substrate."
+    },
+    {
+     "head": "E11",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "Dihydropyrimidine dehydrogenase catalyzes the production of FBAL from 5-FU."
+    },
+    {
+     "head": "E10",
+     "relation": "Negative_Correlation",
+     "tail": "E3",
+     "reason": "After S-1 administration, the serum FBAL concentration decreased from 1955 to 352 ng/ml."
+    },
+    {
+     "head": "E10",
+     "relation": "Negative_Correlation",
+     "tail": "E6",
+     "reason": "The patient achieved a partial response 6 months after initiation of S-1 treatment for colon cancer."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E8",
+     "reason": "Precordial pain occurred concomitantly with a high serum FBAL concentration."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E9",
+     "reason": "Right bundle branch block occurred concomitantly with a high serum FBAL concentration."
+    },
+    {
+     "head": "E10",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "S-1 is described as a derivative of 5-FU."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "4 of your 13 relations are in the reference.\nNot in the reference, in either direction: E1 -[Association]-> E11; E1 -[Negative_Correlation]-> E6; E10 -[Negative_Correlation]-> E11; E3 -[Association]-> E11; E6 -[Negative_Correlation]-> E10.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Association]-> E10; E1 -[Conversion]-> E3; E3 -[Association]-> E8; E3 -[Association]-> E9.\nThe reference has 4 relation(s) you did not report. Their head entities: E1 \"5-Fluorouracil\" (ChemicalEntity), E2 \"cardiotoxicity\" (DiseaseOrPhenotypicFeature), E10 \"S-1\" (ChemicalEntity).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "5-FU is explicitly stated to induce cardiotoxicity (5-FU-induced cardiotoxicity)."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "The title states cardiotoxicity is induced by alpha-fluoro-beta-alanine, and the text concludes FBAL is related to 5-FU-induced cardiotoxicity."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E4",
+     "reason": "5-FU is described as treatment for malignancies, the primary drug targeting the disease."
+    },
+    {
+     "head": "E10",
+     "relation": "Negative_Correlation",
+     "tail": "E3",
+     "reason": "After S-1 administration, the serum FBAL concentration decreased from 1955 to 352 ng/ml."
+    },
+    {
+     "head": "E1",
+     "relation": "Conversion",
+     "tail": "E10",
+     "reason": "S-1 is described as a derivative of 5-FU, indicating a chemical conversion from the parent compound."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "Dihydropyrimidine dehydrogenase catalyzes the degradation of 5-FU into FBAL, linking the two through a mediated metabolic step."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E8",
+     "reason": "Precordial pain occurred concomitantly with a high serum FBAL concentration, indicating a positive correlation."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E9",
+     "reason": "Right bundle branch block occurred concomitantly with a high serum FBAL concentration, indicating a positive correlation."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "5-FU was administered as chemotherapy for the patient's colon cancer."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "S-1 was administered to a patient in the context of 5-FU-induced cardiotoxicity as a safe alternative."
+    },
+    {
+     "head": "E10",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "S-1 may be administered safely to patients with 5-FU-induced cardiotoxicity, and no cardiac symptoms were observed after its use."
+    },
+    {
+     "head": "E10",
+     "relation": "Negative_Correlation",
+     "tail": "E4",
+     "reason": "S-1 was instituted as chemotherapy for the patient's malignancies as an alternative to 5-FU."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 3,
+  "errors": [
+   {
+    "id": "X91",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E10"
+    ],
+    "reference": [
+     "E1",
+     "Comparison",
+     "E10"
+    ],
+    "reason": "S-1 is described as a derivative of 5-FU.",
+    "status": "still wrong",
+    "comment": "The text describes S-1 as 'a derivative of 5-FU' and contrasts their mechanisms (S-1 inhibits the enzyme that degrades 5-FU). The annotators label this as Comparison rather than Association, likely because describing one chemical as a derivative/variant of another and contrasting their pharmacological properties constitutes a comparison between two related but distinct entities, not a simple co-mention or association."
+   },
+   {
+    "id": "X92",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E11"
+    ],
+    "reference": null,
+    "reason": "Dihydropyrimidine dehydrogenase catalyzes the degradation of 5-FU, linking the enzyme to its substrate.",
+    "status": "fixed",
+    "comment": "The entity E11 is 'dihydropyrimidine' (a chemical), not 'dihydropyrimidine dehydrogenase' (an enzyme). The text only mentions the enzyme in the context of catalyzing 5-FU degradation; it does not describe a direct relationship between 5-FU and the chemical dihydropyrimidine itself. The Extractor conflated the enzyme name with the chemical entity, creating a spurious relation that the annotators did not record."
+   },
+   {
+    "id": "X93",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Conversion",
+     "E3"
+    ],
+    "reference": [
+     "E1",
+     "Positive_Correlation",
+     "E3"
+    ],
+    "reason": "Dihydropyrimidine dehydrogenase catalyzes the degradation of 5-FU into FBAL.",
+    "status": "still wrong",
+    "comment": "Although the text describes a biochemical pathway (5-FU → FBAL via dihydropyrimidine dehydrogenase), the annotators label the E1–E3 relation as Positive_Correlation rather than Conversion. The text's primary framing is observational: 'a high serum level of FBAL was observed' during 5-FU treatment, and the conclusion states 'FBAL is related to 5-FU-induced cardiotoxicity.' The annotators appear to prefer Positive_Correlation for observed co-occurrence of elevated levels, even when a mechanistic conversion is also described."
+   },
+   {
+    "id": "X94",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E6"
+    ],
+    "reference": null,
+    "reason": "5-FU was administered as chemotherapy for the patient's colon cancer.",
+    "status": "fixed",
+    "comment": "The text states the patient received 5-FU as chemotherapy for colon cancer, which is a treatment-for-disease relationship. The annotators do not record treatment relationships as Negative_Correlation (or any correlation) between the drug and the disease. The Extractor should not infer a correlation from the fact that a drug was administered to treat a condition."
+   },
+   {
+    "id": "X95",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E10",
+     "Negative_Correlation",
+     "E11"
+    ],
+    "reference": null,
+    "reason": "S-1 has a strong inhibitory effect on dihydropyrimidine dehydrogenase.",
+    "status": "fixed",
+    "comment": "As with X92, E11 is the chemical 'dihydropyrimidine,' not the enzyme 'dihydropyrimidine dehydrogenase.' The text says S-1 inhibits the enzyme, but no direct relationship is stated between S-1 and the chemical dihydropyrimidine. The Extractor again conflated the enzyme with the chemical entity, producing a spurious relation."
+   },
+   {
+    "id": "X96",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E3",
+     "Association",
+     "E11"
+    ],
+    "reference": null,
+    "reason": "Dihydropyrimidine dehydrogenase catalyzes the production of FBAL from 5-FU.",
+    "status": "fixed",
+    "comment": "The text mentions 'dihydropyrimidine dehydrogenase' (the enzyme) catalyzing FBAL production, but E11 is the chemical 'dihydropyrimidine.' No direct relationship between FBAL and the chemical dihydropyrimidine is stated in the text. The Extractor incorrectly mapped the enzyme's role to the chemical entity, creating a spurious relation."
+   },
+   {
+    "id": "X97",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E3",
+     "Association",
+     "E8"
+    ],
+    "reference": [
+     "E3",
+     "Positive_Correlation",
+     "E8"
+    ],
+    "reason": "Precordial pain occurred concomitantly with a high serum FBAL concentration.",
+    "status": "fixed",
+    "comment": "The text states precordial pain 'occurred concomitantly with a high serum FBAL concentration.' The phrase 'concomitantly with a high [level]' indicates that the symptom co-occurs with elevated levels of the chemical, which the annotators encode as Positive_Correlation rather than the more generic Association. When a symptom is explicitly tied to a high concentration of a substance, use Positive_Correlation."
+   },
+   {
+    "id": "X98",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E3",
+     "Association",
+     "E9"
+    ],
+    "reference": [
+     "E3",
+     "Positive_Correlation",
+     "E9"
+    ],
+    "reason": "Right bundle branch block occurred concomitantly with a high serum FBAL concentration.",
+    "status": "fixed",
+    "comment": "Same reasoning as X97: right bundle branch block 'occurred concomitantly with a high serum FBAL concentration.' The explicit linkage of the symptom to elevated FBAL levels warrants Positive_Correlation, not the vaguer Association label."
+   },
+   {
+    "id": "X99",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E6",
+     "Negative_Correlation",
+     "E10"
+    ],
+    "reference": null,
+    "reason": "The patient achieved a partial response 6 months after initiation of S-1 treatment for colon cancer.",
+    "status": "fixed",
+    "comment": "The text reports that the patient 'achieved a partial response 6 months after the initiation of the S-1 treatment' for colon cancer. This is a treatment-outcome statement, not a correlation between the disease and the drug. The annotators do not encode treatment efficacy as a Negative_Correlation between the disease and the therapeutic agent."
+   },
+   {
+    "id": "X100",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Positive_Correlation",
+     "E8"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text states that precordial pain 'occurred concomitantly' during 5-FU infusion and was 'considered to have been due to 5-FU-induced cardiotoxicity.' The annotators record this as a Positive_Correlation between 5-FU and precordial pain because the symptom arose during 5-FU administration and was attributed to it. The Extractor should recognize that a symptom occurring during and being attributed to a drug's administration constitutes a Positive_Correlation."
+   },
+   {
+    "id": "X101",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Positive_Correlation",
+     "E9"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "Analogous to X100: right bundle branch block occurred during 5-FU infusion and was part of the 5-FU-induced cardiotoxicity. The annotators record a Positive_Correlation between 5-FU and right bundle branch block. The Extractor should capture the drug–symptom positive correlation when a symptom is explicitly attributed to the drug's administration."
+   },
+   {
+    "id": "X102",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E10",
+     "Negative_Correlation",
+     "E12"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text states 'Thereafter, no cardiac symptoms were observed' after S-1 was instituted. The annotators encode this as a Negative_Correlation between S-1 and cardiac symptoms: the presence of S-1 is associated with the absence of the symptom. The Extractor should recognize that 'no [symptom] were observed' after a drug is given constitutes a Negative_Correlation between the drug and the symptom."
+   },
+   {
+    "id": "X103",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Negative_Correlation",
+     "E10"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The text concludes 'S-1 may be administered safely to patients with 5-FU-induced cardiotoxicity,' implying S-1 mitigates or is compatible with the cardiotoxicity condition. The annotators record this as a Negative_Correlation between cardiotoxicity (E2) and S-1 (E10). The Extractor should recognize that a statement of safe administration in the context of a condition implies a negative correlation between the drug and that condition."
+   }
+  ]
+ },
+ {
+  "item": "16755009",
+  "first": {
+   "relations": [
+    {
+     "head": "E6",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "DCE is described as a useful remedy for the management of cognitive dysfunctions."
+    },
+    {
+     "head": "E6",
+     "relation": "Negative_Correlation",
+     "tail": "E9",
+     "reason": "DCE reversed the amnesia induced by scopolamine and diazepam."
+    },
+    {
+     "head": "E8",
+     "relation": "Positive_Correlation",
+     "tail": "E9",
+     "reason": "Scopolamine is stated to have induced amnesia."
+    },
+    {
+     "head": "E7",
+     "relation": "Positive_Correlation",
+     "tail": "E9",
+     "reason": "Diazepam is stated to have induced amnesia."
+    },
+    {
+     "head": "E6",
+     "relation": "Negative_Correlation",
+     "tail": "E10",
+     "reason": "DCE significantly reduced brain acetylcholinesterase activity."
+    },
+    {
+     "head": "E6",
+     "relation": "Negative_Correlation",
+     "tail": "E3",
+     "reason": "DCE significantly reduced total cholesterol levels."
+    },
+    {
+     "head": "E6",
+     "relation": "Negative_Correlation",
+     "tail": "E4",
+     "reason": "DCE inhibited brain cholinesterase activity by 22% and 19% in young and aged mice."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "7 of your 7 relations are in the reference.\nThe reference has 2 relation(s) you did not report. Their head entities: E6 \"extract of Daucus carota seeds\" (ChemicalEntity).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E6",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "DCE is described as a useful remedy for the management of cognitive dysfunctions."
+    },
+    {
+     "head": "E6",
+     "relation": "Negative_Correlation",
+     "tail": "E9",
+     "reason": "DCE reversed the amnesia induced by scopolamine and diazepam."
+    },
+    {
+     "head": "E8",
+     "relation": "Positive_Correlation",
+     "tail": "E9",
+     "reason": "Scopolamine is stated to have induced amnesia."
+    },
+    {
+     "head": "E7",
+     "relation": "Positive_Correlation",
+     "tail": "E9",
+     "reason": "Diazepam is stated to have induced amnesia."
+    },
+    {
+     "head": "E6",
+     "relation": "Negative_Correlation",
+     "tail": "E10",
+     "reason": "DCE significantly reduced brain acetylcholinesterase activity."
+    },
+    {
+     "head": "E6",
+     "relation": "Negative_Correlation",
+     "tail": "E3",
+     "reason": "DCE significantly reduced total cholesterol levels."
+    },
+    {
+     "head": "E6",
+     "relation": "Negative_Correlation",
+     "tail": "E4",
+     "reason": "DCE inhibited brain cholinesterase activity by 22% and 19% in young and aged mice."
+    },
+    {
+     "head": "E6",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "DCE is explicitly described as the ethanolic extract of Daucus carota seeds, indicating a derivation/origin link."
+    },
+    {
+     "head": "E6",
+     "relation": "Negative_Correlation",
+     "tail": "E7",
+     "reason": "DCE reversed the amnesia induced by diazepam, representing pharmacodynamic antagonism between two chemicals."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 1,
+  "errors": [
+   {
+    "id": "X104",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E6",
+     "Negative_Correlation",
+     "E7"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The sentence 'DCE (200, 400 mg/kg, p.o.) reversed the amnesia induced by … diazepam (1 mg/kg, i.p.)' states that DCE counteracts the effect of diazepam. The annotators encode this 'reversal of a drug-induced effect' as a Negative_Correlation between the two chemicals (E6 and E7), not as a relationship to the amnesia (E9). The Extractor likely anchored on amnesia as the relational target and failed to see that the inducing agent (diazepam) is the entity in Negative_Correlation with the reversing agent (DCE)."
+   },
+   {
+    "id": "X105",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E6",
+     "Negative_Correlation",
+     "E8"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The same sentence 'DCE (200, 400 mg/kg, p.o.) reversed the amnesia induced by scopolamine (0.4 mg/kg, i.p.) …' encodes a Negative_Correlation between E6 (DCE) and E8 (scopolamine) in the reference. The pattern is: when a substance X 'reverses' or 'counteracts' the effect induced by substance Y, the annotators record a Negative_Correlation(X, Y) between the two chemicals. The Extractor still missed this after a hint, suggesting it needs to be explicitly taught that 'reversed the [condition] induced by [drug]' creates a direct Negative_Correlation edge between the reversing agent and the inducing drug, rather than linking either to the condition itself."
+   }
+  ]
+ },
+ {
+  "item": "20846357",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "KID syndrome is caused by heterozygous missense mutation in the GJB2/connexin 26 gene, linking the gene to the disease."
+    },
+    {
+     "head": "E4",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "p.Asp50Asn is described as the commonest causative mutation in GJB2 for KID syndrome."
+    },
+    {
+     "head": "E21",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "The novel c.263C>T mutation is explicitly stated to lead to KID syndrome."
+    },
+    {
+     "head": "E22",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "The p.Ala88Val substitution is explicitly stated to lead to KID syndrome."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "4 of your 4 relations are in the reference.\nThe reference has 4 relation(s) you did not report. Their head entities: E2 \"keratitis-ichthyosis-deafness (KID) syndrome\" (DiseaseOrPhenotypicFeature), E9 \"acanthosis\" (DiseaseOrPhenotypicFeature), E10 \"papillomatosis\" (DiseaseOrPhenotypicFeature), E11 \"hyperkeratosis\" (DiseaseOrPhenotypicFeature).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "KID syndrome is caused by heterozygous missense mutation in the GJB2/connexin 26 gene, linking the gene to the disease."
+    },
+    {
+     "head": "E4",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "p.Asp50Asn is described as the commonest causative mutation in GJB2 for KID syndrome."
+    },
+    {
+     "head": "E21",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "The novel c.263C>T mutation is explicitly stated to lead to KID syndrome."
+    },
+    {
+     "head": "E22",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "The p.Ala88Val substitution is explicitly stated to lead to KID syndrome."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E9",
+     "reason": "Acanthosis is listed as a histological feature characteristic of KID syndrome."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "Papillomatosis is listed as a histological feature characteristic of KID syndrome."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E11",
+     "reason": "Basket-weave hyperkeratosis is listed as a histological feature characteristic of KID syndrome."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "Acanthosis and papillomatosis are listed together as co-occurring histological features of KID syndrome."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 4,
+  "errors": [
+   {
+    "id": "X106",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E10",
+     "Negative_Correlation",
+     "E12"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text states 'The skin symptoms were treated successfully with acitretin 0.5 mg/kg,' and the immediately preceding sentence lists papillomatosis (E10) among those skin symptoms. The annotators encode a successful treatment as a Negative_Correlation between the disease feature and the drug (the drug negatively affects/reduces the condition). The Extractor failed to recognize that 'treated successfully with' establishes a Negative_Correlation between the treated symptom and the therapeutic agent."
+   },
+   {
+    "id": "X107",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E11",
+     "Negative_Correlation",
+     "E12"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "Hyperkeratosis (E11) is explicitly listed among the histological features of KID syndrome in the sentence immediately before 'The skin symptoms were treated successfully with acitretin 0.5 mg/kg.' The annotators treat the therapeutic relationship as a Negative_Correlation: acitretin negatively correlates with (reduces) hyperkeratosis. The Extractor did not link the drug to the specific histological features it was used to treat."
+   },
+   {
+    "id": "X108",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Negative_Correlation",
+     "E12"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "KID syndrome (E2) is the overarching condition whose skin manifestations were 'treated successfully with acitretin.' The annotators record a Negative_Correlation from the syndrome to the drug, reflecting that the drug negatively affects the disease. The Extractor likely focused only on the specific sub-symptoms and did not extend the treatment relation to the parent disease entity."
+   },
+   {
+    "id": "X109",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E9",
+     "Negative_Correlation",
+     "E12"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "Acanthosis (E9) is named in the same sentence as papillomatosis and hyperkeratosis as a histological feature of KID syndrome, and the next sentence states these skin symptoms were 'treated successfully with acitretin.' The annotators encode this therapeutic effect as a Negative_Correlation (drug reduces the condition). The Extractor missed the link because it did not interpret 'treated successfully with' as establishing a Negative_Correlation between each listed symptom and the drug."
+   }
+  ]
+ }
+]

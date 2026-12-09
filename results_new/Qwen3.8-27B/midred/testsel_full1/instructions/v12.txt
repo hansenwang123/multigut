@@ -1,0 +1,30 @@
+# Task
+Single sentences from PubMed abstracts that mention bacteria and diseases. You are given one sentence of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.
+
+# Entity types
+- Bacteria
+- Disease
+
+# Relation types
+- pathogen
+- connecting
+- contrasting
+
+# Permitted combinations (head type -> tail type: relation types)
+- Bacteria -> Disease: pathogen / connecting / contrasting
+No other combination is ever recorded.
+
+# How to decide: general method
+- Do not record a relation if the text explicitly negates an effect or interaction between the entities (e.g., "had no effects", "not associated").
+- Do not record a relation to a specific subtype or example if the text only explicitly links the bacteria to a broader disease category (e.g., link to 'infections', not to 'sinusitis' if 'sinusitis' is just an example of 'infections').
+- Do not record a relation between the bacteria and an intermediate mechanism (e.g., "due to TMA") if the causal verb applies to a different outcome (e.g., "causes renal failure due to TMA"); record only the direct link to the outcome if present.
+- Do not record a relation between the bacteria and a second disease if the bacteria only modifies the first disease entity (e.g., "[Disease] associated with [Bacteria]") which is the subject of the relation to the second disease; the bacteria is not the direct agent.
+- Do not record a relation if the text only reports screening for antibodies, biomarkers, or serological markers against the bacteria in patients with the disease, without explicitly stating a direct biological or causal link between the bacteria and the disease.
+- Do not record a relation if the text uses speculative, future-oriented, or hypothetical language to describe the link (e.g., "possible role", "determining whether", "may be involved in future studies"), unless the text also explicitly states an association or causal mechanism (e.g., "associated with", "pathogenesis").
+- Do not record a relation based on list enumeration (e.g., "[Bacteria] [Disease] in model") or contextual implications of prevention/treatment strategies unless the text explicitly states a causal or associative link between the specific entities.
+- When a preposition (e.g., "between", "among") links a list of entities to a disease, record a relation for each entity in the list to the disease.
+
+# How to decide: conventions of this dataset
+- Use 'pathogen' when the text explicitly labels the bacteria as a pathogen, uses a compound disease name incorporating the bacterium (e.g., 'E. coli pneumonia', '[Bacteria]-induced [Disease]'), or states a direct causal link where the bacteria is identified as the cause of the disease (e.g., "causes", "is caused by", "induced by", "cause of"). A compound disease name where the bacteria directly modifies the disease noun (e.g., '[Bacteria] [Disease]') is always 'pathogen', regardless of surrounding context. Hedging language (e.g., "probably", "likely") does not downgrade a direct causal statement to 'connecting'. Do not use 'pathogen' if the text labels the bacteria as 'pathogens' but describes the relationship using general association verbs (e.g., "linked to", "associated with"); in such cases, use 'connecting'. Do not use 'pathogen' for general causal verbs like "leads to", "results in", or role-describing terms like "carcinogen", "risk factor", or "plays a role as"; these are 'connecting'. Do not use 'pathogen' for relations mediated by medical interventions (e.g., vaccines, treatments, immunization) or for compound disease names if the sentence primarily reports a statistical association, intervention efficacy, or comparison of rates, rather than a direct biological causal mechanism.
+- Use 'connecting' for statistical associations, isolation reports, clinical outcomes, general causal links (including "leads to", "results in"), role descriptions (e.g., "carcinogen"), relations mediated by interventions (e.g., "immunization against [Bacteria] to combat [Disease]"), or any positive/neutral association where direct pathogenic labeling, compound naming, or direct causal statement is absent. This includes cases where bacteria are labeled as 'pathogens' but the specific link to the disease is described as a general association (e.g., "linked to").
+- Use 'contrasting' when the text indicates an inverse, negative, or protective association between the bacteria and the disease (e.g., "inversely associated", "protects against", "reduces risk"), or when the bacteria is described as having therapeutic, protective, or beneficial effects on the disease (e.g., "treats", "reduces", "protects against"). Do not record a relation when the text compares patient groups defined by different diseases, as the disease entity serves only to define the comparison group, not to establish a direct association with the bacteria.

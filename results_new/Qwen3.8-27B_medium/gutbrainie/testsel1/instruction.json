@@ -1,0 +1,2055 @@
+{
+  "versions": [
+    {
+      "version": 0,
+      "text": "# Task\nTitles and abstracts of PubMed articles on the gut-brain axis. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- anatomical location: Named locations of or within the body. Mentions of '... axis' (e.g. 'gut-brain axis') and '... system' (e.g. 'immune system') are not anatomical locations.\n- animal: A non-human living organism capable of voluntary movement. Humans are annotated separately as 'human'. Mentions of '... model' (e.g. 'rodent model') are not animals.\n- bacteria: Unicellular prokaryotic microorganisms (the domain Bacteria), at any taxonomic rank.\n- biomedical technique: Research techniques applying biological and physiological principles to clinical medicine, including assays (planned processes that produce information about a material by examining it). Generic 'microbiota analysis' is not a biomedical technique.\n- chemical: A chemical substance: a portion of matter of constant composition, composed of molecular entities of the same type or of different types.\n- DDF: Disease, disorder, or finding: a condition relevant to human neoplasms and non-neoplastic disorders, including observations, test results, history and other concepts relevant to characterising human pathologic conditions.\n- dietary supplement: Products in capsule, tablet or liquid form that provide dietary ingredients and are taken by mouth to increase the intake of nutrients (macronutrients, vitamins, minerals, phytochemicals, probiotics and similar). Distinct from 'food'.\n- drug: Any substance which, when absorbed into a living organism, may modify one or more of its functions; generally a substance taken for a therapeutic purpose, also abused substances.\n- food: Solid, semi-solid and liquid substances consumed by humans and animals. Dietary supplements are annotated separately.\n- gene: A functional unit of heredity occupying a specific position on a chromosome and serving as the template for a product that contributes to a phenotype or biological function.\n- human: Members of the species Homo sapiens, including any mention of people (patients, cohorts, clinicians), even if not directly informative about biomedical processes.\n- microbiome: The entire habitat: the microorganisms (bacteria, archaea, eukaryotes, viruses), their genomes and the surrounding environmental conditions.\n- statistical technique: A method of analysing or representing statistical data; a procedure for calculating a statistic. Study designs such as 'randomized controlled trial' are too generic.\n\n# Relation types\n- administered\n- affect\n- change abundance\n- change effect\n- change expression\n- compared to\n- impact\n- influence\n- interact\n- is a\n- is linked to\n- located in\n- part of\n- produced by\n- strike\n- target\n- used by\n\n# Permitted combinations (head type -> tail type: relation types)\n- anatomical location -> human / animal: located in\n- bacteria -> bacteria / chemical / drug: interact\n- bacteria -> DDF: influence\n- bacteria -> gene: change expression\n- bacteria -> human / animal: located in\n- bacteria -> microbiome: part of\n- chemical -> anatomical location / human / animal: located in\n- chemical -> chemical: interact / part of\n- chemical -> microbiome: impact / produced by\n- chemical / dietary supplement / drug / food -> bacteria / microbiome: impact\n- chemical / dietary supplement / food -> DDF: influence\n- chemical / dietary supplement / drug / food -> gene: change expression\n- chemical / dietary supplement / drug / food -> human / animal: administered\n- DDF -> anatomical location: strike\n- DDF -> bacteria / microbiome: change abundance\n- DDF -> chemical: interact\n- DDF -> DDF: affect / is a\n- DDF -> human / animal: target\n- drug -> chemical / drug: interact\n- drug -> DDF: change effect\n- human / animal / microbiome -> biomedical technique: used by\n- microbiome -> anatomical location / human / animal: located in\n- microbiome -> gene: change expression\n- microbiome -> DDF: is linked to\n- microbiome -> microbiome: compared to\nNo other combination is ever recorded.\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n(Nothing has been learned yet.)",
+      "step": 0,
+      "analysis": "generated from the dataset spec",
+      "changes": [],
+      "valid": {
+        "task": "extract",
+        "items": 80,
+        "score": 0.4829,
+        "per_relation": {
+          "administered": {
+            "tp": 32,
+            "predicted": 80,
+            "gold": 72
+          },
+          "affect": {
+            "tp": 44,
+            "predicted": 105,
+            "gold": 125
+          },
+          "change abundance": {
+            "tp": 5,
+            "predicted": 70,
+            "gold": 16
+          },
+          "change effect": {
+            "tp": 20,
+            "predicted": 26,
+            "gold": 31
+          },
+          "change expression": {
+            "tp": 4,
+            "predicted": 13,
+            "gold": 7
+          },
+          "compared to": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          },
+          "impact": {
+            "tp": 38,
+            "predicted": 73,
+            "gold": 57
+          },
+          "influence": {
+            "tp": 100,
+            "predicted": 184,
+            "gold": 160
+          },
+          "interact": {
+            "tp": 21,
+            "predicted": 77,
+            "gold": 38
+          },
+          "is a": {
+            "tp": 38,
+            "predicted": 164,
+            "gold": 47
+          },
+          "is linked to": {
+            "tp": 72,
+            "predicted": 120,
+            "gold": 110
+          },
+          "located in": {
+            "tp": 127,
+            "predicted": 258,
+            "gold": 196
+          },
+          "part of": {
+            "tp": 11,
+            "predicted": 112,
+            "gold": 30
+          },
+          "produced by": {
+            "tp": 4,
+            "predicted": 20,
+            "gold": 6
+          },
+          "strike": {
+            "tp": 16,
+            "predicted": 32,
+            "gold": 23
+          },
+          "target": {
+            "tp": 69,
+            "predicted": 102,
+            "gold": 144
+          },
+          "used by": {
+            "tp": 41,
+            "predicted": 84,
+            "gold": 73
+          }
+        },
+        "macro_f1": 0.4251,
+        "metric": "micro_f1",
+        "precision": 0.4224,
+        "recall": 0.5637,
+        "f1": 0.4829,
+        "tp": 642,
+        "predicted": 1520,
+        "gold": 1139,
+        "summary": "micro-F1 0.483 (precision 0.422, recall 0.564; 642 right of 1520 reported, 1139 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "version": 1,
+      "text": "# Task\nTitles and abstracts of PubMed articles on the gut-brain axis. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- anatomical location: Named locations of or within the body. Mentions of '... axis' (e.g. 'gut-brain axis') and '... system' (e.g. 'immune system') are not anatomical locations.\n- animal: A non-human living organism capable of voluntary movement. Humans are annotated separately as 'human'. Mentions of '... model' (e.g. 'rodent model') are not animals.\n- bacteria: Unicellular prokaryotic microorganisms (the domain Bacteria), at any taxonomic rank.\n- biomedical technique: Research techniques applying biological and physiological principles to clinical medicine, including assays (planned processes that produce information about a material by examining it). Generic 'microbiota analysis' is not a biomedical technique.\n- chemical: A chemical substance: a portion of matter of constant composition, composed of molecular entities of the same type or of different types.\n- DDF: Disease, disorder, or finding: a condition relevant to human neoplasms and non-neoplastic disorders, including observations, test results, history and other concepts relevant to characterising human pathologic conditions.\n- dietary supplement: Products in capsule, tablet or liquid form that provide dietary ingredients and are taken by mouth to increase the intake of nutrients (macronutrients, vitamins, minerals, phytochemicals, probiotics and similar). Distinct from 'food'.\n- drug: Any substance which, when absorbed into a living organism, may modify one or more of its functions; generally a substance taken for a therapeutic purpose, also abused substances.\n- food: Solid, semi-solid and liquid substances consumed by humans and animals. Dietary supplements are annotated separately.\n- gene: A functional unit of heredity occupying a specific position on a chromosome and serving as the template for a product that contributes to a phenotype or biological function.\n- human: Members of the species Homo sapiens, including any mention of people (patients, cohorts, clinicians), even if not directly informative about biomedical processes.\n- microbiome: The entire habitat: the microorganisms (bacteria, archaea, eukaryotes, viruses), their genomes and the surrounding environmental conditions.\n- statistical technique: A method of analysing or representing statistical data; a procedure for calculating a statistic. Study designs such as 'randomized controlled trial' are too generic.\n\n# Relation types\n- administered\n- affect\n- change abundance\n- change effect\n- change expression\n- compared to\n- impact\n- influence\n- interact\n- is a\n- is linked to\n- located in\n- part of\n- produced by\n- strike\n- target\n- used by\n\n# Permitted combinations (head type -> tail type: relation types)\n- anatomical location -> human / animal: located in\n- bacteria -> bacteria / chemical / drug: interact\n- bacteria -> DDF: influence\n- bacteria -> gene: change expression\n- bacteria -> human / animal: located in\n- bacteria -> microbiome: part of\n- chemical -> anatomical location / human / animal: located in\n- chemical -> chemical: interact / part of\n- chemical -> microbiome: impact / produced by\n- chemical / dietary supplement / drug / food -> bacteria / microbiome: impact\n- chemical / dietary supplement / food -> DDF: influence\n- chemical / dietary supplement / drug / food -> gene: change expression\n- chemical / dietary supplement / drug / food -> human / animal: administered\n- DDF -> anatomical location: strike\n- DDF -> bacteria / microbiome: change abundance\n- DDF -> chemical: interact\n- DDF -> DDF: affect / is a\n- DDF -> human / animal: target\n- drug -> chemical / drug: interact\n- drug -> DDF: change effect\n- human / animal / microbiome -> biomedical technique: used by\n- microbiome -> anatomical location / human / animal: located in\n- microbiome -> gene: change expression\n- microbiome -> DDF: is linked to\n- microbiome -> microbiome: compared to\nNo other combination is ever recorded.\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n- Do not record \"is a\" for abbreviations, coreferences between mentions, \"including\" or \"such as\" list items, \"model of\" constructions, or subtype/specialization between disease terms. Record it only for an explicit taxonomic statement classifying one condition as a type of another.\n- When two DDFs are described as \"associated with one another\", \"linked\", or one \"accompanies\" the other, record \"affect\" in both directions between each pair. When a DDF is \"linked\" to a category that includes specific conditions, record \"affect\" to each listed condition as well.\n- When a chemical is described as a marker, mediator, or product \"indicative of\" a DDF, record \"influence\" from the chemical to the DDF, with the chemical as head regardless of the causal direction stated in the text.",
+      "step": 3,
+      "analysis": "The dominant error is 'is a' over-reporting (49 reported, 3 right, 5 in reference): the Extractor records it for abbreviations, coreferences, 'including' lists, 'model of' constructions, and subtype/specialization. The second major pattern is missed DDF→DDF 'affect' (26 in reference, 8 right): the Extractor fails to record affect for 'associated with one another', 'link', and 'accompanies' between DDFs, and does not propagate to 'including' items. The third is missed chemical→DDF 'influence' (54 in reference, 34 right): the Extractor misses influence when a chemical is a marker/mediator 'indicative of' a condition, and gets the direction wrong (should be chemical→DDF even when text implies DDF causes the chemical change). Secondary issues include 'part of' (13 reported, 0 right) and 'located in' over-reporting from panel listings and compound nouns, but the top three patterns account for the most errors.",
+      "changes": [
+        {
+          "change": "Added conventions statement restricting 'is a': not for abbreviations, coreferences, 'including'/'such as' list items, 'model of', or subtype/specialization; only for explicit taxonomic classification.",
+          "why": "Addresses 46 spurious 'is a' relations (X5, X92, X144, X182, X287, X308) — the single largest precision error in the batch."
+        },
+        {
+          "change": "Added conventions statement: DDFs 'associated with one another', 'linked', or 'accompanies' → bidirectional 'affect'; 'link' to a category propagates to each 'including' item.",
+          "why": "Addresses 18 missed DDF→DDF 'affect' relations (X7, X9, X10, X11, X12) — the largest recall gap for a single pattern."
+        },
+        {
+          "change": "Added conventions statement: chemical described as marker/mediator 'indicative of' a DDF → 'influence' from chemical to DDF, chemical as head regardless of causal direction in text.",
+          "why": "Addresses 20 missed chemical→DDF 'influence' relations (X22, X23, X38, X39, X41, X42, X43, X44) and 2 direction errors."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 80,
+        "score": 0.4906,
+        "per_relation": {
+          "administered": {
+            "tp": 28,
+            "predicted": 73,
+            "gold": 72
+          },
+          "affect": {
+            "tp": 52,
+            "predicted": 149,
+            "gold": 125
+          },
+          "change abundance": {
+            "tp": 5,
+            "predicted": 63,
+            "gold": 16
+          },
+          "change effect": {
+            "tp": 21,
+            "predicted": 24,
+            "gold": 31
+          },
+          "change expression": {
+            "tp": 4,
+            "predicted": 10,
+            "gold": 7
+          },
+          "compared to": {
+            "tp": 0,
+            "predicted": 1,
+            "gold": 4
+          },
+          "impact": {
+            "tp": 35,
+            "predicted": 63,
+            "gold": 57
+          },
+          "influence": {
+            "tp": 101,
+            "predicted": 192,
+            "gold": 160
+          },
+          "interact": {
+            "tp": 18,
+            "predicted": 57,
+            "gold": 38
+          },
+          "is a": {
+            "tp": 5,
+            "predicted": 5,
+            "gold": 47
+          },
+          "is linked to": {
+            "tp": 71,
+            "predicted": 108,
+            "gold": 110
+          },
+          "located in": {
+            "tp": 119,
+            "predicted": 207,
+            "gold": 196
+          },
+          "part of": {
+            "tp": 17,
+            "predicted": 63,
+            "gold": 30
+          },
+          "produced by": {
+            "tp": 4,
+            "predicted": 15,
+            "gold": 6
+          },
+          "strike": {
+            "tp": 12,
+            "predicted": 18,
+            "gold": 23
+          },
+          "target": {
+            "tp": 50,
+            "predicted": 60,
+            "gold": 144
+          },
+          "used by": {
+            "tp": 17,
+            "predicted": 32,
+            "gold": 73
+          }
+        },
+        "macro_f1": 0.4261,
+        "metric": "micro_f1",
+        "precision": 0.4904,
+        "recall": 0.4908,
+        "f1": 0.4906,
+        "tp": 559,
+        "predicted": 1140,
+        "gold": 1139,
+        "summary": "micro-F1 0.491 (precision 0.490, recall 0.491; 559 right of 1140 reported, 1139 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "step": 1,
+      "based_on": 0,
+      "text": "# Task\nTitles and abstracts of PubMed articles on the gut-brain axis. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- anatomical location: Named locations of or within the body. Mentions of '... axis' (e.g. 'gut-brain axis') and '... system' (e.g. 'immune system') are not anatomical locations.\n- animal: A non-human living organism capable of voluntary movement. Humans are annotated separately as 'human'. Mentions of '... model' (e.g. 'rodent model') are not animals.\n- bacteria: Unicellular prokaryotic microorganisms (the domain Bacteria), at any taxonomic rank.\n- biomedical technique: Research techniques applying biological and physiological principles to clinical medicine, including assays (planned processes that produce information about a material by examining it). Generic 'microbiota analysis' is not a biomedical technique.\n- chemical: A chemical substance: a portion of matter of constant composition, composed of molecular entities of the same type or of different types.\n- DDF: Disease, disorder, or finding: a condition relevant to human neoplasms and non-neoplastic disorders, including observations, test results, history and other concepts relevant to characterising human pathologic conditions.\n- dietary supplement: Products in capsule, tablet or liquid form that provide dietary ingredients and are taken by mouth to increase the intake of nutrients (macronutrients, vitamins, minerals, phytochemicals, probiotics and similar). Distinct from 'food'.\n- drug: Any substance which, when absorbed into a living organism, may modify one or more of its functions; generally a substance taken for a therapeutic purpose, also abused substances.\n- food: Solid, semi-solid and liquid substances consumed by humans and animals. Dietary supplements are annotated separately.\n- gene: A functional unit of heredity occupying a specific position on a chromosome and serving as the template for a product that contributes to a phenotype or biological function.\n- human: Members of the species Homo sapiens, including any mention of people (patients, cohorts, clinicians), even if not directly informative about biomedical processes.\n- microbiome: The entire habitat: the microorganisms (bacteria, archaea, eukaryotes, viruses), their genomes and the surrounding environmental conditions.\n- statistical technique: A method of analysing or representing statistical data; a procedure for calculating a statistic. Study designs such as 'randomized controlled trial' are too generic.\n\n# Relation types\n- administered\n- affect\n- change abundance\n- change effect\n- change expression\n- compared to\n- impact\n- influence\n- interact\n- is a\n- is linked to\n- located in\n- part of\n- produced by\n- strike\n- target\n- used by\n\n# Permitted combinations (head type -> tail type: relation types)\n- anatomical location -> human / animal: located in\n- bacteria -> bacteria / chemical / drug: interact\n- bacteria -> DDF: influence\n- bacteria -> gene: change expression\n- bacteria -> human / animal: located in\n- bacteria -> microbiome: part of\n- chemical -> anatomical location / human / animal: located in\n- chemical -> chemical: interact / part of\n- chemical -> microbiome: impact / produced by\n- chemical / dietary supplement / drug / food -> bacteria / microbiome: impact\n- chemical / dietary supplement / food -> DDF: influence\n- chemical / dietary supplement / drug / food -> gene: change expression\n- chemical / dietary supplement / drug / food -> human / animal: administered\n- DDF -> anatomical location: strike\n- DDF -> bacteria / microbiome: change abundance\n- DDF -> chemical: interact\n- DDF -> DDF: affect / is a\n- DDF -> human / animal: target\n- drug -> chemical / drug: interact\n- drug -> DDF: change effect\n- human / animal / microbiome -> biomedical technique: used by\n- microbiome -> anatomical location / human / animal: located in\n- microbiome -> gene: change expression\n- microbiome -> DDF: is linked to\n- microbiome -> microbiome: compared to\nNo other combination is ever recorded.\n\n# How to decide: general method\nDo not record a relation from a sentence that merely lists the topics an article will cover, states a general background fact about a known biological relationship, or uses a participial phrase to classify a noun rather than assert a relation between two entities.\n\n# How to decide: conventions of this dataset\nDo not record 'is a' for a parenthetical abbreviation, a general descriptive or taxonomic category, or a 'such as' list item; record it only when the text defines one specific condition as a subtype or specific clinical form of another.\nRecord DDF → human/animal 'target' when a disease or condition is the defining diagnosis of a named patient group or is stated to correlate with or be expected in that group; do not record it for a symptom merely reported as more or less frequent in a subgroup.",
+      "analysis": "The dominant error is spurious 'is a' (31 reported, 0 right) from parenthetical abbreviations, general taxonomic categories, and 'such as' list items. The second major spurious pattern is recording relations from background/scope sentences and participial classifiers. On the recall side, the biggest missed pattern is DDF→human/animal 'target' for disease-defined patient groups (6+ shown errors, 34 in reference vs 20 right). Precision (0.422) is weaker than recall (0.564) on held-out, so the two restriction statements should be the priority, with the 'target' addition kept narrow.",
+      "changes": [
+        {
+          "change": "Added a general-method statement: do not record a relation from a sentence that merely lists article topics, states a general background fact, or uses a participial phrase to classify a noun.",
+          "why": "Addresses spurious X3, X167, X112, X113, X23 where the Extractor treated scope sentences, background knowledge, and participial modifiers as relational predicates."
+        },
+        {
+          "change": "Added a conventions statement restricting 'is a': not for parenthetical abbreviations, general descriptive/taxonomic categories, or 'such as' list items; only for a specific condition defined as a subtype or clinical form of another.",
+          "why": "Addresses the 31 reported / 0 right 'is a' errors (X4, X115, X189, X239) which are the single largest source of spurious relations in this batch."
+        },
+        {
+          "change": "Added a conventions statement: record DDF→human/animal 'target' when a disease or condition is the defining diagnosis of a named patient group or is stated to correlate with / be expected in that group; do not record it for a symptom merely reported as more or less frequent in a subgroup.",
+          "why": "Addresses missed X18, X58, X77, X80, X84, X85 (disease→patient 'target') while guarding against spurious X6 (symptom prevalence) and X182 (generic animal)."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 80,
+        "score": 0.4664,
+        "per_relation": {
+          "administered": {
+            "tp": 22,
+            "predicted": 57,
+            "gold": 72
+          },
+          "affect": {
+            "tp": 32,
+            "predicted": 56,
+            "gold": 125
+          },
+          "change abundance": {
+            "tp": 5,
+            "predicted": 25,
+            "gold": 16
+          },
+          "change effect": {
+            "tp": 18,
+            "predicted": 21,
+            "gold": 31
+          },
+          "change expression": {
+            "tp": 4,
+            "predicted": 11,
+            "gold": 7
+          },
+          "compared to": {
+            "tp": 0,
+            "predicted": 1,
+            "gold": 4
+          },
+          "impact": {
+            "tp": 35,
+            "predicted": 59,
+            "gold": 57
+          },
+          "influence": {
+            "tp": 81,
+            "predicted": 181,
+            "gold": 160
+          },
+          "interact": {
+            "tp": 22,
+            "predicted": 45,
+            "gold": 38
+          },
+          "is a": {
+            "tp": 1,
+            "predicted": 11,
+            "gold": 47
+          },
+          "is linked to": {
+            "tp": 39,
+            "predicted": 57,
+            "gold": 110
+          },
+          "located in": {
+            "tp": 107,
+            "predicted": 214,
+            "gold": 196
+          },
+          "part of": {
+            "tp": 9,
+            "predicted": 22,
+            "gold": 30
+          },
+          "produced by": {
+            "tp": 4,
+            "predicted": 12,
+            "gold": 6
+          },
+          "strike": {
+            "tp": 12,
+            "predicted": 21,
+            "gold": 23
+          },
+          "target": {
+            "tp": 63,
+            "predicted": 97,
+            "gold": 144
+          },
+          "used by": {
+            "tp": 32,
+            "predicted": 55,
+            "gold": 73
+          }
+        },
+        "macro_f1": 0.4157,
+        "metric": "micro_f1",
+        "precision": 0.5143,
+        "recall": 0.4267,
+        "f1": 0.4664,
+        "tp": 486,
+        "predicted": 945,
+        "gold": 1139,
+        "summary": "micro-F1 0.466 (precision 0.514, recall 0.427; 486 right of 945 reported, 1139 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.4829 -> 0.4664, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 80,
+        "score": 0.4829,
+        "per_relation": {
+          "administered": {
+            "tp": 32,
+            "predicted": 80,
+            "gold": 72
+          },
+          "affect": {
+            "tp": 44,
+            "predicted": 105,
+            "gold": 125
+          },
+          "change abundance": {
+            "tp": 5,
+            "predicted": 70,
+            "gold": 16
+          },
+          "change effect": {
+            "tp": 20,
+            "predicted": 26,
+            "gold": 31
+          },
+          "change expression": {
+            "tp": 4,
+            "predicted": 13,
+            "gold": 7
+          },
+          "compared to": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          },
+          "impact": {
+            "tp": 38,
+            "predicted": 73,
+            "gold": 57
+          },
+          "influence": {
+            "tp": 100,
+            "predicted": 184,
+            "gold": 160
+          },
+          "interact": {
+            "tp": 21,
+            "predicted": 77,
+            "gold": 38
+          },
+          "is a": {
+            "tp": 38,
+            "predicted": 164,
+            "gold": 47
+          },
+          "is linked to": {
+            "tp": 72,
+            "predicted": 120,
+            "gold": 110
+          },
+          "located in": {
+            "tp": 127,
+            "predicted": 258,
+            "gold": 196
+          },
+          "part of": {
+            "tp": 11,
+            "predicted": 112,
+            "gold": 30
+          },
+          "produced by": {
+            "tp": 4,
+            "predicted": 20,
+            "gold": 6
+          },
+          "strike": {
+            "tp": 16,
+            "predicted": 32,
+            "gold": 23
+          },
+          "target": {
+            "tp": 69,
+            "predicted": 102,
+            "gold": 144
+          },
+          "used by": {
+            "tp": 41,
+            "predicted": 84,
+            "gold": 73
+          }
+        },
+        "macro_f1": 0.4251,
+        "metric": "micro_f1",
+        "precision": 0.4224,
+        "recall": 0.5637,
+        "f1": 0.4829,
+        "tp": 642,
+        "predicted": 1520,
+        "gold": 1139,
+        "summary": "micro-F1 0.483 (precision 0.422, recall 0.564; 642 right of 1520 reported, 1139 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 2,
+      "based_on": 0,
+      "text": "# Task\nTitles and abstracts of PubMed articles on the gut-brain axis. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- anatomical location: Named locations of or within the body. Mentions of '... axis' (e.g. 'gut-brain axis') and '... system' (e.g. 'immune system') are not anatomical locations.\n- animal: A non-human living organism capable of voluntary movement. Humans are annotated separately as 'human'. Mentions of '... model' (e.g. 'rodent model') are not animals.\n- bacteria: Unicellular prokaryotic microorganisms (the domain Bacteria), at any taxonomic rank.\n- biomedical technique: Research techniques applying biological and physiological principles to clinical medicine, including assays (planned processes that produce information about a material by examining it). Generic 'microbiota analysis' is not a biomedical technique.\n- chemical: A chemical substance: a portion of matter of constant composition, composed of molecular entities of the same type or of different types.\n- DDF: Disease, disorder, or finding: a condition relevant to human neoplasms and non-neoplastic disorders, including observations, test results, history and other concepts relevant to characterising human pathologic conditions.\n- dietary supplement: Products in capsule, tablet or liquid form that provide dietary ingredients and are taken by mouth to increase the intake of nutrients (macronutrients, vitamins, minerals, phytochemicals, probiotics and similar). Distinct from 'food'.\n- drug: Any substance which, when absorbed into a living organism, may modify one or more of its functions; generally a substance taken for a therapeutic purpose, also abused substances.\n- food: Solid, semi-solid and liquid substances consumed by humans and animals. Dietary supplements are annotated separately.\n- gene: A functional unit of heredity occupying a specific position on a chromosome and serving as the template for a product that contributes to a phenotype or biological function.\n- human: Members of the species Homo sapiens, including any mention of people (patients, cohorts, clinicians), even if not directly informative about biomedical processes.\n- microbiome: The entire habitat: the microorganisms (bacteria, archaea, eukaryotes, viruses), their genomes and the surrounding environmental conditions.\n- statistical technique: A method of analysing or representing statistical data; a procedure for calculating a statistic. Study designs such as 'randomized controlled trial' are too generic.\n\n# Relation types\n- administered\n- affect\n- change abundance\n- change effect\n- change expression\n- compared to\n- impact\n- influence\n- interact\n- is a\n- is linked to\n- located in\n- part of\n- produced by\n- strike\n- target\n- used by\n\n# Permitted combinations (head type -> tail type: relation types)\n- anatomical location -> human / animal: located in\n- bacteria -> bacteria / chemical / drug: interact\n- bacteria -> DDF: influence\n- bacteria -> gene: change expression\n- bacteria -> human / animal: located in\n- bacteria -> microbiome: part of\n- chemical -> anatomical location / human / animal: located in\n- chemical -> chemical: interact / part of\n- chemical -> microbiome: impact / produced by\n- chemical / dietary supplement / drug / food -> bacteria / microbiome: impact\n- chemical / dietary supplement / food -> DDF: influence\n- chemical / dietary supplement / drug / food -> gene: change expression\n- chemical / dietary supplement / drug / food -> human / animal: administered\n- DDF -> anatomical location: strike\n- DDF -> bacteria / microbiome: change abundance\n- DDF -> chemical: interact\n- DDF -> DDF: affect / is a\n- DDF -> human / animal: target\n- drug -> chemical / drug: interact\n- drug -> DDF: change effect\n- human / animal / microbiome -> biomedical technique: used by\n- microbiome -> anatomical location / human / animal: located in\n- microbiome -> gene: change expression\n- microbiome -> DDF: is linked to\n- microbiome -> microbiome: compared to\nNo other combination is ever recorded.\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\nRecord 'part of' (bacteria→microbiome) only when the text explicitly states a compositional or membership relation; do not infer it from a bacterium appearing in an abundance list, a taxonomic enumeration, or merely being mentioned in the same passage as a microbiome entity.\nRecord 'administered' only for an explicit therapeutic or dosing statement directed at the specific entity (e.g., 'X was administered to Y'); do not record it from experimental setup descriptions, toxicant exposure narratives ('ingestion of X in Y'), or results sentences that mention 'after X treatment' without a direct dosing statement.\nWhen a causal verb (induces, causes, leads to, affects) is followed by an 'including' or 'such as' enumeration, record the relation to each listed entity as well as the head noun. Record DDF→DDF 'affect' when the text states one condition is 'linked to the onset and progression of' another.",
+      "analysis": "The dominant error patterns are: (1) 'part of' (bacteria→microbiome) recorded from background knowledge or contextual co-occurrence rather than explicit textual assertion (20 spurious); (2) 'administered' recorded from experimental setup descriptions, toxicant exposure narratives, or results sentences rather than explicit dosing statements (17 spurious); (3) missed 'affect' for 'linked to the onset and progression of' phrasing and missed 'influence' propagation to items in 'including'/'such as' lists after a causal verb (13+6 missed). Precision (0.422) is the weaker side on held-out, and the earlier rejected revision showed that broad restrictions hurt recall, so I target the three highest-cost patterns with narrow, specific conditions.",
+      "changes": [
+        {
+          "change": "Added conventions statement restricting 'part of' (bacteria→microbiome) to explicitly stated compositional relations, not inferred from abundance lists or co-occurrence.",
+          "why": "Addresses 20 spurious 'part of' errors (X21, X114, X143, X172) where the Extractor projected general microbiome taxonomy onto the text."
+        },
+        {
+          "change": "Added conventions statement restricting 'administered' to explicit therapeutic/dosing statements, excluding experimental setup descriptions, toxicant exposure narratives, and 'after X treatment' in results sentences.",
+          "why": "Addresses 17 spurious 'administered' errors (X50, X82, X155, X188) where the Extractor inferred administration from study design or context rather than a direct dosing statement."
+        },
+        {
+          "change": "Added conventions statement: propagate causal relations to each item in an 'including'/'such as' list after a causal verb; record DDF→DDF 'affect' for 'linked to the onset and progression of'.",
+          "why": "Addresses 13 missed 'affect' (X26, X27, X34, X36, X37) and ~6 missed 'influence' to list items (X59, X60, X61, X62) that were still wrong after the hint."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 80,
+        "score": 0.4614,
+        "per_relation": {
+          "administered": {
+            "tp": 22,
+            "predicted": 38,
+            "gold": 72
+          },
+          "affect": {
+            "tp": 44,
+            "predicted": 79,
+            "gold": 125
+          },
+          "change abundance": {
+            "tp": 7,
+            "predicted": 36,
+            "gold": 16
+          },
+          "change effect": {
+            "tp": 16,
+            "predicted": 20,
+            "gold": 31
+          },
+          "change expression": {
+            "tp": 1,
+            "predicted": 9,
+            "gold": 7
+          },
+          "compared to": {
+            "tp": 0,
+            "predicted": 1,
+            "gold": 4
+          },
+          "impact": {
+            "tp": 34,
+            "predicted": 64,
+            "gold": 57
+          },
+          "influence": {
+            "tp": 96,
+            "predicted": 160,
+            "gold": 160
+          },
+          "interact": {
+            "tp": 11,
+            "predicted": 29,
+            "gold": 38
+          },
+          "is a": {
+            "tp": 30,
+            "predicted": 70,
+            "gold": 47
+          },
+          "is linked to": {
+            "tp": 62,
+            "predicted": 87,
+            "gold": 110
+          },
+          "located in": {
+            "tp": 71,
+            "predicted": 124,
+            "gold": 196
+          },
+          "part of": {
+            "tp": 3,
+            "predicted": 12,
+            "gold": 30
+          },
+          "produced by": {
+            "tp": 4,
+            "predicted": 17,
+            "gold": 6
+          },
+          "strike": {
+            "tp": 3,
+            "predicted": 5,
+            "gold": 23
+          },
+          "target": {
+            "tp": 21,
+            "predicted": 30,
+            "gold": 144
+          },
+          "used by": {
+            "tp": 35,
+            "predicted": 74,
+            "gold": 73
+          }
+        },
+        "macro_f1": 0.3737,
+        "metric": "micro_f1",
+        "precision": 0.538,
+        "recall": 0.4039,
+        "f1": 0.4614,
+        "tp": 460,
+        "predicted": 855,
+        "gold": 1139,
+        "summary": "micro-F1 0.461 (precision 0.538, recall 0.404; 460 right of 855 reported, 1139 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.4829 -> 0.4614, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 80,
+        "score": 0.4829,
+        "per_relation": {
+          "administered": {
+            "tp": 32,
+            "predicted": 80,
+            "gold": 72
+          },
+          "affect": {
+            "tp": 44,
+            "predicted": 105,
+            "gold": 125
+          },
+          "change abundance": {
+            "tp": 5,
+            "predicted": 70,
+            "gold": 16
+          },
+          "change effect": {
+            "tp": 20,
+            "predicted": 26,
+            "gold": 31
+          },
+          "change expression": {
+            "tp": 4,
+            "predicted": 13,
+            "gold": 7
+          },
+          "compared to": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          },
+          "impact": {
+            "tp": 38,
+            "predicted": 73,
+            "gold": 57
+          },
+          "influence": {
+            "tp": 100,
+            "predicted": 184,
+            "gold": 160
+          },
+          "interact": {
+            "tp": 21,
+            "predicted": 77,
+            "gold": 38
+          },
+          "is a": {
+            "tp": 38,
+            "predicted": 164,
+            "gold": 47
+          },
+          "is linked to": {
+            "tp": 72,
+            "predicted": 120,
+            "gold": 110
+          },
+          "located in": {
+            "tp": 127,
+            "predicted": 258,
+            "gold": 196
+          },
+          "part of": {
+            "tp": 11,
+            "predicted": 112,
+            "gold": 30
+          },
+          "produced by": {
+            "tp": 4,
+            "predicted": 20,
+            "gold": 6
+          },
+          "strike": {
+            "tp": 16,
+            "predicted": 32,
+            "gold": 23
+          },
+          "target": {
+            "tp": 69,
+            "predicted": 102,
+            "gold": 144
+          },
+          "used by": {
+            "tp": 41,
+            "predicted": 84,
+            "gold": 73
+          }
+        },
+        "macro_f1": 0.4251,
+        "metric": "micro_f1",
+        "precision": 0.4224,
+        "recall": 0.5637,
+        "f1": 0.4829,
+        "tp": 642,
+        "predicted": 1520,
+        "gold": 1139,
+        "summary": "micro-F1 0.483 (precision 0.422, recall 0.564; 642 right of 1520 reported, 1139 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 4,
+      "based_on": 1,
+      "text": "# Task\nTitles and abstracts of PubMed articles on the gut-brain axis. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- anatomical location: Named locations of or within the body. Mentions of '... axis' (e.g. 'gut-brain axis') and '... system' (e.g. 'immune system') are not anatomical locations.\n- animal: A non-human living organism capable of voluntary movement. Humans are annotated separately as 'human'. Mentions of '... model' (e.g. 'rodent model') are not animals.\n- bacteria: Unicellular prokaryotic microorganisms (the domain Bacteria), at any taxonomic rank.\n- biomedical technique: Research techniques applying biological and physiological principles to clinical medicine, including assays (planned processes that produce information about a material by examining it). Generic 'microbiota analysis' is not a biomedical technique.\n- chemical: A chemical substance: a portion of matter of constant composition, composed of molecular entities of the same type or of different types.\n- DDF: Disease, disorder, or finding: a condition relevant to human neoplasms and non-neoplastic disorders, including observations, test results, history and other concepts relevant to characterising human pathologic conditions.\n- dietary supplement: Products in capsule, tablet or liquid form that provide dietary ingredients and are taken by mouth to increase the intake of nutrients (macronutrients, vitamins, minerals, phytochemicals, probiotics and similar). Distinct from 'food'.\n- drug: Any substance which, when absorbed into a living organism, may modify one or more of its functions; generally a substance taken for a therapeutic purpose, also abused substances.\n- food: Solid, semi-solid and liquid substances consumed by humans and animals. Dietary supplements are annotated separately.\n- gene: A functional unit of heredity occupying a specific position on a chromosome and serving as the template for a product that contributes to a phenotype or biological function.\n- human: Members of the species Homo sapiens, including any mention of people (patients, cohorts, clinicians), even if not directly informative about biomedical processes.\n- microbiome: The entire habitat: the microorganisms (bacteria, archaea, eukaryotes, viruses), their genomes and the surrounding environmental conditions.\n- statistical technique: A method of analysing or representing statistical data; a procedure for calculating a statistic. Study designs such as 'randomized controlled trial' are too generic.\n\n# Relation types\n- administered\n- affect\n- change abundance\n- change effect\n- change expression\n- compared to\n- impact\n- influence\n- interact\n- is a\n- is linked to\n- located in\n- part of\n- produced by\n- strike\n- target\n- used by\n\n# Permitted combinations (head type -> tail type: relation types)\n- anatomical location -> human / animal: located in\n- bacteria -> bacteria / chemical / drug: interact\n- bacteria -> DDF: influence\n- bacteria -> gene: change expression\n- bacteria -> human / animal: located in\n- bacteria -> microbiome: part of\n- chemical -> anatomical location / human / animal: located in\n- chemical -> chemical: interact / part of\n- chemical -> microbiome: impact / produced by\n- chemical / dietary supplement / drug / food -> bacteria / microbiome: impact\n- chemical / dietary supplement / food -> DDF: influence\n- chemical / dietary supplement / drug / food -> gene: change expression\n- chemical / dietary supplement / drug / food -> human / animal: administered\n- DDF -> anatomical location: strike\n- DDF -> bacteria / microbiome: change abundance\n- DDF -> chemical: interact\n- DDF -> DDF: affect / is a\n- DDF -> human / animal: target\n- drug -> chemical / drug: interact\n- drug -> DDF: change effect\n- human / animal / microbiome -> biomedical technique: used by\n- microbiome -> anatomical location / human / animal: located in\n- microbiome -> gene: change expression\n- microbiome -> DDF: is linked to\n- microbiome -> microbiome: compared to\nNo other combination is ever recorded.\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n- Do not record \"is a\" for abbreviations, coreferences between mentions, \"including\" or \"such as\" list items, \"model of\" constructions, or subtype/specialization between disease terms. Record it only for an explicit taxonomic statement classifying one condition as a type of another.\n- Record \"affect\" between two DDFs only when the text states a specific causal or mechanistic link (one causes, leads to, or is a risk factor for the other). Do not record it for epidemiological correlations, listing-style associations, or \"linked with\" in a multi-item list.\n- When a chemical is described as a marker, mediator, or product \"indicative of\" a DDF, record \"influence\" from the chemical to the DDF, with the chemical as head regardless of the causal direction stated in the text.\n- When a bacterium is reported as present or changed in abundance in a named study group, record bacterium→group \"located in.\" Record DDF→bacterium \"change abundance\" only when the disease is explicitly stated as the cause of the taxonomic shift, not when the change is observed in a between-group comparison.\n- Do not record \"interact\" between a DDF and a chemical when the text describes the chemical as a component, hallmark, or level change associated with the disease (e.g., \"loss of X in disease Y\" or \"disease Y caused higher levels of X\").",
+      "analysis": "The dominant error pattern is over-recording of 'affect' between DDFs from 'linked with'/'associated with' in listing or epidemiological contexts (32 spurious affect). The second major pattern is confusion between 'located in' (bacterium present in a group) and 'change abundance' (disease causes a taxonomic shift), producing both spurious change-abundance and missed located-in relations. The third is spurious 'interact' between a DDF and a chemical when the text merely describes the chemical as a disease component, hallmark, or level change. Additionally, 'used by' is under-recorded for techniques in microbiome studies, and 'administered' is over-recorded for specific drugs listed as examples of a treatment category.",
+      "changes": [
+        {
+          "change": "Reworded the DDF-DDF 'affect' convention: replaced the broad 'associated with / linked / accompanies' trigger with a requirement for a specific causal or mechanistic link, and explicitly excluded epidemiological correlations, listing-style associations, and 'linked with' in multi-item lists.",
+          "why": "Addresses X8, X28, X39, X172, X187 and the 32 spurious 'affect' relations in the batch. The old wording caused the Extractor to record affect for any co-mention of two DDFs with an association verb."
+        },
+        {
+          "change": "Added a conventions statement: when a bacterium is reported as present or changed in a named study group, record bacterium→group 'located in'; record DDF→bacterium 'change abundance' only when the disease is explicitly the stated cause, not in a between-group comparison.",
+          "why": "Addresses X74, X75, X76 (missed located-in) and X66, X152 (spurious change-abundance). The Extractor was treating all abundance observations as disease-caused changes, missing the presence relation and over-recording causation."
+        },
+        {
+          "change": "Added a conventions statement: do not record 'interact' between a DDF and a chemical when the text describes the chemical as a component, hallmark, or level change associated with the disease.",
+          "why": "Addresses X11, X24 (disease characteristic 'loss of melanin in AD') and X108 (biomarker level change 'CSDS caused higher IL-6'). The Extractor was reading any co-occurrence of a disease and a chemical as a molecular interaction."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 80,
+        "score": 0.4759,
+        "per_relation": {
+          "administered": {
+            "tp": 30,
+            "predicted": 70,
+            "gold": 72
+          },
+          "affect": {
+            "tp": 34,
+            "predicted": 66,
+            "gold": 125
+          },
+          "change abundance": {
+            "tp": 4,
+            "predicted": 15,
+            "gold": 16
+          },
+          "change effect": {
+            "tp": 21,
+            "predicted": 26,
+            "gold": 31
+          },
+          "change expression": {
+            "tp": 1,
+            "predicted": 6,
+            "gold": 7
+          },
+          "compared to": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          },
+          "impact": {
+            "tp": 37,
+            "predicted": 66,
+            "gold": 57
+          },
+          "influence": {
+            "tp": 92,
+            "predicted": 159,
+            "gold": 160
+          },
+          "interact": {
+            "tp": 7,
+            "predicted": 32,
+            "gold": 38
+          },
+          "is a": {
+            "tp": 5,
+            "predicted": 5,
+            "gold": 47
+          },
+          "is linked to": {
+            "tp": 62,
+            "predicted": 95,
+            "gold": 110
+          },
+          "located in": {
+            "tp": 113,
+            "predicted": 241,
+            "gold": 196
+          },
+          "part of": {
+            "tp": 12,
+            "predicted": 46,
+            "gold": 30
+          },
+          "produced by": {
+            "tp": 4,
+            "predicted": 17,
+            "gold": 6
+          },
+          "strike": {
+            "tp": 14,
+            "predicted": 25,
+            "gold": 23
+          },
+          "target": {
+            "tp": 44,
+            "predicted": 61,
+            "gold": 144
+          },
+          "used by": {
+            "tp": 23,
+            "predicted": 45,
+            "gold": 73
+          }
+        },
+        "macro_f1": 0.3933,
+        "metric": "micro_f1",
+        "precision": 0.5159,
+        "recall": 0.4416,
+        "f1": 0.4759,
+        "tp": 503,
+        "predicted": 975,
+        "gold": 1139,
+        "summary": "micro-F1 0.476 (precision 0.516, recall 0.442; 503 right of 975 reported, 1139 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.4906 -> 0.4759, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 80,
+        "score": 0.4906,
+        "per_relation": {
+          "administered": {
+            "tp": 28,
+            "predicted": 73,
+            "gold": 72
+          },
+          "affect": {
+            "tp": 52,
+            "predicted": 149,
+            "gold": 125
+          },
+          "change abundance": {
+            "tp": 5,
+            "predicted": 63,
+            "gold": 16
+          },
+          "change effect": {
+            "tp": 21,
+            "predicted": 24,
+            "gold": 31
+          },
+          "change expression": {
+            "tp": 4,
+            "predicted": 10,
+            "gold": 7
+          },
+          "compared to": {
+            "tp": 0,
+            "predicted": 1,
+            "gold": 4
+          },
+          "impact": {
+            "tp": 35,
+            "predicted": 63,
+            "gold": 57
+          },
+          "influence": {
+            "tp": 101,
+            "predicted": 192,
+            "gold": 160
+          },
+          "interact": {
+            "tp": 18,
+            "predicted": 57,
+            "gold": 38
+          },
+          "is a": {
+            "tp": 5,
+            "predicted": 5,
+            "gold": 47
+          },
+          "is linked to": {
+            "tp": 71,
+            "predicted": 108,
+            "gold": 110
+          },
+          "located in": {
+            "tp": 119,
+            "predicted": 207,
+            "gold": 196
+          },
+          "part of": {
+            "tp": 17,
+            "predicted": 63,
+            "gold": 30
+          },
+          "produced by": {
+            "tp": 4,
+            "predicted": 15,
+            "gold": 6
+          },
+          "strike": {
+            "tp": 12,
+            "predicted": 18,
+            "gold": 23
+          },
+          "target": {
+            "tp": 50,
+            "predicted": 60,
+            "gold": 144
+          },
+          "used by": {
+            "tp": 17,
+            "predicted": 32,
+            "gold": 73
+          }
+        },
+        "macro_f1": 0.4261,
+        "metric": "micro_f1",
+        "precision": 0.4904,
+        "recall": 0.4908,
+        "f1": 0.4906,
+        "tp": 559,
+        "predicted": 1140,
+        "gold": 1139,
+        "summary": "micro-F1 0.491 (precision 0.490, recall 0.491; 559 right of 1140 reported, 1139 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 5,
+      "based_on": 1,
+      "text": "# Task\nTitles and abstracts of PubMed articles on the gut-brain axis. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- anatomical location: Named locations of or within the body. Mentions of '... axis' (e.g. 'gut-brain axis') and '... system' (e.g. 'immune system') are not anatomical locations.\n- animal: A non-human living organism capable of voluntary movement. Humans are annotated separately as 'human'. Mentions of '... model' (e.g. 'rodent model') are not animals.\n- bacteria: Unicellular prokaryotic microorganisms (the domain Bacteria), at any taxonomic rank.\n- biomedical technique: Research techniques applying biological and physiological principles to clinical medicine, including assays (planned processes that produce information about a material by examining it). Generic 'microbiota analysis' is not a biomedical technique.\n- chemical: A chemical substance: a portion of matter of constant composition, composed of molecular entities of the same type or of different types.\n- DDF: Disease, disorder, or finding: a condition relevant to human neoplasms and non-neoplastic disorders, including observations, test results, history and other concepts relevant to characterising human pathologic conditions.\n- dietary supplement: Products in capsule, tablet or liquid form that provide dietary ingredients and are taken by mouth to increase the intake of nutrients (macronutrients, vitamins, minerals, phytochemicals, probiotics and similar). Distinct from 'food'.\n- drug: Any substance which, when absorbed into a living organism, may modify one or more of its functions; generally a substance taken for a therapeutic purpose, also abused substances.\n- food: Solid, semi-solid and liquid substances consumed by humans and animals. Dietary supplements are annotated separately.\n- gene: A functional unit of heredity occupying a specific position on a chromosome and serving as the template for a product that contributes to a phenotype or biological function.\n- human: Members of the species Homo sapiens, including any mention of people (patients, cohorts, clinicians), even if not directly informative about biomedical processes.\n- microbiome: The entire habitat: the microorganisms (bacteria, archaea, eukaryotes, viruses), their genomes and the surrounding environmental conditions.\n- statistical technique: A method of analysing or representing statistical data; a procedure for calculating a statistic. Study designs such as 'randomized controlled trial' are too generic.\n\n# Relation types\n- administered\n- affect\n- change abundance\n- change effect\n- change expression\n- compared to\n- impact\n- influence\n- interact\n- is a\n- is linked to\n- located in\n- part of\n- produced by\n- strike\n- target\n- used by\n\n# Permitted combinations (head type -> tail type: relation types)\n- anatomical location -> human / animal: located in\n- bacteria -> bacteria / chemical / drug: interact\n- bacteria -> DDF: influence\n- bacteria -> gene: change expression\n- bacteria -> human / animal: located in\n- bacteria -> microbiome: part of\n- chemical -> anatomical location / human / animal: located in\n- chemical -> chemical: interact / part of\n- chemical -> microbiome: impact / produced by\n- chemical / dietary supplement / drug / food -> bacteria / microbiome: impact\n- chemical / dietary supplement / food -> DDF: influence\n- chemical / dietary supplement / drug / food -> gene: change expression\n- chemical / dietary supplement / drug / food -> human / animal: administered\n- DDF -> anatomical location: strike\n- DDF -> bacteria / microbiome: change abundance\n- DDF -> chemical: interact\n- DDF -> DDF: affect / is a\n- DDF -> human / animal: target\n- drug -> chemical / drug: interact\n- drug -> DDF: change effect\n- human / animal / microbiome -> biomedical technique: used by\n- microbiome -> anatomical location / human / animal: located in\n- microbiome -> gene: change expression\n- microbiome -> DDF: is linked to\n- microbiome -> microbiome: compared to\nNo other combination is ever recorded.\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n- Do not record \"is a\" for abbreviations, coreferences between mentions, \"including\" or \"such as\" list items, \"model of\" constructions, or subtype/specialization between disease terms. Record it only for an explicit taxonomic statement classifying one condition as a type of another.\n- When two DDFs are described as \"associated with one another\", \"linked\", or one \"accompanies\" the other, record \"affect\" in both directions between each pair. When a DDF is \"linked\" to a category that includes specific conditions, record \"affect\" to each listed condition as well.\n- When a chemical is described as a marker, mediator, or product \"indicative of\" a DDF, record \"influence\" from the chemical to the DDF, with the chemical as head regardless of the causal direction stated in the text.\n- Record \"used by\" between every human or animal entity in the text and every mention of a biomedical technique, regardless of which sentence mentions the technique. Do not record \"used by\" from a microbiome entity to a technique applied to analyze or characterize the microbiome.\n- When a bacterium is described as being \"in\" another bacterium at a higher taxonomic rank, record \"interact\" from the lower-rank taxon to the higher-rank taxon.\n- Do not record \"administered\" or \"target\" when the tail entity is an animal used as a model system or study population; record these relations only for human recipients.",
+      "analysis": "Three dominant error patterns drive most of the 235 errors. First, 'used by' is massively under-reported (11 reported vs 32 in reference): the Extractor only pairs techniques with entities in the methods sentence, but the annotators pair every human/animal entity in the text with every technique mention, including those in the title or introduction. Second, 'interact' between bacteria is under-reported (9 reported vs 8 in reference, only 1 right): the annotators record 'interact' for taxonomic containment phrased as 'X in Y' (e.g., a family 'in' a phylum), which the Extractor consistently misses. Third, 'administered' and 'target' are over-reported for animal models (9 + 19 spurious): the Extractor records these when the tail is an animal used as a model system, but the annotators reserve them for human recipients. Secondary issues include 'is a' being under-reported (1 vs 7) because the current instruction excludes 'subtype/specialization between disease terms' yet the annotators record it for explicit appositive definitions, and 'affect' between DDFs being over-reported (24 spurious) due to the broad 'linked' trigger, but these are deferred to future rounds given the 3-change limit.",
+      "changes": [
+        {
+          "change": "Added a conventions statement: record 'used by' between every human or animal entity in the text and every mention of a biomedical technique regardless of sentence position; do not record it from a microbiome entity to a technique applied to analyze the microbiome.",
+          "why": "Addresses 27 missed 'used by' relations (X105, X107, X109) where the technique was mentioned in the introduction and the Extractor only looked at the methods sentence. Also prevents the spurious microbiome→technique case (X50)."
+        },
+        {
+          "change": "Added a conventions statement: when a bacterium is described as being 'in' another bacterium at a higher taxonomic rank, record 'interact' from the lower-rank to the higher-rank taxon.",
+          "why": "Addresses 7 missed 'interact' relations (X23, X25, X26) where taxonomic containment like 'Lactobacillaceae in Firmicutes' or 'Prevotella in Bacteroidetes' was not recorded. All three shown errors were 'still wrong after the hint', indicating the instruction did not cover this pattern."
+        },
+        {
+          "change": "Added a conventions statement: do not record 'administered' or 'target' when the tail entity is an animal used as a model system or study population; record these only for human recipients.",
+          "why": "Addresses 9 spurious 'administered' (X2, X31) and 19 spurious 'target' (X35, X59, X68) relations where the tail was an animal model. The annotators reserve these relations for human recipients."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 80,
+        "score": 0.4033,
+        "per_relation": {
+          "administered": {
+            "tp": 11,
+            "predicted": 23,
+            "gold": 72
+          },
+          "affect": {
+            "tp": 55,
+            "predicted": 165,
+            "gold": 125
+          },
+          "change abundance": {
+            "tp": 10,
+            "predicted": 73,
+            "gold": 16
+          },
+          "change effect": {
+            "tp": 20,
+            "predicted": 22,
+            "gold": 31
+          },
+          "change expression": {
+            "tp": 3,
+            "predicted": 13,
+            "gold": 7
+          },
+          "compared to": {
+            "tp": 0,
+            "predicted": 1,
+            "gold": 4
+          },
+          "impact": {
+            "tp": 36,
+            "predicted": 75,
+            "gold": 57
+          },
+          "influence": {
+            "tp": 94,
+            "predicted": 203,
+            "gold": 160
+          },
+          "interact": {
+            "tp": 15,
+            "predicted": 51,
+            "gold": 38
+          },
+          "is a": {
+            "tp": 8,
+            "predicted": 11,
+            "gold": 47
+          },
+          "is linked to": {
+            "tp": 63,
+            "predicted": 111,
+            "gold": 110
+          },
+          "located in": {
+            "tp": 115,
+            "predicted": 269,
+            "gold": 196
+          },
+          "part of": {
+            "tp": 14,
+            "predicted": 68,
+            "gold": 30
+          },
+          "produced by": {
+            "tp": 5,
+            "predicted": 28,
+            "gold": 6
+          },
+          "strike": {
+            "tp": 16,
+            "predicted": 32,
+            "gold": 23
+          },
+          "target": {
+            "tp": 36,
+            "predicted": 49,
+            "gold": 144
+          },
+          "used by": {
+            "tp": 34,
+            "predicted": 320,
+            "gold": 73
+          }
+        },
+        "macro_f1": 0.3729,
+        "metric": "micro_f1",
+        "precision": 0.3534,
+        "recall": 0.4697,
+        "f1": 0.4033,
+        "tp": 535,
+        "predicted": 1514,
+        "gold": 1139,
+        "summary": "micro-F1 0.403 (precision 0.353, recall 0.470; 535 right of 1514 reported, 1139 in the reference); 0 calls failed, 1 answered by the fast setting",
+        "failed_calls": 0,
+        "fallback_calls": 1
+      },
+      "why": "test 0.4906 -> 0.4033, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 80,
+        "score": 0.4906,
+        "per_relation": {
+          "administered": {
+            "tp": 28,
+            "predicted": 73,
+            "gold": 72
+          },
+          "affect": {
+            "tp": 52,
+            "predicted": 149,
+            "gold": 125
+          },
+          "change abundance": {
+            "tp": 5,
+            "predicted": 63,
+            "gold": 16
+          },
+          "change effect": {
+            "tp": 21,
+            "predicted": 24,
+            "gold": 31
+          },
+          "change expression": {
+            "tp": 4,
+            "predicted": 10,
+            "gold": 7
+          },
+          "compared to": {
+            "tp": 0,
+            "predicted": 1,
+            "gold": 4
+          },
+          "impact": {
+            "tp": 35,
+            "predicted": 63,
+            "gold": 57
+          },
+          "influence": {
+            "tp": 101,
+            "predicted": 192,
+            "gold": 160
+          },
+          "interact": {
+            "tp": 18,
+            "predicted": 57,
+            "gold": 38
+          },
+          "is a": {
+            "tp": 5,
+            "predicted": 5,
+            "gold": 47
+          },
+          "is linked to": {
+            "tp": 71,
+            "predicted": 108,
+            "gold": 110
+          },
+          "located in": {
+            "tp": 119,
+            "predicted": 207,
+            "gold": 196
+          },
+          "part of": {
+            "tp": 17,
+            "predicted": 63,
+            "gold": 30
+          },
+          "produced by": {
+            "tp": 4,
+            "predicted": 15,
+            "gold": 6
+          },
+          "strike": {
+            "tp": 12,
+            "predicted": 18,
+            "gold": 23
+          },
+          "target": {
+            "tp": 50,
+            "predicted": 60,
+            "gold": 144
+          },
+          "used by": {
+            "tp": 17,
+            "predicted": 32,
+            "gold": 73
+          }
+        },
+        "macro_f1": 0.4261,
+        "metric": "micro_f1",
+        "precision": 0.4904,
+        "recall": 0.4908,
+        "f1": 0.4906,
+        "tp": 559,
+        "predicted": 1140,
+        "gold": 1139,
+        "summary": "micro-F1 0.491 (precision 0.490, recall 0.491; 559 right of 1140 reported, 1139 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 6,
+      "based_on": 1,
+      "text": "# Task\nTitles and abstracts of PubMed articles on the gut-brain axis. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- anatomical location: Named locations of or within the body. Mentions of '... axis' (e.g. 'gut-brain axis') and '... system' (e.g. 'immune system') are not anatomical locations.\n- animal: A non-human living organism capable of voluntary movement. Humans are annotated separately as 'human'. Mentions of '... model' (e.g. 'rodent model') are not animals.\n- bacteria: Unicellular prokaryotic microorganisms (the domain Bacteria), at any taxonomic rank.\n- biomedical technique: Research techniques applying biological and physiological principles to clinical medicine, including assays (planned processes that produce information about a material by examining it). Generic 'microbiota analysis' is not a biomedical technique.\n- chemical: A chemical substance: a portion of matter of constant composition, composed of molecular entities of the same type or of different types.\n- DDF: Disease, disorder, or finding: a condition relevant to human neoplasms and non-neoplastic disorders, including observations, test results, history and other concepts relevant to characterising human pathologic conditions.\n- dietary supplement: Products in capsule, tablet or liquid form that provide dietary ingredients and are taken by mouth to increase the intake of nutrients (macronutrients, vitamins, minerals, phytochemicals, probiotics and similar). Distinct from 'food'.\n- drug: Any substance which, when absorbed into a living organism, may modify one or more of its functions; generally a substance taken for a therapeutic purpose, also abused substances.\n- food: Solid, semi-solid and liquid substances consumed by humans and animals. Dietary supplements are annotated separately.\n- gene: A functional unit of heredity occupying a specific position on a chromosome and serving as the template for a product that contributes to a phenotype or biological function.\n- human: Members of the species Homo sapiens, including any mention of people (patients, cohorts, clinicians), even if not directly informative about biomedical processes.\n- microbiome: The entire habitat: the microorganisms (bacteria, archaea, eukaryotes, viruses), their genomes and the surrounding environmental conditions.\n- statistical technique: A method of analysing or representing statistical data; a procedure for calculating a statistic. Study designs such as 'randomized controlled trial' are too generic.\n\n# Relation types\n- administered\n- affect\n- change abundance\n- change effect\n- change expression\n- compared to\n- impact\n- influence\n- interact\n- is a\n- is linked to\n- located in\n- part of\n- produced by\n- strike\n- target\n- used by\n\n# Permitted combinations (head type -> tail type: relation types)\n- anatomical location -> human / animal: located in\n- bacteria -> bacteria / chemical / drug: interact\n- bacteria -> DDF: influence\n- bacteria -> gene: change expression\n- bacteria -> human / animal: located in\n- bacteria -> microbiome: part of\n- chemical -> anatomical location / human / animal: located in\n- chemical -> chemical: interact / part of\n- chemical -> microbiome: impact / produced by\n- chemical / dietary supplement / drug / food -> bacteria / microbiome: impact\n- chemical / dietary supplement / food -> DDF: influence\n- chemical / dietary supplement / drug / food -> gene: change expression\n- chemical / dietary supplement / drug / food -> human / animal: administered\n- DDF -> anatomical location: strike\n- DDF -> bacteria / microbiome: change abundance\n- DDF -> chemical: interact\n- DDF -> DDF: affect / is a\n- DDF -> human / animal: target\n- drug -> chemical / drug: interact\n- drug -> DDF: change effect\n- human / animal / microbiome -> biomedical technique: used by\n- microbiome -> anatomical location / human / animal: located in\n- microbiome -> gene: change expression\n- microbiome -> DDF: is linked to\n- microbiome -> microbiome: compared to\nNo other combination is ever recorded.\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n- Do not record \"is a\" for abbreviations, coreferences between mentions, \"including\" or \"such as\" list items, \"model of\" constructions, or subtype/specialization between disease terms. Record it only for an explicit taxonomic statement classifying one condition as a type of another.\n- Record 'affect' in both directions between two DDFs for comorbidity or direct causal linkage between specific conditions (not general umbrella terms in background), and propagate it to each specific condition when a DDF is linked to a category. Do not record it from title phrasing, background 'associated with'/'implicated in' statements, symmetric 'overlaps' or 'shared features', or collective pronouns covering multiple conditions.\n- When a chemical is described as a marker, mediator, or product 'indicative of' a DDF, record 'influence' from the chemical to the DDF, with the chemical as head regardless of the causal direction stated in the text.\n- When a disease is mentioned as the condition carried by a human or animal entity (e.g., 'patients with [disease]', 'individuals with [disease]', '[disease] patients'), record 'target' from the DDF to that human/animal entity.\n- Record 'part of' from a bacterium to a microbiome when the text explicitly identifies the bacterium as a member of a defined set comprising that microbiome (e.g., listed as a finding from 'the analysis of the N [microbiome]'). Do not record it when a bacterium is merely mentioned as showing an abundance change or being detected in a microbiome study.",
+      "analysis": "The dominant recall gap is DDF→human 'target' (13 missed): the annotators consistently record a target relation when a disease is mentioned as the condition carried by a patient/individual entity, but the instruction never states this. The second major issue is DDF→DDF 'affect' (26 spurious, 13 missed): the current rule triggers on any 'associated with' or 'linked' phrasing, causing spurious relations from background sentences, titles, symmetric 'overlaps', and collective pronouns, while the true cases involve comorbidity between specific subtypes. The third pattern is bacteria→microbiome 'part of' (18 spurious, 8 missed): the Extractor infers part-of from mere co-occurrence in a microbiome study (spurious) but misses it when a bacterium is explicitly listed as a member of a defined set comprising the microbiome (missed).",
+      "changes": [
+        {
+          "change": "Reworded the DDF→DDF 'affect' convention: replaced the broad 'associated with / linked / accompanies' trigger with 'comorbidity or direct causal linkage between specific conditions', added explicit exclusions for title phrasing, background 'associated with'/'implicated in' statements, symmetric 'overlaps', and collective pronouns, and added the requirement to use specific subtypes rather than general umbrella terms in background.",
+          "why": "Addresses 26 spurious 'affect' relations (X3, X44, X121, X150, X161, X191) while preserving true cases like comorbidity between specific subtypes (X8) and propagation to listed conditions."
+        },
+        {
+          "change": "Added a new conventions statement: when a disease is mentioned as the condition carried by a human or animal entity (e.g., 'patients with [disease]', '[disease] patients'), record 'target' from the DDF to that entity.",
+          "why": "Addresses 13 missed 'target' relations (X10, X14, X45, X46, X47, X48) — the single largest recall gap in this batch."
+        },
+        {
+          "change": "Added a new conventions statement: record 'part of' from a bacterium to a microbiome only when the text explicitly identifies the bacterium as a member of a defined set comprising that microbiome; do not record it when a bacterium is merely mentioned as showing an abundance change or being detected in a microbiome study.",
+          "why": "Addresses 8 missed 'part of' relations (X32–X39, where bacteria are listed as findings from 'the 196 gut microbiota') and 18 spurious ones (X104, X109, X134, where bacteria are mentioned in abundance-change context)."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 80,
+        "score": 0.4685,
+        "per_relation": {
+          "administered": {
+            "tp": 27,
+            "predicted": 71,
+            "gold": 72
+          },
+          "affect": {
+            "tp": 41,
+            "predicted": 125,
+            "gold": 125
+          },
+          "change abundance": {
+            "tp": 3,
+            "predicted": 75,
+            "gold": 16
+          },
+          "change effect": {
+            "tp": 22,
+            "predicted": 28,
+            "gold": 31
+          },
+          "change expression": {
+            "tp": 2,
+            "predicted": 11,
+            "gold": 7
+          },
+          "compared to": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          },
+          "impact": {
+            "tp": 33,
+            "predicted": 60,
+            "gold": 57
+          },
+          "influence": {
+            "tp": 88,
+            "predicted": 177,
+            "gold": 160
+          },
+          "interact": {
+            "tp": 21,
+            "predicted": 57,
+            "gold": 38
+          },
+          "is a": {
+            "tp": 7,
+            "predicted": 9,
+            "gold": 47
+          },
+          "is linked to": {
+            "tp": 56,
+            "predicted": 87,
+            "gold": 110
+          },
+          "located in": {
+            "tp": 84,
+            "predicted": 154,
+            "gold": 196
+          },
+          "part of": {
+            "tp": 1,
+            "predicted": 6,
+            "gold": 30
+          },
+          "produced by": {
+            "tp": 5,
+            "predicted": 22,
+            "gold": 6
+          },
+          "strike": {
+            "tp": 14,
+            "predicted": 23,
+            "gold": 23
+          },
+          "target": {
+            "tp": 93,
+            "predicted": 150,
+            "gold": 144
+          },
+          "used by": {
+            "tp": 31,
+            "predicted": 60,
+            "gold": 73
+          }
+        },
+        "macro_f1": 0.3933,
+        "metric": "micro_f1",
+        "precision": 0.4735,
+        "recall": 0.4636,
+        "f1": 0.4685,
+        "tp": 528,
+        "predicted": 1115,
+        "gold": 1139,
+        "summary": "micro-F1 0.469 (precision 0.473, recall 0.464; 528 right of 1115 reported, 1139 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.4906 -> 0.4685, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 80,
+        "score": 0.4906,
+        "per_relation": {
+          "administered": {
+            "tp": 28,
+            "predicted": 73,
+            "gold": 72
+          },
+          "affect": {
+            "tp": 52,
+            "predicted": 149,
+            "gold": 125
+          },
+          "change abundance": {
+            "tp": 5,
+            "predicted": 63,
+            "gold": 16
+          },
+          "change effect": {
+            "tp": 21,
+            "predicted": 24,
+            "gold": 31
+          },
+          "change expression": {
+            "tp": 4,
+            "predicted": 10,
+            "gold": 7
+          },
+          "compared to": {
+            "tp": 0,
+            "predicted": 1,
+            "gold": 4
+          },
+          "impact": {
+            "tp": 35,
+            "predicted": 63,
+            "gold": 57
+          },
+          "influence": {
+            "tp": 101,
+            "predicted": 192,
+            "gold": 160
+          },
+          "interact": {
+            "tp": 18,
+            "predicted": 57,
+            "gold": 38
+          },
+          "is a": {
+            "tp": 5,
+            "predicted": 5,
+            "gold": 47
+          },
+          "is linked to": {
+            "tp": 71,
+            "predicted": 108,
+            "gold": 110
+          },
+          "located in": {
+            "tp": 119,
+            "predicted": 207,
+            "gold": 196
+          },
+          "part of": {
+            "tp": 17,
+            "predicted": 63,
+            "gold": 30
+          },
+          "produced by": {
+            "tp": 4,
+            "predicted": 15,
+            "gold": 6
+          },
+          "strike": {
+            "tp": 12,
+            "predicted": 18,
+            "gold": 23
+          },
+          "target": {
+            "tp": 50,
+            "predicted": 60,
+            "gold": 144
+          },
+          "used by": {
+            "tp": 17,
+            "predicted": 32,
+            "gold": 73
+          }
+        },
+        "macro_f1": 0.4261,
+        "metric": "micro_f1",
+        "precision": 0.4904,
+        "recall": 0.4908,
+        "f1": 0.4906,
+        "tp": 559,
+        "predicted": 1140,
+        "gold": 1139,
+        "summary": "micro-F1 0.491 (precision 0.490, recall 0.491; 559 right of 1140 reported, 1139 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 7,
+      "based_on": 1,
+      "text": "# Task\nTitles and abstracts of PubMed articles on the gut-brain axis. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- anatomical location: Named locations of or within the body. Mentions of '... axis' (e.g. 'gut-brain axis') and '... system' (e.g. 'immune system') are not anatomical locations.\n- animal: A non-human living organism capable of voluntary movement. Humans are annotated separately as 'human'. Mentions of '... model' (e.g. 'rodent model') are not animals.\n- bacteria: Unicellular prokaryotic microorganisms (the domain Bacteria), at any taxonomic rank.\n- biomedical technique: Research techniques applying biological and physiological principles to clinical medicine, including assays (planned processes that produce information about a material by examining it). Generic 'microbiota analysis' is not a biomedical technique.\n- chemical: A chemical substance: a portion of matter of constant composition, composed of molecular entities of the same type or of different types.\n- DDF: Disease, disorder, or finding: a condition relevant to human neoplasms and non-neoplastic disorders, including observations, test results, history and other concepts relevant to characterising human pathologic conditions.\n- dietary supplement: Products in capsule, tablet or liquid form that provide dietary ingredients and are taken by mouth to increase the intake of nutrients (macronutrients, vitamins, minerals, phytochemicals, probiotics and similar). Distinct from 'food'.\n- drug: Any substance which, when absorbed into a living organism, may modify one or more of its functions; generally a substance taken for a therapeutic purpose, also abused substances.\n- food: Solid, semi-solid and liquid substances consumed by humans and animals. Dietary supplements are annotated separately.\n- gene: A functional unit of heredity occupying a specific position on a chromosome and serving as the template for a product that contributes to a phenotype or biological function.\n- human: Members of the species Homo sapiens, including any mention of people (patients, cohorts, clinicians), even if not directly informative about biomedical processes.\n- microbiome: The entire habitat: the microorganisms (bacteria, archaea, eukaryotes, viruses), their genomes and the surrounding environmental conditions.\n- statistical technique: A method of analysing or representing statistical data; a procedure for calculating a statistic. Study designs such as 'randomized controlled trial' are too generic.\n\n# Relation types\n- administered\n- affect\n- change abundance\n- change effect\n- change expression\n- compared to\n- impact\n- influence\n- interact\n- is a\n- is linked to\n- located in\n- part of\n- produced by\n- strike\n- target\n- used by\n\n# Permitted combinations (head type -> tail type: relation types)\n- anatomical location -> human / animal: located in\n- bacteria -> bacteria / chemical / drug: interact\n- bacteria -> DDF: influence\n- bacteria -> gene: change expression\n- bacteria -> human / animal: located in\n- bacteria -> microbiome: part of\n- chemical -> anatomical location / human / animal: located in\n- chemical -> chemical: interact / part of\n- chemical -> microbiome: impact / produced by\n- chemical / dietary supplement / drug / food -> bacteria / microbiome: impact\n- chemical / dietary supplement / food -> DDF: influence\n- chemical / dietary supplement / drug / food -> gene: change expression\n- chemical / dietary supplement / drug / food -> human / animal: administered\n- DDF -> anatomical location: strike\n- DDF -> bacteria / microbiome: change abundance\n- DDF -> chemical: interact\n- DDF -> DDF: affect / is a\n- DDF -> human / animal: target\n- drug -> chemical / drug: interact\n- drug -> DDF: change effect\n- human / animal / microbiome -> biomedical technique: used by\n- microbiome -> anatomical location / human / animal: located in\n- microbiome -> gene: change expression\n- microbiome -> DDF: is linked to\n- microbiome -> microbiome: compared to\nNo other combination is ever recorded.\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n- Record 'is a' for an explicit 'X is a Y' definitional statement between two DDFs, and for 'X and other Y' where X is a member of category Y; when a full name and its abbreviation are co-referential, record the relation for both. Do not record it for 'including' or 'such as' list items, 'model of' constructions, or coreferences between different mentions of the same entity.\n- Record 'affect' between two DDFs when the text states a direct causal effect of one on the other (e.g., causes, leads to, triggers, contributes to, exacerbates). Do not record it for 'linked to', 'associated with', 'implicated in', comorbidity statements, or list membership in a set of conditions or risk factors.\n- Do not record 'part of' from a bacterium to a microbiome unless the text explicitly states the bacterium is a component or member of that specific microbiome; being listed among taxa studied, enriched, or detected in a study context is not sufficient.\n- When a chemical is described as a marker, mediator, or product 'indicative of' a DDF, record 'influence' from the chemical to the DDF, with the chemical as head regardless of the causal direction stated in the text.",
+      "analysis": "The batch shows three dominant error patterns. First, DDF-DDF 'affect' is massively over-reported (51 reported vs 21 in reference) because the current rule triggers on 'linked', 'associated with', and 'accompanies' — language the annotators use for background/epidemiological statements, not causal relations. Second, 'part of' from bacteria to microbiome is over-reported 27-to-1; the Extractor records it whenever a bacterium appears in a microbiome research context. Third, 'is a' is under-reported (1 of 6) because the current rule incorrectly excludes 'subtype/specialization between disease terms' and 'abbreviations', while the annotators DO record explicit 'X is a Y' definitional sentences and propagate them to co-referential abbreviations. Secondary issues include under-reported 'target' for patient populations, under-reported 'interact' for DDF→chemical level changes, and over-reported 'administered' from experimental-setup phrasing.",
+      "changes": [
+        {
+          "change": "Reworded the DDF-DDF 'affect' convention: replaced the broad 'associated with / linked / accompanies' trigger with specific positive causal verbs (causes, leads to, triggers, contributes to, exacerbates) and explicit exclusions for 'linked to', 'associated with', 'implicated in', comorbidity statements, and list membership.",
+          "why": "Addresses 38 spurious 'affect' relations (X1, X139, X149, X154, X200, X224) where background/epidemiological language was misread as causal. The positive-trigger formulation is more specific than the previously rejected 'specific causal or mechanistic link' phrasing, reducing the risk of over-restriction."
+        },
+        {
+          "change": "Added a new convention: do not record 'part of' from a bacterium to a microbiome unless the text explicitly states the bacterium is a component or member of that specific microbiome; being listed among taxa studied, enriched, or detected is not sufficient.",
+          "why": "Addresses 26 spurious 'part of' relations (X79, X99, X105, X110, X116) where the Extractor inferred compositional membership from a bacterium appearing in a microbiome research context."
+        },
+        {
+          "change": "Reworded the 'is a' convention: removed the incorrect exclusions for 'subtype/specialization between disease terms' and 'abbreviations'; added positive triggers for explicit 'X is a Y' definitional statements and 'X and other Y' membership; added that co-referential full-name/abbreviation pairs both receive the relation.",
+          "why": "Addresses 5 missed 'is a' relations (X14, X15, X18, X21) where the old rule's exclusions blocked valid records. The old 'subtype/specialization' exclusion contradicted the annotators' practice of recording 'MS is a chronic inflammatory disease'; the 'abbreviations' exclusion contradicted the practice of propagating relations to co-referential abbreviations."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 80,
+        "score": 0.448,
+        "per_relation": {
+          "administered": {
+            "tp": 19,
+            "predicted": 55,
+            "gold": 72
+          },
+          "affect": {
+            "tp": 31,
+            "predicted": 59,
+            "gold": 125
+          },
+          "change abundance": {
+            "tp": 6,
+            "predicted": 51,
+            "gold": 16
+          },
+          "change effect": {
+            "tp": 20,
+            "predicted": 27,
+            "gold": 31
+          },
+          "change expression": {
+            "tp": 1,
+            "predicted": 9,
+            "gold": 7
+          },
+          "compared to": {
+            "tp": 0,
+            "predicted": 1,
+            "gold": 4
+          },
+          "impact": {
+            "tp": 34,
+            "predicted": 59,
+            "gold": 57
+          },
+          "influence": {
+            "tp": 97,
+            "predicted": 181,
+            "gold": 160
+          },
+          "interact": {
+            "tp": 13,
+            "predicted": 46,
+            "gold": 38
+          },
+          "is a": {
+            "tp": 13,
+            "predicted": 23,
+            "gold": 47
+          },
+          "is linked to": {
+            "tp": 59,
+            "predicted": 91,
+            "gold": 110
+          },
+          "located in": {
+            "tp": 85,
+            "predicted": 144,
+            "gold": 196
+          },
+          "part of": {
+            "tp": 3,
+            "predicted": 13,
+            "gold": 30
+          },
+          "produced by": {
+            "tp": 5,
+            "predicted": 23,
+            "gold": 6
+          },
+          "strike": {
+            "tp": 14,
+            "predicted": 17,
+            "gold": 23
+          },
+          "target": {
+            "tp": 42,
+            "predicted": 79,
+            "gold": 144
+          },
+          "used by": {
+            "tp": 23,
+            "predicted": 59,
+            "gold": 73
+          }
+        },
+        "macro_f1": 0.3802,
+        "metric": "micro_f1",
+        "precision": 0.4963,
+        "recall": 0.4083,
+        "f1": 0.448,
+        "tp": 465,
+        "predicted": 937,
+        "gold": 1139,
+        "summary": "micro-F1 0.448 (precision 0.496, recall 0.408; 465 right of 937 reported, 1139 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.4906 -> 0.4480, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 80,
+        "score": 0.4906,
+        "per_relation": {
+          "administered": {
+            "tp": 28,
+            "predicted": 73,
+            "gold": 72
+          },
+          "affect": {
+            "tp": 52,
+            "predicted": 149,
+            "gold": 125
+          },
+          "change abundance": {
+            "tp": 5,
+            "predicted": 63,
+            "gold": 16
+          },
+          "change effect": {
+            "tp": 21,
+            "predicted": 24,
+            "gold": 31
+          },
+          "change expression": {
+            "tp": 4,
+            "predicted": 10,
+            "gold": 7
+          },
+          "compared to": {
+            "tp": 0,
+            "predicted": 1,
+            "gold": 4
+          },
+          "impact": {
+            "tp": 35,
+            "predicted": 63,
+            "gold": 57
+          },
+          "influence": {
+            "tp": 101,
+            "predicted": 192,
+            "gold": 160
+          },
+          "interact": {
+            "tp": 18,
+            "predicted": 57,
+            "gold": 38
+          },
+          "is a": {
+            "tp": 5,
+            "predicted": 5,
+            "gold": 47
+          },
+          "is linked to": {
+            "tp": 71,
+            "predicted": 108,
+            "gold": 110
+          },
+          "located in": {
+            "tp": 119,
+            "predicted": 207,
+            "gold": 196
+          },
+          "part of": {
+            "tp": 17,
+            "predicted": 63,
+            "gold": 30
+          },
+          "produced by": {
+            "tp": 4,
+            "predicted": 15,
+            "gold": 6
+          },
+          "strike": {
+            "tp": 12,
+            "predicted": 18,
+            "gold": 23
+          },
+          "target": {
+            "tp": 50,
+            "predicted": 60,
+            "gold": 144
+          },
+          "used by": {
+            "tp": 17,
+            "predicted": 32,
+            "gold": 73
+          }
+        },
+        "macro_f1": 0.4261,
+        "metric": "micro_f1",
+        "precision": 0.4904,
+        "recall": 0.4908,
+        "f1": 0.4906,
+        "tp": 559,
+        "predicted": 1140,
+        "gold": 1139,
+        "summary": "micro-F1 0.491 (precision 0.490, recall 0.491; 559 right of 1140 reported, 1139 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 8,
+      "based_on": 1,
+      "text": "# Task\nTitles and abstracts of PubMed articles on the gut-brain axis. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- anatomical location: Named locations of or within the body. Mentions of '... axis' (e.g. 'gut-brain axis') and '... system' (e.g. 'immune system') are not anatomical locations.\n- animal: A non-human living organism capable of voluntary movement. Humans are annotated separately as 'human'. Mentions of '... model' (e.g. 'rodent model') are not animals.\n- bacteria: Unicellular prokaryotic microorganisms (the domain Bacteria), at any taxonomic rank.\n- biomedical technique: Research techniques applying biological and physiological principles to clinical medicine, including assays (planned processes that produce information about a material by examining it). Generic 'microbiota analysis' is not a biomedical technique.\n- chemical: A chemical substance: a portion of matter of constant composition, composed of molecular entities of the same type or of different types.\n- DDF: Disease, disorder, or finding: a condition relevant to human neoplasms and non-neoplastic disorders, including observations, test results, history and other concepts relevant to characterising human pathologic conditions.\n- dietary supplement: Products in capsule, tablet or liquid form that provide dietary ingredients and are taken by mouth to increase the intake of nutrients (macronutrients, vitamins, minerals, phytochemicals, probiotics and similar). Distinct from 'food'.\n- drug: Any substance which, when absorbed into a living organism, may modify one or more of its functions; generally a substance taken for a therapeutic purpose, also abused substances.\n- food: Solid, semi-solid and liquid substances consumed by humans and animals. Dietary supplements are annotated separately.\n- gene: A functional unit of heredity occupying a specific position on a chromosome and serving as the template for a product that contributes to a phenotype or biological function.\n- human: Members of the species Homo sapiens, including any mention of people (patients, cohorts, clinicians), even if not directly informative about biomedical processes.\n- microbiome: The entire habitat: the microorganisms (bacteria, archaea, eukaryotes, viruses), their genomes and the surrounding environmental conditions.\n- statistical technique: A method of analysing or representing statistical data; a procedure for calculating a statistic. Study designs such as 'randomized controlled trial' are too generic.\n\n# Relation types\n- administered\n- affect\n- change abundance\n- change effect\n- change expression\n- compared to\n- impact\n- influence\n- interact\n- is a\n- is linked to\n- located in\n- part of\n- produced by\n- strike\n- target\n- used by\n\n# Permitted combinations (head type -> tail type: relation types)\n- anatomical location -> human / animal: located in\n- bacteria -> bacteria / chemical / drug: interact\n- bacteria -> DDF: influence\n- bacteria -> gene: change expression\n- bacteria -> human / animal: located in\n- bacteria -> microbiome: part of\n- chemical -> anatomical location / human / animal: located in\n- chemical -> chemical: interact / part of\n- chemical -> microbiome: impact / produced by\n- chemical / dietary supplement / drug / food -> bacteria / microbiome: impact\n- chemical / dietary supplement / food -> DDF: influence\n- chemical / dietary supplement / drug / food -> gene: change expression\n- chemical / dietary supplement / drug / food -> human / animal: administered\n- DDF -> anatomical location: strike\n- DDF -> bacteria / microbiome: change abundance\n- DDF -> chemical: interact\n- DDF -> DDF: affect / is a\n- DDF -> human / animal: target\n- drug -> chemical / drug: interact\n- drug -> DDF: change effect\n- human / animal / microbiome -> biomedical technique: used by\n- microbiome -> anatomical location / human / animal: located in\n- microbiome -> gene: change expression\n- microbiome -> DDF: is linked to\n- microbiome -> microbiome: compared to\nNo other combination is ever recorded.\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n- Do not record \"is a\" for abbreviations, coreferences between mentions, \"including\" or \"such as\" list items, \"model of\" constructions, or subtype/specialization between disease terms. Record it only for an explicit taxonomic statement classifying one condition as a type of another.\n- When two DDFs are described as \"associated with one another\", \"linked\", or one \"accompanies\" the other, record \"affect\" from the grammatical subject to the object only. Do not record it for general background or introductory association statements. When a DDF is \"linked\" to a category that includes specific conditions, record \"affect\" to each listed condition as well.\n- When a chemical is described as a marker, mediator, or product \"indicative of\" a DDF, record \"influence\" from the chemical to the DDF, with the chemical as head regardless of the causal direction stated in the text.\n- Record \"is linked to\" from microbiome to DDF only for a specific direct mechanistic or causal connection stated as the paper's own finding. Do not record it for background or introductory associations, for parallel outcomes of a third factor, or for diseases listed as examples of a broader category.\n- Record \"located in\" only for explicit physical containment or composition stated in the text. Do not infer it from where an entity exerts its effect, from words in a compound name, or from the experimental model system. Record it when a structure is described as \"formed from\" a chemical, or when a therapeutic agent is described as intended \"for\" a patient.",
+      "analysis": "The dominant error pattern is over-recording 'is linked to' from microbiome to DDF (25 spurious), triggered by background associations, parallel outcomes, and diseases listed as examples. Second is 'located in' (17 spurious + 7 missed): the Extractor infers location from effect sites, compound names, and experimental models, while missing the 'formed from' and 'for patients' patterns. Third is 'affect' direction (17 spurious): the current convention says 'both directions' but the reference only records the grammatical subject-to-object direction, and background association statements don't trigger the relation at all. Under-recording of 'strike' (7 missed, all from 'characterized by the presence of') and 'interact' between chemicals (10 missed, from 'generates/produces') are also notable but I can only address 3 patterns this round.",
+      "changes": [
+        {
+          "change": "Added a new conventions statement restricting 'is linked to' to specific direct mechanistic/causal connections stated as the paper's own finding, excluding background associations, parallel outcomes, and example lists.",
+          "why": "Addresses 25 spurious 'is linked to' relations (X28, X56, X110, X132, X166, X171 and similar) where the Extractor recorded the relation for contextual, introductory, or parallel-effect statements."
+        },
+        {
+          "change": "Added a new conventions statement requiring explicit physical containment for 'located in', excluding inference from effect sites, compound names, and model systems, while adding positive triggers for 'formed from' and 'for patients'.",
+          "why": "Addresses 17 spurious 'located in' (X33, X125, X157, X162) and 7 missed 'located in' (X5, X18, X45) by clarifying the boundary between physical containment and contextual/functional proximity."
+        },
+        {
+          "change": "Reworded the DDF-DDF 'affect' convention: changed 'in both directions' to 'from the grammatical subject to the object only' and added exclusion for general background or introductory association statements.",
+          "why": "Addresses 17 spurious 'affect' relations (X4, X95, X143) where the Extractor recorded the reverse direction or applied the relation to background statements. The earlier rejected revision lost recall by replacing the trigger entirely; this change only fixes direction and adds a narrow context exclusion."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 80,
+        "score": 0.4028,
+        "per_relation": {
+          "administered": {
+            "tp": 29,
+            "predicted": 72,
+            "gold": 72
+          },
+          "affect": {
+            "tp": 30,
+            "predicted": 64,
+            "gold": 125
+          },
+          "change abundance": {
+            "tp": 7,
+            "predicted": 55,
+            "gold": 16
+          },
+          "change effect": {
+            "tp": 21,
+            "predicted": 25,
+            "gold": 31
+          },
+          "change expression": {
+            "tp": 2,
+            "predicted": 9,
+            "gold": 7
+          },
+          "compared to": {
+            "tp": 0,
+            "predicted": 1,
+            "gold": 4
+          },
+          "impact": {
+            "tp": 33,
+            "predicted": 58,
+            "gold": 57
+          },
+          "influence": {
+            "tp": 91,
+            "predicted": 174,
+            "gold": 160
+          },
+          "interact": {
+            "tp": 11,
+            "predicted": 35,
+            "gold": 38
+          },
+          "is a": {
+            "tp": 8,
+            "predicted": 10,
+            "gold": 47
+          },
+          "is linked to": {
+            "tp": 21,
+            "predicted": 31,
+            "gold": 110
+          },
+          "located in": {
+            "tp": 70,
+            "predicted": 162,
+            "gold": 196
+          },
+          "part of": {
+            "tp": 12,
+            "predicted": 53,
+            "gold": 30
+          },
+          "produced by": {
+            "tp": 4,
+            "predicted": 16,
+            "gold": 6
+          },
+          "strike": {
+            "tp": 14,
+            "predicted": 25,
+            "gold": 23
+          },
+          "target": {
+            "tp": 33,
+            "predicted": 42,
+            "gold": 144
+          },
+          "used by": {
+            "tp": 18,
+            "predicted": 35,
+            "gold": 73
+          }
+        },
+        "macro_f1": 0.3666,
+        "metric": "micro_f1",
+        "precision": 0.466,
+        "recall": 0.3547,
+        "f1": 0.4028,
+        "tp": 404,
+        "predicted": 867,
+        "gold": 1139,
+        "summary": "micro-F1 0.403 (precision 0.466, recall 0.355; 404 right of 867 reported, 1139 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.4906 -> 0.4028, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 80,
+        "score": 0.4906,
+        "per_relation": {
+          "administered": {
+            "tp": 28,
+            "predicted": 73,
+            "gold": 72
+          },
+          "affect": {
+            "tp": 52,
+            "predicted": 149,
+            "gold": 125
+          },
+          "change abundance": {
+            "tp": 5,
+            "predicted": 63,
+            "gold": 16
+          },
+          "change effect": {
+            "tp": 21,
+            "predicted": 24,
+            "gold": 31
+          },
+          "change expression": {
+            "tp": 4,
+            "predicted": 10,
+            "gold": 7
+          },
+          "compared to": {
+            "tp": 0,
+            "predicted": 1,
+            "gold": 4
+          },
+          "impact": {
+            "tp": 35,
+            "predicted": 63,
+            "gold": 57
+          },
+          "influence": {
+            "tp": 101,
+            "predicted": 192,
+            "gold": 160
+          },
+          "interact": {
+            "tp": 18,
+            "predicted": 57,
+            "gold": 38
+          },
+          "is a": {
+            "tp": 5,
+            "predicted": 5,
+            "gold": 47
+          },
+          "is linked to": {
+            "tp": 71,
+            "predicted": 108,
+            "gold": 110
+          },
+          "located in": {
+            "tp": 119,
+            "predicted": 207,
+            "gold": 196
+          },
+          "part of": {
+            "tp": 17,
+            "predicted": 63,
+            "gold": 30
+          },
+          "produced by": {
+            "tp": 4,
+            "predicted": 15,
+            "gold": 6
+          },
+          "strike": {
+            "tp": 12,
+            "predicted": 18,
+            "gold": 23
+          },
+          "target": {
+            "tp": 50,
+            "predicted": 60,
+            "gold": 144
+          },
+          "used by": {
+            "tp": 17,
+            "predicted": 32,
+            "gold": 73
+          }
+        },
+        "macro_f1": 0.4261,
+        "metric": "micro_f1",
+        "precision": 0.4904,
+        "recall": 0.4908,
+        "f1": 0.4906,
+        "tp": 559,
+        "predicted": 1140,
+        "gold": 1139,
+        "summary": "micro-F1 0.491 (precision 0.490, recall 0.491; 559 right of 1140 reported, 1139 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 9,
+      "based_on": 1,
+      "text": "# Task\nTitles and abstracts of PubMed articles on the gut-brain axis. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- anatomical location: Named locations of or within the body. Mentions of '... axis' (e.g. 'gut-brain axis') and '... system' (e.g. 'immune system') are not anatomical locations.\n- animal: A non-human living organism capable of voluntary movement. Humans are annotated separately as 'human'. Mentions of '... model' (e.g. 'rodent model') are not animals.\n- bacteria: Unicellular prokaryotic microorganisms (the domain Bacteria), at any taxonomic rank.\n- biomedical technique: Research techniques applying biological and physiological principles to clinical medicine, including assays (planned processes that produce information about a material by examining it). Generic 'microbiota analysis' is not a biomedical technique.\n- chemical: A chemical substance: a portion of matter of constant composition, composed of molecular entities of the same type or of different types.\n- DDF: Disease, disorder, or finding: a condition relevant to human neoplasms and non-neoplastic disorders, including observations, test results, history and other concepts relevant to characterising human pathologic conditions.\n- dietary supplement: Products in capsule, tablet or liquid form that provide dietary ingredients and are taken by mouth to increase the intake of nutrients (macronutrients, vitamins, minerals, phytochemicals, probiotics and similar). Distinct from 'food'.\n- drug: Any substance which, when absorbed into a living organism, may modify one or more of its functions; generally a substance taken for a therapeutic purpose, also abused substances.\n- food: Solid, semi-solid and liquid substances consumed by humans and animals. Dietary supplements are annotated separately.\n- gene: A functional unit of heredity occupying a specific position on a chromosome and serving as the template for a product that contributes to a phenotype or biological function.\n- human: Members of the species Homo sapiens, including any mention of people (patients, cohorts, clinicians), even if not directly informative about biomedical processes.\n- microbiome: The entire habitat: the microorganisms (bacteria, archaea, eukaryotes, viruses), their genomes and the surrounding environmental conditions.\n- statistical technique: A method of analysing or representing statistical data; a procedure for calculating a statistic. Study designs such as 'randomized controlled trial' are too generic.\n\n# Relation types\n- administered\n- affect\n- change abundance\n- change effect\n- change expression\n- compared to\n- impact\n- influence\n- interact\n- is a\n- is linked to\n- located in\n- part of\n- produced by\n- strike\n- target\n- used by\n\n# Permitted combinations (head type -> tail type: relation types)\n- anatomical location -> human / animal: located in\n- bacteria -> bacteria / chemical / drug: interact\n- bacteria -> DDF: influence\n- bacteria -> gene: change expression\n- bacteria -> human / animal: located in\n- bacteria -> microbiome: part of\n- chemical -> anatomical location / human / animal: located in\n- chemical -> chemical: interact / part of\n- chemical -> microbiome: impact / produced by\n- chemical / dietary supplement / drug / food -> bacteria / microbiome: impact\n- chemical / dietary supplement / food -> DDF: influence\n- chemical / dietary supplement / drug / food -> gene: change expression\n- chemical / dietary supplement / drug / food -> human / animal: administered\n- DDF -> anatomical location: strike\n- DDF -> bacteria / microbiome: change abundance\n- DDF -> chemical: interact\n- DDF -> DDF: affect / is a\n- DDF -> human / animal: target\n- drug -> chemical / drug: interact\n- drug -> DDF: change effect\n- human / animal / microbiome -> biomedical technique: used by\n- microbiome -> anatomical location / human / animal: located in\n- microbiome -> gene: change expression\n- microbiome -> DDF: is linked to\n- microbiome -> microbiome: compared to\nNo other combination is ever recorded.\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n- Do not record \"is a\" for abbreviations, coreferences between mentions, \"including\" or \"such as\" list items, \"model of\" constructions, or subtype/specialization between disease terms. Record it only for an explicit taxonomic statement classifying one condition as a type of another.\n- When two DDFs are described as \"associated with one another\", \"linked\", or one \"accompanies\" the other, record \"affect\" in both directions between each pair. Do not record \"affect\" between items in a list of conditions, between DDFs that share an association with a third entity, or for a correlational group difference.\n- When a chemical is described as \"indicative of\" a DDF, record \"influence\" from the chemical to the DDF. When a chemical is described as a \"hallmark of\" or \"biomarker for\" a DDF, record \"interact\" from the DDF to the chemical.\n- Do not record \"administered\" for a substance given to an animal as part of an experimental procedure; record it only for therapeutic administration to a human.",
+      "analysis": "The batch shows three dominant error patterns: (1) massive over-reporting of 'administered' (14 reported, 1 right) where the Extractor records drug-to-animal relations for any experimental procedure of giving a substance to mice; (2) over-reporting of 'affect' (48 reported, 12 right) driven by the current convention's second sentence about 'linked to a category that includes specific conditions' and by the Extractor extending 'associated with' to lists, shared associations, and correlational group observations; (3) wrong type and direction for 'hallmark of' / 'biomarker for' statements, where the Extractor records 'influence' (chemical→DDF) instead of 'interact' (DDF→chemical). The 'target' under-reporting (17 missed) is also significant but a previous attempt to add a 'target' rule was rejected as part of a batch that lost recall, so I avoid re-proposing it in the same form.",
+      "changes": [
+        {
+          "change": "Added a new conventions statement: do not record 'administered' for a substance given to an animal as part of an experimental procedure; record it only for therapeutic administration to a human.",
+          "why": "Fixes 13 spurious 'administered' relations (X1, X43, X174 and similar) where the Extractor records drug/chemical→animal for any experimental dosing in mice."
+        },
+        {
+          "change": "In the 'affect' convention, removed the second sentence ('When a DDF is linked to a category that includes specific conditions, record affect to each listed condition as well') and added exclusions: do not record 'affect' between items in a list of conditions, between DDFs that share an association with a third entity, or for a correlational group difference.",
+          "why": "Fixes spurious 'affect' from list items (X89, X95), shared associations (X103), and correlational observations (X65, X39, X155). The removed sentence was the direct trigger for list-based errors."
+        },
+        {
+          "change": "Reworded the marker convention: split into two cases—'indicative of' a DDF yields 'influence' (chemical→DDF), while 'hallmark of' or 'biomarker for' a DDF yields 'interact' (DDF→chemical).",
+          "why": "Fixes direction and type errors X129 and X133 where 'pathological hallmark of' and 'biomarker candidate for' were recorded as 'influence' (chemical→DDF) instead of 'interact' (DDF→chemical)."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 80,
+        "score": 0.4631,
+        "per_relation": {
+          "administered": {
+            "tp": 7,
+            "predicted": 16,
+            "gold": 72
+          },
+          "affect": {
+            "tp": 52,
+            "predicted": 112,
+            "gold": 125
+          },
+          "change abundance": {
+            "tp": 7,
+            "predicted": 62,
+            "gold": 16
+          },
+          "change effect": {
+            "tp": 21,
+            "predicted": 31,
+            "gold": 31
+          },
+          "change expression": {
+            "tp": 2,
+            "predicted": 7,
+            "gold": 7
+          },
+          "compared to": {
+            "tp": 0,
+            "predicted": 1,
+            "gold": 4
+          },
+          "impact": {
+            "tp": 35,
+            "predicted": 66,
+            "gold": 57
+          },
+          "influence": {
+            "tp": 91,
+            "predicted": 184,
+            "gold": 160
+          },
+          "interact": {
+            "tp": 25,
+            "predicted": 79,
+            "gold": 38
+          },
+          "is a": {
+            "tp": 5,
+            "predicted": 5,
+            "gold": 47
+          },
+          "is linked to": {
+            "tp": 61,
+            "predicted": 88,
+            "gold": 110
+          },
+          "located in": {
+            "tp": 100,
+            "predicted": 182,
+            "gold": 196
+          },
+          "part of": {
+            "tp": 11,
+            "predicted": 87,
+            "gold": 30
+          },
+          "produced by": {
+            "tp": 4,
+            "predicted": 17,
+            "gold": 6
+          },
+          "strike": {
+            "tp": 12,
+            "predicted": 22,
+            "gold": 23
+          },
+          "target": {
+            "tp": 50,
+            "predicted": 74,
+            "gold": 144
+          },
+          "used by": {
+            "tp": 35,
+            "predicted": 65,
+            "gold": 73
+          }
+        },
+        "macro_f1": 0.3905,
+        "metric": "micro_f1",
+        "precision": 0.4718,
+        "recall": 0.4548,
+        "f1": 0.4631,
+        "tp": 518,
+        "predicted": 1098,
+        "gold": 1139,
+        "summary": "micro-F1 0.463 (precision 0.472, recall 0.455; 518 right of 1098 reported, 1139 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.4906 -> 0.4631, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 80,
+        "score": 0.4906,
+        "per_relation": {
+          "administered": {
+            "tp": 28,
+            "predicted": 73,
+            "gold": 72
+          },
+          "affect": {
+            "tp": 52,
+            "predicted": 149,
+            "gold": 125
+          },
+          "change abundance": {
+            "tp": 5,
+            "predicted": 63,
+            "gold": 16
+          },
+          "change effect": {
+            "tp": 21,
+            "predicted": 24,
+            "gold": 31
+          },
+          "change expression": {
+            "tp": 4,
+            "predicted": 10,
+            "gold": 7
+          },
+          "compared to": {
+            "tp": 0,
+            "predicted": 1,
+            "gold": 4
+          },
+          "impact": {
+            "tp": 35,
+            "predicted": 63,
+            "gold": 57
+          },
+          "influence": {
+            "tp": 101,
+            "predicted": 192,
+            "gold": 160
+          },
+          "interact": {
+            "tp": 18,
+            "predicted": 57,
+            "gold": 38
+          },
+          "is a": {
+            "tp": 5,
+            "predicted": 5,
+            "gold": 47
+          },
+          "is linked to": {
+            "tp": 71,
+            "predicted": 108,
+            "gold": 110
+          },
+          "located in": {
+            "tp": 119,
+            "predicted": 207,
+            "gold": 196
+          },
+          "part of": {
+            "tp": 17,
+            "predicted": 63,
+            "gold": 30
+          },
+          "produced by": {
+            "tp": 4,
+            "predicted": 15,
+            "gold": 6
+          },
+          "strike": {
+            "tp": 12,
+            "predicted": 18,
+            "gold": 23
+          },
+          "target": {
+            "tp": 50,
+            "predicted": 60,
+            "gold": 144
+          },
+          "used by": {
+            "tp": 17,
+            "predicted": 32,
+            "gold": 73
+          }
+        },
+        "macro_f1": 0.4261,
+        "metric": "micro_f1",
+        "precision": 0.4904,
+        "recall": 0.4908,
+        "f1": 0.4906,
+        "tp": 559,
+        "predicted": 1140,
+        "gold": 1139,
+        "summary": "micro-F1 0.491 (precision 0.490, recall 0.491; 559 right of 1140 reported, 1139 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    }
+  ]
+}

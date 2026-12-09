@@ -1,0 +1,1236 @@
+[
+ {
+  "item": "RT0075",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "decreaseAssociation",
+     "reason": "Adherence to the Mediterranean dietary pattern is associated with a significantly lower risk of overall mortality, indicating a decreased association."
+    },
+    "P2": {
+     "relation": "decreaseAssociation",
+     "reason": "Adherence to the Mediterranean dietary pattern is associated with a significantly lower risk of mortality from cardiovascular diseases, indicating a decreased association."
+    },
+    "P3": {
+     "relation": "decreaseAssociation",
+     "reason": "Adherence to the Mediterranean dietary pattern is associated with a significantly lower risk of incidence of dementia, indicating a decreased association."
+    },
+    "P4": {
+     "relation": "decreaseAssociation",
+     "reason": "Adherence to the Mediterranean dietary pattern is associated with a significantly lower risk of mortality from cancer, indicating a decreased association."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "RT0337",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "causalEffect",
+     "reason": "The 'because of its regulatory role' clause provides an explicit mechanistic explanation for how Vitamin D maintains bone health, making this a causalEffect."
+    },
+    "P2": {
+     "relation": "association",
+     "reason": "Calcium metabolism is mentioned as part of Vitamin D's regulatory role relevant to bone health, indicating a general association rather than a part-whole or causal link between bone health and calcium."
+    },
+    "P3": {
+     "relation": "association",
+     "reason": "Phosphate metabolism is mentioned alongside calcium as part of Vitamin D's regulatory role relevant to bone health, indicating a general association between bone health and phosphate."
+    }
+   }
+  },
+  "hint": "2 of 3 pairs are labelled as in the reference. Labelled differently in the reference: P1. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "association",
+     "reason": "The sentence states Vitamin D is 'very important in maintaining' bone health, which is a general nutritional-requirement statement rather than an explicit mechanistic or dependency claim, so it is association."
+    },
+    "P2": {
+     "relation": "association",
+     "reason": "Calcium metabolism is mentioned as part of Vitamin D's regulatory role relevant to bone health, indicating a general association rather than a part-whole or causal link between bone health and calcium."
+    },
+    "P3": {
+     "relation": "association",
+     "reason": "Phosphate metabolism is mentioned alongside calcium as part of Vitamin D's regulatory role relevant to bone health, indicating a general association between bone health and phosphate."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X1",
+    "kind": "wrong_label",
+    "pair": "P1",
+    "said": [
+     "E1",
+     "causalEffect",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "association",
+     "E2"
+    ],
+    "reason": "The 'because of its regulatory role' clause provides an explicit mechanistic explanation for how Vitamin D maintains bone health, making this a causalEffect.",
+    "status": "fixed",
+    "comment": "The main predicate in the sentence is 'is very important in maintaining,' which states an association (Vitamin D is important for bone health) rather than a direct causal effect (Vitamin D causes/produces bone health). The 'because of its regulatory role in calcium and phosphate metabolism' clause explains the mechanism behind the association but does not upgrade the relationship to a causalEffect. The Extractor over-weighted the mechanistic 'because of' clause and treated it as evidence of a causal link, but the annotators' convention appears to be that 'is important in maintaining' / 'is important for' phrasing denotes an association, not a causalEffect, even when a mechanistic explanation follows."
+   }
+  ]
+ },
+ {
+  "item": "RT0280",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "association",
+     "reason": "The gut microbiome is described as a potential mediator related to health outcomes, a general linking statement without specified direction."
+    },
+    "P2": {
+     "relation": "association",
+     "reason": "The gut microbiome is described as a potential mediator related to obesity, a general linking statement without specified direction."
+    }
+   }
+  },
+  "hint": "0 of 2 pairs are labelled as in the reference. Labelled differently in the reference: P1, P2. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "causalEffect",
+     "reason": "The gut microbiome is described as a mediator (mechanistic pathway) through which obesity influences health outcomes, indicating a causal link to health outcomes."
+    },
+    "P2": {
+     "relation": "causalEffect",
+     "reason": "The gut microbiome is described as a mediator between obesity and health outcomes, implying it is causally affected by obesity as part of the mechanistic chain."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X2",
+    "kind": "wrong_label",
+    "pair": "P1",
+    "said": [
+     "E1",
+     "association",
+     "E3"
+    ],
+    "reference": [
+     "E1",
+     "causalEffect",
+     "E3"
+    ],
+    "reason": "The gut microbiome is described as a potential mediator related to health outcomes, a general linking statement without specified direction.",
+    "status": "fixed",
+    "comment": "The word 'mediator' in 'may be a mediator between obesity and health outcomes' signals a causal pathway: the gut microbiome is posited as the mechanism through which obesity affects health outcomes. The Extractor's reasoning that this is 'a general linking statement without specified direction' misreads 'mediator' as a neutral association term; in biomedical usage, a mediator is by definition a variable in a causal chain, so the relation is causalEffect, not mere association."
+   },
+   {
+    "id": "X3",
+    "kind": "wrong_label",
+    "pair": "P2",
+    "said": [
+     "E1",
+     "association",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "causalEffect",
+     "E2"
+    ],
+    "reason": "The gut microbiome is described as a potential mediator related to obesity, a general linking statement without specified direction.",
+    "status": "fixed",
+    "comment": "The same 'mediator between obesity and health outcomes' phrasing places the gut microbiome in a causal chain that includes obesity as an upstream factor. The Extractor again treated the sentence as a directionless association, but 'mediator' inherently encodes a causal mechanism (obesity → gut microbiome → health outcomes), making the E1→E2 link a causalEffect rather than a simple co-occurrence or association."
+   }
+  ]
+ },
+ {
+  "item": "RT0288",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "causalEffect",
+     "reason": "KD 'may simulate the state of starvation' is an explicit mechanistic claim that KD produces/causes the starvation state."
+    },
+    "P2": {
+     "relation": "decreaseAssociation",
+     "reason": "KD is described as having 'low carbohydrate content,' a defining property with a 'low' modifier indicating decreased level, analogous to C0001."
+    },
+    "P3": {
+     "relation": "decreaseAssociation",
+     "reason": "KD is characterized by low carbohydrate, so the relation to plain 'carbohydrate' reflects a decreased level."
+    },
+    "P4": {
+     "relation": "causalEffect",
+     "reason": "KD 'forming hunger ketosis' is an explicit mechanistic claim that KD causes ketosis to form."
+    },
+    "P5": {
+     "relation": "causalEffect",
+     "reason": "The starvation state is described as 'forming hunger ketosis,' an explicit causal/mechanistic link from starvation to ketosis."
+    }
+   }
+  },
+  "hint": "4 of 5 pairs are labelled as in the reference. Labelled differently in the reference: P2. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "causalEffect",
+     "reason": "KD 'may simulate the state of starvation' is an explicit mechanistic claim that KD produces/causes the starvation state."
+    },
+    "P2": {
+     "relation": "consists",
+     "reason": "'KD with low carbohydrate content' states a defining compositional property of the diet, not a change in level, so it is consists rather than decreaseAssociation."
+    },
+    "P3": {
+     "relation": "decreaseAssociation",
+     "reason": "KD is characterized by low carbohydrate, so the relation to plain 'carbohydrate' reflects a decreased level."
+    },
+    "P4": {
+     "relation": "causalEffect",
+     "reason": "KD 'forming hunger ketosis' is an explicit mechanistic claim that KD causes ketosis to form."
+    },
+    "P5": {
+     "relation": "causalEffect",
+     "reason": "The starvation state is described as 'forming hunger ketosis,' an explicit causal/mechanistic link from starvation to ketosis."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X4",
+    "kind": "wrong_label",
+    "pair": "P2",
+    "said": [
+     "E1",
+     "decreaseAssociation",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "consists",
+     "E2"
+    ],
+    "reason": "KD is described as having 'low carbohydrate content,' a defining property with a 'low' modifier indicating decreased level, analogous to C0001.",
+    "status": "fixed",
+    "comment": "The phrase 'KD with low carbohydrate content' describes a defining compositional property of KD: KD consists of (is characterized by) low carbohydrate content. The Extractor fixated on the adjective 'low' and treated it as a decrease marker, but 'low carbohydrate' is a fixed noun-phrase descriptor of the type of content KD has, not a comparison indicating something has decreased. The correct relation is 'consists' because the sentence states what KD is made of / defined by, not that a level has dropped."
+   }
+  ]
+ },
+ {
+  "item": "RT0332",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "decreaseAssociation",
+     "reason": "Sunscreen 'protects against melanoma,' indicating a decreased risk/occurrence of melanoma."
+    },
+    "P2": {
+     "relation": "decreaseAssociation",
+     "reason": "Sunscreen use is stated as a reason why vitamin D synthesis is reduced, and the target (vitamin D synthesis) is described as reduced."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "RT0124",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "decreaseAssociation",
+     "reason": "The sentence states that FMP consumption reduced the ratio, so the target is described as reduced, which maps to decreaseAssociation."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "RT0278",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "causalEffect",
+     "reason": "The sentence explicitly states that overweight 'causes' premature morbidity, a direct causal claim."
+    },
+    "P2": {
+     "relation": "causalEffect",
+     "reason": "The sentence explicitly states that overweight 'causes' mortality, a direct causal claim."
+    },
+    "P3": {
+     "relation": "causalEffect",
+     "reason": "The sentence explicitly states that obesity 'causes' premature morbidity, a direct causal claim."
+    },
+    "P4": {
+     "relation": "causalEffect",
+     "reason": "The sentence explicitly states that obesity 'causes' mortality, a direct causal claim."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "RT0049",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "consists",
+     "reason": "The sentence states that cooked wheaten food is 'added much salt,' indicating salt is a component of the food."
+    },
+    "P2": {
+     "relation": "consists",
+     "reason": "The sentence states that dried meat is 'added much salt,' indicating salt is a component of the food."
+    },
+    "P3": {
+     "relation": "consists",
+     "reason": "The sentence states that milk tea is 'added much salt,' indicating salt is a component of the food."
+    }
+   }
+  },
+  "hint": "0 of 3 pairs are labelled as in the reference. Labelled differently in the reference: P1, P2, P3. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "association",
+     "reason": "The sentence states that cooked wheaten food is 'added much salt,' a simple descriptive association between the food and its salt content, not a compositional 'consists' relation."
+    },
+    "P2": {
+     "relation": "association",
+     "reason": "The sentence states that dried meat is 'added much salt,' a simple descriptive association between the food and its salt content, not a compositional 'consists' relation."
+    },
+    "P3": {
+     "relation": "association",
+     "reason": "The sentence states that milk tea is 'added much salt,' a simple descriptive association between the food and its salt content, not a compositional 'consists' relation."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X5",
+    "kind": "wrong_label",
+    "pair": "P1",
+    "said": [
+     "E3",
+     "consists",
+     "E4"
+    ],
+    "reference": [
+     "E3",
+     "increaseAssociation",
+     "E4"
+    ],
+    "reason": "The sentence states that cooked wheaten food is 'added much salt,' indicating salt is a component of the food.",
+    "status": "still wrong",
+    "comment": "The phrase 'all of which are added much salt' does not describe salt as a structural component of cooked wheaten food; rather, 'added much' signals that a large quantity of salt is associated with the food, which the annotators encode as increaseAssociation. The Extractor's reasoning treats 'added' as equivalent to 'is made of,' but the modifier 'much' shifts the meaning from composition to a heightened quantity association."
+   },
+   {
+    "id": "X6",
+    "kind": "wrong_label",
+    "pair": "P2",
+    "said": [
+     "E2",
+     "consists",
+     "E4"
+    ],
+    "reference": [
+     "E2",
+     "increaseAssociation",
+     "E4"
+    ],
+    "reason": "The sentence states that dried meat is 'added much salt,' indicating salt is a component of the food.",
+    "status": "still wrong",
+    "comment": "As with the other food items, 'added much salt' to dried meat is not a statement that salt is a constituent part of the meat (consists); the word 'much' marks the relation as one of increased quantity of salt associated with the food, which the annotators label increaseAssociation. The Extractor ignored the quantitative modifier and defaulted to a part-whole reading."
+   },
+   {
+    "id": "X7",
+    "kind": "wrong_label",
+    "pair": "P3",
+    "said": [
+     "E1",
+     "consists",
+     "E4"
+    ],
+    "reference": [
+     "E1",
+     "increaseAssociation",
+     "E4"
+    ],
+    "reason": "The sentence states that milk tea is 'added much salt,' indicating salt is a component of the food.",
+    "status": "still wrong",
+    "comment": "The same logic applies to milk tea: 'added much salt' indicates that the amount of salt associated with the drink is increased, not that salt is a structural ingredient (consists). The annotators' convention is that when a food item is described as having a substance 'added' in a large quantity ('much'), the relation is increaseAssociation rather than consists, because the emphasis is on the elevated quantity rather than on composition."
+   }
+  ]
+ },
+ {
+  "item": "RT0079",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "NoAssociation",
+     "reason": "The phrase 'regardless of the MeDiet status' indicates that CVD risk is independent of MeDiet, implying no association between them in this finding."
+    },
+    "P2": {
+     "relation": "association",
+     "reason": "The 'We found that' framing makes this an observational finding linking low MF to highest CVD risk, which is labeled association per dataset conventions."
+    },
+    "P3": {
+     "relation": "association",
+     "reason": "The 'We found that' framing makes this an observational finding linking low CRF to highest CVD risk, which is labeled association per dataset conventions."
+    }
+   }
+  },
+  "hint": "1 of 3 pairs are labelled as in the reference. Labelled differently in the reference: P2, P3. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "NoAssociation",
+     "reason": "The phrase 'regardless of the MeDiet status' indicates CVD risk is independent of MeDiet, implying no association."
+    },
+    "P2": {
+     "relation": "increaseAssociation",
+     "reason": "Low MF is linked to the 'highest' CVD risk, and the target (CVD risk) is described as being at its maximum/increased level, warranting increaseAssociation."
+    },
+    "P3": {
+     "relation": "increaseAssociation",
+     "reason": "Low CRF is linked to the 'highest' CVD risk, and the target (CVD risk) is described as being at its maximum/increased level, warranting increaseAssociation."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X8",
+    "kind": "wrong_label",
+    "pair": "P2",
+    "said": [
+     "E1",
+     "association",
+     "E3"
+    ],
+    "reference": [
+     "E1",
+     "increaseAssociation",
+     "E3"
+    ],
+    "reason": "The 'We found that' framing makes this an observational finding linking low MF to highest CVD risk, which is labeled association per dataset conventions.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X9",
+    "kind": "wrong_label",
+    "pair": "P3",
+    "said": [
+     "E2",
+     "association",
+     "E3"
+    ],
+    "reference": [
+     "E2",
+     "increaseAssociation",
+     "E3"
+    ],
+    "reason": "The 'We found that' framing makes this an observational finding linking low CRF to highest CVD risk, which is labeled association per dataset conventions.",
+    "status": "fixed",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "RT0168",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "positiveCorrelation",
+     "reason": "The study reports a 'significant positive relation' between plasma PCBs concentrations and TG levels, which is an observational correlation finding."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "RT0216",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "causalEffect",
+     "reason": "The sentence states that the addition of probiotics could further improve glycemic profile, a direct causal claim from probiotics to glycemic improvement."
+    },
+    "P2": {
+     "relation": "causalEffect",
+     "reason": "The sentence states that the addition of probiotics could further improve lipid profile, a direct causal claim from probiotics to lipid improvement."
+    },
+    "P3": {
+     "relation": "causalEffect",
+     "reason": "The sentence states that the addition of probiotics could further improve weight loss, a direct causal claim from probiotics to weight loss."
+    },
+    "P4": {
+     "relation": "NoAssociation",
+     "reason": "The entity 'weight' (E3) is not explicitly mentioned as a separate target in the sentence; only 'weight loss' (E4) is discussed."
+    },
+    "P5": {
+     "relation": "decreaseAssociation",
+     "reason": "Gut dysbiosis is described as being ameliorated (reduced) in parallel to the probiotics intervention, triggering decreaseAssociation per the convention for reduced targets."
+    },
+    "P6": {
+     "relation": "causalEffect",
+     "reason": "The hypocaloric diet is part of the intervention under which weight loss is improved, implying a causal contribution of the diet to weight loss."
+    },
+    "P7": {
+     "relation": "NoAssociation",
+     "reason": "The entity 'weight' (E3) is not explicitly mentioned as a separate target in the sentence; only 'weight loss' (E4) is discussed."
+    },
+    "P8": {
+     "relation": "association",
+     "reason": "The hypocaloric diet is part of the overall intervention context associated with gut dysbiosis amelioration, but the sentence does not specifically attribute the gut dysbiosis change to the diet."
+    }
+   }
+  },
+  "hint": "0 of 8 pairs are labelled as in the reference. Labelled differently in the reference: P1, P2, P3, P4, P5, P6, P7, P8. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "association",
+     "reason": "The sentence presents an observational finding ('could further improve') rather than an explicit mechanistic claim, so the link between probiotics and glycemic profile is association."
+    },
+    "P2": {
+     "relation": "association",
+     "reason": "Same observational structure ('could further improve lipid profile') indicates association rather than a mechanistic causalEffect."
+    },
+    "P3": {
+     "relation": "association",
+     "reason": "The tentative 'could further improve weight loss' is an observational finding, not an explicit mechanistic claim, so association applies."
+    },
+    "P4": {
+     "relation": "Unrelated",
+     "reason": "The entity 'weight' (E3) does not appear independently in the sentence; only 'weight loss' (E4) is discussed."
+    },
+    "P5": {
+     "relation": "association",
+     "reason": "The phrase 'in parallel to the amelioration of gut dysbiosis' indicates co-occurrence with the intervention rather than a direct causal or directional effect of probiotics on gut dysbiosis."
+    },
+    "P6": {
+     "relation": "association",
+     "reason": "The hypocaloric diet is the background condition ('under a hypocaloric diet') for the intervention, making it an associated context rather than a direct causal agent of weight loss."
+    },
+    "P7": {
+     "relation": "Unrelated",
+     "reason": "The entity 'weight' (E3) does not appear independently in the sentence; only 'weight loss' (E4) is discussed."
+    },
+    "P8": {
+     "relation": "association",
+     "reason": "The hypocaloric diet is the contextual condition of the intervention, and gut dysbiosis amelioration is mentioned as a parallel outcome, yielding a general association."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X10",
+    "kind": "wrong_label",
+    "pair": "P1",
+    "said": [
+     "E1",
+     "causalEffect",
+     "E5"
+    ],
+    "reference": [
+     "E1",
+     "association",
+     "E5"
+    ],
+    "reason": "The sentence states that the addition of probiotics could further improve glycemic profile, a direct causal claim from probiotics to glycemic improvement.",
+    "status": "fixed",
+    "comment": "The sentence uses the modal 'could further improve,' which expresses a speculative or potential effect rather than a definitive causal claim. The annotators treat 'could improve' as an association (a reported or expected link) rather than a causalEffect. The Extractor over-interpreted the speculative language as a direct causal assertion."
+   },
+   {
+    "id": "X11",
+    "kind": "wrong_label",
+    "pair": "P2",
+    "said": [
+     "E1",
+     "causalEffect",
+     "E6"
+    ],
+    "reference": [
+     "E1",
+     "association",
+     "E6"
+    ],
+    "reason": "The sentence states that the addition of probiotics could further improve lipid profile, a direct causal claim from probiotics to lipid improvement.",
+    "status": "fixed",
+    "comment": "Same convention as X10: 'could further improve lipid profile' is a speculative statement, so the annotators record it as an association rather than a causalEffect. The modal 'could' downgrades the relationship from causal to associative."
+   },
+   {
+    "id": "X12",
+    "kind": "wrong_label",
+    "pair": "P3",
+    "said": [
+     "E1",
+     "causalEffect",
+     "E4"
+    ],
+    "reference": [
+     "E1",
+     "association",
+     "E4"
+    ],
+    "reason": "The sentence states that the addition of probiotics could further improve weight loss, a direct causal claim from probiotics to weight loss.",
+    "status": "fixed",
+    "comment": "Again, 'could further improve weight loss' is phrased speculatively with 'could,' so the annotators label it as an association. The Extractor treated the sentence as making a definitive causal claim, but the conditional language signals only an expected or possible link."
+   },
+   {
+    "id": "X13",
+    "kind": "wrong_label",
+    "pair": "P4",
+    "said": [
+     "E1",
+     "NoAssociation",
+     "E3"
+    ],
+    "reference": [
+     "E1",
+     "decreaseAssociation",
+     "E3"
+    ],
+    "reason": "The entity 'weight' (E3) is not explicitly mentioned as a separate target in the sentence; only 'weight loss' (E4) is discussed.",
+    "status": "still wrong",
+    "comment": "Although 'weight' (E3) is not explicitly named as a target in the sentence, the annotators infer that 'improve weight loss' (E4) entails a decrease in 'weight' (E3), and they record a decreaseAssociation between probiotics and weight. The Extractor's reasoning that E3 is 'not explicitly mentioned' is too strict; the annotators make this one-step inference from 'weight loss' to a decrease in 'weight.'"
+   },
+   {
+    "id": "X14",
+    "kind": "wrong_label",
+    "pair": "P5",
+    "said": [
+     "E1",
+     "decreaseAssociation",
+     "E7"
+    ],
+    "reference": [
+     "E1",
+     "association",
+     "E7"
+    ],
+    "reason": "Gut dysbiosis is described as being ameliorated (reduced) in parallel to the probiotics intervention, triggering decreaseAssociation per the convention for reduced targets.",
+    "status": "fixed",
+    "comment": "The annotators record the relationship between probiotics and gut dysbiosis as a plain association, not a decreaseAssociation. Although 'amelioration' implies improvement, the annotators do not map 'amelioration of a disease phenotype' to a 'decrease' in that entity. The Extractor incorrectly applied a decrease convention to 'amelioration' that the annotators do not use for disease phenotypes."
+   },
+   {
+    "id": "X15",
+    "kind": "wrong_label",
+    "pair": "P6",
+    "said": [
+     "E2",
+     "causalEffect",
+     "E4"
+    ],
+    "reference": [
+     "E2",
+     "association",
+     "E4"
+    ],
+    "reason": "The hypocaloric diet is part of the intervention under which weight loss is improved, implying a causal contribution of the diet to weight loss.",
+    "status": "fixed",
+    "comment": "The hypocaloric diet is part of the intervention context ('under a hypocaloric diet'), and the effect on weight loss is stated with 'could further improve.' The annotators treat this as an association rather than a causalEffect, consistent with the treatment of 'could improve' as speculative. The Extractor over-attributed a direct causal role to the diet."
+   },
+   {
+    "id": "X16",
+    "kind": "wrong_label",
+    "pair": "P7",
+    "said": [
+     "E2",
+     "NoAssociation",
+     "E3"
+    ],
+    "reference": [
+     "E2",
+     "decreaseAssociation",
+     "E3"
+    ],
+    "reason": "The entity 'weight' (E3) is not explicitly mentioned as a separate target in the sentence; only 'weight loss' (E4) is discussed.",
+    "status": "still wrong",
+    "comment": "As with X13, the annotators infer from 'improve weight loss' that 'weight' (E3) decreases, and they record a decreaseAssociation between the hypocaloric diet and weight. The Extractor's dismissal of E3 because it is 'not explicitly mentioned' misses the annotators' convention of inferring a decrease in the parent entity from an improvement in its 'loss' form."
+   },
+   {
+    "id": "X17",
+    "kind": "wrong_label",
+    "pair": "P8",
+    "said": [
+     "E2",
+     "association",
+     "E7"
+    ],
+    "reference": [
+     "E2",
+     "causalEffect",
+     "E7"
+    ],
+    "reason": "The hypocaloric diet is part of the overall intervention context associated with gut dysbiosis amelioration, but the sentence does not specifically attribute the gut dysbiosis change to the diet.",
+    "status": "still wrong",
+    "comment": "The annotators label the hypocaloric diet → gut dysbiosis relationship as a causalEffect, not a mere association. The construction 'under a hypocaloric diet' positions the diet as the causal context under which the gut dysbiosis amelioration occurs, and the annotators treat this as a direct causal link. The Extractor was too cautious, noting the sentence does not 'specifically attribute' the change to the diet, but the annotators read the 'under' construction as establishing causality."
+   }
+  ]
+ },
+ {
+  "item": "RT0154",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "causalEffect",
+     "reason": "The sentence explicitly states that high fructose diets 'rapidly cause' features of MeS including glucose intolerance, establishing a direct causal claim."
+    },
+    "P2": {
+     "relation": "causalEffect",
+     "reason": "The sentence explicitly states that high fructose diets 'rapidly cause' features of MeS including dyslipidemia, establishing a direct causal claim."
+    },
+    "P3": {
+     "relation": "causalEffect",
+     "reason": "The sentence explicitly states that high fructose diets 'rapidly cause' features of MeS including insulin resistance, establishing a direct causal claim."
+    },
+    "P4": {
+     "relation": "causalEffect",
+     "reason": "The sentence explicitly states that high fructose diets 'rapidly cause' features of MeS including hypertension, establishing a direct causal claim."
+    },
+    "P5": {
+     "relation": "causalEffect",
+     "reason": "The sentence explicitly states that high fructose diets 'rapidly cause' features of MeS including fatty liver, establishing a direct causal claim."
+    },
+    "P6": {
+     "relation": "causalEffect",
+     "reason": "The sentence states that high fructose diets 'rapidly cause' features of MeS, which is a direct causal claim about MeS."
+    },
+    "P7": {
+     "relation": "consists",
+     "reason": "The 'including' construction lists insulin resistance as a component of features of MeS."
+    },
+    "P8": {
+     "relation": "consists",
+     "reason": "The 'including' construction lists dyslipidemia as a component of features of MeS."
+    },
+    "P9": {
+     "relation": "consists",
+     "reason": "The 'including' construction lists glucose intolerance as a component of features of MeS."
+    },
+    "P10": {
+     "relation": "consists",
+     "reason": "The 'including' construction lists hypertension as a component of features of MeS."
+    },
+    "P11": {
+     "relation": "consists",
+     "reason": "The 'including' construction lists fatty liver as a component of features of MeS."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "RT0012",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "causalEffect",
+     "reason": "'The influence of E1 on E2' is an explicit causal claim using the verb 'influence'."
+    },
+    "P2": {
+     "relation": "causalEffect",
+     "reason": "'The influence of E1 on E3' is an explicit causal claim using the verb 'influence'."
+    },
+    "P3": {
+     "relation": "causalEffect",
+     "reason": "'The influence of E1 on E4' is an explicit causal claim using the verb 'influence'."
+    },
+    "P4": {
+     "relation": "causalEffect",
+     "reason": "E2 is 'documented as a risk factor for' E5, which is an explicit dependency/causal claim."
+    },
+    "P5": {
+     "relation": "causalEffect",
+     "reason": "E3 is 'documented as a risk factor for' E5, which is an explicit dependency/causal claim."
+    },
+    "P6": {
+     "relation": "causalEffect",
+     "reason": "E4 is 'documented as a risk factor for' E5, which is an explicit dependency/causal claim."
+    }
+   }
+  },
+  "hint": "0 of 6 pairs are labelled as in the reference. Labelled differently in the reference: P1, P2, P3, P4, P5, P6. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "association",
+     "reason": "'The influence of X on Y' is a general documented relationship, not an explicit mechanistic or dependency claim, so it is association rather than causalEffect."
+    },
+    "P2": {
+     "relation": "association",
+     "reason": "'The influence of X on Y' is a general documented relationship, not an explicit mechanistic or dependency claim, so it is association rather than causalEffect."
+    },
+    "P3": {
+     "relation": "association",
+     "reason": "'The influence of X on Y' is a general documented relationship, not an explicit mechanistic or dependency claim, so it is association rather than causalEffect."
+    },
+    "P4": {
+     "relation": "association",
+     "reason": "'Documented as risk factors for' is an observational/statistical finding, not an explicit mechanistic claim, so it is association."
+    },
+    "P5": {
+     "relation": "association",
+     "reason": "'Documented as risk factors for' is an observational/statistical finding, not an explicit mechanistic claim, so it is association."
+    },
+    "P6": {
+     "relation": "association",
+     "reason": "'Documented as risk factors for' is an observational/statistical finding, not an explicit mechanistic claim, so it is association."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X18",
+    "kind": "wrong_label",
+    "pair": "P1",
+    "said": [
+     "E1",
+     "causalEffect",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "association",
+     "E2"
+    ],
+    "reason": "'The influence of E1 on E2' is an explicit causal claim using the verb 'influence'.",
+    "status": "fixed",
+    "comment": "The phrase 'The influence of E1 on E2' uses 'influence' in an epidemiological sense, not a mechanistic causal claim. The sentence frames the relationship as something 'documented' (i.e., observed in studies), which signals a statistical association rather than a proven causal mechanism. The annotators appear to reserve 'causalEffect' for explicit mechanistic language (e.g., 'causes,' 'leads to,' 'triggers') and treat 'influence of X on Y' in this epidemiological context as 'association.'"
+   },
+   {
+    "id": "X19",
+    "kind": "wrong_label",
+    "pair": "P2",
+    "said": [
+     "E1",
+     "causalEffect",
+     "E3"
+    ],
+    "reference": [
+     "E1",
+     "association",
+     "E3"
+    ],
+    "reason": "'The influence of E1 on E3' is an explicit causal claim using the verb 'influence'.",
+    "status": "fixed",
+    "comment": "Same reasoning as X18: 'The influence of E1 on E3' is an epidemiological statement about a documented relationship, not a mechanistic causal claim. The word 'influence' here, combined with the framing 'are documented as risk factors,' indicates a statistical association. The annotators' convention is that 'influence of X on Y' in this context maps to 'association,' not 'causalEffect.'"
+   },
+   {
+    "id": "X20",
+    "kind": "wrong_label",
+    "pair": "P3",
+    "said": [
+     "E1",
+     "causalEffect",
+     "E4"
+    ],
+    "reference": [
+     "E1",
+     "association",
+     "E4"
+    ],
+    "reason": "'The influence of E1 on E4' is an explicit causal claim using the verb 'influence'.",
+    "status": "fixed",
+    "comment": "Same reasoning as X18/X19: 'The influence of E1 on E4' is an epidemiological association, not a direct causal mechanism. The sentence structure ('are documented as risk factors') frames these as observed statistical relationships from the literature rather than proven causal pathways. The annotators treat this as 'association.'"
+   },
+   {
+    "id": "X21",
+    "kind": "wrong_label",
+    "pair": "P4",
+    "said": [
+     "E2",
+     "causalEffect",
+     "E5"
+    ],
+    "reference": [
+     "E2",
+     "association",
+     "E5"
+    ],
+    "reason": "E2 is 'documented as a risk factor for' E5, which is an explicit dependency/causal claim.",
+    "status": "fixed",
+    "comment": "The phrase 'documented as a risk factor for E5' is standard epidemiological language indicating a statistical association, not a proven causal mechanism. 'Risk factor' means the factor is correlated with increased probability of the outcome, which is an association. The annotators appear to reserve 'causalEffect' for explicit mechanistic verbs (e.g., 'causes,' 'leads to,' 'results in') and treat 'risk factor' language as 'association.'"
+   },
+   {
+    "id": "X22",
+    "kind": "wrong_label",
+    "pair": "P5",
+    "said": [
+     "E3",
+     "causalEffect",
+     "E5"
+    ],
+    "reference": [
+     "E3",
+     "association",
+     "E5"
+    ],
+    "reason": "E3 is 'documented as a risk factor for' E5, which is an explicit dependency/causal claim.",
+    "status": "fixed",
+    "comment": "Same reasoning as X21: 'documented as a risk factor for E5' is epidemiological association language, not a causal claim. The word 'documented' further signals that this is an observed correlation from the literature rather than a demonstrated causal mechanism. The annotators classify this as 'association.'"
+   },
+   {
+    "id": "X23",
+    "kind": "wrong_label",
+    "pair": "P6",
+    "said": [
+     "E4",
+     "causalEffect",
+     "E5"
+    ],
+    "reference": [
+     "E4",
+     "association",
+     "E5"
+    ],
+    "reason": "E4 is 'documented as a risk factor for' E5, which is an explicit dependency/causal claim.",
+    "status": "fixed",
+    "comment": "Same reasoning as X21/X22: 'documented as a risk factor for E5' indicates a statistical association in the epidemiological sense. The annotators' convention is that 'risk factor' phrasing, especially when qualified by 'documented,' maps to 'association' rather than 'causalEffect,' which is reserved for explicit mechanistic causal language."
+   }
+  ]
+ },
+ {
+  "item": "RT0247",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "association",
+     "reason": "Phosphatidylcholines are identified as biological indicators of metabolic disease, which is a biomarker association."
+    },
+    "P2": {
+     "relation": "association",
+     "reason": "PC (abbreviation for phosphatidylcholines) is identified as a biological indicator of metabolic disease, indicating a biomarker association."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "RT0279",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "consists",
+     "reason": "The word 'including' indicates insulin resistance is a component of host metabolism."
+    },
+    "P2": {
+     "relation": "causalEffect",
+     "reason": "The sentence explicitly states 'a causal link between the gut microbiome, obesity, and host metabolism'."
+    },
+    "P3": {
+     "relation": "causalEffect",
+     "reason": "The explicit 'causal link' extends to insulin resistance as it is included in host metabolism, which is part of the causal chain."
+    },
+    "P4": {
+     "relation": "causalEffect",
+     "reason": "The sentence explicitly states 'a causal link between the gut microbiome, obesity, and host metabolism'."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "RT0118",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "consists",
+     "reason": "'such as' introduces bloating as a constituent example of the gas-related symptoms category."
+    },
+    "P2": {
+     "relation": "consists",
+     "reason": "'such as' introduces abdominal distension as a constituent example of the gas-related symptoms category."
+    },
+    "P3": {
+     "relation": "consists",
+     "reason": "'such as' introduces excessive flatulence as a constituent example of the gas-related symptoms category."
+    },
+    "P4": {
+     "relation": "association",
+     "reason": "'can significantly affect well-being' is a general health statement, not an explicit mechanistic claim."
+    },
+    "P5": {
+     "relation": "association",
+     "reason": "'can significantly affect quality of life' is a general health statement, not an explicit mechanistic claim."
+    },
+    "P6": {
+     "relation": "association",
+     "reason": "Bloating, as part of the gas-related symptoms group, is stated to affect well-being in a general non-mechanistic way."
+    },
+    "P7": {
+     "relation": "association",
+     "reason": "Bloating, as part of the gas-related symptoms group, is stated to affect quality of life in a general non-mechanistic way."
+    },
+    "P8": {
+     "relation": "association",
+     "reason": "Abdominal distension, as part of the gas-related symptoms group, is stated to affect well-being in a general non-mechanistic way."
+    },
+    "P9": {
+     "relation": "association",
+     "reason": "Abdominal distension, as part of the gas-related symptoms group, is stated to affect quality of life in a general non-mechanistic way."
+    },
+    "P10": {
+     "relation": "association",
+     "reason": "Excessive flatulence, as part of the gas-related symptoms group, is stated to affect well-being in a general non-mechanistic way."
+    },
+    "P11": {
+     "relation": "association",
+     "reason": "Excessive flatulence, as part of the gas-related symptoms group, is stated to affect quality of life in a general non-mechanistic way."
+    }
+   }
+  },
+  "hint": "3 of 11 pairs are labelled as in the reference. Labelled differently in the reference: P4, P5, P6, P7, P8, P9, P10, P11. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "consists",
+     "reason": "'such as' introduces bloating as a constituent example of the gas-related symptoms category."
+    },
+    "P2": {
+     "relation": "consists",
+     "reason": "'such as' introduces abdominal distension as a constituent example of the gas-related symptoms category."
+    },
+    "P3": {
+     "relation": "consists",
+     "reason": "'such as' introduces excessive flatulence as a constituent example of the gas-related symptoms category."
+    },
+    "P4": {
+     "relation": "decreaseAssociation",
+     "reason": "Gas-related symptoms 'significantly affect' well-being, implying a negative impact that diminishes well-being."
+    },
+    "P5": {
+     "relation": "decreaseAssociation",
+     "reason": "Gas-related symptoms 'significantly affect' quality of life, implying a negative impact that diminishes quality of life."
+    },
+    "P6": {
+     "relation": "decreaseAssociation",
+     "reason": "Bloating, as a gas-related symptom, negatively affects well-being, implying a decrease in well-being."
+    },
+    "P7": {
+     "relation": "decreaseAssociation",
+     "reason": "Bloating, as a gas-related symptom, negatively affects quality of life, implying a decrease in quality of life."
+    },
+    "P8": {
+     "relation": "decreaseAssociation",
+     "reason": "Abdominal distension, as a gas-related symptom, negatively affects well-being, implying a decrease in well-being."
+    },
+    "P9": {
+     "relation": "decreaseAssociation",
+     "reason": "Abdominal distension, as a gas-related symptom, negatively affects quality of life, implying a decrease in quality of life."
+    },
+    "P10": {
+     "relation": "decreaseAssociation",
+     "reason": "Excessive flatulence, as a gas-related symptom, negatively affects well-being, implying a decrease in well-being."
+    },
+    "P11": {
+     "relation": "decreaseAssociation",
+     "reason": "Excessive flatulence, as a gas-related symptom, negatively affects quality of life, implying a decrease in quality of life."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X24",
+    "kind": "wrong_label",
+    "pair": "P4",
+    "said": [
+     "E1",
+     "association",
+     "E5"
+    ],
+    "reference": [
+     "E1",
+     "causalEffect",
+     "E5"
+    ],
+    "reason": "'can significantly affect well-being' is a general health statement, not an explicit mechanistic claim.",
+    "status": "still wrong",
+    "comment": "The phrase 'can significantly affect well-being' uses the verb 'affect,' which inherently asserts a causal direction (symptoms → change in well-being). The annotators treat any explicit 'affect/impact' construction as causalEffect, regardless of whether a mechanism is spelled out. The Extractor's requirement for an 'explicit mechanistic claim' is too strict; 'can significantly affect' is sufficient causal language."
+   },
+   {
+    "id": "X25",
+    "kind": "wrong_label",
+    "pair": "P5",
+    "said": [
+     "E1",
+     "association",
+     "E6"
+    ],
+    "reference": [
+     "E1",
+     "causalEffect",
+     "E6"
+    ],
+    "reason": "'can significantly affect quality of life' is a general health statement, not an explicit mechanistic claim.",
+    "status": "still wrong",
+    "comment": "Same issue as X24: 'can significantly affect quality of life' is a causal statement in the annotators' scheme. The verb 'affect' establishes a directed causal link, and the modal 'can' does not downgrade it to mere association. The Extractor should not require mechanistic detail to label a relation causalEffect when the text explicitly states one entity affects another."
+   },
+   {
+    "id": "X26",
+    "kind": "wrong_label",
+    "pair": "P6",
+    "said": [
+     "E2",
+     "association",
+     "E5"
+    ],
+    "reference": [
+     "E2",
+     "causalEffect",
+     "E5"
+    ],
+    "reason": "Bloating, as part of the gas-related symptoms group, is stated to affect well-being in a general non-mechanistic way.",
+    "status": "still wrong",
+    "comment": "Because E2 'bloating' is introduced as an instance of E1 via 'such as,' it inherits the same 'can significantly affect well-being' predicate. The annotators label this causalEffect, not association. The Extractor's reasoning that it is a 'general non-mechanistic way' of stating the effect is not the criterion the annotators apply; the presence of 'affect' is enough for causalEffect."
+   },
+   {
+    "id": "X27",
+    "kind": "wrong_label",
+    "pair": "P7",
+    "said": [
+     "E2",
+     "association",
+     "E6"
+    ],
+    "reference": [
+     "E2",
+     "causalEffect",
+     "E6"
+    ],
+    "reason": "Bloating, as part of the gas-related symptoms group, is stated to affect quality of life in a general non-mechanistic way.",
+    "status": "still wrong",
+    "comment": "As with X26, 'bloating' inherits the 'can significantly affect quality of life' predicate through the 'such as' listing. The reference labels this causalEffect. The Extractor should recognize that 'affect' in this context is a causal verb, not a vague associative one, and that the lack of a named mechanism does not change the label."
+   },
+   {
+    "id": "X28",
+    "kind": "wrong_label",
+    "pair": "P8",
+    "said": [
+     "E3",
+     "association",
+     "E5"
+    ],
+    "reference": [
+     "E3",
+     "causalEffect",
+     "E5"
+    ],
+    "reason": "Abdominal distension, as part of the gas-related symptoms group, is stated to affect well-being in a general non-mechanistic way.",
+    "status": "still wrong",
+    "comment": "'Abdominal distension' is listed under 'such as' and therefore carries the same 'can significantly affect well-being' predicate. The annotators mark this causalEffect. The Extractor's distinction between a 'general non-mechanistic' statement and a causal one is not the annotators' criterion; the verb 'affect' alone suffices for causalEffect."
+   },
+   {
+    "id": "X29",
+    "kind": "wrong_label",
+    "pair": "P9",
+    "said": [
+     "E3",
+     "association",
+     "E6"
+    ],
+    "reference": [
+     "E3",
+     "causalEffect",
+     "E6"
+    ],
+    "reason": "Abdominal distension, as part of the gas-related symptoms group, is stated to affect quality of life in a general non-mechanistic way.",
+    "status": "still wrong",
+    "comment": "Same pattern: 'abdominal distension' inherits the 'can significantly affect quality of life' predicate via the 'such as' enumeration. The reference is causalEffect. The Extractor should not downgrade the label to association simply because no mechanism is described; the explicit 'affect' verb establishes the causal direction the annotators require."
+   },
+   {
+    "id": "X30",
+    "kind": "wrong_label",
+    "pair": "P10",
+    "said": [
+     "E4",
+     "association",
+     "E5"
+    ],
+    "reference": [
+     "E4",
+     "causalEffect",
+     "E5"
+    ],
+    "reason": "Excessive flatulence, as part of the gas-related symptoms group, is stated to affect well-being in a general non-mechanistic way.",
+    "status": "still wrong",
+    "comment": "'Excessive flatulence' is the last item in the 'such as' list and thus shares the 'can significantly affect well-being' predicate. The annotators label this causalEffect. The Extractor's characterization of the statement as 'general non-mechanistic' reflects an overly narrow definition of causalEffect that the reference does not use."
+   },
+   {
+    "id": "X31",
+    "kind": "wrong_label",
+    "pair": "P11",
+    "said": [
+     "E4",
+     "association",
+     "E6"
+    ],
+    "reference": [
+     "E4",
+     "causalEffect",
+     "E6"
+    ],
+    "reason": "Excessive flatulence, as part of the gas-related symptoms group, is stated to affect quality of life in a general non-mechanistic way.",
+    "status": "still wrong",
+    "comment": "As with X30, 'excessive flatulence' inherits the 'can significantly affect quality of life' predicate. The reference is causalEffect. The key lesson: in this annotation scheme, any sentence where entity A is stated to 'affect' entity B (even with hedges like 'can' or 'significantly') is a causalEffect, not an association. The Extractor should drop the requirement for explicit mechanistic language."
+   }
+  ]
+ }
+]
