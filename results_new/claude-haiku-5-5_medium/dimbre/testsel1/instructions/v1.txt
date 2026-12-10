@@ -1,0 +1,60 @@
+# Task
+Abstracts of articles on diet and the microbiome. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.
+
+# Entity types
+- Food
+- Nutrient
+- DietPattern
+- Microorganism
+- DiversityMetric
+- Metabolite
+- Physiology
+- Disease
+- Measurement
+- Chemical
+- Enzyme
+- Gene
+
+# Relation types
+- INCREASES: The head makes the tail greater in size, amount, intensity or degree. The direction is explicit: head acts, tail increases.
+- DECREASES: The head makes the tail smaller in size, amount, intensity or degree.
+- AFFECTS: The head produces a direct effect on the tail; the nature of the effect is not explicit.
+- IMPROVES: The head enhances the quality, condition or physiological process named by the tail.
+- WORSENS: The head diminishes the quality, condition or physiological process named by the tail.
+- CAUSES: The head brings about the condition or effect named by the tail. Implied is that the head, for example a substance or an organism, has brought about the effect.
+- PREVENTS: The head stops, hinders or eliminates the action or condition named by the tail.
+- PREDISPOSES: The head puts at risk for the disorder or condition named by the tail: a susceptibility or tendency toward a specific state or response.
+- INTERACTS_WITH: The two entities act, function or operate together. The direction of the interaction may not be explicit. (holds in both directions; report it once)
+- ASSOCIATED_WITH: An unspecified relationship between the two entities, a correlation, etc. (holds in both directions; report it once)
+- POS_ASSOCIATED_WITH: Positive correlation between the two entities. Unlike AFFECTS, the relationship is not direct. (holds in both directions; report it once)
+- NEG_ASSOCIATED_WITH: Negative correlation between the two entities. (holds in both directions; report it once)
+- HAS_COMPONENT: The tail is a constituent part of the head. For example, Food entities can have Nutrients and Chemicals as components.
+
+# Permitted combinations
+Any relation type may hold between entities of any two types.
+
+# How to decide: general method
+Consider pairs of entities that the same sentence or the study aim connects. Record a relation only when the text states or clearly implies it. Give the head as the agent (food, nutrient, organism, treatment) and the tail as the quantity or condition it affects. Prefer the most specific type that the wording supports, such as an explicit increase or decrease, over a generic association; use a generic association only when no direction is given. Do not record relations between two outcome measurements.
+
+# How to decide: conventions of this dataset
+AFFECTS: when a food, nutrient or treatment is studied against an outcome (Physiology, Measurement, Chemical, Enzyme), record AFFECTS even without a causal verb, a reported change or a result sentence; study aims and 'no significant change' contrasts count.
+Direction: a rise or fall in a microbe's abundance after a food or nutrient, and a microbe named as producer of a metabolite, are INCREASES or DECREASES; every item of a coordinated list sharing that predicate gets the same type. A reduction in a harmful outcome caused by a nutrient, and hedged protective claims, are IMPROVES, not DECREASES or PREVENTS.
+Spurious links: do not link a metabolite or intake measure to each item of a list of biomarkers or cytokines whose levels change together; no relation is recorded for these. Do not link an intake to a measure that is only compared between groups.
+
+## This batch
+8 texts. Score of the first answers: micro-F1 0.688 (precision 0.780, recall 0.616; 85 right of 109 reported, 138 in the reference). 64 errors (40 missed, 13 relation_type, 11 spurious); of the 53 that are not spurious relations, 22 were fixed after the hint.
+
+## Relation types in this batch (type | reported | right | in the reference)
+ASSOCIATED_WITH | 10 | 3 | 12
+INCREASES | 39 | 34 | 41
+POS_ASSOCIATED_WITH | 7 | 2 | 4
+NEG_ASSOCIATED_WITH | 13 | 10 | 11
+IMPROVES | 4 | 2 | 4
+DECREASES | 30 | 29 | 37
+PREVENTS | 1 | 0 | 0
+AFFECTS | 3 | 3 | 27
+HAS_COMPONENT | 1 | 1 | 1
+WORSENS | 1 | 1 | 1
+
+## Held-out score of the current instruction
+micro-F1 0.564 (precision 0.641, recall 0.504; 254 right of 396 reported, 504 in the reference)

@@ -1,0 +1,2544 @@
+[
+ {
+  "item": "20226780",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "Chl and Chd are functionally redundant in dorsoventral patterning."
+    },
+    {
+     "head": "E3",
+     "relation": "Bind",
+     "tail": "E10",
+     "reason": "Chordin binds TGFbeta-like ligands."
+    },
+    {
+     "head": "E2",
+     "relation": "Bind",
+     "tail": "E10",
+     "reason": "The chordin-like group members bind TGFbeta-like ligands."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E14",
+     "reason": "Chl is cleaved by BMP1, which antagonizes its activity, and Chl acts as a BMP antagonist."
+    },
+    {
+     "head": "E3",
+     "relation": "Negative_Correlation",
+     "tail": "E14",
+     "reason": "Chd is cleaved by BMP1, which antagonizes its dorsalizing activity."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "2 of your 5 relations are in the reference.\nNot in the reference, in either direction: E2 -[Association]-> E3; E2 -[Bind]-> E10.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E3 -[Bind]-> E10.\nThe reference has 3 relation(s) you did not report. Their head entities: E2 \"chordin-like\" (GeneOrGeneProduct).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E14",
+     "reason": "Chl is cleaved by BMP1, which antagonizes its activity, and Chl acts as a BMP antagonist."
+    },
+    {
+     "head": "E3",
+     "relation": "Negative_Correlation",
+     "tail": "E14",
+     "reason": "Chd is cleaved by BMP1, which antagonizes its dorsalizing activity."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "Chordin binds and modulates signaling of TGFbeta-like ligands, with no direction stated."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E9",
+     "reason": "Zebrafish Chl may serve roles distributed between CHL1 and CHL2 in other species."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "Zebrafish Chl may serve roles distributed between CHL1 and CHL2 in other species."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "The chl gene lies in a region syntenic with the murine region bearing the CHL2 gene."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X1",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Association",
+     "E3"
+    ],
+    "reference": null,
+    "reason": "Chl and Chd are functionally redundant in dorsoventral patterning.",
+    "status": "fixed",
+    "comment": "The title and the last sentence say that Chl and Chd are functionally redundant, but the annotators did not record a relation between the two genes. Their convention seems to be that functional similarity or redundancy between two genes is not an Association. The Extractor should not turn statements like 'redundant with' or 'overlaps with' into a gene-gene relation."
+   },
+   {
+    "id": "X2",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Bind",
+     "E10"
+    ],
+    "reference": null,
+    "reason": "The chordin-like group members bind TGFbeta-like ligands.",
+    "status": "fixed",
+    "comment": "The sentence about binding TGFbeta-like ligands has Chordin (E3) as its subject. In the text, E2 at that point is only the mention of the protein group ('cysteine-rich domain-containing proteins'), and the reference does not link E2 to TGFbeta. The Extractor gave the chordin-like gene the property of the group's prototype. A relation should be attached only to the entity the sentence is actually about."
+   },
+   {
+    "id": "X3",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E3",
+     "Bind",
+     "E10"
+    ],
+    "reference": [
+     "E3",
+     "Association",
+     "E10"
+    ],
+    "reason": "Chordin binds TGFbeta-like ligands.",
+    "status": "fixed",
+    "comment": "The reference keeps the Chordin-TGFbeta link but labels it Association, not Bind. The text says Chordin belongs to a group that 'bind and modulate signaling of various TGFbeta-like ligands'. This is a general description of a protein family acting on a ligand family, not a demonstrated physical interaction between Chordin and TGFbeta. The convention appears to be that such class-level 'bind and modulate' statements get Association. Bind is kept for direct, specific binding of the named molecules."
+   },
+   {
+    "id": "X4",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E4"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "E4 is Chordin-like 1 and 2 (CHL1 and 2), and the text names them as members of the same group whose prototype is Chordin. The text also says zebrafish Chl may take on roles split between CHL1 and CHL2 in other species. The annotators record these homolog or family-membership links between zebrafish chordin-like (E2) and the CHL genes as Association. The Extractor missed them because it looked only for functional verbs."
+   },
+   {
+    "id": "X5",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E7"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "E7 is the CHL2 gene on murine chromosome 7. The text says the zebrafish chl gene lies in a region syntenic with that locus, which presents E7 as the counterpart of E2. The annotators record this orthology or synteny link as an Association between chordin-like and CHL2. The Extractor treated the synteny statement as background and did not extract it."
+   },
+   {
+    "id": "X6",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E9"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "E9 is mammalian CHL1. The text says Chl 'may serve roles in zebrafish distributed between CHL1 and CHL2 in other species', which directly ties the zebrafish gene to CHL1 as a functional homolog. The annotators record this as Association. The Extractor should treat statements that a gene corresponds to, replaces or shares roles with another named gene as Association, even when they are phrased as hypotheses."
+   }
+  ]
+ },
+ {
+  "item": "15200408",
+  "first": {
+   "relations": [
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "Genetic ablation of mouse UP III causes VUR (knockout evidence gives Association)."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "UP III knockout causes hydronephrosis in mice."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E14",
+     "reason": "UP III knockout mice litters show neonatal death."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "Uroplakin gene SNPs (UP Ia SNP1) were marginally associated with VUR and may be weak risk factors."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "UP III SNP7 showed a weak association with VUR."
+    },
+    {
+     "head": "E11",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "UP Ia C to T / Ala7Val variant marginally associated with VUR in patients."
+    },
+    {
+     "head": "E12",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "UP III C to G variant associated with VUR."
+    },
+    {
+     "head": "E13",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "UP III Pro154Ala variant weakly associated with VUR."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "15096016",
+  "first": {
+   "relations": [
+    {
+     "head": "E5",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "The text describes levodopa-induced dyskinesias."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "11054569",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E8",
+     "reason": "Exogenous Rab6c reduced resistance to doxorubicin and increased its accumulation."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E9",
+     "reason": "Cells expressing Rab6c showed less resistance to taxol."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "Cells expressing Rab6c showed less resistance to vinblastine."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E11",
+     "reason": "Cells expressing Rab6c showed less resistance to vincristine."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "0 of your 4 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Association]-> E10; E1 -[Association]-> E11; E1 -[Association]-> E8; E1 -[Association]-> E9.\nThe reference has 1 relation(s) you did not report. Their head entities: E1 \"Rab6c\" (GeneOrGeneProduct).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E8",
+     "reason": "Exogenous Rab6c increased doxorubicin accumulation and sensitivity (diminished resistance)."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E9",
+     "reason": "Rab6c expression increased sensitivity to taxol (less resistance)."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E10",
+     "reason": "Rab6c expression increased sensitivity to vinblastine (less resistance)."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E11",
+     "reason": "Rab6c expression increased sensitivity to vincristine (less resistance)."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "Rab6c is under-expressed in and involved in drug resistance of a multidrug resistant breast cancer cell line."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 1,
+  "errors": [
+   {
+    "id": "X7",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E10"
+    ],
+    "reference": [
+     "E1",
+     "Positive_Correlation",
+     "E10"
+    ],
+    "reason": "Cells expressing Rab6c showed less resistance to vinblastine.",
+    "status": "fixed",
+    "comment": "The text says MCF7/AdrR cells expressing exogenous Rab6c 'exhibited less resistance' to vinblastine, so more Rab6c means more drug sensitivity, i.e. a stronger drug effect. The annotators record this as Positive_Correlation between the gene and the drug. The Extractor saw the directional effect but fell back to the generic Association, possibly because 'less resistance' sounds negative."
+   },
+   {
+    "id": "X8",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E11"
+    ],
+    "reference": [
+     "E1",
+     "Positive_Correlation",
+     "E11"
+    ],
+    "reason": "Cells expressing Rab6c showed less resistance to vincristine.",
+    "status": "fixed",
+    "comment": "Same pattern as X7: Rab6c expression lowers resistance to vincristine, so the drug's effect rises with Rab6c. The reference labels this Positive_Correlation. The Extractor should not downgrade a clear directional gene-drug sensitivity effect to Association, and should read 'less resistance' as increased drug effect, which is positive."
+   },
+   {
+    "id": "X9",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E8"
+    ],
+    "reference": [
+     "E1",
+     "Positive_Correlation",
+     "E8"
+    ],
+    "reason": "Exogenous Rab6c reduced resistance to doxorubicin and increased its accumulation.",
+    "status": "fixed",
+    "comment": "Exogenous Rab6c lowers resistance to doxorubicin and, per the flow cytometry result, increases intracellular DOX accumulation. Both effects point the same way: more Rab6c, more drug activity or amount. That is Positive_Correlation. The Extractor's own rationale described this increase but still chose Association."
+   },
+   {
+    "id": "X10",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E9"
+    ],
+    "reference": [
+     "E1",
+     "Positive_Correlation",
+     "E9"
+    ],
+    "reason": "Cells expressing Rab6c showed less resistance to taxol.",
+    "status": "fixed",
+    "comment": "As with the other drugs in the list, cells overexpressing Rab6c showed less resistance to taxol, meaning greater drug sensitivity. The annotators mark this as Positive_Correlation. The Extractor should apply the one directional label to every drug in a coordinated list ('such as doxorubicin, taxol, vinblastine, and vincristine') instead of using Association."
+   },
+   {
+    "id": "X11",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E7"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "Rab6c is under-expressed in MES-SA/Dx5, which the text describes as a human MDR uterine sarcoma cell line. The annotators link the gene to the disease of that cell line even though the disease is named only in a parenthetical description of the cell line. The convention appears to be: when a gene's expression is reported in a disease-derived cell line, record a gene-disease Association with that disease. The Extractor treated the parenthetical disease as background and skipped it."
+   }
+  ]
+ },
+ {
+  "item": "17003357",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "PTPN22 is a confirmed type 1 diabetes risk locus and its haplotypes are associated with the disease."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "The 1858T allele is the major risk variant strongly associated with type 1 diabetes."
+    },
+    {
+     "head": "E4",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "The novel 2250G/C variant found on haplotypes associated with type 1 diabetes may contribute to disease risk."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "2 of your 3 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E2 -[Association]-> E4.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "PTPN22 is a confirmed type 1 diabetes risk locus and its haplotypes are associated with the disease."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "The 1858T allele is the major risk variant strongly associated with type 1 diabetes."
+    },
+    {
+     "head": "E4",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "The 2250G/C variant disrupts splicing and is suggested to contribute to type 1 diabetes risk."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X12",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Association",
+     "E4"
+    ],
+    "reference": [
+     "E2",
+     "Positive_Correlation",
+     "E4"
+    ],
+    "reason": "The novel 2250G/C variant found on haplotypes associated with type 1 diabetes may contribute to disease risk.",
+    "status": "fixed",
+    "comment": "The text says 2250G/C lies on haplotypes associated with type 1 diabetes, disrupts normal mRNA splicing and causes a premature stop codon, and that such variants 'may also contribute to type 1 diabetes risk'. The annotators read this as a directional claim: the variant raises disease risk, so they labeled it Positive_Correlation. The Extractor picked the neutral Association label even though its own rationale said the variant 'may contribute to disease risk'. Hedged wording such as 'may contribute to risk' still counts as Positive_Correlation when the stated direction is increased risk. Association should be kept for links where the text gives no direction at all."
+   }
+  ]
+ },
+ {
+  "item": "28411266",
+  "first": {
+   "relations": [
+    {
+     "head": "E5",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "The p.A1369S variant is associated with a significantly lower risk of type 2 diabetes."
+    },
+    {
+     "head": "E5",
+     "relation": "Negative_Correlation",
+     "tail": "E3",
+     "reason": "The p.A1369S variant is associated with a reduced risk of coronary heart disease."
+    },
+    {
+     "head": "E5",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "The variant is associated with increased insulin secretion."
+    },
+    {
+     "head": "E4",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "Sulfonylurea is used to treat type 2 diabetes."
+    },
+    {
+     "head": "E4",
+     "relation": "Negative_Correlation",
+     "tail": "E3",
+     "reason": "Long-term sulfonylurea therapy may reduce the risk of coronary heart disease."
+    },
+    {
+     "head": "E4",
+     "relation": "Bind",
+     "tail": "E1",
+     "reason": "Sulfonylurea targets the sulfonylurea receptor channel."
+    },
+    {
+     "head": "E4",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "Sulfonylurea therapy increases insulin secretion, which the variant mimics."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "Genetic variation at the sulfonylurea receptor is studied in relation to type 2 diabetes."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "Genetic variation at the sulfonylurea receptor is studied in relation to coronary heart disease."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "7 of your 9 relations are in the reference.\nNot in the reference, in either direction: E5 -[Positive_Correlation]-> E6.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Bind]-> E4.\nThe reference has 2 relation(s) you did not report. Their head entities: E1 \"Sulfonylurea Receptor\" (GeneOrGeneProduct), E4 \"sulfonylurea\" (ChemicalEntity).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E5",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "The p.A1369S variant is associated with a significantly lower risk of type 2 diabetes."
+    },
+    {
+     "head": "E5",
+     "relation": "Negative_Correlation",
+     "tail": "E3",
+     "reason": "The p.A1369S variant is associated with a reduced risk of coronary heart disease."
+    },
+    {
+     "head": "E4",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "Sulfonylurea is used to treat type 2 diabetes."
+    },
+    {
+     "head": "E4",
+     "relation": "Negative_Correlation",
+     "tail": "E3",
+     "reason": "Long-term sulfonylurea therapy may reduce the risk of coronary heart disease."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "The sulfonylurea receptor channel is the target of sulfonylurea therapy."
+    },
+    {
+     "head": "E4",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "Sulfonylurea therapy increases insulin secretion, which the variant mimics."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "Genetic variation at the sulfonylurea receptor is studied in relation to type 2 diabetes."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "Genetic variation at the sulfonylurea receptor is studied in relation to coronary heart disease."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "The ABCC8 channel component variant is linked to increased insulin secretion."
+    },
+    {
+     "head": "E4",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "The p.A1369S variant mimics the effects of sulfonylurea therapy on its target channel."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X13",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Bind",
+     "E4"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E4"
+    ],
+    "reason": "Sulfonylurea targets the sulfonylurea receptor channel.",
+    "status": "fixed",
+    "comment": "The text only says the receptor channel is 'the target channel of sulfonylurea therapy'. It never describes physical binding, so the annotators recorded a generic Association between the drug and its receptor. The Extractor took 'targets' to mean Bind, but Bind looks reserved for text that explicitly states a molecular binding interaction, not a drug-target relationship mentioned in passing."
+   },
+   {
+    "id": "X14",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E5",
+     "Positive_Correlation",
+     "E6"
+    ],
+    "reference": null,
+    "reason": "The variant is associated with increased insulin secretion.",
+    "status": "fixed",
+    "comment": "The annotators credited the increased insulin secretion to the gene product (ABCC8/sulfonylurea receptor, E1), not to the variant E5. This looks like a convention: a variant's functional effect on another gene product is attributed to the gene that carries the variant. The Extractor attached the effect to the variant mention because it is the grammatical subject, and that duplicated the relation at the wrong level."
+   },
+   {
+    "id": "X15",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Positive_Correlation",
+     "E6"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The sentence 'a missense variant in the gene encoding a component of the sulfonylurea receptor (ABCC8 p.A1369S) ... is associated with increased insulin secretion' was annotated as Positive_Correlation between the receptor gene E1 and insulin E6. The convention seems to be that the gene product is the entity whose activity (channel closure) raises insulin secretion. The Extractor saw the variant as the only actor and did not carry the effect up to the gene, even after the hint. It should report gene/gene-product -> insulin Positive_Correlation when a variant of that gene is said to increase insulin secretion."
+   },
+   {
+    "id": "X16",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "Association",
+     "E5"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The text says the p.A1369S variant 'promotes closure of the target channel of sulfonylurea therapy' and 'mimics the effects of sulfonylurea therapy'. The annotators recorded this pharmacogenetic link between the drug and the variant as an Association. The Extractor did not pair the chemical with the variant because neither acts on the other directly, but a variant described as mimicking or modulating a drug's target should be linked to that drug with Association."
+   }
+  ]
+ },
+ {
+  "item": "17074608",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "Valproate induced chorea."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "Valproate induced encephalopathy."
+    },
+    {
+     "head": "E4",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "Nonketotic hyperglycinemia involves accumulation of glycine."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "Valproate therapy unmasked/induced symptoms in atypical nonketotic hyperglycinemia."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "3 of your 4 relations are in the reference.\nNot in the reference, in either direction: E1 -[Association]-> E4.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "Valproate induced chorea."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "Valproate induced encephalopathy."
+    },
+    {
+     "head": "E4",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "Nonketotic hyperglycinemia involves accumulation of glycine."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X17",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E4"
+    ],
+    "reference": null,
+    "reason": "Valproate therapy unmasked/induced symptoms in atypical nonketotic hyperglycinemia.",
+    "status": "fixed",
+    "comment": "The text says valproate induced chorea and encephalopathy (E2, E3). Nonketotic hyperglycinemia is the patient's underlying inborn metabolic disorder, which was only found after those symptoms appeared. Valproate did not cause it or treat it, and it only provides the setting in which the drug reaction happened. The annotators appear to link a drug only to the adverse effects it caused, not to a pre-existing condition that it 'unmasked'. The Extractor wrongly treated the reason the symptoms came to light, or the patient's background disease, as a chemical-disease association."
+   }
+  ]
+ },
+ {
+  "item": "28260110",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "Emodin downregulated FASN protein expression and inhibited its enzymatic activity."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E3",
+     "reason": "Emodin exhibits anticancer effects in colon cancer, inhibiting proliferation and inducing apoptosis."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E7",
+     "reason": "Emodin exhibits an anticancer effect in various types of human cancer."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "High FASN expression is important in colon carcinoma development."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "FASN is the key enzyme for de novo fatty acid synthesis."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E11",
+     "reason": "Emodin reduced the levels of intracellular free fatty acids."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E11",
+     "reason": "FASN activity relates to intracellular free fatty acid levels."
+    },
+    {
+     "head": "E1",
+     "relation": "Cotreatment",
+     "tail": "E16",
+     "reason": "Combined treatment of emodin and cerulenin had an additive effect."
+    },
+    {
+     "head": "E16",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "Cerulenin is a FASN inhibitor."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E17",
+     "reason": "Palmitate is the final product of the FASN reaction."
+    },
+    {
+     "head": "E17",
+     "relation": "Negative_Correlation",
+     "tail": "E1",
+     "reason": "Palmitate rescued emodin-induced loss of viability and apoptosis."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E18",
+     "reason": "Emodin altered PI3K signaling."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E19",
+     "reason": "Emodin altered Akt signaling."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E20",
+     "reason": "Emodin altered MAPK/ERK1/2 signaling."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E21",
+     "reason": "Emodin altered MAPK/ERK1/2 signaling."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E18",
+     "reason": "PI3K is a FASN-involved signaling pathway."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E19",
+     "reason": "Akt is a FASN-involved signaling pathway."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E20",
+     "reason": "MAPK/ERK1/2 is a FASN-involved signaling pathway."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E21",
+     "reason": "MAPK/ERK1/2 is a FASN-involved signaling pathway."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "16 of your 19 relations are in the reference.\nNot in the reference, in either direction: E2 -[Association]-> E11.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Negative_Correlation]-> E17; E2 -[Positive_Correlation]-> E3.\nThe reference has 3 relation(s) you did not report. Their head entities: E2 \"fatty acid synthase\" (GeneOrGeneProduct), E3 \"colon cancer\" (DiseaseOrPhenotypicFeature).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "Emodin downregulated FASN protein expression and inhibited its enzymatic activity."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E3",
+     "reason": "Emodin exhibits anticancer effects in colon cancer, inhibiting proliferation and inducing apoptosis."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E7",
+     "reason": "Emodin exhibits an anticancer effect in various types of human cancer."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "FASN is important in colon carcinoma development and is a target for colon cancer therapy."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "FASN is the key enzyme for de novo fatty acid synthesis."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E11",
+     "reason": "Emodin reduced the levels of intracellular free fatty acids."
+    },
+    {
+     "head": "E1",
+     "relation": "Cotreatment",
+     "tail": "E16",
+     "reason": "Combined treatment of emodin and cerulenin had an additive effect."
+    },
+    {
+     "head": "E16",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "Cerulenin is a FASN inhibitor."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E17",
+     "reason": "Palmitate is the final product of the FASN reaction."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E17",
+     "reason": "Palmitate rescued emodin-induced effects on viability and apoptosis."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E18",
+     "reason": "Emodin altered PI3K signaling."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E19",
+     "reason": "Emodin altered Akt signaling."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E20",
+     "reason": "Emodin altered MAPK/ERK1/2 signaling."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E21",
+     "reason": "Emodin altered MAPK/ERK1/2 signaling."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E18",
+     "reason": "PI3K is a FASN-involved signaling pathway."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E19",
+     "reason": "Akt is a FASN-involved signaling pathway."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E20",
+     "reason": "MAPK/ERK1/2 is a FASN-involved signaling pathway."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E21",
+     "reason": "MAPK/ERK1/2 is a FASN-involved signaling pathway."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "FASN activity was measured by monitoring oxidation of NADPH, its cofactor."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "De novo fatty acid synthesis is important in the development of colon carcinoma."
+    },
+    {
+     "head": "E3",
+     "relation": "Negative_Correlation",
+     "tail": "E16",
+     "reason": "Cerulenin combined with emodin additively enhanced antiproliferation and apoptosis of colon cancer cells."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X18",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E17"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E17"
+    ],
+    "reason": "Palmitate rescued emodin-induced loss of viability and apoptosis.",
+    "status": "fixed",
+    "comment": "The text does not show emodin changing palmitate levels, or the reverse. Palmitate only rescues emodin-induced effects on cell viability and apoptosis, so this is an interaction between the two chemicals' effects on a cell outcome, which the annotators record as Association. The Extractor saw 'rescued' as opposition and took it as a directional Negative_Correlation between the two chemicals, but nothing in the text says one raises or lowers the other."
+   },
+   {
+    "id": "X19",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Association",
+     "E11"
+    ],
+    "reference": null,
+    "reason": "FASN activity relates to intracellular free fatty acid levels.",
+    "status": "fixed",
+    "comment": "The annotators recorded no FASN-free fatty acid relation here. The text links free fatty acids to emodin ('reduced the levels of intracellular free fatty acids'), and 'free fatty acid' otherwise appears only as an assay readout next to FASN activity. The Extractor inferred a biochemical link from FASN's general role and from the two measurements standing side by side, which is a link the text never states."
+   },
+   {
+    "id": "X20",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Positive_Correlation",
+     "E3"
+    ],
+    "reference": [
+     "E2",
+     "Association",
+     "E3"
+    ],
+    "reason": "High FASN expression is important in colon carcinoma development.",
+    "status": "fixed",
+    "comment": "The text says FASN 'is important in the development of colon carcinoma' and that its high expression is a 'promising molecular target for colon cancer therapy'. Neither is a measured statement that more FASN goes with more disease, so the annotators used the generic Association. The Extractor took 'high expression' and 'important in development' as evidence of a directional Positive_Correlation; this is a background importance or target statement, and those get Association."
+   },
+   {
+    "id": "X21",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E10"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "FASN activity was measured by monitoring oxidation of NADPH, which is FASN's cofactor and substrate in the reaction, so the text directly connects the enzyme to this chemical. The annotators record such a cofactor or substrate link, even when it appears in a methods sentence, as Association. The Extractor wrongly dismissed the sentence as assay methodology and gave it no relation content."
+   },
+   {
+    "id": "X22",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Association",
+     "E4"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The second sentence describes de novo fatty acid synthesis as 'important in the development of colon carcinoma', which ties fatty acid to the disease, so the annotators recorded an Association. The Extractor read the sentence only as FASN-colon cancer and missed that its subject, fatty acid synthesis, also links fatty acid itself to colon carcinoma."
+   },
+   {
+    "id": "X23",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Negative_Correlation",
+     "E16"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "Cerulenin, a FASN inhibitor, was combined with emodin and 'had an additive effect' on antiproliferation and apoptosis in colon cancer cells, and the abstract frames this as colon cancer therapy. The annotators read this as cerulenin acting against the disease, which they record as Negative_Correlation between the chemical and the disease. The Extractor treated cerulenin only as a FASN inhibitor or emodin's partner and missed its anticancer effect on colon cancer cells."
+   }
+  ]
+ },
+ {
+  "item": "24911645",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E4",
+     "reason": "GFC shows anticonvulsant activity, increasing latency to first seizure."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "Pilocarpine induces seizures."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E15",
+     "reason": "Pilocarpine induces status epilepticus."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E15",
+     "reason": "GFC reduces installation of pilocarpine-induced status epilepticus."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E10",
+     "reason": "GFC75 increased hippocampal GABA content."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E11",
+     "reason": "GFC75 decreased glutamine/glutamate levels."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E12",
+     "reason": "GFC75 decreased aspartate levels."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E14",
+     "reason": "GFC75 increased AChE activity."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "8 of your 8 relations are in the reference.\nThe reference has 8 relation(s) you did not report. Their head entities: E2 \"garcinielliptone FC\" (ChemicalEntity), E3 \"pilocarpine\" (ChemicalEntity).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E4",
+     "reason": "GFC shows anticonvulsant activity, increasing latency to first seizure."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "Pilocarpine induces seizures."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E15",
+     "reason": "Pilocarpine induces status epilepticus."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E15",
+     "reason": "GFC reduces installation of pilocarpine-induced status epilepticus."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E10",
+     "reason": "GFC75 increased hippocampal GABA content."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E11",
+     "reason": "GFC75 decreased glutamine/glutamate levels."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E12",
+     "reason": "GFC75 decreased aspartate levels."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E14",
+     "reason": "GFC75 increased AChE activity."
+    },
+    {
+     "head": "E2",
+     "relation": "Cotreatment",
+     "tail": "E3",
+     "reason": "Mice were treated with GFC75 plus pilocarpine (P400)."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "GABA content was measured in the pilocarpine seizure model and is modulated in it."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E11",
+     "reason": "Glutamine/glutamate levels were measured and modulated in the pilocarpine model."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E12",
+     "reason": "Aspartate levels were measured in pilocarpine-seized mice."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E14",
+     "reason": "AChE activity was modulated in the pilocarpine model."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E6",
+     "reason": "The GFC source is used in folk medicine to treat skin diseases."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E8",
+     "reason": "The GFC source seed decoction is used to treat diarrheas."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E9",
+     "reason": "The GFC source seed decoction is used to treat inflammatory diseases."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X24",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Cotreatment",
+     "E3"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The text repeatedly describes mice 'treated with GFC75 plus P400' (and pretreated with GFC in pilocarpine-induced seizures), so the two chemicals are given together as one treatment, which the annotators record as Cotreatment. The Extractor probably saw pilocarpine only as the seizure-inducing model agent and not as a co-administered chemical. Any explicit 'X plus Y' or 'pretreated with X ... Y-induced' wording between two chemicals should yield Cotreatment."
+   },
+   {
+    "id": "X25",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Negative_Correlation",
+     "E6"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The sentence 'It is widely used in folk medicine to treat skin diseases' follows the statement that GFC is isolated from Platonia insignis seed extract, and the annotators link the treatment use to GFC. The Extractor likely skipped it because 'It' grammatically points to the plant or extract. The convention seems to be that a traditional therapeutic use of the source plant or extract counts as a Negative_Correlation between the isolated compound and the disease treated."
+   },
+   {
+    "id": "X26",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Negative_Correlation",
+     "E8"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "'The seed decoction has been used to treat diarrheas' is credited to GFC, the compound isolated from that seed, as a treatment (Negative_Correlation). The Extractor did not carry the folk-medicine treatment claim over from the seed decoction to the compound. By the annotators' convention, 'used to treat' statements about the source extract count as Negative_Correlation for the named isolated chemical."
+   },
+   {
+    "id": "X27",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Negative_Correlation",
+     "E9"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "This is the same sentence and the same convention as X26: the seed decoction 'used to treat ... inflammatory diseases' is credited to GFC as a Negative_Correlation. The Extractor should apply the source-to-compound attribution to every disease listed in a coordinated 'used to treat' clause, not stop at the first one."
+   },
+   {
+    "id": "X28",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Negative_Correlation",
+     "E11"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "Glutamine levels 'detected a decrease' in hippocampus of mice 'treated with GFC75 plus P400', and the annotators attribute this decrease to both co-administered chemicals, pilocarpine included. The Extractor reasoned that the effect belongs only to GFC, because the comparison is against seized mice (pilocarpine alone). The convention appears to be that a change measured after a combined 'X plus Y' treatment is linked to each component, so pilocarpine gets Negative_Correlation with glutamine."
+   },
+   {
+    "id": "X29",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Negative_Correlation",
+     "E12"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "Aspartate is in the same sentence as glutamine, with a 5.21% decrease after 'GFC75 plus P400'. The annotators give the decrease to pilocarpine as well as GFC (Negative_Correlation). The Extractor again kept pilocarpine out because it was only the seizure-inducing baseline. Under the annotators' convention, each chemical in the combined treatment receives the measured direction of change."
+   },
+   {
+    "id": "X30",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Positive_Correlation",
+     "E10"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "GABA content of mice 'treated with GFC75 plus P400 showed an increase of 46.90%', and the annotators link this increase to pilocarpine as part of the co-treatment (Positive_Correlation). The Extractor did not accept the attribution because the increase is relative to seized mice. The convention is to credit effects observed under an 'X plus Y' regimen to both co-administered chemicals, whatever the control group design."
+   },
+   {
+    "id": "X31",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Positive_Correlation",
+     "E14"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "Mice 'treated with GFC75 plus P400 showed an increase in AChE activity (63.30%)', and the annotators record pilocarpine as Positive_Correlation with AChE because it is part of that combined treatment. The Extractor wrongly limited the effect to GFC alone. When a gene-product activity changes under a cotreatment, the Extractor should link the change to every chemical in the cotreatment, including the model-inducing agent."
+   }
+  ]
+ },
+ {
+  "item": "15018851",
+  "first": {
+   "relations": [
+    {
+     "head": "E7",
+     "relation": "Negative_Correlation",
+     "tail": "E4",
+     "reason": "Ganciclovir is used as an anti-CMV treatment."
+    },
+    {
+     "head": "E8",
+     "relation": "Negative_Correlation",
+     "tail": "E4",
+     "reason": "Cidofovir is used as an anti-CMV treatment."
+    },
+    {
+     "head": "E9",
+     "relation": "Negative_Correlation",
+     "tail": "E4",
+     "reason": "Foscarnet is used as an anti-CMV treatment."
+    },
+    {
+     "head": "E10",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "UL97 protein kinase changes are responsible for resistance to ganciclovir."
+    },
+    {
+     "head": "E11",
+     "relation": "Association",
+     "tail": "E9",
+     "reason": "N495K substitution coincided with decreased sensitivity to foscarnet."
+    },
+    {
+     "head": "E12",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "L501I substitution caused cross-resistance to ganciclovir."
+    },
+    {
+     "head": "E12",
+     "relation": "Association",
+     "tail": "E8",
+     "reason": "L501I substitution caused cross-resistance to cidofovir."
+    },
+    {
+     "head": "E11",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "N495K variant was detected in CMV isolates from the infected patient."
+    },
+    {
+     "head": "E12",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "L501I variant was detected in CMV isolates from the infected patient."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "4 of your 9 relations are in the reference.\nNot in the reference, in either direction: E4 -[Association]-> E11; E4 -[Association]-> E12.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E7 -[Association]-> E12; E8 -[Association]-> E12; E9 -[Association]-> E11.\nThe reference has 3 relation(s) you did not report. Their head entities: E4 \"Long-term anti-cytomegalovirus\" (DiseaseOrPhenotypicFeature), E8 \"cidofovir\" (ChemicalEntity), E9 \"foscarnet\" (ChemicalEntity).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E7",
+     "relation": "Negative_Correlation",
+     "tail": "E4",
+     "reason": "Ganciclovir is used as an anti-CMV treatment."
+    },
+    {
+     "head": "E8",
+     "relation": "Negative_Correlation",
+     "tail": "E4",
+     "reason": "Cidofovir is used as an anti-CMV treatment."
+    },
+    {
+     "head": "E9",
+     "relation": "Negative_Correlation",
+     "tail": "E4",
+     "reason": "Foscarnet is used as an anti-CMV treatment."
+    },
+    {
+     "head": "E10",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "UL97 protein kinase changes are responsible for resistance to ganciclovir."
+    },
+    {
+     "head": "E9",
+     "relation": "Negative_Correlation",
+     "tail": "E11",
+     "reason": "N495K substitution decreased sensitivity to foscarnet."
+    },
+    {
+     "head": "E7",
+     "relation": "Negative_Correlation",
+     "tail": "E12",
+     "reason": "L501I substitution caused resistance to ganciclovir."
+    },
+    {
+     "head": "E8",
+     "relation": "Negative_Correlation",
+     "tail": "E12",
+     "reason": "L501I substitution caused resistance to cidofovir."
+    },
+    {
+     "head": "E8",
+     "relation": "Cotreatment",
+     "tail": "E9",
+     "reason": "Cidofovir and foscarnet were given as successive anti-CMV treatments."
+    },
+    {
+     "head": "E9",
+     "relation": "Cotreatment",
+     "tail": "E7",
+     "reason": "Foscarnet and ganciclovir were given as successive anti-CMV treatments."
+    },
+    {
+     "head": "E4",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "UL97 protein kinase changes in CMV isolates underlie treatment resistance."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 3,
+  "errors": [
+   {
+    "id": "X32",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E4",
+     "Association",
+     "E11"
+    ],
+    "reference": null,
+    "reason": "N495K variant was detected in CMV isolates from the infected patient.",
+    "status": "fixed",
+    "comment": "The text never ties N495K to CMV infection as a disease; it only says N495K in DNA polymerase coincided with lower foscarnet sensitivity. The annotators linked the variant only to the drug. The Extractor turned 'detected in CMV isolates' into a disease-variant association, but simply finding a mutation in the pathogen's isolates is not a recorded relation."
+   },
+   {
+    "id": "X33",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E4",
+     "Association",
+     "E12"
+    ],
+    "reference": null,
+    "reason": "L501I variant was detected in CMV isolates from the infected patient.",
+    "status": "fixed",
+    "comment": "L501I is described only as the cause of cross-resistance to ganciclovir and cidofovir, and the annotators recorded it only against those drugs. Do not link a variant to the infection/disease entity just because the variant was found in the pathogen's isolates."
+   },
+   {
+    "id": "X34",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E7",
+     "Association",
+     "E12"
+    ],
+    "reference": [
+     "E7",
+     "Negative_Correlation",
+     "E12"
+    ],
+    "reason": "L501I substitution caused cross-resistance to ganciclovir.",
+    "status": "fixed",
+    "comment": "The text says L501I caused cross-resistance to ganciclovir, meaning the variant lowers the drug's effect. The annotators code this as Negative_Correlation, not generic Association. When a variant confers resistance or reduced sensitivity to a drug, use Negative_Correlation."
+   },
+   {
+    "id": "X35",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E8",
+     "Association",
+     "E12"
+    ],
+    "reference": [
+     "E8",
+     "Negative_Correlation",
+     "E12"
+    ],
+    "reason": "L501I substitution caused cross-resistance to cidofovir.",
+    "status": "fixed",
+    "comment": "Same sentence as X34: L501I causes resistance to cidofovir, so the drug's efficacy falls when the variant is present, which the annotators record as Negative_Correlation. The Extractor fell back to Association even though the direction (resistance) is stated explicitly."
+   },
+   {
+    "id": "X36",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E9",
+     "Association",
+     "E11"
+    ],
+    "reference": [
+     "E9",
+     "Negative_Correlation",
+     "E11"
+    ],
+    "reason": "N495K substitution coincided with decreased sensitivity to foscarnet.",
+    "status": "fixed",
+    "comment": "'Decreased sensitivity to foscarnet coincided with the appearance of N495K' is a directional, inverse link between the variant and the drug's effect, and the annotators label it Negative_Correlation. Words like 'decreased sensitivity' or 'resistance' tied to a variant should trigger Negative_Correlation, not Association."
+   },
+   {
+    "id": "X37",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "Association",
+     "E6"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text uses glycoprotein B (gB) genotyping to study CMV interstrain variability. The annotators treat a CMV gene used to type or characterise the CMV infection as associated with the CMV disease entity (E4, which covers the CMV mentions). The Extractor skipped this as purely methodological, but the convention appears to be that a pathogen gene analysed in the context of that infection is recorded as an Association with the infection."
+   },
+   {
+    "id": "X38",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E8",
+     "Association",
+     "E10"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text says resistance to ganciclovir, cidofovir and foscarnet was detected, and that UL97 protein kinase changes caused ganciclovir resistance. The annotators appear to link the resistance-determining viral gene to every antiviral drug in the same resistance discussion, not only the one named next to it. The Extractor limited UL97 to ganciclovir, but here a resistance gene is linked to all co-discussed antivirals as Association."
+   },
+   {
+    "id": "X39",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E9",
+     "Association",
+     "E10"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "As in X38, the annotators recorded an Association between UL97 protein kinase and foscarnet, even though the text ties foscarnet resistance to a DNA polymerase change, not to UL97. This looks like a convention: the key viral resistance gene is linked to each antiviral drug whose resistance is discussed in the same passage. The Extractor read the sentence-level mapping too strictly."
+   }
+  ]
+ },
+ {
+  "item": "16410744",
+  "first": {
+   "relations": [
+    {
+     "head": "E4",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "TP53 mutations were found in 22% of glioblastomas."
+    },
+    {
+     "head": "E5",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "PTEN mutations were found in 21% of glioblastomas."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E1",
+     "reason": "EGFR amplification occurred in 32% of glioblastomas."
+    },
+    {
+     "head": "E7",
+     "relation": "Negative_Correlation",
+     "tail": "E1",
+     "reason": "p16 homozygous deletion occurred in 42% of glioblastomas."
+    },
+    {
+     "head": "E6",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "EGFR amplification was positively associated with p16 deletion."
+    },
+    {
+     "head": "E4",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "TP53 mutations were inversely associated with p16 deletion."
+    },
+    {
+     "head": "E8",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "Allele frequencies of the codon 787 polymorphism in glioblastomas differed significantly between Japan and Switzerland."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "The Gln/Gln polymorphism status differed between Japanese and Swiss glioblastomas."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "3 of your 8 relations are in the reference.\nNot in the reference, in either direction: E1 -[Association]-> E5.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Negative_Correlation]-> E7; E1 -[Positive_Correlation]-> E6; E4 -[Association]-> E7; E6 -[Association]-> E7.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E4",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "TP53 mutations were found in 22% of glioblastomas."
+    },
+    {
+     "head": "E6",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "EGFR amplification and kinase-domain mutations were found in glioblastomas."
+    },
+    {
+     "head": "E7",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "p16 homozygous deletion was found in 42% of glioblastomas."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E7",
+     "reason": "The text reports a positive association between EGFR amplification and p16 deletion."
+    },
+    {
+     "head": "E4",
+     "relation": "Negative_Correlation",
+     "tail": "E7",
+     "reason": "The text reports an inverse association between TP53 mutations and p16 deletion."
+    },
+    {
+     "head": "E8",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "Allele frequencies of the codon 787 polymorphism in glioblastomas differed significantly between Japan and Switzerland."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "The Gln/Gln polymorphism status differed between Japanese and Swiss glioblastomas."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X40",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E5"
+    ],
+    "reference": null,
+    "reason": "PTEN mutations were found in 21% of glioblastomas.",
+    "status": "fixed",
+    "comment": "PTEN appears only once, as a mutation frequency count (13 of 63 cases), and it is never part of the association analyses or the conclusions. The annotators linked glioblastoma only to genes that carry the study's findings (EGFR, p16, TP53 in the association sentences). The Extractor treated a bare prevalence count as a disease-gene relation. Do not turn a single 'X% of cases had a mutation in gene Y' statement into a relation if the gene plays no further role in the text."
+   },
+   {
+    "id": "X41",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E7"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E7"
+    ],
+    "reason": "p16 homozygous deletion occurred in 42% of glioblastomas.",
+    "status": "fixed",
+    "comment": "The text only reports how often p16 homozygous deletion occurs in glioblastomas (42%). It does not say that losing p16 raises or lowers the disease. The annotators use Association when a gene alteration is simply observed in a disease. The Extractor wrongly turned the type of alteration (deletion, i.e. loss) into a Negative_Correlation with the disease."
+   },
+   {
+    "id": "X42",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E6"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E6"
+    ],
+    "reason": "EGFR amplification occurred in 32% of glioblastomas.",
+    "status": "fixed",
+    "comment": "As with p16, the text only gives the frequency of EGFR amplification in glioblastomas (32%) and makes no directional claim that more EGFR increases the disease. So the annotators recorded Association. The Extractor wrongly read 'amplification' as Positive_Correlation; a gain-type alteration observed in a disease is still only an Association."
+   },
+   {
+    "id": "X43",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E4",
+     "Association",
+     "E7"
+    ],
+    "reference": [
+     "E4",
+     "Positive_Correlation",
+     "E7"
+    ],
+    "reason": "TP53 mutations were inversely associated with p16 deletion.",
+    "status": "still wrong",
+    "comment": "The text gives an explicit directional statistical link between the two genes ('inverse association between TP53 mutations and p16 deletion', p=0.049). Annotators assign a correlation type to such gene-gene co-occurrence findings instead of the generic Association. Here, an inverse relation between two loss-type alterations (mutation and deletion) was recorded as Positive_Correlation, since the two negatives cancel out at the gene level. The Extractor defaulted to Association despite the clear direction. It should work out the sign by combining the direction of each alteration with the direction of the association."
+   },
+   {
+    "id": "X44",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E6",
+     "Association",
+     "E7"
+    ],
+    "reference": [
+     "E6",
+     "Negative_Correlation",
+     "E7"
+    ],
+    "reason": "EGFR amplification was positively associated with p16 deletion.",
+    "status": "still wrong",
+    "comment": "The text reports a significant positive association (p=0.009) between EGFR amplification, a gain of EGFR, and p16 deletion, a loss of p16. So at the gene level, more EGFR goes with less p16, and the annotators recorded Negative_Correlation. The Extractor kept the generic Association and copied the word 'positive' from the text. It should translate the co-occurrence of alterations into the direction of each gene's amount: gain plus loss gives Negative_Correlation."
+   }
+  ]
+ },
+ {
+  "item": "21496008",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "ARX mutations cause intellectual disability; ARX was screened in ID patients."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "ARX mutations cause brain and genital malformations."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "The pA1 expansion is a frequent ARX mutation causing ID and was screened for in ID patients."
+    },
+    {
+     "head": "E7",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "The pA2 duplication is a frequent ARX mutation causing ID, found in ID families."
+    },
+    {
+     "head": "E8",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "The dup24bp mutation was found in families with ID."
+    },
+    {
+     "head": "E9",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "The dup27bp duplication was found in ID patients and correlates with severity."
+    },
+    {
+     "head": "E10",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "The dup33bp duplication was found in ID patients and correlates with severity."
+    },
+    {
+     "head": "E11",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "The novel homeodomain mutation was found in ID patients and correlates with clinical severity."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "7 of your 8 relations are in the reference.\nNot in the reference, in either direction: E1 -[Association]-> E3.\nThe reference has 1 relation(s) you did not report. Their head entities: E1 \"Aristaless-related homeobox\" (GeneOrGeneProduct).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "ARX mutations cause intellectual disability; ARX was screened in ID patients."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "ARX contains four polyalanine tracts that are expanded by mutations."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "The pA1 expansion is a frequent ARX mutation causing ID and was screened for in ID patients."
+    },
+    {
+     "head": "E7",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "The pA2 duplication is a frequent ARX mutation causing ID, found in ID families."
+    },
+    {
+     "head": "E8",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "The dup24bp mutation was found in families with ID."
+    },
+    {
+     "head": "E9",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "The dup27bp duplication was found in ID patients and correlates with severity."
+    },
+    {
+     "head": "E10",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "The dup33bp duplication was found in ID patients and correlates with severity."
+    },
+    {
+     "head": "E11",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "The novel homeodomain mutation was found in ID patients and correlates with clinical severity."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X45",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E3"
+    ],
+    "reference": null,
+    "reason": "ARX mutations cause brain and genital malformations.",
+    "status": "fixed",
+    "comment": "The sentence names 'brain and genital malformations' only as one end of a broad background range ('a diverse spectrum of human disorders, ranging from severe ... to ...'). The annotators did not link the gene to this endpoint. It looks like a convention: a disorder mentioned only as an illustrative extreme of a general spectrum is not recorded as a gene-disease Association, while the disease the study actually investigates (here intellectual disability, the screened cohort's condition) is. The Extractor treated the generic background phrase 'ARX mutations cause' as enough evidence for every disorder in the list."
+   },
+   {
+    "id": "X46",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E5"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The text says 'ARX is a transcription factor with multiple domains that include four polyalanine (pA) tracts', and the rest of the abstract is about expansions and duplications of these tracts. The annotators record this structural relationship, where the gene product contains polyalanine stretches that are central to its mutations, as a gene-chemical Association. The Extractor probably treated 'polyalanine' as a protein-domain description rather than a chemical entity that interacts with the gene, so it reported nothing for the pair."
+   }
+  ]
+ },
+ {
+  "item": "7811247",
+  "first": {
+   "relations": [
+    {
+     "head": "E4",
+     "relation": "Positive_Correlation",
+     "tail": "E1",
+     "reason": "The missense mutation is proposed to generate ALD per se."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "A novel mutation of the ALD gene is found in the ALD family."
+    },
+    {
+     "head": "E4",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "The Addison-only sibling carried the disease-causing mutation."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "Affected members accumulate very long chain fatty acids."
+    },
+    {
+     "head": "E4",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "The mutation is proposed to generate the metabolic defect of fatty acid accumulation."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "3 of your 5 relations are in the reference.\nNot in the reference, in either direction: E1 -[Positive_Correlation]-> E6; E4 -[Positive_Correlation]-> E6.\nThe reference has 1 relation(s) you did not report. Their head entities: E2 \"ALD\" (GeneOrGeneProduct).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E4",
+     "relation": "Positive_Correlation",
+     "tail": "E1",
+     "reason": "The missense mutation is proposed to generate ALD per se."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "A novel mutation of the ALD gene is found in the ALD family."
+    },
+    {
+     "head": "E4",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "The Addison-only sibling carried the disease-causing mutation."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "The Addison-only phenotype is one of the phenotypes in family members carrying the ALD gene mutation."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X47",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E6"
+    ],
+    "reference": null,
+    "reason": "Affected members accumulate very long chain fatty acids.",
+    "status": "fixed",
+    "comment": "The text only says, in a parenthetical, that the affected family members accumulate very long chain fatty acids. It never states a disease-chemical correlation, and the annotators did not record one. The convention appears to be that a biochemical marker mentioned in passing as part of a patient description is not annotated as a relation to the disease. The Extractor turned a descriptive aside into a Positive_Correlation."
+   },
+   {
+    "id": "X48",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E4",
+     "Positive_Correlation",
+     "E6"
+    ],
+    "reference": null,
+    "reason": "The mutation is proposed to generate the metabolic defect of fatty acid accumulation.",
+    "status": "fixed",
+    "comment": "The mutation is said to generate 'the metabolic defect'. Linking that defect to very long chain fatty acids takes an inference across sentences, because the text never directly relates the variant to the chemical. The annotators did not record variant-chemical links that are this indirect. The Extractor chained the parenthetical fatty acid accumulation onto the mutation's proposed effect and treated that chain as a stated relation."
+   },
+   {
+    "id": "X49",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E5"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The text reports that a sibling with the Addison-only phenotype carried the ALD gene mutation, so the gene is linked to that phenotype through the mutation the carriers share. The annotators record a gene-disease Association when carriers of a mutation in the gene show the disease, even when the variant is the entity named in the sentence. The Extractor wrongly ignored Addison as a phenotype in the list of mutation carriers and did not attach it to the ALD gene."
+   }
+  ]
+ },
+ {
+  "item": "19923525",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "Nimodipine prevents/attenuates memory impairment."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "Nitroglycerin injection produced memory impairment."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "Nitroglycerin induces hypotension."
+    },
+    {
+     "head": "E1",
+     "relation": "Cotreatment",
+     "tail": "E3",
+     "reason": "Mice were given nitroglycerin together with nimodipine."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "Nimodipine effect attributed to preservation of calcium homeostasis."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "4 of your 5 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Cotreatment]-> E3.\nThe reference has 1 relation(s) you did not report. Their head entities: E1 \"Nimodipine\" (ChemicalEntity).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "Nimodipine prevents/attenuates memory impairment."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "Nitroglycerin injection produced memory impairment."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "Nitroglycerin induces hypotension."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E3",
+     "reason": "Nimodipine counteracts the memory disruption caused by nitroglycerin."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "Nimodipine effect attributed to preservation of calcium homeostasis."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E4",
+     "reason": "Nimodipine given at hypotension onset protects against its consequences, preserving calcium homeostasis during hypotension."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X50",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Cotreatment",
+     "E3"
+    ],
+    "reference": [
+     "E1",
+     "Negative_Correlation",
+     "E3"
+    ],
+    "reason": "Mice were given nitroglycerin together with nimodipine.",
+    "status": "fixed",
+    "comment": "The text says NIMO 'attenuated the disruption in consolidation of long-term memory caused by NTG' and that NTG + NIMO mice kept normal latencies, so nimodipine counteracts nitroglycerin's harmful effect. The annotators record this antagonism between the two drugs as Negative_Correlation. The Extractor looked only at the fact that the drugs were given together (group 4) and chose Cotreatment, when the paper's point is that one drug blocks the other's effect. Convention: when one chemical is described as preventing or attenuating another chemical's effect, label the pair Negative_Correlation, even if they were co-administered."
+   },
+   {
+    "id": "X51",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E4"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "Nimodipine is given 'at the onset of' NTG-induced hypotension, 'did not improve latency in the absence of hypotension', and its effect is attributed to 'preservation of calcium homeostasis during hypotension'. It also lowered blood pressure itself (88.1 to 80.0 mm Hg) but did not prevent the NTG-induced drop. The link is therefore real but has no clear direction, and the annotators record that as Association. The Extractor probably skipped the pair because nimodipine neither causes nor prevents the hypotension. Convention: when a chemical's effect is repeatedly framed as depending on or occurring during a disease or phenotype, without a clear increase or decrease, label the pair Association rather than leaving it out."
+   }
+  ]
+ },
+ {
+  "item": "16167916",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "Raloxifene treatment significantly decreased plasma TAFI antigen concentrations."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "Raloxifene treatment significantly increased tPA antigen concentrations."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E9",
+     "reason": "Raloxifene treatment is associated with increased risk of venous thromboembolism."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E9",
+     "reason": "Increased venous thromboembolism risk may be related to increased tPA levels."
+    },
+    {
+     "head": "E1",
+     "relation": "Cotreatment",
+     "tail": "E8",
+     "reason": "Women were given raloxifene hydrochloride plus calcium."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "4 of your 5 relations are in the reference.\nNot in the reference, in either direction: E1 -[Cotreatment]-> E8.\nThe reference has 3 relation(s) you did not report. Their head entities: E1 \"raloxifene\" (ChemicalEntity).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "Raloxifene treatment significantly decreased plasma TAFI antigen concentrations."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "Raloxifene treatment significantly increased tPA antigen concentrations."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E9",
+     "reason": "Raloxifene treatment is associated with increased risk of venous thromboembolism."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E9",
+     "reason": "Increased venous thromboembolism risk may be related to increased tPA levels."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "PAI-1 levels were studied as a marker of the effects of raloxifene administration."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E6",
+     "reason": "Raloxifene was given as therapy to women with osteopenia."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E7",
+     "reason": "Raloxifene was given as therapy to women with osteoporosis."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X52",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Cotreatment",
+     "E8"
+    ],
+    "reference": null,
+    "reason": "Women were given raloxifene hydrochloride plus calcium.",
+    "status": "fixed",
+    "comment": "Calcium is the background supplement both arms received, and the controls got calcium alone. The study is about raloxifene, not about combining it with calcium, so the annotators did not record Cotreatment. The Extractor read 'X plus Y' in a dosing sentence as a drug combination. A supplement that is the shared baseline of the treatment and control arms is a study-design detail, not a cotreatment relation."
+   },
+   {
+    "id": "X53",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E4"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "PAI-1 is one of the three fibrinolysis markers the study measured to judge raloxifene's effect, as the title and background say. The results report no significant change for it, but the annotators still record raloxifene-PAI-1 as Association. The Extractor wrongly skipped a gene that was measured as an outcome of the drug just because it showed no significant change. The convention seems to be that every marker examined for a drug's effect gets at least Association."
+   },
+   {
+    "id": "X54",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Negative_Correlation",
+     "E6"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "Women with osteopenia were the patients given raloxifene, so the text implies that raloxifene treats osteopenia. The annotators record a drug given to patients with a disease as Negative_Correlation, meaning drug versus disease. The Extractor ignored this because osteopenia appeared only in the inclusion criteria and no outcome for it was reported. The convention is that the indication in a treatment study counts as a treatment relation."
+   },
+   {
+    "id": "X55",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Negative_Correlation",
+     "E7"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The reasoning is the same as for osteopenia. Postmenopausal women with osteoporosis were treated with raloxifene, which makes osteoporosis the drug's indication, and the annotators record this as raloxifene Negative_Correlation osteoporosis. The Extractor should not require a reported effect on the disease. Naming the disease as the condition of the treated population is enough under this annotation convention."
+   }
+  ]
+ },
+ {
+  "item": "17439425",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "Dexamethasone induces hypertension in rats."
+    },
+    {
+     "head": "E5",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "Glucocorticoid-induced hypertension."
+    },
+    {
+     "head": "E10",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "Adrenocorticotrophic hormone induced hypertension."
+    },
+    {
+     "head": "E6",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "GC-induced hypertension is associated with nitric oxide-redox imbalance."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The role of xanthine oxidase in dexamethasone-induced hypertension was studied."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E7",
+     "reason": "Xanthine oxidase is implicated in the production of reactive oxygen species."
+    },
+    {
+     "head": "E8",
+     "relation": "Negative_Correlation",
+     "tail": "E9",
+     "reason": "Allopurinol decreased serum urate."
+    },
+    {
+     "head": "E8",
+     "relation": "Negative_Correlation",
+     "tail": "E1",
+     "reason": "Allopurinol was used to inhibit xanthine oxidase, assessed by serum urate."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E9",
+     "reason": "Serum urate is used to assess xanthine oxidase activity and its inhibition."
+    },
+    {
+     "head": "E8",
+     "relation": "Cotreatment",
+     "tail": "E2",
+     "reason": "Rats were treated with allopurinol plus dexamethasone."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "5 of your 10 relations are in the reference.\nNot in the reference, in either direction: E1 -[Association]-> E3; E1 -[Negative_Correlation]-> E8; E2 -[Cotreatment]-> E8.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Positive_Correlation]-> E7; E1 -[Positive_Correlation]-> E9.\nThe reference has 1 relation(s) you did not report. Their head entities: E5 \"Glucocorticoid\" (ChemicalEntity).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "Dexamethasone induces hypertension in rats."
+    },
+    {
+     "head": "E5",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "Glucocorticoid-induced hypertension."
+    },
+    {
+     "head": "E10",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "Adrenocorticotrophic hormone induced hypertension."
+    },
+    {
+     "head": "E6",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "GC-induced hypertension is associated with nitric oxide-redox imbalance."
+    },
+    {
+     "head": "E8",
+     "relation": "Negative_Correlation",
+     "tail": "E9",
+     "reason": "Allopurinol decreased serum urate."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "Xanthine oxidase is implicated in the production of reactive oxygen species."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E9",
+     "reason": "Serum urate is used to assess xanthine oxidase activity."
+    },
+    {
+     "head": "E5",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "Glucocorticoid-induced hypertension is associated with nitric oxide-redox imbalance."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X56",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E3"
+    ],
+    "reference": null,
+    "reason": "The role of xanthine oxidase in dexamethasone-induced hypertension was studied.",
+    "status": "fixed",
+    "comment": "The study's conclusion is that XO activity is 'not a major determinant' of GC/dex-induced hypertension, and allopurinol did not prevent it. So the text gives a negative result for the XO-hypertension link, and the annotators did not record one. The Extractor took the title's 'role of xanthine oxidase in ... hypertension', which only states the research question, as evidence of an association. It should have followed the finding instead: a relation the study tested and rejected is not annotated."
+   },
+   {
+    "id": "X57",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E8"
+    ],
+    "reference": null,
+    "reason": "Allopurinol was used to inhibit xanthine oxidase, assessed by serum urate.",
+    "status": "fixed",
+    "comment": "The text never says outright that allopurinol inhibits XO. It only says serum urate was used 'to assess XO inhibition' and that allopurinol lowered urate. The Extractor filled in a pharmacological fact from background knowledge. The annotators appear to annotate only drug-target links the text states explicitly, not links that are inferred or simply assumed by the experimental design."
+   },
+   {
+    "id": "X58",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E7"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E7"
+    ],
+    "reason": "Xanthine oxidase is implicated in the production of reactive oxygen species.",
+    "status": "fixed",
+    "comment": "'Implicated in the production of reactive oxygen species' is hedged background wording that gives no measured direction or quantity, so the annotators chose the general Association label. The Extractor read 'production' as a definite positive correlation. When the text links two entities only loosely ('implicated in', 'involved in'), the Extractor should use Association rather than a directional type."
+   },
+   {
+    "id": "X59",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E9"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E9"
+    ],
+    "reason": "Serum urate is used to assess xanthine oxidase activity and its inhibition.",
+    "status": "fixed",
+    "comment": "Serum urate is described only as a marker 'to assess XO inhibition'. The text never says that more XO activity means more urate; the measured change in urate is attributed to allopurinol. The annotators therefore recorded a plain Association. The Extractor brought in biochemical knowledge (XO produces urate) to give it a Positive_Correlation direction that the text does not state."
+   },
+   {
+    "id": "X60",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Cotreatment",
+     "E8"
+    ],
+    "reference": null,
+    "reason": "Rats were treated with allopurinol plus dexamethasone.",
+    "status": "fixed",
+    "comment": "'Allopurinol plus dex' is just one experimental group in the study design. The text reports no combined or interactive effect of the two drugs, only that allopurinol failed to prevent dex-HT. The annotators appear to reserve Cotreatment for drug combinations whose joint effect is described as a finding. A treatment arm that lists two agents is not enough."
+   },
+   {
+    "id": "X61",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E5",
+     "Association",
+     "E6"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "Sentence 1 says 'Glucocorticoid-induced hypertension ... is associated with nitric oxide-redox imbalance'. The annotators link the inducing chemical (GC) to nitric oxide through this 'associated with' statement. The Extractor probably treated 'GC-HT' as a single disease phrase and linked NO only to hypertension, or skipped the sentence altogether. When a chemical-induced condition is said to be associated with another chemical, the inducing chemical should also be linked to that chemical with Association."
+   }
+  ]
+ }
+]

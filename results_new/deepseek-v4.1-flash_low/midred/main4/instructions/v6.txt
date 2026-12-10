@@ -1,0 +1,26 @@
+# Task
+Single sentences from PubMed abstracts that mention bacteria and diseases. You are given one sentence of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.
+
+# Entity types
+- Bacteria
+- Disease
+
+# Relation types
+- pathogen
+- connecting
+- contrasting
+
+# Permitted combinations (head type -> tail type: relation types)
+- Bacteria -> Disease: pathogen / connecting / contrasting
+No other combination is ever recorded.
+
+# How to decide: general method
+Record only relations that the sentence itself states or clearly asserts between the two mentions; do not infer one from the entity types, from known biology, from what the article is about, or by chaining through a third entity (a link from A to B and from B to C does not relate A to C). A causal or risk assertion that names a general category and then an exemplar introduced by such as carries to the exemplar.
+
+# How to decide: conventions of this dataset
+- A Bacteria-Disease pair takes pathogen only when the sentence explicitly states that the bacterium causes, infects, or is responsible for the disease itself, when it names the bacterium a pathogen of that disease (the pathogen noun modified by the disease, with the bacterium in apposition), or when the bacterium is a bare attributive modifier forming the disease name; a hyphenated -associated or -mediated compound modifier alone is connecting unless the sentence separately asserts causation. Otherwise it takes connecting for bare association or co-mention, statistical comparison, antibody detection, risk-factor or aetiology wording, prevention or model context, or a relapse/complication of a pre-existing disease; negation of reported cases does not by itself remove a relation named by a bare disease compound.
+- Notwithstanding the no-chaining rule and the exclusions below, record a connecting relation along a stated causal or risk path: the bacterium to a named disease when the bacterium is a coordinated subject of a predicate whose downstream consequence is that disease, when the bacterium is the stated cause or modifier of a disease that the sentence links to a second disease, or when the bacterium occurs inside the name of a therapy or agent that is itself listed as a risk factor for that disease.
+- Record contrasting, not connecting, when the sentence marks the association between the two mentions themselves as inverse or negative, including reduced risk or protection; a negative or absent finding about one group, or a contrast drawn between two patient groups, is not by itself a relation.
+- Do not record a relation when the bacterium appears only as an immunizing agent or source of material, as a co-administered organism in a parenthetical, as patient background, or inside a negated or rejected mechanism; when the sentence attributes an effect to one disease mention, the presence of bacterial DNA or of the organism at another disease mention is a site of detection, not a relation to that mention; a challenge outcome alone is connecting, not pathogen.
+- Do not record a relation from mere co-mention in the same clause, coordination or patient description, from separate items in coordinated lists under a shared condition, treatment or risk statement, or to the weaker comparator disease in an explicit ranking; a bacterium that only modifies a disease compound relates at most to that compound's disease, not to other diseases coordinated with it or to the patients' condition.
+- Do not distribute a relation asserted of a general disease category to its enumerated subtypes; record the relation only to the category the sentence names.

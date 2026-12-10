@@ -1,0 +1,2286 @@
+{
+  "versions": [
+    {
+      "version": 0,
+      "text": "# Task\nAbstracts of articles on diet and the microbiome. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Food\n- Nutrient\n- DietPattern\n- Microorganism\n- DiversityMetric\n- Metabolite\n- Physiology\n- Disease\n- Measurement\n- Chemical\n- Enzyme\n- Gene\n\n# Relation types\n- INCREASES: The head makes the tail greater in size, amount, intensity or degree. The direction is explicit: head acts, tail increases.\n- DECREASES: The head makes the tail smaller in size, amount, intensity or degree.\n- AFFECTS: The head produces a direct effect on the tail; the nature of the effect is not explicit.\n- IMPROVES: The head enhances the quality, condition or physiological process named by the tail.\n- WORSENS: The head diminishes the quality, condition or physiological process named by the tail.\n- CAUSES: The head brings about the condition or effect named by the tail. Implied is that the head, for example a substance or an organism, has brought about the effect.\n- PREVENTS: The head stops, hinders or eliminates the action or condition named by the tail.\n- PREDISPOSES: The head puts at risk for the disorder or condition named by the tail: a susceptibility or tendency toward a specific state or response.\n- INTERACTS_WITH: The two entities act, function or operate together. The direction of the interaction may not be explicit. (holds in both directions; report it once)\n- ASSOCIATED_WITH: An unspecified relationship between the two entities, a correlation, etc. (holds in both directions; report it once)\n- POS_ASSOCIATED_WITH: Positive correlation between the two entities. Unlike AFFECTS, the relationship is not direct. (holds in both directions; report it once)\n- NEG_ASSOCIATED_WITH: Negative correlation between the two entities. (holds in both directions; report it once)\n- HAS_COMPONENT: The tail is a constituent part of the head. For example, Food entities can have Nutrients and Chemicals as components.\n\n# Permitted combinations\nAny relation type may hold between entities of any two types.\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n(Nothing has been learned yet.)",
+      "step": 0,
+      "analysis": "generated from the dataset spec",
+      "changes": [],
+      "valid": {
+        "task": "extract",
+        "items": 37,
+        "score": 0.5479,
+        "per_relation": {
+          "AFFECTS": {
+            "tp": 29,
+            "predicted": 44,
+            "gold": 95
+          },
+          "ASSOCIATED_WITH": {
+            "tp": 8,
+            "predicted": 32,
+            "gold": 26
+          },
+          "CAUSES": {
+            "tp": 4,
+            "predicted": 22,
+            "gold": 6
+          },
+          "DECREASES": {
+            "tp": 75,
+            "predicted": 107,
+            "gold": 100
+          },
+          "HAS_COMPONENT": {
+            "tp": 18,
+            "predicted": 68,
+            "gold": 41
+          },
+          "IMPROVES": {
+            "tp": 26,
+            "predicted": 47,
+            "gold": 45
+          },
+          "INCREASES": {
+            "tp": 77,
+            "predicted": 121,
+            "gold": 113
+          },
+          "INTERACTS_WITH": {
+            "tp": 2,
+            "predicted": 2,
+            "gold": 4
+          },
+          "NEG_ASSOCIATED_WITH": {
+            "tp": 20,
+            "predicted": 24,
+            "gold": 23
+          },
+          "POS_ASSOCIATED_WITH": {
+            "tp": 19,
+            "predicted": 55,
+            "gold": 30
+          },
+          "PREDISPOSES": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 9
+          },
+          "PREVENTS": {
+            "tp": 5,
+            "predicted": 6,
+            "gold": 7
+          },
+          "WORSENS": {
+            "tp": 0,
+            "predicted": 1,
+            "gold": 5
+          }
+        },
+        "macro_f1": 0.4609,
+        "metric": "micro_f1",
+        "precision": 0.535,
+        "recall": 0.5615,
+        "f1": 0.5479,
+        "tp": 283,
+        "predicted": 529,
+        "gold": 504,
+        "summary": "micro-F1 0.548 (precision 0.535, recall 0.561; 283 right of 529 reported, 504 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "version": 1,
+      "text": "# Task\nAbstracts of articles on diet and the microbiome. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Food\n- Nutrient\n- DietPattern\n- Microorganism\n- DiversityMetric\n- Metabolite\n- Physiology\n- Disease\n- Measurement\n- Chemical\n- Enzyme\n- Gene\n\n# Relation types\n- INCREASES: The head makes the tail greater in size, amount, intensity or degree. The direction is explicit: head acts, tail increases.\n- DECREASES: The head makes the tail smaller in size, amount, intensity or degree.\n- AFFECTS: The head produces a direct effect on the tail; the nature of the effect is not explicit.\n- IMPROVES: The head enhances the quality, condition or physiological process named by the tail.\n- WORSENS: The head diminishes the quality, condition or physiological process named by the tail.\n- CAUSES: The head brings about the condition or effect named by the tail. Implied is that the head, for example a substance or an organism, has brought about the effect.\n- PREVENTS: The head stops, hinders or eliminates the action or condition named by the tail.\n- PREDISPOSES: The head puts at risk for the disorder or condition named by the tail: a susceptibility or tendency toward a specific state or response.\n- INTERACTS_WITH: The two entities act, function or operate together. The direction of the interaction may not be explicit. (holds in both directions; report it once)\n- ASSOCIATED_WITH: An unspecified relationship between the two entities, a correlation, etc. (holds in both directions; report it once)\n- POS_ASSOCIATED_WITH: Positive correlation between the two entities. Unlike AFFECTS, the relationship is not direct. (holds in both directions; report it once)\n- NEG_ASSOCIATED_WITH: Negative correlation between the two entities. (holds in both directions; report it once)\n- HAS_COMPONENT: The tail is a constituent part of the head. For example, Food entities can have Nutrients and Chemicals as components.\n\n# Permitted combinations\nAny relation type may hold between entities of any two types.\n\n# How to decide: general method\nRecord only relations the text explicitly asserts between the two marked entities; do not infer from general knowledge, from mediated chains (X affects Y which affects Z gives X-Y only if stated), or from speculative phrasing such as 'suggests possible'.\nAnnotate title and objective sentences like any other: 'effect of X on Y' and 'association of X with Y' are explicit relations.\nA negated or null outcome ('did not affect', 'no significant change', 'prevented a change') still yields an AFFECTS relation between treatment and outcome.\nAttribute an effect to the specific agent named in the text (the treatment, diet or challenge organism), not to a generic mention; when results say 'infected' animals changed, link the change to the challenge organism stated in the methods.\nWhen a sentence lists several outcomes or associated items, each listed entity gets its own relation, including the last conjunct.\n\n# How to decide: conventions of this dataset\nDo not record relations between two entities of the same category merely co-listed (two foods in one intake category, an entity and its abbreviation in parentheses); relations run between a diet item and a microorganism, metric, metabolite or host outcome.\nA microorganism producing or raising a metabolite is INCREASES toward the metabolite, not HAS_COMPONENT.\nA protective or beneficial effect of a substance against a pathogen or infection is IMPROVES, not PREVENTS.\nA 'correlated' statement without stated polarity is ASSOCIATED_WITH; use POS_/NEG_ASSOCIATED_WITH only when the direction is explicit.\nAnchor each association or effect on the specific entity mention that carries it (usually the first mention); do not duplicate it across later generic or duplicate mentions of the same concept, and do not link to generic 'profile' mentions.",
+      "step": 1,
+      "analysis": "Three dominant patterns. (1) Recall: the Extractor skips AFFECTS relations in titles, objectives and negated results ('did not affect', 'no significant change', 'effects of X on Y') — these are all annotated. (2) Precision: spurious relations between co-listed entities (two foods in one category, abbreviation pairs, generic profile mentions, speculative 'suggests possible' claims), and effects inferred from general knowledge or mediated chains. (3) Type conventions: producing a metabolite is INCREASES not HAS_COMPONENT; protection against a pathogen is IMPROVES not PREVENTS; 'correlated' without stated polarity is ASSOCIATED_WITH not POS_ASSOCIATED_WITH; infection effects are attributed to the specific challenge organism.",
+      "changes": [
+        {
+          "change": "Added general-method rules: annotate title/objective statements, negated outcomes as AFFECTS, attribute effects to the specific agent, and only record explicitly asserted relations.",
+          "why": "Addresses the many missed AFFECTS relations (X17-X23, X35-X42, X69) and spurious inferences (X5, X9, X24, X25, X83)."
+        },
+        {
+          "change": "Added dataset conventions: no relations between co-listed same-category entities or abbreviations; produce-metabolite is INCREASES; protection is IMPROVES; unpolarised 'correlated' is ASSOCIATED_WITH; link to specific mentions not generic ones.",
+          "why": "Addresses X1, X2, X28, X6/X7, X13, X26, X51, X58, X60-X64."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 37,
+        "score": 0.5988,
+        "per_relation": {
+          "AFFECTS": {
+            "tp": 62,
+            "predicted": 98,
+            "gold": 95
+          },
+          "ASSOCIATED_WITH": {
+            "tp": 10,
+            "predicted": 53,
+            "gold": 26
+          },
+          "CAUSES": {
+            "tp": 4,
+            "predicted": 14,
+            "gold": 6
+          },
+          "DECREASES": {
+            "tp": 74,
+            "predicted": 103,
+            "gold": 100
+          },
+          "HAS_COMPONENT": {
+            "tp": 10,
+            "predicted": 26,
+            "gold": 41
+          },
+          "IMPROVES": {
+            "tp": 24,
+            "predicted": 46,
+            "gold": 45
+          },
+          "INCREASES": {
+            "tp": 77,
+            "predicted": 115,
+            "gold": 113
+          },
+          "INTERACTS_WITH": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          },
+          "NEG_ASSOCIATED_WITH": {
+            "tp": 16,
+            "predicted": 20,
+            "gold": 23
+          },
+          "POS_ASSOCIATED_WITH": {
+            "tp": 19,
+            "predicted": 26,
+            "gold": 30
+          },
+          "PREDISPOSES": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 9
+          },
+          "PREVENTS": {
+            "tp": 3,
+            "predicted": 3,
+            "gold": 7
+          },
+          "WORSENS": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 5
+          }
+        },
+        "macro_f1": 0.4742,
+        "metric": "micro_f1",
+        "precision": 0.5965,
+        "recall": 0.6012,
+        "f1": 0.5988,
+        "tp": 303,
+        "predicted": 508,
+        "gold": 504,
+        "summary": "micro-F1 0.599 (precision 0.597, recall 0.601; 303 right of 508 reported, 504 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "version": 2,
+      "text": "# Task\nAbstracts of articles on diet and the microbiome. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Food\n- Nutrient\n- DietPattern\n- Microorganism\n- DiversityMetric\n- Metabolite\n- Physiology\n- Disease\n- Measurement\n- Chemical\n- Enzyme\n- Gene\n\n# Relation types\n- INCREASES: The head makes the tail greater in size, amount, intensity or degree. The direction is explicit: head acts, tail increases.\n- DECREASES: The head makes the tail smaller in size, amount, intensity or degree.\n- AFFECTS: The head produces a direct effect on the tail; the nature of the effect is not explicit.\n- IMPROVES: The head enhances the quality, condition or physiological process named by the tail.\n- WORSENS: The head diminishes the quality, condition or physiological process named by the tail.\n- CAUSES: The head brings about the condition or effect named by the tail. Implied is that the head, for example a substance or an organism, has brought about the effect.\n- PREVENTS: The head stops, hinders or eliminates the action or condition named by the tail.\n- PREDISPOSES: The head puts at risk for the disorder or condition named by the tail: a susceptibility or tendency toward a specific state or response.\n- INTERACTS_WITH: The two entities act, function or operate together. The direction of the interaction may not be explicit. (holds in both directions; report it once)\n- ASSOCIATED_WITH: An unspecified relationship between the two entities, a correlation, etc. (holds in both directions; report it once)\n- POS_ASSOCIATED_WITH: Positive correlation between the two entities. Unlike AFFECTS, the relationship is not direct. (holds in both directions; report it once)\n- NEG_ASSOCIATED_WITH: Negative correlation between the two entities. (holds in both directions; report it once)\n- HAS_COMPONENT: The tail is a constituent part of the head. For example, Food entities can have Nutrients and Chemicals as components.\n\n# Permitted combinations\nAny relation type may hold between entities of any two types.\n\n# How to decide: general method\nRecord only relations the text explicitly asserts between the two marked entities; do not infer from general knowledge, from mediated chains (X affects Y which affects Z gives X-Y only if stated), or from speculative phrasing such as 'suggests possible'.\nAnnotate title and objective sentences like any other: 'effect of X on Y' and 'association of X with Y' are explicit relations.\nA negated or null outcome ('did not affect', 'no significant change', 'prevented a change') still yields an AFFECTS relation between treatment and outcome; when several treatments or measured markers are named, each treatment gets an AFFECTS relation to each marker.\nWhen a sentence lists several outcomes or associated items, each listed entity gets its own relation, including the last conjunct.\n\n# How to decide: conventions of this dataset\nDo not record relations between two entities of the same category merely co-listed (two foods in one intake category, an entity and its abbreviation in parentheses); relations run between a diet item and a microorganism, metric, metabolite or host outcome.\nA microorganism producing or raising a metabolite is INCREASES toward the metabolite, not HAS_COMPONENT.\nA protective or beneficial effect of a substance against a pathogen or infection is IMPROVES, not PREVENTS.\nA 'correlated' statement without stated polarity is ASSOCIATED_WITH; use POS_/NEG_ASSOCIATED_WITH only when the direction is explicit.\nAnchor each association or effect on the specific entity mention that carries it (usually the first mention); do not duplicate it across later generic or duplicate mentions of the same concept, and do not link to generic 'profile' mentions.\nWhen a change is reported for a named group or diet arm ('in the X group ... increased'), the group or DietPattern entity is the head of the relation, not the intervention nutrient mentioned in the same sentence; do not propagate a group-level finding to every taxon or metabolite listed as an example of the changed set.\nGene–protein encoding statements ('X is encoded by Y', 'genes encode enzymes') are INTERACTS_WITH between the gene and the protein, not CAUSES.\nSupportive or advantage phrasing ('sufficient to support', 'conferred an advantage in', 'biomarker for detection of', 'determinant of risk') is POS_ASSOCIATED_WITH between the two entities, not INCREASES, CAUSES or PREDISPOSES; growth impaired in a nutrient is PREVENTS from that nutrient to growth; 'X is used as Y' is HAS_COMPONENT from Y to X.",
+      "step": 3,
+      "analysis": "Three patterns dominate. (1) Gene–protein 'encoded by' statements were repeatedly typed CAUSES; the annotators use symmetric INTERACTS_WITH for encoding. (2) Supportive/advantage phrasing ('sufficient to support growth', 'conferred a selective advantage', 'biomarker for detection', 'determinant of risk') was typed as direct INCREASES/DECREASES/PREDISPOSES; the annotators use POS_ASSOCIATED_WITH, and impaired growth in a nutrient becomes PREVENTS. (3) Attribution: when a change is reported for a named diet group, the group entity is the head, not the intervention nutrient; and 'not affected by dietary treatment' null results still yield AFFECTS from each named treatment to each measured marker. Also 'used as probiotics' yields HAS_COMPONENT.",
+      "changes": [
+        {
+          "change": "Added conventions: gene–protein encoding statements are INTERACTS_WITH; supportive/advantage/biomarker/determinant phrasing is POS_ASSOCIATED_WITH, impaired growth in a nutrient is PREVENTS, 'used as X' is HAS_COMPONENT.",
+          "why": "X37/X38/X48/X49 (CAUSES instead of INTERACTS_WITH), X40/X41/X43/X61/X12/X19 (wrong type instead of POS_ASSOCIATED_WITH), X46/X47 (AFFECTS instead of PREVENTS), X64 (missed HAS_COMPONENT)."
+        },
+        {
+          "change": "Rewrote the agent-attribution and null-result statements: group-level changes attach to the named group/diet entity rather than the intervention nutrient; 'not affected' null results yield AFFECTS from each named treatment to each measured marker.",
+          "why": "X24/X26/X27 (prebiotic instead of HDF group), X29 (missed LDF as head), X16/X18 (maternal obesity propagated to listed taxa/metabolites), X70–X74 (missed AFFECTS from each treatment to glucose/insulin)."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 37,
+        "score": 0.6127,
+        "per_relation": {
+          "AFFECTS": {
+            "tp": 48,
+            "predicted": 91,
+            "gold": 95
+          },
+          "ASSOCIATED_WITH": {
+            "tp": 11,
+            "predicted": 68,
+            "gold": 26
+          },
+          "CAUSES": {
+            "tp": 4,
+            "predicted": 5,
+            "gold": 6
+          },
+          "DECREASES": {
+            "tp": 77,
+            "predicted": 102,
+            "gold": 100
+          },
+          "HAS_COMPONENT": {
+            "tp": 21,
+            "predicted": 44,
+            "gold": 41
+          },
+          "IMPROVES": {
+            "tp": 17,
+            "predicted": 32,
+            "gold": 45
+          },
+          "INCREASES": {
+            "tp": 88,
+            "predicted": 123,
+            "gold": 113
+          },
+          "INTERACTS_WITH": {
+            "tp": 3,
+            "predicted": 3,
+            "gold": 4
+          },
+          "NEG_ASSOCIATED_WITH": {
+            "tp": 20,
+            "predicted": 23,
+            "gold": 23
+          },
+          "POS_ASSOCIATED_WITH": {
+            "tp": 19,
+            "predicted": 29,
+            "gold": 30
+          },
+          "PREDISPOSES": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 9
+          },
+          "PREVENTS": {
+            "tp": 3,
+            "predicted": 5,
+            "gold": 7
+          },
+          "WORSENS": {
+            "tp": 3,
+            "predicted": 5,
+            "gold": 5
+          }
+        },
+        "macro_f1": 0.616,
+        "metric": "micro_f1",
+        "precision": 0.5955,
+        "recall": 0.631,
+        "f1": 0.6127,
+        "tp": 318,
+        "predicted": 534,
+        "gold": 504,
+        "summary": "micro-F1 0.613 (precision 0.596, recall 0.631; 318 right of 534 reported, 504 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "version": 3,
+      "text": "# Task\nAbstracts of articles on diet and the microbiome. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Food\n- Nutrient\n- DietPattern\n- Microorganism\n- DiversityMetric\n- Metabolite\n- Physiology\n- Disease\n- Measurement\n- Chemical\n- Enzyme\n- Gene\n\n# Relation types\n- INCREASES: The head makes the tail greater in size, amount, intensity or degree. The direction is explicit: head acts, tail increases.\n- DECREASES: The head makes the tail smaller in size, amount, intensity or degree.\n- AFFECTS: The head produces a direct effect on the tail; the nature of the effect is not explicit.\n- IMPROVES: The head enhances the quality, condition or physiological process named by the tail.\n- WORSENS: The head diminishes the quality, condition or physiological process named by the tail.\n- CAUSES: The head brings about the condition or effect named by the tail. Implied is that the head, for example a substance or an organism, has brought about the effect.\n- PREVENTS: The head stops, hinders or eliminates the action or condition named by the tail.\n- PREDISPOSES: The head puts at risk for the disorder or condition named by the tail: a susceptibility or tendency toward a specific state or response.\n- INTERACTS_WITH: The two entities act, function or operate together. The direction of the interaction may not be explicit. (holds in both directions; report it once)\n- ASSOCIATED_WITH: An unspecified relationship between the two entities, a correlation, etc. (holds in both directions; report it once)\n- POS_ASSOCIATED_WITH: Positive correlation between the two entities. Unlike AFFECTS, the relationship is not direct. (holds in both directions; report it once)\n- NEG_ASSOCIATED_WITH: Negative correlation between the two entities. (holds in both directions; report it once)\n- HAS_COMPONENT: The tail is a constituent part of the head. For example, Food entities can have Nutrients and Chemicals as components.\n\n# Permitted combinations\nAny relation type may hold between entities of any two types.\n\n# How to decide: general method\nRecord only relations the text explicitly asserts between the two marked entities; do not infer from general knowledge, from mediated chains (X affects Y which affects Z gives X-Y only if stated), or from speculative phrasing such as 'suggests possible'.\nAnnotate title and objective sentences like any other: 'effect of X on Y' and 'association of X with Y' are explicit relations.\nA negated or null outcome ('did not affect', 'no significant change', 'prevented a change') still yields an AFFECTS relation between treatment and outcome; when several treatments or measured markers are named, each treatment gets an AFFECTS relation to each marker.\nWhen a sentence lists several outcomes or associated items, each listed entity gets its own relation, including the last conjunct.\nAnchor each relation to the entity mention in the sentence that reports the effect or association; a mention that appears only in the title carries no relations.\n\n# How to decide: conventions of this dataset\nDo not record relations between two entities of the same category merely co-listed (two foods in one intake category, an entity and its abbreviation in parentheses); relations run between a diet item and a microorganism, metric, metabolite or host outcome.\nA microorganism producing or raising a metabolite is INCREASES toward the metabolite, not HAS_COMPONENT.\nA protective or beneficial effect of a substance against a pathogen or infection is IMPROVES, not PREVENTS.\nA 'correlated' statement without stated polarity is ASSOCIATED_WITH; use POS_/NEG_ASSOCIATED_WITH only when the direction is explicitly stated.\nAnchor each association or effect on the specific entity mention that carries it (usually the first mention); do not duplicate it across later generic or duplicate mentions of the same concept, and do not link to generic 'profile' mentions.\nWhen a change is reported for a named group or diet arm ('in the X group ... increased'), the group or DietPattern entity is the head of the relation, not the intervention nutrient mentioned in the same sentence; do not propagate a group-level finding to every taxon or metabolite listed as an example of the changed set.\nGene–protein encoding statements ('X is encoded by Y', 'genes encode enzymes') are INTERACTS_WITH between the gene and the protein, not CAUSES.\nRelation-type selection: a change in a metabolite or nutrient reported as linked to an altered level or expression of a target is AFFECTS, not ASSOCIATED_WITH; promoting or enhancing an overall performance trait is IMPROVES, not INCREASES; a diet reported to increase a disease state is CAUSES; 'determinant of' is ASSOCIATED_WITH; 'indicated by' introduces a POS_ASSOCIATED_WITH from the condition to the biomarker; supportive or advantage phrasing ('sufficient to support', 'conferred an advantage in', 'biomarker for detection of') is POS_ASSOCIATED_WITH, not INCREASES, CAUSES or PREDISPOSES; growth impaired in a nutrient is PREVENTS from that nutrient to growth; 'X is used as Y' is HAS_COMPONENT from Y to X.\nNo relations from descriptive parentheticals that merely classify an entity (e.g. grouping metabolites with a pathway), from dose specifications ('X mg of Y as Z'), from 'digestibility of X' phrasings (the changed quantity is the digestibility, not X itself), or from comparative rankings of treatments ('highest for A, followed by B').",
+      "step": 6,
+      "analysis": "The biggest cost is spurious relations (29): the Extractor attributes effects to title mentions that do not appear in the reporting sentence, and records relations from descriptive parentheticals, dose specifications, 'digestibility of X' phrasings and comparative rankings. Relation-type errors cluster on ASSOCIATED_WITH vs AFFECTS (metabolite changes linked to an altered target are AFFECTS), IMPROVES for promoted performance traits, CAUSES for diet→disease, and ASSOCIATED_WITH for 'determinant of' (the current instruction wrongly says POS_ASSOCIATED_WITH). Missed relations include 'indicated by' biomarker statements. Objective-sentence misses were already covered and were fixed after the hint, so the existing statement stays.",
+      "changes": [
+        {
+          "change": "Added an anchoring rule: a relation is attached to the entity mention in the sentence that reports the effect; a mention appearing only in the title carries no relations.",
+          "why": "Fixes X7, X10, X12, X13, where effects reported in Results sentences were wrongly attributed to the title mention 'fermented food concentrate'."
+        },
+        {
+          "change": "Added a spurious-reduction rule: no relations from descriptive parentheticals that merely classify an entity, from dose specifications ('X mg of Y as Z'), from 'digestibility of X' phrasings (the changed quantity is the digestibility, not X), or from comparative rankings ('highest for A, followed by B').",
+          "why": "Fixes X34, X36, X40, X61, X63, X65–X68, the largest cluster of spurious relations."
+        },
+        {
+          "change": "Reworded the relation-type selection: a change in a metabolite or nutrient reported as linked to an altered level/expression of a target is AFFECTS, not ASSOCIATED_WITH; promoting or enhancing an overall performance trait is IMPROVES; a diet reported to increase a disease state is CAUSES; 'determinant of' is ASSOCIATED_WITH (replacing the old POS_ASSOCIATED_WITH ruling); 'indicated by' introduces a POS_ASSOCIATED_WITH from the condition to the biomarker.",
+          "why": "Fixes X35, X37, X39, X41, X60, X49, X32, X1 and the missed biomarker relations X25, X26; the old 'determinant of risk' statement was contradicted by the reference."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 37,
+        "score": 0.6346,
+        "per_relation": {
+          "AFFECTS": {
+            "tp": 58,
+            "predicted": 108,
+            "gold": 95
+          },
+          "ASSOCIATED_WITH": {
+            "tp": 12,
+            "predicted": 36,
+            "gold": 26
+          },
+          "CAUSES": {
+            "tp": 4,
+            "predicted": 6,
+            "gold": 6
+          },
+          "DECREASES": {
+            "tp": 78,
+            "predicted": 103,
+            "gold": 100
+          },
+          "HAS_COMPONENT": {
+            "tp": 11,
+            "predicted": 23,
+            "gold": 41
+          },
+          "IMPROVES": {
+            "tp": 20,
+            "predicted": 34,
+            "gold": 45
+          },
+          "INCREASES": {
+            "tp": 89,
+            "predicted": 117,
+            "gold": 113
+          },
+          "INTERACTS_WITH": {
+            "tp": 2,
+            "predicted": 2,
+            "gold": 4
+          },
+          "NEG_ASSOCIATED_WITH": {
+            "tp": 16,
+            "predicted": 19,
+            "gold": 23
+          },
+          "POS_ASSOCIATED_WITH": {
+            "tp": 19,
+            "predicted": 36,
+            "gold": 30
+          },
+          "PREDISPOSES": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 9
+          },
+          "PREVENTS": {
+            "tp": 5,
+            "predicted": 6,
+            "gold": 7
+          },
+          "WORSENS": {
+            "tp": 3,
+            "predicted": 5,
+            "gold": 5
+          }
+        },
+        "macro_f1": 0.5686,
+        "metric": "micro_f1",
+        "precision": 0.6404,
+        "recall": 0.629,
+        "f1": 0.6346,
+        "tp": 317,
+        "predicted": 495,
+        "gold": 504,
+        "summary": "micro-F1 0.635 (precision 0.640, recall 0.629; 317 right of 495 reported, 504 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "version": 4,
+      "text": "# Task\nAbstracts of articles on diet and the microbiome. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Food\n- Nutrient\n- DietPattern\n- Microorganism\n- DiversityMetric\n- Metabolite\n- Physiology\n- Disease\n- Measurement\n- Chemical\n- Enzyme\n- Gene\n\n# Relation types\n- INCREASES: The head makes the tail greater in size, amount, intensity or degree. The direction is explicit: head acts, tail increases.\n- DECREASES: The head makes the tail smaller in size, amount, intensity or degree.\n- AFFECTS: The head produces a direct effect on the tail; the nature of the effect is not explicit.\n- IMPROVES: The head enhances the quality, condition or physiological process named by the tail.\n- WORSENS: The head diminishes the quality, condition or physiological process named by the tail.\n- CAUSES: The head brings about the condition or effect named by the tail. Implied is that the head, for example a substance or an organism, has brought about the effect.\n- PREVENTS: The head stops, hinders or eliminates the action or condition named by the tail.\n- PREDISPOSES: The head puts at risk for the disorder or condition named by the tail: a susceptibility or tendency toward a specific state or response.\n- INTERACTS_WITH: The two entities act, function or operate together. The direction of the interaction may not be explicit. (holds in both directions; report it once)\n- ASSOCIATED_WITH: An unspecified relationship between the two entities, a correlation, etc. (holds in both directions; report it once)\n- POS_ASSOCIATED_WITH: Positive correlation between the two entities. Unlike AFFECTS, the relationship is not direct. (holds in both directions; report it once)\n- NEG_ASSOCIATED_WITH: Negative correlation between the two entities. (holds in both directions; report it once)\n- HAS_COMPONENT: The tail is a constituent part of the head. For example, Food entities can have Nutrients and Chemicals as components.\n\n# Permitted combinations\nAny relation type may hold between entities of any two types.\n\n# How to decide: general method\nRecord only relations the text explicitly asserts between the two marked entities; do not infer from general knowledge, from mediated chains (X affects Y which affects Z gives X-Y only if stated), or from speculative phrasing such as 'suggests possible'.\nAnnotate title and objective sentences like any other: 'effect of X on Y' and 'association of X with Y' are explicit relations.\nA negated or null outcome ('did not affect', 'no significant change', 'prevented a change') still yields an AFFECTS relation between treatment and outcome; when several treatments or measured markers are named, each treatment gets an AFFECTS relation to each marker.\nWhen a sentence lists several outcomes or associated items, each listed entity gets its own relation, including the last conjunct.\nAnchor each relation to the entity mention in the sentence that reports the effect or association; a mention that appears only in the title carries no relations.\n\n# How to decide: conventions of this dataset\nDo not record relations between two entities of the same category merely co-listed (two foods in one intake category, an entity and its abbreviation in parentheses); relations run between a diet item and a microorganism, metric, metabolite or host outcome.\nA microorganism producing or raising a metabolite is INCREASES toward the metabolite, not HAS_COMPONENT.\nA protective or beneficial effect of a substance against a pathogen or infection is IMPROVES, not PREVENTS.\nA 'correlated' statement without stated polarity is ASSOCIATED_WITH; use POS_/NEG_ASSOCIATED_WITH only when the direction is explicitly stated.\nAnchor each association or effect on the specific entity mention that carries it (usually the first mention); do not duplicate it across later generic or duplicate mentions of the same concept, and do not link to generic 'profile' mentions.\nWhen a change is reported for a named group or diet arm ('in the X group ... increased'), the group or DietPattern entity is the head of the relation, not the intervention nutrient mentioned in the same sentence; do not propagate a group-level finding to every taxon or metabolite listed as an example of the changed set.\nGene–protein encoding statements ('X is encoded by Y', 'genes encode enzymes') are INTERACTS_WITH between the gene and the protein, not CAUSES.\nRelation-type selection: a change in a metabolite or nutrient reported as linked to an altered level or expression of a target is AFFECTS, not ASSOCIATED_WITH; promoting or enhancing an overall performance trait is IMPROVES, not INCREASES; a diet reported to increase a disease state is CAUSES; 'determinant of' is ASSOCIATED_WITH; 'indicated by' introduces a POS_ASSOCIATED_WITH from the condition to the biomarker; supportive or advantage phrasing ('sufficient to support', 'conferred an advantage in', 'biomarker for detection of') is POS_ASSOCIATED_WITH, not INCREASES, CAUSES or PREDISPOSES; growth impaired in a nutrient is PREVENTS from that nutrient to growth; 'X is used as Y' is HAS_COMPONENT from Y to X; 'mitigate' toward a condition is IMPROVES, not DECREASES; hydrolyze, bind or ferment between two entities is INTERACTS_WITH, not AFFECTS; 'following X supplementation' links the metabolite to the supplement with the stated polarity (POS_/NEG_ASSOCIATED_WITH).\nNo relations from descriptive parentheticals that merely classify an entity (e.g. grouping metabolites with a pathway), from dose specifications ('X mg of Y as Z'), from 'digestibility of X' phrasings (the changed quantity is the digestibility, not X itself), from comparative rankings of treatments ('highest for A, followed by B'), from 'depletion/loss of X' phrasings (the association attaches to the entity that is lacking, not to X), or from hedged 'may' statements.\nMetabolites produced by fermenting or processing a named substrate are INCREASES from the substrate, not from the producing organism; each item in a 'such as' list inherits the clause's relation, including a following 'leading to' clause (CAUSES to each outcome).\nWhen a condition or treatment entity is tied to a comparative outcome ('had the highest/lowest concentration, production or counts of X', 'supported lower X counts'), record INCREASES or DECREASES from each condition mention to each listed measured entity, including items after a contrastive 'but'.",
+      "step": 7,
+      "analysis": "The biggest cost is missed comparative-condition relations: 'had the highest concentration/production of X', 'supported lower counts' from a condition entity (moisture levels, treatments) were never extracted (~8 errors). Second, production relations were attributed to the producing organism instead of the substrate, and 'such as' list items were collapsed instead of expanded (~10 errors). Third, a cluster of type/spurious errors: 'mitigate' read as DECREASES instead of IMPROVES, hydrolysis read as AFFECTS instead of INTERACTS_WITH, relations invented from 'depletion of X' phrasings, and missed 'following X supplementation' associations. Title/objective/summary framing also produced spurious relations, but an earlier revision that removed title relations wholesale lost recall, so I only narrow the generic-mention side.",
+      "changes": [
+        {
+          "change": "Added a comparative-condition rule: 'had the highest/lowest concentration, production or counts of X' and 'supported lower X counts' yield INCREASES/DECREASES from each condition mention to each listed measured entity, including items after a contrastive 'but'.",
+          "why": "Fixes the largest missed cluster (X39-X45), all still wrong after the hint."
+        },
+        {
+          "change": "Added a production-attribution rule: metabolites produced by fermenting or processing a named substrate are INCREASES from the substrate, not from the producing organism; each item in a 'such as' list inherits the clause's relation, including a following 'leading to' clause (CAUSES to each outcome).",
+          "why": "Fixes X22-X24, X32-X34 (substrate INCREASES metabolite) and X25-X28 (each listed substance CAUSES each outcome)."
+        },
+        {
+          "change": "Extended the relation-type selection line: 'mitigate' toward a condition is IMPROVES; hydrolyze/bind/ferment between two entities is INTERACTS_WITH; 'following X supplementation' links the metabolite to the supplement with the stated polarity; no relations from 'depletion/loss of X' phrasings, from hedged 'may' statements, or to generic 'profile' mentions.",
+          "why": "Fixes X2/X3, X18, X12/X13, X8/X9, X37 and X1."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 37,
+        "score": 0.6551,
+        "per_relation": {
+          "AFFECTS": {
+            "tp": 57,
+            "predicted": 96,
+            "gold": 95
+          },
+          "ASSOCIATED_WITH": {
+            "tp": 12,
+            "predicted": 29,
+            "gold": 26
+          },
+          "CAUSES": {
+            "tp": 3,
+            "predicted": 10,
+            "gold": 6
+          },
+          "DECREASES": {
+            "tp": 76,
+            "predicted": 109,
+            "gold": 100
+          },
+          "HAS_COMPONENT": {
+            "tp": 20,
+            "predicted": 28,
+            "gold": 41
+          },
+          "IMPROVES": {
+            "tp": 18,
+            "predicted": 32,
+            "gold": 45
+          },
+          "INCREASES": {
+            "tp": 91,
+            "predicted": 116,
+            "gold": 113
+          },
+          "INTERACTS_WITH": {
+            "tp": 2,
+            "predicted": 3,
+            "gold": 4
+          },
+          "NEG_ASSOCIATED_WITH": {
+            "tp": 16,
+            "predicted": 19,
+            "gold": 23
+          },
+          "POS_ASSOCIATED_WITH": {
+            "tp": 22,
+            "predicted": 32,
+            "gold": 30
+          },
+          "PREDISPOSES": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 9
+          },
+          "PREVENTS": {
+            "tp": 1,
+            "predicted": 1,
+            "gold": 7
+          },
+          "WORSENS": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 5
+          }
+        },
+        "macro_f1": 0.5297,
+        "metric": "micro_f1",
+        "precision": 0.6722,
+        "recall": 0.6389,
+        "f1": 0.6551,
+        "tp": 322,
+        "predicted": 479,
+        "gold": 504,
+        "summary": "micro-F1 0.655 (precision 0.672, recall 0.639; 322 right of 479 reported, 504 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "version": 5,
+      "text": "# Task\nAbstracts of articles on diet and the microbiome. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Food\n- Nutrient\n- DietPattern\n- Microorganism\n- DiversityMetric\n- Metabolite\n- Physiology\n- Disease\n- Measurement\n- Chemical\n- Enzyme\n- Gene\n\n# Relation types\n- INCREASES: The head makes the tail greater in size, amount, intensity or degree. The direction is explicit: head acts, tail increases.\n- DECREASES: The head makes the tail smaller in size, amount, intensity or degree.\n- AFFECTS: The head produces a direct effect on the tail; the nature of the effect is not explicit.\n- IMPROVES: The head enhances the quality, condition or physiological process named by the tail.\n- WORSENS: The head diminishes the quality, condition or physiological process named by the tail.\n- CAUSES: The head brings about the condition or effect named by the tail. Implied is that the head, for example a substance or an organism, has brought about the effect.\n- PREVENTS: The head stops, hinders or eliminates the action or condition named by the tail.\n- PREDISPOSES: The head puts at risk for the disorder or condition named by the tail: a susceptibility or tendency toward a specific state or response.\n- INTERACTS_WITH: The two entities act, function or operate together. The direction of the interaction may not be explicit. (holds in both directions; report it once)\n- ASSOCIATED_WITH: An unspecified relationship between the two entities, a correlation, etc. (holds in both directions; report it once)\n- POS_ASSOCIATED_WITH: Positive correlation between the two entities. Unlike AFFECTS, the relationship is not direct. (holds in both directions; report it once)\n- NEG_ASSOCIATED_WITH: Negative correlation between the two entities. (holds in both directions; report it once)\n- HAS_COMPONENT: The tail is a constituent part of the head. For example, Food entities can have Nutrients and Chemicals as components.\n\n# Permitted combinations\nAny relation type may hold between entities of any two types.\n\n# How to decide: general method\nRecord only relations the text explicitly asserts between the two marked entities; do not infer from general knowledge, from mediated chains (X affects Y which affects Z gives X-Y only if stated), or from speculative phrasing such as 'suggests possible'.\nAnnotate title and objective sentences like any other: 'effect of X on Y' and 'association of X with Y' are explicit relations, including title pairings such as a food or diet named together with 'Associations with' an outcome.\nA negated or null outcome ('did not affect', 'no significant change', 'prevented a change') still yields an AFFECTS relation between treatment and outcome; when several treatments or measured markers are named, each treatment gets an AFFECTS relation to each marker.\nWhen a sentence lists several outcomes or associated items, each listed entity gets its own relation, including the last conjunct.\nAnchor each relation to the entity mention in the sentence that reports the effect or association; a mention that appears only in the title carries no relations.\n\n# How to decide: conventions of this dataset\nDo not record relations between two entities of the same category merely co-listed (two foods in one intake category, an entity and its abbreviation in parentheses); relations run between a diet item and a microorganism, metric, metabolite or host outcome.\nA microorganism producing or raising a metabolite is INCREASES toward the metabolite, not HAS_COMPONENT.\nA protective or beneficial effect of a substance against a pathogen or infection is IMPROVES, not PREVENTS.\nA 'correlated' statement without stated polarity is ASSOCIATED_WITH; use POS_/NEG_ASSOCIATED_WITH only when the direction is explicitly stated.\nAnchor each association or effect on the specific entity mention that carries it (usually the first mention); do not duplicate it across later generic or duplicate mentions of the same concept, do not link to generic 'profile' mentions, and attach a change to the most specific mention actually described, not to a general category mention alongside it.\nWhen a change is reported for a named group or diet arm ('in the X group ... increased'), the group or DietPattern entity is the head of the relation, not the intervention nutrient mentioned in the same sentence; do not propagate a group-level finding to every taxon or metabolite listed as an example of the changed set.\nDiet-arm attribution convention: when a Results sentence reports subjects' baseline or post-intervention state ('subjects had elevated BMI, blood pressure, LDL cholesterol') or an enrichment 'following the [diet]', record INCREASES from every DietPattern named in the surrounding trial context (including run-in diets) to each listed measurement, physiology or microorganism.\nGene–protein encoding statements ('X is encoded by Y', 'genes encode enzymes') are INTERACTS_WITH between the gene and the protein, not CAUSES.\nRelation-type selection: a change in a metabolite or nutrient reported as linked to an altered level or expression of a target is AFFECTS, not ASSOCIATED_WITH; promoting or enhancing an overall performance trait is IMPROVES, not INCREASES; a diet reported to increase a disease state is CAUSES; 'determinant of' is ASSOCIATED_WITH; 'indicated by' introduces a POS_ASSOCIATED_WITH from the condition to the biomarker; supportive or advantage phrasing ('sufficient to support', 'conferred an advantage in', 'biomarker for detection of') is POS_ASSOCIATED_WITH, not INCREASES, CAUSES or PREDISPOSES; growth impaired in a nutrient is PREVENTS from that nutrient to growth; 'mitigate' toward a condition is IMPROVES, not DECREASES; hydrolyze, bind or ferment between two entities is INTERACTS_WITH, not AFFECTS; 'following X supplementation' links the metabolite to the supplement with the stated polarity (POS_/NEG_ASSOCIATED_WITH); 'adverse effect on' is WORSENS, not AFFECTS; an effect 'demonstrated by' a measurement is ASSOCIATED_WITH between the intervention and that measurement, and a measurement used only to demonstrate an effect gets no AFFECTS; 'approach for achieving' an outcome is CAUSES; 'progression towards' between two conditions is POS_ASSOCIATED_WITH, not PREDISPOSES.\nNo relations from descriptive parentheticals that merely classify an entity (e.g. grouping metabolites with a pathway), from dose specifications ('X mg of Y as Z'), from 'digestibility of X' phrasings (the changed quantity is the digestibility, not X itself), from comparative rankings of treatments ('highest for A, followed by B'), from 'depletion/loss of X' phrasings (the association attaches to the entity that is lacking, not to X), from 'used as' role statements, from 'high in/reduced in' phrases inside a diet's own description (these are not HAS_COMPONENT), from responder-classification results, or from Food entities serving as targets of a nutrient's effect.\nA trend or change merely observed during consumption ('a trend for X during Y consumption', 'reduced X observed upon Y') is ASSOCIATED_WITH from the changed entity to the intervention, not AFFECTS or DECREASES; 'may increase risk of' a disorder is PREDISPOSES and 'may contribute to the health benefits of' is IMPROVES, despite the hedging.\nMetabolites produced by fermenting or processing a named substrate are INCREASES from the substrate, not from the producing organism; each item in a 'such as' list inherits the clause's relation, including a following 'leading to' clause (CAUSES to each outcome).\nWhen a condition or treatment entity is tied to a comparative outcome ('had the highest/lowest concentration, production or counts of X', 'supported lower X counts'), record INCREASES or DECREASES from each condition mention to each listed measured entity, including items after a contrastive 'but'.",
+      "step": 8,
+      "analysis": "The dominant miss is a dataset convention: baseline 'elevated' measurements and 'following the diet' enrichments are attributed to every diet arm named in scope, giving INCREASES from each DietPattern to each measurement/physiology/taxon — 16 errors of this kind. Second, hedged and trend language is not uniformly excluded: 'may increase risk' is PREDISPOSES, 'may contribute to health benefits' is IMPROVES, and a trend/observed change during consumption is ASSOCIATED_WITH from the changed entity to the intervention, while responder-classification results get nothing. Third, several type-selection rules are missing or wrong: 'adverse effect' needs WORSENS, an effect 'demonstrated by' a measurement is ASSOCIATED_WITH (and the measurement is not an AFFECTS target), 'approach for achieving' is CAUSES, 'progression towards' is POS_ASSOCIATED_WITH, and the existing 'used as' HAS_COMPONENT rule produced a spurious edge — role statements get no relation, and 'high in/reduced in' inside a diet description is not HAS_COMPONENT.",
+      "changes": [
+        {
+          "change": "Added a diet-arm attribution convention: baseline 'elevated' measurements and 'following the diet' enrichment statements yield INCREASES from every diet arm named in the surrounding context to each listed measurement, physiology or taxon.",
+          "why": "Addresses the largest missed cluster (X12-X25, X27, X28), all still wrong after the hint."
+        },
+        {
+          "change": "Replaced the blanket exclusion of hedged 'may' statements with differentiated rules: 'may increase risk of' is PREDISPOSES, 'may contribute to the health benefits of' is IMPROVES, a trend or change merely observed during consumption is ASSOCIATED_WITH from the changed entity to the intervention, and responder-classification results yield no relation.",
+          "why": "Fixes X8, X29, X53 (missed) and X45, X48 (spurious); the old blanket hedge exclusion contradicted the reference."
+        },
+        {
+          "change": "Rewrote the relation-type selection statement: 'adverse effect' is WORSENS; an effect 'demonstrated by' a measurement is ASSOCIATED_WITH and measurements used only to demonstrate an effect get no AFFECTS; 'approach for achieving' is CAUSES; 'progression towards' between conditions is POS_ASSOCIATED_WITH; 'used as' role statements yield no relation (replacing the old HAS_COMPONENT rule); 'high in/reduced in' inside a diet description yields no HAS_COMPONENT.",
+          "why": "Fixes X1, X4, X6, X32, X33, X38, X39, X40, X51; the old 'used as' rule directly caused X51."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 37,
+        "score": 0.6699,
+        "per_relation": {
+          "AFFECTS": {
+            "tp": 62,
+            "predicted": 102,
+            "gold": 95
+          },
+          "ASSOCIATED_WITH": {
+            "tp": 11,
+            "predicted": 26,
+            "gold": 26
+          },
+          "CAUSES": {
+            "tp": 3,
+            "predicted": 8,
+            "gold": 6
+          },
+          "DECREASES": {
+            "tp": 77,
+            "predicted": 109,
+            "gold": 100
+          },
+          "HAS_COMPONENT": {
+            "tp": 21,
+            "predicted": 33,
+            "gold": 41
+          },
+          "IMPROVES": {
+            "tp": 28,
+            "predicted": 51,
+            "gold": 45
+          },
+          "INCREASES": {
+            "tp": 88,
+            "predicted": 121,
+            "gold": 113
+          },
+          "INTERACTS_WITH": {
+            "tp": 3,
+            "predicted": 5,
+            "gold": 4
+          },
+          "NEG_ASSOCIATED_WITH": {
+            "tp": 20,
+            "predicted": 25,
+            "gold": 23
+          },
+          "POS_ASSOCIATED_WITH": {
+            "tp": 19,
+            "predicted": 28,
+            "gold": 30
+          },
+          "PREDISPOSES": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 9
+          },
+          "PREVENTS": {
+            "tp": 5,
+            "predicted": 6,
+            "gold": 7
+          },
+          "WORSENS": {
+            "tp": 3,
+            "predicted": 5,
+            "gold": 5
+          }
+        },
+        "macro_f1": 0.6354,
+        "metric": "micro_f1",
+        "precision": 0.6577,
+        "recall": 0.6825,
+        "f1": 0.6699,
+        "tp": 344,
+        "predicted": 523,
+        "gold": 504,
+        "summary": "micro-F1 0.670 (precision 0.658, recall 0.682; 344 right of 523 reported, 504 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "step": 2,
+      "based_on": 1,
+      "text": "# Task\nAbstracts of articles on diet and the microbiome. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Food\n- Nutrient\n- DietPattern\n- Microorganism\n- DiversityMetric\n- Metabolite\n- Physiology\n- Disease\n- Measurement\n- Chemical\n- Enzyme\n- Gene\n\n# Relation types\n- INCREASES: The head makes the tail greater in size, amount, intensity or degree. The direction is explicit: head acts, tail increases.\n- DECREASES: The head makes the tail smaller in size, amount, intensity or degree.\n- AFFECTS: The head produces a direct effect on the tail; the nature of the effect is not explicit.\n- IMPROVES: The head enhances the quality, condition or physiological process named by the tail.\n- WORSENS: The head diminishes the quality, condition or physiological process named by the tail.\n- CAUSES: The head brings about the condition or effect named by the tail. Implied is that the head, for example a substance or an organism, has brought about the effect.\n- PREVENTS: The head stops, hinders or eliminates the action or condition named by the tail.\n- PREDISPOSES: The head puts at risk for the disorder or condition named by the tail: a susceptibility or tendency toward a specific state or response.\n- INTERACTS_WITH: The two entities act, function or operate together. The direction of the interaction may not be explicit. (holds in both directions; report it once)\n- ASSOCIATED_WITH: An unspecified relationship between the two entities, a correlation, etc. (holds in both directions; report it once)\n- POS_ASSOCIATED_WITH: Positive correlation between the two entities. Unlike AFFECTS, the relationship is not direct. (holds in both directions; report it once)\n- NEG_ASSOCIATED_WITH: Negative correlation between the two entities. (holds in both directions; report it once)\n- HAS_COMPONENT: The tail is a constituent part of the head. For example, Food entities can have Nutrients and Chemicals as components, and a DietPattern has the foods that characterise it as components.\n\n# Permitted combinations\nAny relation type may hold between entities of any two types.\n\n# How to decide: general method\nRecord only relations the text explicitly asserts between the two marked entities; do not infer from general knowledge, from mediated chains (X affects Y which affects Z gives X-Y only if stated), or from speculative phrasing such as 'suggests possible'.\nAnnotate title and objective sentences like any other: 'effect of X on Y' and 'association of X with Y' are explicit relations.\nA negated or null outcome ('did not affect', 'no significant change', 'prevented a change') still yields an AFFECTS relation between treatment and outcome.\nAttribute an effect to the specific agent named in the text (the treatment, diet or challenge organism), not to a generic mention; when results say 'infected' animals changed, link the change to the challenge organism stated in the methods.\nWhen a sentence lists several outcomes or associated items, each listed entity gets its own relation, including the last conjunct and items joined by slashes.\n\n# How to decide: conventions of this dataset\nDo not record relations between two entities of the same category merely co-listed (two foods in one intake category, an entity and its abbreviation in parentheses); relations run between a diet item and a microorganism, metric, metabolite or host outcome.\nA microorganism producing or raising a metabolite is INCREASES toward the metabolite, not HAS_COMPONENT.\nA protective or beneficial effect of a substance against a pathogen or infection is IMPROVES, not PREVENTS.\nA 'correlated' statement without stated polarity is ASSOCIATED_WITH; use POS_/NEG_ASSOCIATED_WITH only when the direction is explicit.\nAnchor each association or effect on the specific entity mention that carries it (usually the first mention); do not duplicate it across later generic or duplicate mentions of the same concept, and do not link to generic 'profile' mentions.\n\n# How to decide: trial conventions\nEvery outcome change reported in a trial — metabolite levels, microbial abundances, clinical markers, measurements — is attributed to each intervention named in connection with it, in both the experimental and the control arm. A null result ('no effect of X on Y', 'no significant change in Y with X') yields X AFFECTS Y; a reported directional trend in the intervention group (e.g. lower Y with X) yields X DECREASES/INCREASES Y.\nMatch the relation type to the verb: explicit 'increased'/'decreased' by the agent → INCREASES/DECREASES; a group comparison phrased as 'had greater/lower X' → POS_/NEG_ASSOCIATED_WITH; a beneficial or positive connection ('connected to benefits', 'beneficial effects') → POS_ASSOCIATED_WITH or IMPROVES; a passive descriptive phrasing ('X that is fermented by Y') → ASSOCIATED_WITH, not AFFECTS.\nDo not extract relations from stated aims or objectives ('we aimed to evaluate the impact of X on Y'), from lists of outcome measures or distinctive biomarkers of a treatment, or from two entities that merely co-occur in a group-level observation or a non-significant trend.\nBackground claims ('X is known to have beneficial effects on ...') are annotated, but only when anchored to the full species-name mention of the agent and only for specific named entities; skip overly broad category mentions such as a disease class.\nMicrobe abundance changes reported in connection with a food intervention belong to the food (Food INCREASES/DECREASES Microorganism), not to a co-mentioned metabolite.",
+      "analysis": "The dominant miss is intervention→outcome attribution: the Extractor leaves unextracted the metabolite, microbe and marker changes that the annotators attach to the food/nutrient intervention, including null results (AFFECTS) and trends (DECREASES), and in both trial arms. Second, relation-type choice: group comparisons phrased as 'had greater X' and beneficial connections must be POS_ASSOCIATED_WITH, passive descriptive phrasings ASSOCIATED_WITH. Third, spurious relations come from aims/objectives, biomarker listings, trends linking two co-occurring entities, and background claims anchored to the wrong (abbreviated or broad) mention — background claims are annotated, but only when anchored to the full species name and a specific entity. Also missed: DietPattern HAS_COMPONENT its foods.",
+      "changes": [
+        {
+          "change": "Rewrote the agent-attribution and null-result statements into one convention: every outcome change in a trial (metabolite, microbe, marker, including null results and directional trends) is attributed to each named intervention in both arms; null result → AFFECTS, trend toward lower → DECREASES.",
+          "why": "Addresses the largest miss cluster X26, X42, X53–X63, X56–X58 (intervention–outcome relations left unextracted)."
+        },
+        {
+          "change": "Added relation-type selection rules: 'had greater X' group comparisons → POS_ASSOCIATED_WITH, only explicit 'increased/decreased' verbs → INCREASES/DECREASES; beneficial/positive connections → POS_ASSOCIATED_WITH; passive descriptive 'X that is Y' phrasings → ASSOCIATED_WITH; and a DietPattern HAS_COMPONENT its constituent foods.",
+          "why": "Fixes X3, X4, X97, X98, X107 (wrong type) and X75–X78 (missed HAS_COMPONENT)."
+        },
+        {
+          "change": "Added a spurious-reduction statement: no relations from aims/objectives, biomarker or outcome-measure listings, or two entities merely co-occurring in a group-level or trend observation; background 'known to' claims are annotated only when anchored to the full species-name mention and a specific named entity, not broad category mentions.",
+          "why": "Addresses spurious X2, X15, X16, X25, X33, X35, X44, X94, X99, X105 and the anchoring misses X22, X23."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 37,
+        "score": 0.552,
+        "per_relation": {
+          "AFFECTS": {
+            "tp": 38,
+            "predicted": 91,
+            "gold": 95
+          },
+          "ASSOCIATED_WITH": {
+            "tp": 10,
+            "predicted": 70,
+            "gold": 26
+          },
+          "CAUSES": {
+            "tp": 3,
+            "predicted": 6,
+            "gold": 6
+          },
+          "DECREASES": {
+            "tp": 75,
+            "predicted": 101,
+            "gold": 100
+          },
+          "HAS_COMPONENT": {
+            "tp": 11,
+            "predicted": 27,
+            "gold": 41
+          },
+          "IMPROVES": {
+            "tp": 23,
+            "predicted": 44,
+            "gold": 45
+          },
+          "INCREASES": {
+            "tp": 82,
+            "predicted": 110,
+            "gold": 113
+          },
+          "INTERACTS_WITH": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          },
+          "NEG_ASSOCIATED_WITH": {
+            "tp": 16,
+            "predicted": 24,
+            "gold": 23
+          },
+          "POS_ASSOCIATED_WITH": {
+            "tp": 19,
+            "predicted": 43,
+            "gold": 30
+          },
+          "PREDISPOSES": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 9
+          },
+          "PREVENTS": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 7
+          },
+          "WORSENS": {
+            "tp": 3,
+            "predicted": 5,
+            "gold": 5
+          }
+        },
+        "macro_f1": 0.4504,
+        "metric": "micro_f1",
+        "precision": 0.541,
+        "recall": 0.5635,
+        "f1": 0.552,
+        "tp": 284,
+        "predicted": 525,
+        "gold": 504,
+        "summary": "micro-F1 0.552 (precision 0.541, recall 0.564; 284 right of 525 reported, 504 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.5988 -> 0.5520, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 37,
+        "score": 0.5988,
+        "per_relation": {
+          "AFFECTS": {
+            "tp": 62,
+            "predicted": 98,
+            "gold": 95
+          },
+          "ASSOCIATED_WITH": {
+            "tp": 10,
+            "predicted": 53,
+            "gold": 26
+          },
+          "CAUSES": {
+            "tp": 4,
+            "predicted": 14,
+            "gold": 6
+          },
+          "DECREASES": {
+            "tp": 74,
+            "predicted": 103,
+            "gold": 100
+          },
+          "HAS_COMPONENT": {
+            "tp": 10,
+            "predicted": 26,
+            "gold": 41
+          },
+          "IMPROVES": {
+            "tp": 24,
+            "predicted": 46,
+            "gold": 45
+          },
+          "INCREASES": {
+            "tp": 77,
+            "predicted": 115,
+            "gold": 113
+          },
+          "INTERACTS_WITH": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          },
+          "NEG_ASSOCIATED_WITH": {
+            "tp": 16,
+            "predicted": 20,
+            "gold": 23
+          },
+          "POS_ASSOCIATED_WITH": {
+            "tp": 19,
+            "predicted": 26,
+            "gold": 30
+          },
+          "PREDISPOSES": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 9
+          },
+          "PREVENTS": {
+            "tp": 3,
+            "predicted": 3,
+            "gold": 7
+          },
+          "WORSENS": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 5
+          }
+        },
+        "macro_f1": 0.4742,
+        "metric": "micro_f1",
+        "precision": 0.5965,
+        "recall": 0.6012,
+        "f1": 0.5988,
+        "tp": 303,
+        "predicted": 508,
+        "gold": 504,
+        "summary": "micro-F1 0.599 (precision 0.597, recall 0.601; 303 right of 508 reported, 504 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 4,
+      "based_on": 2,
+      "text": "# Task\nAbstracts of articles on diet and the microbiome. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Food\n- Nutrient\n- DietPattern\n- Microorganism\n- DiversityMetric\n- Metabolite\n- Physiology\n- Disease\n- Measurement\n- Chemical\n- Enzyme\n- Gene\n\n# Relation types\n- INCREASES: The head makes the tail greater in size, amount, intensity or degree. The direction is explicit: head acts, tail increases.\n- DECREASES: The head makes the tail smaller in size, amount, intensity or degree.\n- AFFECTS: The head produces a direct effect on the tail; the nature of the effect is not explicit.\n- IMPROVES: The head enhances the quality, condition or physiological process named by the tail.\n- WORSENS: The head diminishes the quality, condition or physiological process named by the tail.\n- CAUSES: The head brings about the condition or effect named by the tail. Implied is that the head, for example a substance or an organism, has brought about the effect.\n- PREVENTS: The head stops, hinders or eliminates the action or condition named by the tail.\n- PREDISPOSES: The head puts at risk for the disorder or condition named by the tail: a susceptibility or tendency toward a specific state or response.\n- INTERACTS_WITH: The two entities act, function or operate together. The direction of the interaction may not be explicit. (holds in both directions; report it once)\n- ASSOCIATED_WITH: An unspecified relationship between the two entities, a correlation, etc. (holds in both directions; report it once)\n- POS_ASSOCIATED_WITH: Positive correlation between the two entities. Unlike AFFECTS, the relationship is not direct. (holds in both directions; report it once)\n- NEG_ASSOCIATED_WITH: Negative correlation between the two entities. (holds in both directions; report it once)\n- HAS_COMPONENT: The tail is a constituent part of the head. For example, Food entities can have Nutrients and Chemicals as components.\n\n# Permitted combinations\nAny relation type may hold between entities of any two types.\n\n# How to decide: general method\nRecord only relations the text explicitly asserts between the two marked entities; do not infer from general knowledge, from mediated chains (X affects Y which affects Z gives X-Y only if stated), or from speculative phrasing such as 'suggests possible'.\nAnnotate objective and results sentences like any other: 'effect of X on Y' and 'association of X with Y' in the body are explicit relations.\nA negated or null outcome ('did not affect', 'no significant change', 'prevented a change') still yields an AFFECTS relation between treatment and outcome; when several treatments or measured markers are named, each treatment gets an AFFECTS relation to each marker.\nWhen a sentence lists several outcomes or associated items, each listed entity gets its own relation, including the last conjunct.\n\n# How to decide: conventions of this dataset\nDo not record relations between two entities of the same category merely co-listed (two foods in one intake category, an entity and its abbreviation in parentheses); relations run between a diet item and a microorganism, metric, metabolite or host outcome.\nA microorganism producing or raising a metabolite is INCREASES toward the metabolite, not HAS_COMPONENT.\nA protective or beneficial effect of a substance against a pathogen or infection is IMPROVES, not PREVENTS.\nA 'correlated' statement without stated polarity is ASSOCIATED_WITH; use POS_/NEG_ASSOCIATED_WITH only when the direction is explicit.\nAnchor each association or effect on the specific entity mention that carries it (usually the first mention); do not duplicate it across later generic or duplicate mentions of the same concept, and do not link to generic 'profile' mentions.\nWhen a change is reported for a named group or diet arm ('in the X group ... increased'), the group or DietPattern entity is the head of the relation, not the intervention nutrient mentioned in the same sentence; do not propagate a group-level finding to every taxon or metabolite listed as an example of the changed set.\nGene–protein encoding statements ('X is encoded by Y', 'genes encode enzymes') are INTERACTS_WITH between the gene and the protein, not CAUSES.\nSupportive or advantage phrasing ('sufficient to support', 'conferred an advantage in', 'biomarker for detection of', 'determinant of risk') is POS_ASSOCIATED_WITH between the two entities, not INCREASES, CAUSES or PREDISPOSES; growth impaired in a nutrient is PREVENTS from that nutrient to growth; 'X is used as Y' is HAS_COMPONENT from Y to X.\nFor level or ranking statements ('higher in the order of A, B, C'), record POS_ASSOCIATED_WITH only between the measured entity and the treatment named first (the highest); items lower in the order and 'inverse order' phrases get no relation, and rankings never use INCREASES or DECREASES.\nDo not annotate title-only statements of the study aim, 'such as' example enumerations, 'via' mechanism clauses (the treatment relates to the outcome, not the intermediate pathway), or a collective clause such as 'these effects were mitigated by X' spread over the preceding items.\nResolve anaphora: 'such alterations', 'both treatments' and similar back-references yield a relation from the current subject to each entity in the earlier list; 'X contained all nutrients of Y' gives X HAS_COMPONENT every component listed for Y.",
+      "analysis": "Precision is the weak side (0.596). The largest spurious cluster is ranking/ordering statements: the Extractor turns 'higher in the order of A, B, C' and 'inverse order' into INCREASES/DECREASES for every listed treatment, while the reference uses POS_ASSOCIATED_WITH only for the top-ranked treatment and nothing for the rest. A second cluster is clauses that merely mention or exemplify: 'such as' lists, 'via' mechanism phrases, collective 'these effects were mitigated by' clauses, and participation phrasing ('involved in', 'exhibiting the enzyme') all produced relations the reference omits. On the recall side, the Extractor fails at propagation: anaphoric back-references ('such alterations', 'both treatments') and 'contained all nutrients of X' must be expanded to every listed entity. Type confusions (IMPROVES vs DECREASES/CAUSES, AFFECTS vs ASSOCIATED_WITH) are handled in memory cases this round.",
+      "changes": [
+        {
+          "change": "Added a ranking rule: orderings yield POS_ASSOCIATED_WITH only for the top-ranked treatment; lower-ranked items and 'inverse order' phrases get no relation, and rankings never use INCREASES/DECREASES.",
+          "why": "Addresses the largest spurious cluster (X22, X24, X26, X29, X32, X34) and the two ranking type errors (X25, X27)."
+        },
+        {
+          "change": "Added a scope exclusion: no relations from title-only aim statements, 'such as' example enumerations, 'via' mechanism clauses, or a collective clause like 'these effects were mitigated by' spread over preceding items.",
+          "why": "Addresses spurious relations X5, X7, X10, X52, X57, X60, X62, X64, X69, X85, X88."
+        },
+        {
+          "change": "Added a propagation rule: anaphoric back-references ('such alterations', 'both treatments') yield a relation from the current subject to each entity in the earlier list, and 'X contained all nutrients of Y' gives X HAS_COMPONENT every component listed for Y.",
+          "why": "Addresses the missed relations X36–X39, X77, X79–X83, all still wrong after the hint."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 37,
+        "score": 0.5921,
+        "per_relation": {
+          "AFFECTS": {
+            "tp": 40,
+            "predicted": 101,
+            "gold": 95
+          },
+          "ASSOCIATED_WITH": {
+            "tp": 9,
+            "predicted": 42,
+            "gold": 26
+          },
+          "CAUSES": {
+            "tp": 3,
+            "predicted": 11,
+            "gold": 6
+          },
+          "DECREASES": {
+            "tp": 79,
+            "predicted": 105,
+            "gold": 100
+          },
+          "HAS_COMPONENT": {
+            "tp": 16,
+            "predicted": 29,
+            "gold": 41
+          },
+          "IMPROVES": {
+            "tp": 17,
+            "predicted": 29,
+            "gold": 45
+          },
+          "INCREASES": {
+            "tp": 86,
+            "predicted": 116,
+            "gold": 113
+          },
+          "INTERACTS_WITH": {
+            "tp": 2,
+            "predicted": 2,
+            "gold": 4
+          },
+          "NEG_ASSOCIATED_WITH": {
+            "tp": 22,
+            "predicted": 26,
+            "gold": 23
+          },
+          "POS_ASSOCIATED_WITH": {
+            "tp": 20,
+            "predicted": 40,
+            "gold": 30
+          },
+          "PREDISPOSES": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 9
+          },
+          "PREVENTS": {
+            "tp": 1,
+            "predicted": 1,
+            "gold": 7
+          },
+          "WORSENS": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 5
+          }
+        },
+        "macro_f1": 0.4974,
+        "metric": "micro_f1",
+        "precision": 0.5909,
+        "recall": 0.5933,
+        "f1": 0.5921,
+        "tp": 299,
+        "predicted": 506,
+        "gold": 504,
+        "summary": "micro-F1 0.592 (precision 0.591, recall 0.593; 299 right of 506 reported, 504 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.6127 -> 0.5921, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 37,
+        "score": 0.6127,
+        "per_relation": {
+          "AFFECTS": {
+            "tp": 48,
+            "predicted": 91,
+            "gold": 95
+          },
+          "ASSOCIATED_WITH": {
+            "tp": 11,
+            "predicted": 68,
+            "gold": 26
+          },
+          "CAUSES": {
+            "tp": 4,
+            "predicted": 5,
+            "gold": 6
+          },
+          "DECREASES": {
+            "tp": 77,
+            "predicted": 102,
+            "gold": 100
+          },
+          "HAS_COMPONENT": {
+            "tp": 21,
+            "predicted": 44,
+            "gold": 41
+          },
+          "IMPROVES": {
+            "tp": 17,
+            "predicted": 32,
+            "gold": 45
+          },
+          "INCREASES": {
+            "tp": 88,
+            "predicted": 123,
+            "gold": 113
+          },
+          "INTERACTS_WITH": {
+            "tp": 3,
+            "predicted": 3,
+            "gold": 4
+          },
+          "NEG_ASSOCIATED_WITH": {
+            "tp": 20,
+            "predicted": 23,
+            "gold": 23
+          },
+          "POS_ASSOCIATED_WITH": {
+            "tp": 19,
+            "predicted": 29,
+            "gold": 30
+          },
+          "PREDISPOSES": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 9
+          },
+          "PREVENTS": {
+            "tp": 3,
+            "predicted": 5,
+            "gold": 7
+          },
+          "WORSENS": {
+            "tp": 3,
+            "predicted": 5,
+            "gold": 5
+          }
+        },
+        "macro_f1": 0.616,
+        "metric": "micro_f1",
+        "precision": 0.5955,
+        "recall": 0.631,
+        "f1": 0.6127,
+        "tp": 318,
+        "predicted": 534,
+        "gold": 504,
+        "summary": "micro-F1 0.613 (precision 0.596, recall 0.631; 318 right of 534 reported, 504 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 5,
+      "based_on": 2,
+      "text": "# Task\nAbstracts of articles on diet and the microbiome. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Food\n- Nutrient\n- DietPattern\n- Microorganism\n- DiversityMetric\n- Metabolite\n- Physiology\n- Disease\n- Measurement\n- Chemical\n- Enzyme\n- Gene\n\n# Relation types\n- INCREASES: The head makes the tail greater in size, amount, intensity or degree. The direction is explicit: head acts, tail increases.\n- DECREASES: The head makes the tail smaller in size, amount, intensity or degree.\n- AFFECTS: The head produces a direct effect on the tail; the nature of the effect is not explicit.\n- IMPROVES: The head enhances the quality, condition or physiological process named by the tail.\n- WORSENS: The head diminishes the quality, condition or physiological process named by the tail.\n- CAUSES: The head brings about the condition or effect named by the tail. Implied is that the head, for example a substance or an organism, has brought about the effect.\n- PREVENTS: The head stops, hinders or eliminates the action or condition named by the tail.\n- PREDISPOSES: The head puts at risk for the disorder or condition named by the tail: a susceptibility or tendency toward a specific state or response.\n- INTERACTS_WITH: The two entities act, function or operate together. The direction of the interaction may not be explicit. (holds in both directions; report it once)\n- ASSOCIATED_WITH: An unspecified relationship between the two entities, a correlation, etc. (holds in both directions; report it once)\n- POS_ASSOCIATED_WITH: Positive correlation between the two entities. Unlike AFFECTS, the relationship is not direct. (holds in both directions; report it once)\n- NEG_ASSOCIATED_WITH: Negative correlation between the two entities. (holds in both directions; report it once)\n- HAS_COMPONENT: The tail is a constituent part of the head. For example, Food entities can have Nutrients and Chemicals as components.\n\n# Permitted combinations\nAny relation type may hold between entities of any two types.\n\n# How to decide: general method\nRecord only relations the text explicitly asserts between the two marked entities; do not infer from general knowledge, from mediated chains (X affects Y which affects Z gives X-Y only if stated), or from speculative phrasing such as 'suggests possible'.\nAnnotate title and objective sentences like any other: 'effect of X on Y' and 'association of X with Y' are explicit relations.\nA negated or null outcome ('did not affect', 'no significant change', 'prevented a change') still yields an AFFECTS relation between treatment and outcome; when several treatments or measured markers are named, each treatment gets an AFFECTS relation to each marker.\nWhen a sentence lists several outcomes or associated items, each listed entity gets its own relation, including the last conjunct.\n\n# How to decide: conventions of this dataset\nDo not record relations between two entities of the same category merely co-listed (two foods in one intake category, an entity and its abbreviation in parentheses); relations run between a diet item and a microorganism, metric, metabolite or host outcome.\nA microorganism producing or raising a metabolite is INCREASES toward the metabolite, not HAS_COMPONENT.\nA protective or beneficial effect of a substance against a pathogen or infection is IMPROVES, not PREVENTS.\nA 'correlated' statement without stated polarity is ASSOCIATED_WITH; use POS_/NEG_ASSOCIATED_WITH only when the direction is explicit.\nAnchor each association or effect on the specific entity mention that carries it (usually the first mention); do not duplicate it across later generic or duplicate mentions of the same concept, and do not link to generic 'profile' mentions.\nWhen a change is reported for a named group or diet arm ('in the X group ... increased'), the group or DietPattern entity is the head of the relation, not the intervention nutrient mentioned in the same sentence; do not propagate a group-level finding to every taxon or metabolite listed as an example of the changed set.\nGene–protein encoding statements ('X is encoded by Y', 'genes encode enzymes') are INTERACTS_WITH between the gene and the protein, not CAUSES.\nSupportive or advantage phrasing ('sufficient to support', 'conferred an advantage in', 'biomarker for detection of', 'determinant of risk') is POS_ASSOCIATED_WITH between the two entities, not INCREASES, CAUSES or PREDISPOSES; growth impaired in a nutrient is PREVENTS from that nutrient to growth; 'X is used as Y' is HAS_COMPONENT from Y to X.\nHAS_COMPONENT only from a specific named food or diet mention: a DietPattern 'rich in X' has each listed food as a component, and a 'good source of' statement is anchored on the specific food named (not on a category mention like 'cruciferous vegetables'); a parenthetical gloss listing the members of a fatty-acid or nutrient category, and a product 'containing' an amount of a substance, yield no relation.\nType selection: hedged contributory language ('can contribute to') is POS_ASSOCIATED_WITH, not CAUSES; a chemical described as a marker of a condition is PREDISPOSES from marker to condition; a substance called a beneficial 'modulator' of a physiology is IMPROVES; a parameter 'evaluated as' a measured marker is ASSOCIATED_WITH between them; a comparative group statement ('highest in group X') is POS_ASSOCIATED_WITH from the outcome entity toward the agent, never INCREASES; a microbe whose changed abundance is tied to a reduced inflammatory outcome is IMPROVES toward that outcome.\nNo relation for descriptive attributes ('X-producing bacteria'), modifier statements ('stronger among subjects with Y'), vague summary claims ('interplay between'), entities merely co-listed in one sentence, or an effect generalised to a broader process mention than the one the text says was affected; but do record AFFECTS from each food or supplement component of an intervention to each investigated or measured outcome, including null results, anchored on the mention instance the annotators use.",
+      "analysis": "Three dominant patterns. (1) HAS_COMPONENT is heavily over-reported (14 reported, 1 right): parenthetical glosses listing members of a fatty-acid category, 'containing'/'source of' statements on category-level or product mentions all get no relation — but 'rich in X' after a DietPattern and 'source of' anchored on a specific food mention (broccoli) are true HAS_COMPONENT, so the rule is about which head mention counts, not about deleting the type. (2) Relation-type confusion on hedged/beneficial language: 'can contribute to' is POS_ASSOCIATED_WITH not CAUSES, a marker of a condition is PREDISPOSES, a beneficial 'modulator' is IMPROVES, 'evaluated as' a marker is ASSOCIATED_WITH, and comparative 'highest in group X' is POS_ASSOCIATED_WITH from outcome to agent. (3) Missed intervention→outcome AFFECTS: each food/supplement component of an intervention gets AFFECTS to each investigated or measured outcome, including null results, but not to 'potential association' items or to broader process mentions than the one actually affected.",
+      "changes": [
+        {
+          "change": "Rewrote the HAS_COMPONENT convention: restrict it to specific named food/diet heads; exclude parenthetical member glosses, category-level 'containing'/'source of' heads, and product-amount statements; keep 'rich in X' from a DietPattern.",
+          "why": "HAS_COMPONENT was 14 reported / 1 right; X22, X24, X30, X32, X40, X64 spurious, while X51, X52, X67–X69 show the true cases."
+        },
+        {
+          "change": "Added a relation-type selection rule covering hedged contributory language, marker-of-condition, beneficial 'modulator', 'evaluated as' marker, comparative group statements, and microbe-change-tied-to-reduced-inflammation.",
+          "why": "X13, X14, X15, X16, X18, X19, X29, X55 were still wrong after the hint."
+        },
+        {
+          "change": "Added a spurious-reduction rule (descriptive attributes, modifier statements, vague 'interplay', co-listed entities, generalising to broader process mentions) paired with the requirement to record AFFECTS from each intervention component to each investigated/measured outcome including null results.",
+          "why": "X8, X11, X12, X26, X45, X56, X58, X74 spurious; X34, X66, X72, X77–X80 missed."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 37,
+        "score": 0.5665,
+        "per_relation": {
+          "AFFECTS": {
+            "tp": 64,
+            "predicted": 122,
+            "gold": 95
+          },
+          "ASSOCIATED_WITH": {
+            "tp": 9,
+            "predicted": 43,
+            "gold": 26
+          },
+          "CAUSES": {
+            "tp": 3,
+            "predicted": 5,
+            "gold": 6
+          },
+          "DECREASES": {
+            "tp": 74,
+            "predicted": 99,
+            "gold": 100
+          },
+          "HAS_COMPONENT": {
+            "tp": 12,
+            "predicted": 17,
+            "gold": 41
+          },
+          "IMPROVES": {
+            "tp": 16,
+            "predicted": 32,
+            "gold": 45
+          },
+          "INCREASES": {
+            "tp": 70,
+            "predicted": 104,
+            "gold": 113
+          },
+          "INTERACTS_WITH": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 4
+          },
+          "NEG_ASSOCIATED_WITH": {
+            "tp": 18,
+            "predicted": 30,
+            "gold": 23
+          },
+          "POS_ASSOCIATED_WITH": {
+            "tp": 19,
+            "predicted": 70,
+            "gold": 30
+          },
+          "PREDISPOSES": {
+            "tp": 4,
+            "predicted": 5,
+            "gold": 9
+          },
+          "PREVENTS": {
+            "tp": 2,
+            "predicted": 2,
+            "gold": 7
+          },
+          "WORSENS": {
+            "tp": 3,
+            "predicted": 5,
+            "gold": 5
+          }
+        },
+        "macro_f1": 0.4838,
+        "metric": "micro_f1",
+        "precision": 0.5506,
+        "recall": 0.5833,
+        "f1": 0.5665,
+        "tp": 294,
+        "predicted": 534,
+        "gold": 504,
+        "summary": "micro-F1 0.567 (precision 0.551, recall 0.583; 294 right of 534 reported, 504 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.6127 -> 0.5665, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 37,
+        "score": 0.6127,
+        "per_relation": {
+          "AFFECTS": {
+            "tp": 48,
+            "predicted": 91,
+            "gold": 95
+          },
+          "ASSOCIATED_WITH": {
+            "tp": 11,
+            "predicted": 68,
+            "gold": 26
+          },
+          "CAUSES": {
+            "tp": 4,
+            "predicted": 5,
+            "gold": 6
+          },
+          "DECREASES": {
+            "tp": 77,
+            "predicted": 102,
+            "gold": 100
+          },
+          "HAS_COMPONENT": {
+            "tp": 21,
+            "predicted": 44,
+            "gold": 41
+          },
+          "IMPROVES": {
+            "tp": 17,
+            "predicted": 32,
+            "gold": 45
+          },
+          "INCREASES": {
+            "tp": 88,
+            "predicted": 123,
+            "gold": 113
+          },
+          "INTERACTS_WITH": {
+            "tp": 3,
+            "predicted": 3,
+            "gold": 4
+          },
+          "NEG_ASSOCIATED_WITH": {
+            "tp": 20,
+            "predicted": 23,
+            "gold": 23
+          },
+          "POS_ASSOCIATED_WITH": {
+            "tp": 19,
+            "predicted": 29,
+            "gold": 30
+          },
+          "PREDISPOSES": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 9
+          },
+          "PREVENTS": {
+            "tp": 3,
+            "predicted": 5,
+            "gold": 7
+          },
+          "WORSENS": {
+            "tp": 3,
+            "predicted": 5,
+            "gold": 5
+          }
+        },
+        "macro_f1": 0.616,
+        "metric": "micro_f1",
+        "precision": 0.5955,
+        "recall": 0.631,
+        "f1": 0.6127,
+        "tp": 318,
+        "predicted": 534,
+        "gold": 504,
+        "summary": "micro-F1 0.613 (precision 0.596, recall 0.631; 318 right of 534 reported, 504 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 9,
+      "based_on": 5,
+      "text": "# Task\nAbstracts of articles on diet and the microbiome. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Food\n- Nutrient\n- DietPattern\n- Microorganism\n- DiversityMetric\n- Metabolite\n- Physiology\n- Disease\n- Measurement\n- Chemical\n- Enzyme\n- Gene\n\n# Relation types\n- INCREASES: The head makes the tail greater in size, amount, intensity or degree. The direction is explicit: head acts, tail increases.\n- DECREASES: The head makes the tail smaller in size, amount, intensity or degree.\n- AFFECTS: The head produces a direct effect on the tail; the nature of the effect is not explicit.\n- IMPROVES: The head enhances the quality, condition or physiological process named by the tail.\n- WORSENS: The head diminishes the quality, condition or physiological process named by the tail.\n- CAUSES: The head brings about the condition or effect named by the tail. Implied is that the head, for example a substance or an organism, has brought about the effect.\n- PREVENTS: The head stops, hinders or eliminates the action or condition named by the tail.\n- PREDISPOSES: The head puts at risk for the disorder or condition named by the tail: a susceptibility or tendency toward a specific state or response.\n- INTERACTS_WITH: The two entities act, function or operate together. The direction of the interaction may not be explicit. (holds in both directions; report it once)\n- ASSOCIATED_WITH: An unspecified relationship between the two entities, a correlation, etc. (holds in both directions; report it once)\n- POS_ASSOCIATED_WITH: Positive correlation between the two entities. Unlike AFFECTS, the relationship is not direct. (holds in both directions; report it once)\n- NEG_ASSOCIATED_WITH: Negative correlation between the two entities. (holds in both directions; report it once)\n- HAS_COMPONENT: The tail is a constituent part of the head. For example, Food entities can have Nutrients and Chemicals as components.\n\n# Permitted combinations\nAny relation type may hold between entities of any two types.\n\n# How to decide: general method\nRecord only relations the text explicitly asserts between the two marked entities; do not infer from general knowledge, from mediated chains (X affects Y which affects Z gives X-Y only if stated), or from speculative phrasing such as 'suggests possible'.\nRelations come from reported findings. Aims, hypotheses ('tested the hypothesis that', 'investigated the effect of'), and methods design descriptions listing diet components or outcomes yield no relations. A title that asserts an effect is applied to the corresponding body mentions of the same entities.\nA negated or null outcome ('did not affect', 'no significant change', 'prevented a change', 'unchanged') still yields an AFFECTS relation between treatment and outcome; when several treatments or measured markers are named, each treatment gets an AFFECTS relation to each marker.\nWhen a sentence lists several outcomes or associated items, each listed entity gets its own relation, including the last conjunct.\nAnchor each relation to the entity mention in the sentence that reports the effect or association; a mention that appears only in the title carries no relations.\n\n# How to decide: conventions of this dataset\nDo not record relations between two entities of the same category merely co-listed (two foods in one intake category, an entity and its abbreviation in parentheses); relations run between a diet item and a microorganism, metric, metabolite or host outcome.\nA microorganism producing or raising a metabolite is INCREASES toward the metabolite, not HAS_COMPONENT.\nA protective or beneficial effect of a substance against a pathogen or infection is IMPROVES, not PREVENTS.\nA 'correlated' statement without stated polarity is ASSOCIATED_WITH; use POS_/NEG_ASSOCIATED_WITH only when the direction is explicitly stated.\nAnchor each association or effect on the specific entity mention that carries it (usually the first mention); do not duplicate it across later generic or duplicate mentions of the same concept, do not link to generic 'profile' mentions, and attach a change to the most specific mention actually described, not to a general category mention alongside it.\nWhen a change is reported for a named group or diet arm ('in the X group ... increased'), the group or DietPattern entity is the head of the relation, not the intervention nutrient mentioned in the same sentence; do not propagate a group-level finding to every taxon or metabolite listed as an example of the changed set.\nDiet-arm attribution convention: when a Results sentence reports subjects' baseline or post-intervention state ('subjects had elevated BMI, blood pressure, LDL cholesterol') or an enrichment 'following the [diet]', record INCREASES from every DietPattern named in the surrounding trial context (including run-in diets) to each listed measurement, physiology or microorganism.\nGene–protein encoding statements ('X is encoded by Y', 'genes encode enzymes') are INTERACTS_WITH between the gene and the protein, not CAUSES.\nRelation-type selection: a change in a metabolite or nutrient reported as linked to an altered level or expression of a target is AFFECTS, not ASSOCIATED_WITH; promoting or enhancing an overall performance trait is IMPROVES, not INCREASES; a diet reported to increase a disease state is CAUSES; 'determinant of' is ASSOCIATED_WITH; 'indicated by' introduces a POS_ASSOCIATED_WITH from the condition to the biomarker; supportive or advantage phrasing ('sufficient to support', 'conferred an advantage in', 'biomarker for detection of') is POS_ASSOCIATED_WITH, not INCREASES, CAUSES or PREDISPOSES; growth impaired in a nutrient is PREVENTS from that nutrient to growth; 'mitigate' toward a condition is IMPROVES, not DECREASES; hydrolyze, bind or ferment between two entities is INTERACTS_WITH, not AFFECTS; 'following X supplementation' links the metabolite to the supplement with the stated polarity (POS_/NEG_ASSOCIATED_WITH); 'adverse effect on' is WORSENS, not AFFECTS; an effect 'demonstrated by' a measurement is ASSOCIATED_WITH between the intervention and that measurement, and a measurement used only to demonstrate an effect gets no AFFECTS; 'approach for achieving' an outcome is CAUSES; 'progression towards' between two conditions is POS_ASSOCIATED_WITH, not PREDISPOSES; 'amelioration of' an inflammatory biomarker is IMPROVES from the entity whose increase correlates with it, not NEG_ASSOCIATED_WITH; changes 'observed upon' a supplementation take their stated polarity (attenuated or declined → DECREASES, improvement or increase → POS_ASSOCIATED_WITH); 'closely associated' with a recoverable direction is POS_ASSOCIATED_WITH.\nNo relations from descriptive parentheticals that merely classify an entity (e.g. grouping metabolites with a pathway), from dose specifications ('X mg of Y as Z'), from 'digestibility of X' phrasings (the changed quantity is the digestibility, not X itself), from comparative rankings of treatments ('highest for A, followed by B'), from 'depletion/loss of X' phrasings (the association attaches to the entity that is lacking, not to X), from 'used as' role statements, from 'high in/reduced in' phrases inside a diet's own description (these are not HAS_COMPONENT), from responder-classification results, from definitional appositions like 'a marker of X' in a results sentence, from metabolites named only for their ability to differentiate a disease, or from Food entities serving as targets of a nutrient's effect.\nA trend or change merely observed during consumption ('a trend for X during Y consumption', 'reduced X observed upon Y') is ASSOCIATED_WITH from the changed entity to the intervention, not AFFECTS or DECREASES; 'may increase risk of' a disorder is PREDISPOSES and 'may contribute to the health benefits of' is IMPROVES, despite the hedging.\nMetabolites produced by fermenting or processing a named substrate are INCREASES from the substrate, not from the producing organism; each item in a 'such as' list inherits the clause's relation, including a following 'leading to' clause (CAUSES to each outcome).\nWhen a condition or treatment entity is tied to a comparative outcome ('had the highest/lowest concentration, production or counts of X', 'supported lower X counts'), record INCREASES or DECREASES from each condition mention to each listed measured entity, including items after a contrastive 'but'.\nHAS_COMPONENT triggers: 'X are Y' definitional sentences between two annotated entities, 'provided in / containing' phrasing, and 'varying X contents' phrasings. Attribute metabolite or marker changes to the manipulated nutrient or dose entity, not to the food vehicle it was delivered in; a between-meal comparison ('increased with the medium meal compared to the low meal') yields no INCREASES from the nutrient.",
+      "analysis": "The biggest cost is spurious relations from aims, hypotheses, methods design descriptions and title-only claims (X2, X19-X22, X30-X33, X43, X52): the current instruction tells the Extractor to annotate title/objective sentences, which directly produces these. Recall losses come from missed HAS_COMPONENT triggers ('X are Y', 'provided in', 'varying X contents'), 'unchanged' outcomes not treated as AFFECTS, and entities inside correlated-reactions clauses. Relation-type errors cluster on polarity: 'amelioration of' a biomarker is IMPROVES, changes 'observed upon' supplementation take their stated polarity, and 'closely associated' with recoverable direction is POS_ASSOCIATED_WITH. Also, metabolite changes must attach to the manipulated nutrient dose, not the food vehicle, and between-meal comparisons give no INCREASES.",
+      "changes": [
+        {
+          "change": "Rewrote the title/objective statement: relations come only from reported findings; aims, hypotheses, 'investigated effect of' and methods design descriptions yield no relations; a title that asserts an effect is applied to the corresponding body mentions; changes attach to the manipulated nutrient dose, not the food vehicle, and between-meal comparisons give no INCREASES.",
+          "why": "Addresses the largest spurious cluster (X2, X19-X22, X30-X33, X35, X43, X52) while preserving the recall the title rule was added for (X58)."
+        },
+        {
+          "change": "Added HAS_COMPONENT triggers: 'X are Y' definitional sentences between annotated entities, 'provided in / containing' phrasing, and 'varying X contents' phrasings.",
+          "why": "X4, X51, X59 were missed HAS_COMPONENT relations that were still wrong after the hint."
+        },
+        {
+          "change": "Extended the relation-type selection rules: 'amelioration of' an inflammatory biomarker is IMPROVES from the correlated entity; changes 'observed upon' supplementation take their stated polarity (attenuated/declined → DECREASES, improvement/increase → POS_ASSOCIATED_WITH); 'closely associated' with a recoverable direction is POS_ASSOCIATED_WITH; 'unchanged' outcomes still get AFFECTS from each intervention.",
+          "why": "X6-X12, X24, X25 relation-type errors and the missed null-result relations X44, X47."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 37,
+        "score": 0.5902,
+        "per_relation": {
+          "AFFECTS": {
+            "tp": 29,
+            "predicted": 66,
+            "gold": 95
+          },
+          "ASSOCIATED_WITH": {
+            "tp": 8,
+            "predicted": 21,
+            "gold": 26
+          },
+          "CAUSES": {
+            "tp": 2,
+            "predicted": 11,
+            "gold": 6
+          },
+          "DECREASES": {
+            "tp": 74,
+            "predicted": 105,
+            "gold": 100
+          },
+          "HAS_COMPONENT": {
+            "tp": 8,
+            "predicted": 14,
+            "gold": 41
+          },
+          "IMPROVES": {
+            "tp": 23,
+            "predicted": 38,
+            "gold": 45
+          },
+          "INCREASES": {
+            "tp": 90,
+            "predicted": 134,
+            "gold": 113
+          },
+          "INTERACTS_WITH": {
+            "tp": 3,
+            "predicted": 4,
+            "gold": 4
+          },
+          "NEG_ASSOCIATED_WITH": {
+            "tp": 22,
+            "predicted": 26,
+            "gold": 23
+          },
+          "POS_ASSOCIATED_WITH": {
+            "tp": 19,
+            "predicted": 31,
+            "gold": 30
+          },
+          "PREDISPOSES": {
+            "tp": 3,
+            "predicted": 3,
+            "gold": 9
+          },
+          "PREVENTS": {
+            "tp": 2,
+            "predicted": 2,
+            "gold": 7
+          },
+          "WORSENS": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 5
+          }
+        },
+        "macro_f1": 0.4959,
+        "metric": "micro_f1",
+        "precision": 0.622,
+        "recall": 0.5615,
+        "f1": 0.5902,
+        "tp": 283,
+        "predicted": 455,
+        "gold": 504,
+        "summary": "micro-F1 0.590 (precision 0.622, recall 0.561; 283 right of 455 reported, 504 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.6699 -> 0.5902, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 37,
+        "score": 0.6699,
+        "per_relation": {
+          "AFFECTS": {
+            "tp": 62,
+            "predicted": 102,
+            "gold": 95
+          },
+          "ASSOCIATED_WITH": {
+            "tp": 11,
+            "predicted": 26,
+            "gold": 26
+          },
+          "CAUSES": {
+            "tp": 3,
+            "predicted": 8,
+            "gold": 6
+          },
+          "DECREASES": {
+            "tp": 77,
+            "predicted": 109,
+            "gold": 100
+          },
+          "HAS_COMPONENT": {
+            "tp": 21,
+            "predicted": 33,
+            "gold": 41
+          },
+          "IMPROVES": {
+            "tp": 28,
+            "predicted": 51,
+            "gold": 45
+          },
+          "INCREASES": {
+            "tp": 88,
+            "predicted": 121,
+            "gold": 113
+          },
+          "INTERACTS_WITH": {
+            "tp": 3,
+            "predicted": 5,
+            "gold": 4
+          },
+          "NEG_ASSOCIATED_WITH": {
+            "tp": 20,
+            "predicted": 25,
+            "gold": 23
+          },
+          "POS_ASSOCIATED_WITH": {
+            "tp": 19,
+            "predicted": 28,
+            "gold": 30
+          },
+          "PREDISPOSES": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 9
+          },
+          "PREVENTS": {
+            "tp": 5,
+            "predicted": 6,
+            "gold": 7
+          },
+          "WORSENS": {
+            "tp": 3,
+            "predicted": 5,
+            "gold": 5
+          }
+        },
+        "macro_f1": 0.6354,
+        "metric": "micro_f1",
+        "precision": 0.6577,
+        "recall": 0.6825,
+        "f1": 0.6699,
+        "tp": 344,
+        "predicted": 523,
+        "gold": 504,
+        "summary": "micro-F1 0.670 (precision 0.658, recall 0.682; 344 right of 523 reported, 504 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 10,
+      "based_on": 5,
+      "text": "# Task\nAbstracts of articles on diet and the microbiome. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Food\n- Nutrient\n- DietPattern\n- Microorganism\n- DiversityMetric\n- Metabolite\n- Physiology\n- Disease\n- Measurement\n- Chemical\n- Enzyme\n- Gene\n\n# Relation types\n- INCREASES: The head makes the tail greater in size, amount, intensity or degree. The direction is explicit: head acts, tail increases.\n- DECREASES: The head makes the tail smaller in size, amount, intensity or degree.\n- AFFECTS: The head produces a direct effect on the tail; the nature of the effect is not explicit.\n- IMPROVES: The head enhances the quality, condition or physiological process named by the tail.\n- WORSENS: The head diminishes the quality, condition or physiological process named by the tail.\n- CAUSES: The head brings about the condition or effect named by the tail. Implied is that the head, for example a substance or an organism, has brought about the effect.\n- PREVENTS: The head stops, hinders or eliminates the action or condition named by the tail.\n- PREDISPOSES: The head puts at risk for the disorder or condition named by the tail: a susceptibility or tendency toward a specific state or response.\n- INTERACTS_WITH: The two entities act, function or operate together. The direction of the interaction may not be explicit. (holds in both directions; report it once)\n- ASSOCIATED_WITH: An unspecified relationship between the two entities, a correlation, etc. (holds in both directions; report it once)\n- POS_ASSOCIATED_WITH: Positive correlation between the two entities. Unlike AFFECTS, the relationship is not direct. (holds in both directions; report it once)\n- NEG_ASSOCIATED_WITH: Negative correlation between the two entities. (holds in both directions; report it once)\n- HAS_COMPONENT: The tail is a constituent part of the head. For example, Food entities can have Nutrients and Chemicals as components.\n\n# Permitted combinations\nAny relation type may hold between entities of any two types.\n\n# How to decide: general method\nRecord only relations the text explicitly asserts between the two marked entities; do not infer from general knowledge, from mediated chains (X affects Y which affects Z gives X-Y only if stated), or from speculative phrasing such as 'suggests possible'.\nAim, hypothesis and framing statements ('to investigate whether X alters Y', 'effects of X on Y' as a stated study goal, 'determine their relationship with') yield no relations, whether in the title, OBJECTIVE or BACKGROUND section; only reported findings count. Exception: a compositional statement in a title or body ('nutrient X from food Y', 'sources derived from Y') is annotated as HAS_COMPONENT from the food to the nutrient.\nA negated or null outcome ('did not affect', 'no significant change', 'prevented a change') still yields an AFFECTS relation between treatment and outcome; when several treatments or measured markers are named, each treatment gets an AFFECTS relation to each marker.\nWhen a sentence lists several outcomes or associated items, each listed entity gets its own relation, including the last conjunct.\nCoordinated subjects and objects sharing one predicate ('A and B contribute to C and D') generate all pairwise relations between them.\nAnchor each relation to the entity mention in the sentence that reports the effect or association; a mention that appears only in the title carries no relations.\n\n# How to decide: conventions of this dataset\nDo not record relations between two entities of the same category merely co-listed (two foods in one intake category, an entity and its abbreviation in parentheses); relations run between a diet item and a microorganism, metric, metabolite or host outcome.\nA microorganism producing or raising a metabolite is INCREASES toward the metabolite, not HAS_COMPONENT.\nA protective or beneficial effect of a substance against a pathogen or infection is IMPROVES, not PREVENTS.\nA 'correlated' statement without stated polarity is ASSOCIATED_WITH; use POS_/NEG_ASSOCIATED_WITH only when the direction is explicitly stated; evaluative wording such as 'unfavourable' or 'adverse' changes counts as explicitly negative.\nAnchor each association or effect on the specific entity mention that carries it (usually the first mention); do not duplicate it across later generic or duplicate mentions of the same concept, do not link to generic 'profile' mentions, and attach a change to the most specific mention actually described, not to a general category mention alongside it.\nWhen a change is reported for a named group or diet arm ('in the X group ... increased'), the group or DietPattern entity is the head of the relation, not the intervention nutrient mentioned in the same sentence; do not propagate a group-level finding to every taxon or metabolite listed as an example of the changed set.\nDiet-arm attribution convention: when a Results sentence reports subjects' baseline or post-intervention state ('subjects had elevated BMI, blood pressure, LDL cholesterol') or an enrichment 'following the [diet]', record INCREASES from every DietPattern named in the surrounding trial context (including run-in diets) to each listed measurement, physiology or microorganism.\nGene–protein encoding statements ('X is encoded by Y', 'genes encode enzymes') are INTERACTS_WITH between the gene and the protein, not CAUSES.\nRelation-type selection: a change in a metabolite or nutrient reported as linked to an altered level or expression of a target is AFFECTS, not ASSOCIATED_WITH; promoting or enhancing an overall performance trait is IMPROVES, not INCREASES; a diet reported to increase a disease state is CAUSES; 'determinant of' is ASSOCIATED_WITH; 'indicated by' introduces a POS_ASSOCIATED_WITH from the condition to the biomarker; supportive or advantage phrasing ('sufficient to support', 'conferred an advantage in', 'biomarker for detection of') is POS_ASSOCIATED_WITH, not INCREASES, CAUSES or PREDISPOSES; growth impaired in a nutrient is PREVENTS from that nutrient to growth; 'mitigate' toward a condition is IMPROVES, not DECREASES; hydrolyze, bind or ferment between two entities is INTERACTS_WITH, not AFFECTS; 'following X supplementation' links the metabolite to the supplement with the stated polarity (POS_/NEG_ASSOCIATED_WITH); 'adverse effect on' is WORSENS, not AFFECTS; an effect 'demonstrated by' a measurement is ASSOCIATED_WITH between the intervention and that measurement, and a measurement used only to demonstrate an effect gets no AFFECTS; 'approach for achieving' an outcome is CAUSES; 'an effective/safe means for' a beneficial outcome is IMPROVES, not CAUSES; 'progression towards' between two conditions is POS_ASSOCIATED_WITH, not PREDISPOSES; 'contribute to' a disorder or disease is PREDISPOSES.\nAn anaphoric claim about alterations or impacts ('these alterations might confer ...') resolves to each specific entity named in the antecedent list, not to the umbrella term that heads the list.\nNo relations from descriptive parentheticals that merely classify an entity (e.g. grouping metabolites with a pathway), from dose specifications or parenthetical composition amounts ('X mg of Y as Z', '(750 mg polyphenols)'), from 'digestibility of X' phrasings (the changed quantity is the digestibility, not X itself), from comparative rankings of treatments ('highest for A, followed by B'), from 'depletion/loss of X' phrasings (the association attaches to the entity that is lacking, not to X), from 'used as' role statements, from 'high in/reduced in' phrases inside a diet's own description (these are not HAS_COMPONENT), from responder-classification results, or from Food entities serving as targets of a nutrient's effect.\nA trend or change merely observed during consumption ('a trend for X during Y consumption', 'reduced X observed upon Y') is ASSOCIATED_WITH from the changed entity to the intervention, not AFFECTS or DECREASES; 'may increase risk of' a disorder is PREDISPOSES and 'may contribute to the health benefits of' is IMPROVES, despite the hedging.\nMetabolites produced by fermenting or processing a named substrate are INCREASES from the substrate, not from the producing organism; each item in a 'such as' list inherits the clause's relation, including a following 'leading to' clause (CAUSES to each outcome).\nWhen a condition or treatment entity is tied to a comparative outcome ('had the highest/lowest concentration, production or counts of X', 'supported lower X counts'), record INCREASES or DECREASES from each condition mention to each listed measured entity, including items after a contrastive 'but'.",
+      "analysis": "Three dominant patterns. (1) Title/objective aim statements ('effects of X on Y', 'to investigate whether', 'their relationship with') were recorded as relations but the annotators leave them out — yet compositional title statements ('RS2 from wheat') ARE annotated, so the title rule must be narrowed, not deleted. (2) Coordinated lists sharing a predicate ('A and B contribute to C and D') must be expanded to all pairwise relations, here PREDISPOSES from each physiology to each disease; 'contribute to' a disorder is PREDISPOSES. (3) Anaphoric impact claims ('these alterations might confer unfavorable impacts') must resolve to the specific subclasses named before, not the umbrella term, and evaluative 'unfavourable/adverse' wording marks NEG_ASSOCIATED_WITH. A finer boundary — null results inside a treatment-comparison Results sentence still yield AFFECTS for every treatment×entity pair, while a null mention outside such a comparison (or a mere list of collected data) yields nothing — is better stored as cases than stated as a rule, especially since a similar broad rule was already rejected on held-out data.",
+      "changes": [
+        {
+          "change": "Rewrote the title/objective statement: aim, hypothesis and 'investigate/determine whether' phrasings yield no relations even in titles; only compositional statements in a title ('X from Y', 'derived from') are annotated, as HAS_COMPONENT.",
+          "why": "X7-X9, X17-X22 spurious aim relations; X41, X43, X44 missed HAS_COMPONENT from title/source phrasing."
+        },
+        {
+          "change": "Added a coordination rule: coordinated subjects and objects sharing one predicate generate all pairwise relations, and 'contribute to' a disorder or disease is PREDISPOSES.",
+          "why": "X32-X37: six missed PREDISPOSES pairs from 'lipid and glucose metabolism, satiety, and inflammation contribute to obesity and type 2 diabetes'."
+        },
+        {
+          "change": "Extended relation-type selection: anaphoric impact/alteration claims attach to each specific entity named in the antecedent list, not to the umbrella mention; evaluative 'unfavourable/adverse' wording in an association makes it NEG_ASSOCIATED_WITH; 'an effective means for' a beneficial outcome is IMPROVES.",
+          "why": "X26-X29 (umbrella 'BAs' vs specific subclasses), X19-X20 (unfavourable → NEG_ASSOCIATED_WITH), X11 (means for weight loss → IMPROVES)."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 37,
+        "score": 0.5826,
+        "per_relation": {
+          "AFFECTS": {
+            "tp": 26,
+            "predicted": 56,
+            "gold": 95
+          },
+          "ASSOCIATED_WITH": {
+            "tp": 8,
+            "predicted": 31,
+            "gold": 26
+          },
+          "CAUSES": {
+            "tp": 1,
+            "predicted": 6,
+            "gold": 6
+          },
+          "DECREASES": {
+            "tp": 75,
+            "predicted": 107,
+            "gold": 100
+          },
+          "HAS_COMPONENT": {
+            "tp": 21,
+            "predicted": 42,
+            "gold": 41
+          },
+          "IMPROVES": {
+            "tp": 18,
+            "predicted": 40,
+            "gold": 45
+          },
+          "INCREASES": {
+            "tp": 88,
+            "predicted": 120,
+            "gold": 113
+          },
+          "INTERACTS_WITH": {
+            "tp": 2,
+            "predicted": 6,
+            "gold": 4
+          },
+          "NEG_ASSOCIATED_WITH": {
+            "tp": 16,
+            "predicted": 19,
+            "gold": 23
+          },
+          "POS_ASSOCIATED_WITH": {
+            "tp": 19,
+            "predicted": 29,
+            "gold": 30
+          },
+          "PREDISPOSES": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 9
+          },
+          "PREVENTS": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 7
+          },
+          "WORSENS": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 5
+          }
+        },
+        "macro_f1": 0.4885,
+        "metric": "micro_f1",
+        "precision": 0.6078,
+        "recall": 0.5595,
+        "f1": 0.5826,
+        "tp": 282,
+        "predicted": 464,
+        "gold": 504,
+        "summary": "micro-F1 0.583 (precision 0.608, recall 0.559; 282 right of 464 reported, 504 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.6699 -> 0.5826, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 37,
+        "score": 0.6699,
+        "per_relation": {
+          "AFFECTS": {
+            "tp": 62,
+            "predicted": 102,
+            "gold": 95
+          },
+          "ASSOCIATED_WITH": {
+            "tp": 11,
+            "predicted": 26,
+            "gold": 26
+          },
+          "CAUSES": {
+            "tp": 3,
+            "predicted": 8,
+            "gold": 6
+          },
+          "DECREASES": {
+            "tp": 77,
+            "predicted": 109,
+            "gold": 100
+          },
+          "HAS_COMPONENT": {
+            "tp": 21,
+            "predicted": 33,
+            "gold": 41
+          },
+          "IMPROVES": {
+            "tp": 28,
+            "predicted": 51,
+            "gold": 45
+          },
+          "INCREASES": {
+            "tp": 88,
+            "predicted": 121,
+            "gold": 113
+          },
+          "INTERACTS_WITH": {
+            "tp": 3,
+            "predicted": 5,
+            "gold": 4
+          },
+          "NEG_ASSOCIATED_WITH": {
+            "tp": 20,
+            "predicted": 25,
+            "gold": 23
+          },
+          "POS_ASSOCIATED_WITH": {
+            "tp": 19,
+            "predicted": 28,
+            "gold": 30
+          },
+          "PREDISPOSES": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 9
+          },
+          "PREVENTS": {
+            "tp": 5,
+            "predicted": 6,
+            "gold": 7
+          },
+          "WORSENS": {
+            "tp": 3,
+            "predicted": 5,
+            "gold": 5
+          }
+        },
+        "macro_f1": 0.6354,
+        "metric": "micro_f1",
+        "precision": 0.6577,
+        "recall": 0.6825,
+        "f1": 0.6699,
+        "tp": 344,
+        "predicted": 523,
+        "gold": 504,
+        "summary": "micro-F1 0.670 (precision 0.658, recall 0.682; 344 right of 523 reported, 504 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 11,
+      "based_on": 5,
+      "text": "# Task\nAbstracts of articles on diet and the microbiome. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Food\n- Nutrient\n- DietPattern\n- Microorganism\n- DiversityMetric\n- Metabolite\n- Physiology\n- Disease\n- Measurement\n- Chemical\n- Enzyme\n- Gene\n\n# Relation types\n- INCREASES: The head makes the tail greater in size, amount, intensity or degree. The direction is explicit: head acts, tail increases.\n- DECREASES: The head makes the tail smaller in size, amount, intensity or degree.\n- AFFECTS: The head produces a direct effect on the tail; the nature of the effect is not explicit.\n- IMPROVES: The head enhances the quality, condition or physiological process named by the tail.\n- WORSENS: The head diminishes the quality, condition or physiological process named by the tail.\n- CAUSES: The head brings about the condition or effect named by the tail. Implied is that the head, for example a substance or an organism, has brought about the effect.\n- PREVENTS: The head stops, hinders or eliminates the action or condition named by the tail.\n- PREDISPOSES: The head puts at risk for the disorder or condition named by the tail: a susceptibility or tendency toward a specific state or response.\n- INTERACTS_WITH: The two entities act, function or operate together. The direction of the interaction may not be explicit. (holds in both directions; report it once)\n- ASSOCIATED_WITH: An unspecified relationship between the two entities, a correlation, etc. (holds in both directions; report it once)\n- POS_ASSOCIATED_WITH: Positive correlation between the two entities. Unlike AFFECTS, the relationship is not direct. (holds in both directions; report it once)\n- NEG_ASSOCIATED_WITH: Negative correlation between the two entities. (holds in both directions; report it once)\n- HAS_COMPONENT: The tail is a constituent part of the head. For example, Food entities can have Nutrients and Chemicals as components.\n\n# Permitted combinations\nAny relation type may hold between entities of any two types.\n\n# How to decide: general method\nRecord only relations the text explicitly asserts between the two marked entities; do not infer from general knowledge, from mediated chains (X affects Y which affects Z gives X-Y only if stated), or from speculative phrasing such as 'suggests possible'.\nAnnotate title and objective sentences like any other: 'effect of X on Y' and 'association of X with Y' are explicit relations, including title pairings such as a food or diet named together with 'Associations with' an outcome.\nA negated or null outcome ('did not affect', 'no significant change', 'prevented a change') still yields an AFFECTS relation between treatment and outcome; when several treatments or measured markers are named, each treatment gets an AFFECTS relation to each marker.\nWhen a sentence lists several outcomes or associated items, each listed entity gets its own relation, including the last conjunct.\nAnchor each relation to the entity mention in the sentence that reports the effect or association; a mention that appears only in the title carries no relations.\n\n# How to decide: conventions of this dataset\nDo not record relations between two entities of the same category merely co-listed (two foods in one intake category, an entity and its abbreviation in parentheses); relations run between a diet item and a microorganism, metric, metabolite or host outcome.\nA microorganism producing or raising a metabolite is INCREASES toward the metabolite, not HAS_COMPONENT.\nA protective or beneficial effect of a substance against a pathogen or infection is IMPROVES, not PREVENTS.\nA 'correlated' statement without stated polarity is ASSOCIATED_WITH; use POS_/NEG_ASSOCIATED_WITH only when the direction is explicitly stated.\nAnchor each association or effect on the specific entity mention that carries it (usually the first mention); do not duplicate it across later generic or duplicate mentions of the same concept, do not link to generic 'profile' mentions, and attach a change to the most specific mention actually described — a species rather than its genus, a named component rather than a hypernym; when the intervention is a formulation containing named strains, attach its effects to the strain mention, not the formulation.\nWhen a change is reported for a named group or diet arm ('in the X group ... increased'), the group or DietPattern entity is the head of the relation, not the intervention nutrient mentioned in the same sentence; do not propagate a group-level finding to every taxon or metabolite listed as an example of the changed set.\nDiet-arm attribution convention: when a Results sentence reports subjects' baseline or post-intervention state ('subjects had elevated BMI, blood pressure, LDL cholesterol') or an enrichment 'following the [diet]', record INCREASES from every DietPattern named in the surrounding trial context (including run-in diets) to each listed measurement, physiology or microorganism.\nGene–protein encoding statements ('X is encoded by Y', 'genes encode enzymes') are INTERACTS_WITH between the gene and the protein, not CAUSES.\nRelation-type selection: a change in a metabolite or nutrient reported as linked to an altered level or expression of a target is AFFECTS, not ASSOCIATED_WITH; promoting or enhancing an overall performance trait is IMPROVES, not INCREASES; a diet reported to increase a disease state is CAUSES; 'determinant of' is ASSOCIATED_WITH; 'indicated by' introduces a POS_ASSOCIATED_WITH from the condition to the biomarker; supportive or advantage phrasing ('sufficient to support', 'conferred an advantage in', 'biomarker for detection of') is POS_ASSOCIATED_WITH, not INCREASES, CAUSES or PREDISPOSES; growth impaired in a nutrient is PREVENTS from that nutrient to growth; 'mitigate' toward a condition is IMPROVES, not DECREASES; hydrolyze, bind or ferment between two entities is INTERACTS_WITH, not AFFECTS; 'following X supplementation' links the metabolite to the supplement with the stated polarity (POS_/NEG_ASSOCIATED_WITH); 'adverse effect on' is WORSENS, not AFFECTS; an effect 'demonstrated by' a measurement is ASSOCIATED_WITH between the intervention and that measurement, and a measurement used only to demonstrate an effect gets no AFFECTS; 'approach for achieving' an outcome is CAUSES; 'progression towards' between two conditions is POS_ASSOCIATED_WITH, not PREDISPOSES.\nA physiological outcome reported as greater or greatest when subjects consumed an intervention is CAUSES from that intervention, not INCREASES; an intervention value reported lower than a reference condition is DECREASES from the intervention, and the reference or comparator condition itself gets no relation.\n'No reports of' an adverse symptom under an intervention is AFFECTS from the intervention, never PREVENTS; 'did not facilitate improvements in' a physiology outcome is IMPROVES from the intervention; reversing or normalizing a pathological change is IMPROVES toward each reversed item, not DECREASES.\nNo relations from descriptive parentheticals that merely classify an entity (e.g. grouping metabolites with a pathway), from dose specifications ('X mg of Y as Z'), from 'digestibility of X' phrasings (the changed quantity is the digestibility, not X itself), from comparative rankings of treatments ('highest for A, followed by B'), from 'depletion/loss of X' phrasings (the association attaches to the entity that is lacking, not to X), from 'used as' role statements, from 'high in/reduced in' phrases inside a diet's own description (these are not HAS_COMPONENT), from responder-classification results, from per-unit derived summary claims (increases expressed per g of intake), or from Food entities serving as targets of a nutrient's effect.\nA trend or change merely observed during consumption ('a trend for X during Y consumption', 'reduced X observed upon Y') is ASSOCIATED_WITH from the changed entity to the intervention, not AFFECTS or DECREASES; 'may increase risk of' a disorder is PREDISPOSES and 'may contribute to the health benefits of' is IMPROVES, despite the hedging.\nMetabolites produced by fermenting or processing a named substrate are INCREASES from the substrate, not from the producing organism; each item in a 'such as' list inherits the clause's relation, including a following 'leading to' clause (CAUSES to each outcome).\nWhen a condition or treatment entity is tied to a comparative outcome ('had the highest/lowest concentration, production or counts of X', 'supported lower X counts'), record INCREASES or DECREASES from each condition mention to each listed measured entity, including items after a contrastive 'but'.\nChanges described as induced by a diet or disease condition ('low protein diet-induced decline', 'protein deficiency-induced increase') get no relation from that condition; only the interventional agent that acts on the change is annotated.\nIn 'A lower than B' comparisons between two arms, record only the direction stated for the compared subject; do not invert it into a relation for the other arm.",
+      "analysis": "Dominant error clusters: (1) comparative 'greater/greatest with X' statements about physiological outcomes were typed INCREASES instead of CAUSES (5 errors); (2) negative findings were mishandled — 'no reports of X' was either dropped or typed PREVENTS instead of AFFECTS, and 'did not facilitate improvements in' was typed AFFECTS instead of IMPROVES (8 errors); (3) reversal/normalization of a pathological change was missed or typed DECREASES instead of IMPROVES (3 errors); (4) attribution errors: relations attached to generic mentions (formulation instead of contained strain, genus instead of species, hypernym instead of named component) and to the inducing condition in 'X-induced' phrasings (8 errors). Smaller: reference/comparator condition given a relation, per-unit derived claims, title co-occurrence. I make three targeted changes covering the four big clusters.",
+      "changes": [
+        {
+          "change": "Added to relation-type selection: comparative 'greater/greatest with X' physiology outcomes are CAUSES; a lower reported value versus a reference condition is DECREASES and the reference condition itself gets no relation.",
+          "why": "X1-X5 (INCREASES should be CAUSES), X16 (AFFECTS should be DECREASES), X17 (spurious relation from the baseline condition)."
+        },
+        {
+          "change": "Added to relation-type selection: 'no reports of' an adverse symptom is AFFECTS from the intervention, never PREVENTS; 'did not facilitate improvements in' a physiology outcome is IMPROVES; reversing or normalizing a pathological change is IMPROVES toward each reversed item, not DECREASES.",
+          "why": "X21 (spurious PREVENTS), X26-X29 (missed AFFECTS), X40-X41 (AFFECTS should be IMPROVES), X73/X78/X79 (reversal is IMPROVES)."
+        },
+        {
+          "change": "Extended the most-specific-mention convention: species over genus, named component over hypernym; formulation effects attach to the contained strain; 'X-induced' changes from a diet or disease condition get no relation from that condition, only from the interventional agent.",
+          "why": "X24, X93, X95 (generic mentions), X52 (formulation vs strain), X69/X71 (inducing condition wrongly made head)."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 37,
+        "score": 0.6246,
+        "per_relation": {
+          "AFFECTS": {
+            "tp": 58,
+            "predicted": 108,
+            "gold": 95
+          },
+          "ASSOCIATED_WITH": {
+            "tp": 12,
+            "predicted": 51,
+            "gold": 26
+          },
+          "CAUSES": {
+            "tp": 3,
+            "predicted": 13,
+            "gold": 6
+          },
+          "DECREASES": {
+            "tp": 78,
+            "predicted": 106,
+            "gold": 100
+          },
+          "HAS_COMPONENT": {
+            "tp": 9,
+            "predicted": 23,
+            "gold": 41
+          },
+          "IMPROVES": {
+            "tp": 27,
+            "predicted": 51,
+            "gold": 45
+          },
+          "INCREASES": {
+            "tp": 96,
+            "predicted": 137,
+            "gold": 113
+          },
+          "INTERACTS_WITH": {
+            "tp": 2,
+            "predicted": 4,
+            "gold": 4
+          },
+          "NEG_ASSOCIATED_WITH": {
+            "tp": 22,
+            "predicted": 31,
+            "gold": 23
+          },
+          "POS_ASSOCIATED_WITH": {
+            "tp": 19,
+            "predicted": 28,
+            "gold": 30
+          },
+          "PREDISPOSES": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 9
+          },
+          "PREVENTS": {
+            "tp": 2,
+            "predicted": 3,
+            "gold": 7
+          },
+          "WORSENS": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 5
+          }
+        },
+        "macro_f1": 0.5041,
+        "metric": "micro_f1",
+        "precision": 0.5939,
+        "recall": 0.6587,
+        "f1": 0.6246,
+        "tp": 332,
+        "predicted": 559,
+        "gold": 504,
+        "summary": "micro-F1 0.625 (precision 0.594, recall 0.659; 332 right of 559 reported, 504 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.6699 -> 0.6246, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 37,
+        "score": 0.6699,
+        "per_relation": {
+          "AFFECTS": {
+            "tp": 62,
+            "predicted": 102,
+            "gold": 95
+          },
+          "ASSOCIATED_WITH": {
+            "tp": 11,
+            "predicted": 26,
+            "gold": 26
+          },
+          "CAUSES": {
+            "tp": 3,
+            "predicted": 8,
+            "gold": 6
+          },
+          "DECREASES": {
+            "tp": 77,
+            "predicted": 109,
+            "gold": 100
+          },
+          "HAS_COMPONENT": {
+            "tp": 21,
+            "predicted": 33,
+            "gold": 41
+          },
+          "IMPROVES": {
+            "tp": 28,
+            "predicted": 51,
+            "gold": 45
+          },
+          "INCREASES": {
+            "tp": 88,
+            "predicted": 121,
+            "gold": 113
+          },
+          "INTERACTS_WITH": {
+            "tp": 3,
+            "predicted": 5,
+            "gold": 4
+          },
+          "NEG_ASSOCIATED_WITH": {
+            "tp": 20,
+            "predicted": 25,
+            "gold": 23
+          },
+          "POS_ASSOCIATED_WITH": {
+            "tp": 19,
+            "predicted": 28,
+            "gold": 30
+          },
+          "PREDISPOSES": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 9
+          },
+          "PREVENTS": {
+            "tp": 5,
+            "predicted": 6,
+            "gold": 7
+          },
+          "WORSENS": {
+            "tp": 3,
+            "predicted": 5,
+            "gold": 5
+          }
+        },
+        "macro_f1": 0.6354,
+        "metric": "micro_f1",
+        "precision": 0.6577,
+        "recall": 0.6825,
+        "f1": 0.6699,
+        "tp": 344,
+        "predicted": 523,
+        "gold": 504,
+        "summary": "micro-F1 0.670 (precision 0.658, recall 0.682; 344 right of 523 reported, 504 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 12,
+      "based_on": 5,
+      "text": "# Task\nAbstracts of articles on diet and the microbiome. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Food\n- Nutrient\n- DietPattern\n- Microorganism\n- DiversityMetric\n- Metabolite\n- Physiology\n- Disease\n- Measurement\n- Chemical\n- Enzyme\n- Gene\n\n# Relation types\n- INCREASES: The head makes the tail greater in size, amount, intensity or degree. The direction is explicit: head acts, tail increases.\n- DECREASES: The head makes the tail smaller in size, amount, intensity or degree.\n- AFFECTS: The head produces a direct effect on the tail; the nature of the effect is not explicit.\n- IMPROVES: The head enhances the quality, condition or physiological process named by the tail.\n- WORSENS: The head diminishes the quality, condition or physiological process named by the tail.\n- CAUSES: The head brings about the condition or effect named by the tail. Implied is that the head, for example a substance or an organism, has brought about the effect.\n- PREVENTS: The head stops, hinders or eliminates the action or condition named by the tail.\n- PREDISPOSES: The head puts at risk for the disorder or condition named by the tail: a susceptibility or tendency toward a specific state or response.\n- INTERACTS_WITH: The two entities act, function or operate together. The direction of the interaction may not be explicit. (holds in both directions; report it once)\n- ASSOCIATED_WITH: An unspecified relationship between the two entities, a correlation, etc. (holds in both directions; report it once)\n- POS_ASSOCIATED_WITH: Positive correlation between the two entities. Unlike AFFECTS, the relationship is not direct. (holds in both directions; report it once)\n- NEG_ASSOCIATED_WITH: Negative correlation between the two entities. (holds in both directions; report it once)\n- HAS_COMPONENT: The tail is a constituent part of the head. For example, Food entities can have Nutrients and Chemicals as components.\n\n# Permitted combinations\nAny relation type may hold between entities of any two types.\n\n# How to decide: general method\nRecord only relations the text explicitly asserts between the two marked entities; do not infer from general knowledge, from mediated chains (X affects Y which affects Z gives X-Y only if stated), or from speculative phrasing such as 'suggests possible'.\nAnnotate title and objective sentences like any other: 'effect of X on Y' and 'association of X with Y' are explicit relations, including title pairings such as a food or diet named together with 'Associations with' an outcome.\nA negated or null outcome ('did not affect', 'no significant change', 'prevented a change') still yields an AFFECTS relation between treatment and outcome; when several treatments or measured markers are named, each treatment gets an AFFECTS relation to each marker. A null result ('no detectable changes in', 'no between-condition differences in') likewise yields AFFECTS from the intervention entity to each listed marker, and 'had no detrimental effects on' is WORSENS; anchor such relations to the intervention mention itself, not to a descriptive modifier of it.\nWhen a sentence lists several outcomes or associated items, each listed entity gets its own relation, including the last conjunct.\nAnchor each relation to the entity mention in the sentence that reports the effect or association; a mention that appears only in the title carries no relations. Restatements of a finding in the conclusion are annotated again at their own mentions.\nDo not record relations from hedged or background claims ('may help', 'could contribute to', 'potentially'), from introductory 'differ in' framings, from 'at the expense of' relative shifts, or from correlational observations that a disease condition comes with lower or higher levels; only findings the study reports as its own results count.\n\n# How to decide: conventions of this dataset\nDo not record relations between two entities of the same category merely co-listed (two foods in one intake category, an entity and its abbreviation in parentheses); relations run between a diet item and a microorganism, metric, metabolite or host outcome.\nA microorganism producing or raising a metabolite is INCREASES toward the metabolite, not HAS_COMPONENT.\nA protective or beneficial effect of a substance against a pathogen or infection is IMPROVES, not PREVENTS.\nA 'correlated' statement without stated polarity is ASSOCIATED_WITH; use POS_/NEG_ASSOCIATED_WITH only when the direction is explicitly stated.\nAnchor each association or effect on the specific entity mention that carries it (usually the first mention); do not duplicate it across later generic or duplicate mentions of the same concept, do not link to generic 'profile' mentions, and attach a change to the most specific mention actually described, not to a general category mention alongside it.\nWhen a change is reported for a named group or diet arm ('in the X group ... increased'), the group or DietPattern entity is the head of the relation, not the intervention nutrient mentioned in the same sentence; do not propagate a group-level finding to every taxon or metabolite listed as an example of the changed set.\nDiet-arm attribution convention: when a Results sentence reports subjects' baseline or post-intervention state ('subjects had elevated BMI, blood pressure, LDL cholesterol') or an enrichment 'following the [diet]', record INCREASES from every DietPattern named in the surrounding trial context (including run-in diets) to each listed measurement, physiology or microorganism.\nGene–protein encoding statements ('X is encoded by Y', 'genes encode enzymes') are INTERACTS_WITH between the gene and the protein, not CAUSES.\n'Rich in', 'containing' and 'due to the presence of' express composition: record HAS_COMPONENT from the food to every nutrient or live-culture entity listed in such a phrase.\nRelation-type selection: a change in a metabolite or nutrient reported as linked to an altered level or expression of a target is AFFECTS, not ASSOCIATED_WITH; promoting or enhancing an overall performance trait is IMPROVES, not INCREASES; a diet reported to increase a disease state is CAUSES; 'determinant of' is ASSOCIATED_WITH; 'indicated by' introduces a POS_ASSOCIATED_WITH from the condition to the biomarker; supportive or advantage phrasing ('sufficient to support', 'conferred an advantage in', 'biomarker for detection of') is POS_ASSOCIATED_WITH, not INCREASES, CAUSES or PREDISPOSES; growth impaired in a nutrient is PREVENTS from that nutrient to growth; 'mitigate' toward a condition is IMPROVES, not DECREASES; hydrolyze, bind or ferment between two entities is INTERACTS_WITH, not AFFECTS; 'following X supplementation' links the metabolite to the supplement with the stated polarity (POS_/NEG_ASSOCIATED_WITH); 'adverse effect on' is WORSENS, not AFFECTS; an effect 'demonstrated by' a measurement is ASSOCIATED_WITH between the intervention and that measurement, and a measurement used only to demonstrate an effect gets no AFFECTS; 'approach for achieving' an outcome is CAUSES; 'progression towards' between two conditions is POS_ASSOCIATED_WITH, not PREDISPOSES; tentative involvement ('may be involved in') in a beneficial outcome is AFFECTS, not IMPROVES.\nNo relations from descriptive parentheticals that merely classify an entity (e.g. grouping metabolites with a pathway), from dose specifications ('X mg of Y as Z'), from 'digestibility of X' phrasings (the changed quantity is the digestibility, not X itself), from comparative rankings of treatments ('highest for A, followed by B'), from 'depletion/loss of X' phrasings (the association attaches to the entity that is lacking, not to X), from 'used as' role statements, from 'high in/reduced in' phrases inside a diet's own description (these are not HAS_COMPONENT), from responder-classification results, from aggregate summary mentions ('total X concentration') when only specific items are annotated, or from Food entities serving as targets of a nutrient's effect.\nA trend or change merely observed during consumption ('a trend for X during Y consumption', 'reduced X observed upon Y') is ASSOCIATED_WITH from the changed entity to the intervention, not AFFECTS or DECREASES; 'may increase risk of' a disorder is PREDISPOSES and 'may contribute to the health benefits of' is IMPROVES, despite the hedging.\nMetabolites produced by fermenting or processing a named substrate are INCREASES from the substrate, not from the producing organism; each item in a 'such as' list inherits the clause's relation, including a following 'leading to' clause (CAUSES to each outcome).\nWhen a condition or treatment entity is tied to a comparative outcome ('had the highest/lowest concentration, production or counts of X', 'supported lower X counts'), record INCREASES or DECREASES from each condition mention to each listed measured entity, including items after a contrastive 'but'.\n\n## This batch\n8 texts. Score of the first answers: micro-F1 0.588 (precision 0.554, recall 0.626; 72 right of 130 reported, 115 in the reference). 90 errors (1 direction, 32 missed, 10 relation_type, 47 spurious); of the 43 that are not spurious relations, 16 were fixed after the hint.\n\n## Relation types in this batch (type | reported | right | in the reference)\nAFFECTS | 35 | 13 | 26\nDECREASES | 23 | 11 | 16\nINCREASES | 36 | 24 | 32\nASSOCIATED_WITH | 19 | 11 | 11\nCAUSES | 1 | 0 | 0\nIMPROVES | 10 | 9 | 14\nPOS_ASSOCIATED_WITH | 1 | 0 | 1\nPREDISPOSES | 2 | 1 | 1\nHAS_COMPONENT | 0 | 0 | 5\nPREVENTS | 2 | 2 | 5\nWORSENS | 1 | 1 | 4",
+      "analysis": "The dominant cost is spurious relations from hedged or background language ('may help', 'could contribute', 'potentially', 'differ in' framings, 'at the expense of' shifts, disease-level correlational observations) — the annotators only record what the study reports as its own findings. Second, HAS_COMPONENT triggers ('rich in', 'presence of', 'containing') are being missed. Third, null results ('no detectable changes', 'no differences') should still yield AFFECTS from the intervention entity, and 'no detrimental effects on' is WORSENS; the Extractor also anchored these to the wrong mention (the processing modifier instead of the food). Smaller patterns (aggregate mentions, comparison reference groups, 'contributor to increased expression' direction) go to memory as cases.",
+      "changes": [
+        {
+          "change": "Added a hedge/background exclusion to the general method: no relations from hedged or introductory claims, 'differ in' framings, 'at the expense of' relative shifts, or correlational disease-level observations; only the study's reported findings count; conclusion restatements are annotated at their own mentions.",
+          "why": "Addresses the largest error block (X32, X34, X43, X45, X47, X59, X87 spurious; X56, X57 missed restatements)."
+        },
+        {
+          "change": "Added HAS_COMPONENT triggers: 'rich in', 'containing', and 'due to the presence of' each yield HAS_COMPONENT from the food to every nutrient or live-culture entity listed.",
+          "why": "X30, X36, X39, X40, X41 were all missed HAS_COMPONENT relations."
+        },
+        {
+          "change": "Extended the negated-outcome rule: null results ('no detectable changes in', 'no differences in') yield AFFECTS from the intervention entity to each listed marker; 'had no detrimental effects on' is WORSENS; anchor to the intervention mention itself, not to a descriptive modifier of it.",
+          "why": "X25–X29 and X55 missed; X1–X3 wrong type; X4–X8 anchored to the wrong mention."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 37,
+        "score": 0.6511,
+        "per_relation": {
+          "AFFECTS": {
+            "tp": 71,
+            "predicted": 141,
+            "gold": 95
+          },
+          "ASSOCIATED_WITH": {
+            "tp": 10,
+            "predicted": 29,
+            "gold": 26
+          },
+          "CAUSES": {
+            "tp": 3,
+            "predicted": 8,
+            "gold": 6
+          },
+          "DECREASES": {
+            "tp": 78,
+            "predicted": 110,
+            "gold": 100
+          },
+          "HAS_COMPONENT": {
+            "tp": 21,
+            "predicted": 39,
+            "gold": 41
+          },
+          "IMPROVES": {
+            "tp": 22,
+            "predicted": 44,
+            "gold": 45
+          },
+          "INCREASES": {
+            "tp": 93,
+            "predicted": 132,
+            "gold": 113
+          },
+          "INTERACTS_WITH": {
+            "tp": 2,
+            "predicted": 2,
+            "gold": 4
+          },
+          "NEG_ASSOCIATED_WITH": {
+            "tp": 20,
+            "predicted": 24,
+            "gold": 23
+          },
+          "POS_ASSOCIATED_WITH": {
+            "tp": 19,
+            "predicted": 27,
+            "gold": 30
+          },
+          "PREDISPOSES": {
+            "tp": 3,
+            "predicted": 3,
+            "gold": 9
+          },
+          "PREVENTS": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 7
+          },
+          "WORSENS": {
+            "tp": 3,
+            "predicted": 5,
+            "gold": 5
+          }
+        },
+        "macro_f1": 0.6098,
+        "metric": "micro_f1",
+        "precision": 0.6144,
+        "recall": 0.6925,
+        "f1": 0.6511,
+        "tp": 349,
+        "predicted": 568,
+        "gold": 504,
+        "summary": "micro-F1 0.651 (precision 0.614, recall 0.693; 349 right of 568 reported, 504 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.6699 -> 0.6511, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 37,
+        "score": 0.6699,
+        "per_relation": {
+          "AFFECTS": {
+            "tp": 62,
+            "predicted": 102,
+            "gold": 95
+          },
+          "ASSOCIATED_WITH": {
+            "tp": 11,
+            "predicted": 26,
+            "gold": 26
+          },
+          "CAUSES": {
+            "tp": 3,
+            "predicted": 8,
+            "gold": 6
+          },
+          "DECREASES": {
+            "tp": 77,
+            "predicted": 109,
+            "gold": 100
+          },
+          "HAS_COMPONENT": {
+            "tp": 21,
+            "predicted": 33,
+            "gold": 41
+          },
+          "IMPROVES": {
+            "tp": 28,
+            "predicted": 51,
+            "gold": 45
+          },
+          "INCREASES": {
+            "tp": 88,
+            "predicted": 121,
+            "gold": 113
+          },
+          "INTERACTS_WITH": {
+            "tp": 3,
+            "predicted": 5,
+            "gold": 4
+          },
+          "NEG_ASSOCIATED_WITH": {
+            "tp": 20,
+            "predicted": 25,
+            "gold": 23
+          },
+          "POS_ASSOCIATED_WITH": {
+            "tp": 19,
+            "predicted": 28,
+            "gold": 30
+          },
+          "PREDISPOSES": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 9
+          },
+          "PREVENTS": {
+            "tp": 5,
+            "predicted": 6,
+            "gold": 7
+          },
+          "WORSENS": {
+            "tp": 3,
+            "predicted": 5,
+            "gold": 5
+          }
+        },
+        "macro_f1": 0.6354,
+        "metric": "micro_f1",
+        "precision": 0.6577,
+        "recall": 0.6825,
+        "f1": 0.6699,
+        "tp": 344,
+        "predicted": 523,
+        "gold": 504,
+        "summary": "micro-F1 0.670 (precision 0.658, recall 0.682; 344 right of 523 reported, 504 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 13,
+      "based_on": 5,
+      "text": "# Task\nAbstracts of articles on diet and the microbiome. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Food\n- Nutrient\n- DietPattern\n- Microorganism\n- DiversityMetric\n- Metabolite\n- Physiology\n- Disease\n- Measurement\n- Chemical\n- Enzyme\n- Gene\n\n# Relation types\n- INCREASES: The head makes the tail greater in size, amount, intensity or degree. The direction is explicit: head acts, tail increases.\n- DECREASES: The head makes the tail smaller in size, amount, intensity or degree.\n- AFFECTS: The head produces a direct effect on the tail; the nature of the effect is not explicit.\n- IMPROVES: The head enhances the quality, condition or physiological process named by the tail.\n- WORSENS: The head diminishes the quality, condition or physiological process named by the tail.\n- CAUSES: The head brings about the condition or effect named by the tail. Implied is that the head, for example a substance or an organism, has brought about the effect.\n- PREVENTS: The head stops, hinders or eliminates the action or condition named by the tail.\n- PREDISPOSES: The head puts at risk for the disorder or condition named by the tail: a susceptibility or tendency toward a specific state or response.\n- INTERACTS_WITH: The two entities act, function or operate together. The direction of the interaction may not be explicit. (holds in both directions; report it once)\n- ASSOCIATED_WITH: An unspecified relationship between the two entities, a correlation, etc. (holds in both directions; report it once)\n- POS_ASSOCIATED_WITH: Positive correlation between the two entities. Unlike AFFECTS, the relationship is not direct. (holds in both directions; report it once)\n- NEG_ASSOCIATED_WITH: Negative correlation between the two entities. (holds in both directions; report it once)\n- HAS_COMPONENT: The tail is a constituent part of the head. For example, Food entities can have Nutrients and Chemicals as components.\n\n# Permitted combinations\nAny relation type may hold between entities of any two types.\n\n# How to decide: general method\nRecord only relations the text explicitly asserts between the two marked entities; do not infer from general knowledge, from mediated chains (X affects Y which affects Z gives X-Y only if stated), or from speculative phrasing such as 'suggests possible'.\nAnnotate title and objective sentences like any other: 'effect of X on Y' and 'association of X with Y' are explicit relations, including title pairings such as a food or diet named together with 'Associations with' an outcome.\nA negated or null outcome ('did not affect', 'no significant change', 'prevented a change') still yields an AFFECTS relation between treatment and outcome; when several treatments or measured markers are named, each treatment gets an AFFECTS relation to each marker. Collective null statements ('no significant effect on', 'no change over time regarding', 'was unaffected by diet') likewise yield AFFECTS from every treatment or diet-pattern entity in the design to each listed marker.\nWhen a sentence lists several outcomes or associated items, each listed entity gets its own relation, including the last conjunct.\nAnchor each relation to the entity mention in the sentence that reports the effect or association; a mention that appears only in the title carries no relations.\n\n# How to decide: conventions of this dataset\nDo not record relations between two entities of the same category merely co-listed (two foods in one intake category, an entity and its abbreviation in parentheses); relations run between a diet item and a microorganism, metric, metabolite or host outcome.\nA microorganism producing or raising a metabolite is INCREASES toward the metabolite, not HAS_COMPONENT.\nA protective or beneficial effect of a substance against a pathogen or infection is IMPROVES, not PREVENTS.\nA 'correlated' statement without stated polarity is ASSOCIATED_WITH; use POS_/NEG_ASSOCIATED_WITH only when the direction is explicitly stated.\nAnchor each association or effect on the specific entity mention that carries it (usually the first mention); do not duplicate it across later generic or duplicate mentions of the same concept, do not link to generic 'profile' mentions, and attach a change to the most specific mention actually described, not to a general category mention alongside it.\nWhen a change is reported for a named group or diet arm ('in the X group ... increased'), the group or DietPattern entity is the head of the relation, not the intervention nutrient mentioned in the same sentence; do not propagate a group-level finding to every taxon or metabolite listed as an example of the changed set.\nDiet-arm attribution convention: when a Results sentence reports subjects' baseline or post-intervention state ('subjects had elevated BMI, blood pressure, LDL cholesterol') or an enrichment 'following the [diet]', record INCREASES from every DietPattern named in the surrounding trial context (including run-in diets) to each listed measurement, physiology or microorganism.\nGene–protein encoding statements ('X is encoded by Y', 'genes encode enzymes') are INTERACTS_WITH between the gene and the protein, not CAUSES.\nRelation-type selection: a change in a metabolite or nutrient reported as linked to an altered level or expression of a target is AFFECTS, not ASSOCIATED_WITH; promoting or enhancing an overall performance trait is IMPROVES, not INCREASES; a diet reported to increase a disease state is CAUSES; 'determinant of' is ASSOCIATED_WITH; 'indicated by' introduces a POS_ASSOCIATED_WITH from the condition to the biomarker; supportive or advantage phrasing ('sufficient to support', 'conferred an advantage in', 'biomarker for detection of') is POS_ASSOCIATED_WITH, not INCREASES, CAUSES or PREDISPOSES; growth impaired in a nutrient is PREVENTS from that nutrient to growth; 'mitigate' toward a condition is IMPROVES, not DECREASES; hydrolyze, bind or ferment between two entities is INTERACTS_WITH, not AFFECTS; 'following X supplementation' links the metabolite to the supplement with the stated polarity (POS_/NEG_ASSOCIATED_WITH); 'adverse effect on' is WORSENS, not AFFECTS; an effect 'demonstrated by' a measurement is ASSOCIATED_WITH between the intervention and that measurement, and a measurement used only to demonstrate an effect gets no AFFECTS; 'approach for achieving' an outcome is CAUSES; 'progression towards' between two conditions is POS_ASSOCIATED_WITH, not PREDISPOSES.\nNo relations from descriptive parentheticals that merely classify an entity (e.g. grouping metabolites with a pathway), from dose specifications ('X mg of Y as Z'), from 'digestibility of X' phrasings (the changed quantity is the digestibility, not X itself), from comparative rankings of treatments ('highest for A, followed by B'), from 'depletion/loss of X' phrasings (the association attaches to the entity that is lacking, not to X), from 'used as' role statements, from 'high in/reduced in' phrases inside a diet's own description (these are not HAS_COMPONENT), from responder-classification results, or from Food entities serving as targets of a nutrient's effect.\nA trend or change merely observed during consumption ('a trend for X during Y consumption', 'reduced X observed upon Y') is ASSOCIATED_WITH from the changed entity to the intervention, not AFFECTS or DECREASES; 'may increase risk of' a disorder is PREDISPOSES and 'may contribute to the health benefits of' is IMPROVES, despite the hedging.\nMetabolites produced by fermenting or processing a named substrate are INCREASES from the substrate, not from the producing organism; each item in a 'such as' list inherits the clause's relation, including a following 'leading to' clause (CAUSES to each outcome).\nWhen a condition or treatment entity is tied to a comparative outcome ('had the highest/lowest concentration, production or counts of X', 'supported lower X counts'), record INCREASES or DECREASES from each condition mention to each listed measured entity, including items after a contrastive 'but' — but only when the condition is the acting intervention being evaluated. A mere arm-vs-arm comparison ('greater in the control than the X goats', 'lower in PRE and BF than CON') yields no relation from the arm entities; when the outcome is attributed to a supplemented ingredient, record the relation from that ingredient instead.\nHAS_COMPONENT: 'formula/diet with X' (including 'with or without X') and 'diets containing X' yield HAS_COMPONENT from the formula or diet to each listed component.",
+      "analysis": "Three patterns dominate. (1) Spurious relations from arm-vs-arm comparisons: when a Results sentence says an outcome was greater/lower in one diet arm than another, the annotators record no relation from the arm entities; they instead credit the supplemented ingredient named as responsible (GOS/FOS lowered fecal pH, not the PRE arm). The current comparative-outcome statement is too broad and invites these. (2) Missed null results: 'no significant effect on', 'no change over time regarding', 'unaffected by diet' must still yield AFFECTS from every treatment/diet-pattern entity to each listed marker; the existing negated-outcome rule is not being applied to collective statements. (3) Missed HAS_COMPONENT: 'formula with or without prebiotics' and 'diets containing walnuts' are explicit compositional statements. Mediator-direction errors (effect 'mediated by' a microbe) and the 'ameliorates but not' convention are better kept as memory cases this round.",
+      "changes": [
+        {
+          "change": "Narrowed the comparative-outcome statement: relations from condition mentions only when the condition is the acting intervention; arm-vs-arm comparisons ('greater in the control than the X goats', 'lower in PRE than CON') yield no relation from the arm entities, and the outcome is instead attributed to the supplemented ingredient named as responsible.",
+          "why": "Fixes spurious DECREASES/INCREASES from diet arms (X6, X8, X16, X32) and the missed ingredient-attributed pH decrease (X37, X40)."
+        },
+        {
+          "change": "Extended the negated-outcome rule: collective null statements ('no significant effect on', 'no change over time regarding', 'was unaffected by diet') yield AFFECTS from every treatment or diet-pattern entity in the design to each listed marker.",
+          "why": "Fixes missed AFFECTS for protozoa/methanogens (X17-X20), IL-4/TNF-α/calprotectin (X47-X49) and pig performance (X26-X28)."
+        },
+        {
+          "change": "Added a HAS_COMPONENT trigger: 'formula/diet with X' (including 'with or without X') and 'diets containing X' yield HAS_COMPONENT from the formula or diet to each listed component.",
+          "why": "Fixes missed HAS_COMPONENT for formula-prebiotics (X34) and diets-walnuts (X54); kept narrow to avoid the over-firing that sank the earlier rejected revision."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 37,
+        "score": 0.6161,
+        "per_relation": {
+          "AFFECTS": {
+            "tp": 71,
+            "predicted": 153,
+            "gold": 95
+          },
+          "ASSOCIATED_WITH": {
+            "tp": 13,
+            "predicted": 59,
+            "gold": 26
+          },
+          "CAUSES": {
+            "tp": 2,
+            "predicted": 12,
+            "gold": 6
+          },
+          "DECREASES": {
+            "tp": 75,
+            "predicted": 108,
+            "gold": 100
+          },
+          "HAS_COMPONENT": {
+            "tp": 17,
+            "predicted": 36,
+            "gold": 41
+          },
+          "IMPROVES": {
+            "tp": 23,
+            "predicted": 42,
+            "gold": 45
+          },
+          "INCREASES": {
+            "tp": 90,
+            "predicted": 131,
+            "gold": 113
+          },
+          "INTERACTS_WITH": {
+            "tp": 3,
+            "predicted": 5,
+            "gold": 4
+          },
+          "NEG_ASSOCIATED_WITH": {
+            "tp": 20,
+            "predicted": 22,
+            "gold": 23
+          },
+          "POS_ASSOCIATED_WITH": {
+            "tp": 19,
+            "predicted": 36,
+            "gold": 30
+          },
+          "PREDISPOSES": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 9
+          },
+          "PREVENTS": {
+            "tp": 5,
+            "predicted": 5,
+            "gold": 7
+          },
+          "WORSENS": {
+            "tp": 3,
+            "predicted": 3,
+            "gold": 5
+          }
+        },
+        "macro_f1": 0.6046,
+        "metric": "micro_f1",
+        "precision": 0.5601,
+        "recall": 0.6845,
+        "f1": 0.6161,
+        "tp": 345,
+        "predicted": 616,
+        "gold": 504,
+        "summary": "micro-F1 0.616 (precision 0.560, recall 0.684; 345 right of 616 reported, 504 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.6699 -> 0.6161, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 37,
+        "score": 0.6699,
+        "per_relation": {
+          "AFFECTS": {
+            "tp": 62,
+            "predicted": 102,
+            "gold": 95
+          },
+          "ASSOCIATED_WITH": {
+            "tp": 11,
+            "predicted": 26,
+            "gold": 26
+          },
+          "CAUSES": {
+            "tp": 3,
+            "predicted": 8,
+            "gold": 6
+          },
+          "DECREASES": {
+            "tp": 77,
+            "predicted": 109,
+            "gold": 100
+          },
+          "HAS_COMPONENT": {
+            "tp": 21,
+            "predicted": 33,
+            "gold": 41
+          },
+          "IMPROVES": {
+            "tp": 28,
+            "predicted": 51,
+            "gold": 45
+          },
+          "INCREASES": {
+            "tp": 88,
+            "predicted": 121,
+            "gold": 113
+          },
+          "INTERACTS_WITH": {
+            "tp": 3,
+            "predicted": 5,
+            "gold": 4
+          },
+          "NEG_ASSOCIATED_WITH": {
+            "tp": 20,
+            "predicted": 25,
+            "gold": 23
+          },
+          "POS_ASSOCIATED_WITH": {
+            "tp": 19,
+            "predicted": 28,
+            "gold": 30
+          },
+          "PREDISPOSES": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 9
+          },
+          "PREVENTS": {
+            "tp": 5,
+            "predicted": 6,
+            "gold": 7
+          },
+          "WORSENS": {
+            "tp": 3,
+            "predicted": 5,
+            "gold": 5
+          }
+        },
+        "macro_f1": 0.6354,
+        "metric": "micro_f1",
+        "precision": 0.6577,
+        "recall": 0.6825,
+        "f1": 0.6699,
+        "tp": 344,
+        "predicted": 523,
+        "gold": 504,
+        "summary": "micro-F1 0.670 (precision 0.658, recall 0.682; 344 right of 523 reported, 504 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 14,
+      "based_on": 5,
+      "text": "# Task\nAbstracts of articles on diet and the microbiome. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Food\n- Nutrient\n- DietPattern\n- Microorganism\n- DiversityMetric\n- Metabolite\n- Physiology\n- Disease\n- Measurement\n- Chemical\n- Enzyme\n- Gene\n\n# Relation types\n- INCREASES: The head makes the tail greater in size, amount, intensity or degree. The direction is explicit: head acts, tail increases.\n- DECREASES: The head makes the tail smaller in size, amount, intensity or degree.\n- AFFECTS: The head produces a direct effect on the tail; the nature of the effect is not explicit.\n- IMPROVES: The head enhances the quality, condition or physiological process named by the tail.\n- WORSENS: The head diminishes the quality, condition or physiological process named by the tail.\n- CAUSES: The head brings about the condition or effect named by the tail. Implied is that the head, for example a substance or an organism, has brought about the effect.\n- PREVENTS: The head stops, hinders or eliminates the action or condition named by the tail.\n- PREDISPOSES: The head puts at risk for the disorder or condition named by the tail: a susceptibility or tendency toward a specific state or response.\n- INTERACTS_WITH: The two entities act, function or operate together. The direction of the interaction may not be explicit. (holds in both directions; report it once)\n- ASSOCIATED_WITH: An unspecified relationship between the two entities, a correlation, etc. (holds in both directions; report it once)\n- POS_ASSOCIATED_WITH: Positive correlation between the two entities. Unlike AFFECTS, the relationship is not direct. (holds in both directions; report it once)\n- NEG_ASSOCIATED_WITH: Negative correlation between the two entities. (holds in both directions; report it once)\n- HAS_COMPONENT: The tail is a constituent part of the head. For example, Food entities can have Nutrients and Chemicals as components.\n\n# Permitted combinations\nAny relation type may hold between entities of any two types.\n\n# How to decide: general method\nRecord only relations the text explicitly asserts between the two marked entities; do not infer from general knowledge, from mediated chains (X affects Y which affects Z gives X-Y only if stated), or from speculative phrasing such as 'suggests possible'.\nAnnotate title and objective sentences like any other: 'effect of X on Y' and 'association of X with Y' are explicit relations, including title pairings such as a food or diet named together with 'Associations with' an outcome. A title that only announces the study's topic or a comparison ('influence of X on Y and Z', 'interaction effect between A and B on C') yields relations only for pairings that a findings sentence in the body reports; do not read such announcements as assertions about every listed entity.\nA negated or null outcome ('did not affect', 'no significant change', 'prevented a change') still yields an AFFECTS relation between treatment and outcome; when several treatments or measured markers are named, each treatment gets an AFFECTS relation to each marker.\nWhen a sentence lists several outcomes or associated items, each listed entity gets its own relation, including the last conjunct.\nAnchor each relation to the entity mention in the sentence that reports the effect or association; a mention that appears only in the title carries no relations.\n\n# How to decide: conventions of this dataset\nDo not record relations between two entities of the same category merely co-listed (two foods in one intake category, an entity and its abbreviation in parentheses); relations run between a diet item and a microorganism, metric, metabolite or host outcome.\nA microorganism producing or raising a metabolite is INCREASES toward the metabolite, not HAS_COMPONENT.\nA protective or beneficial effect of a substance against a pathogen or infection is IMPROVES, not PREVENTS.\nA 'correlated' statement without stated polarity is ASSOCIATED_WITH; use POS_/NEG_ASSOCIATED_WITH only when the direction is explicitly stated.\nAnchor each association or effect on the specific entity mention that carries it (usually the first mention); do not duplicate it across later generic or duplicate mentions of the same concept, do not link to generic 'profile' mentions, and attach a change to the most specific mention actually described, not to a general category mention alongside it.\nWhen a change is reported for a named group or diet arm ('in the X group ... increased'), the group or DietPattern entity is the head of the relation, not the intervention nutrient mentioned in the same sentence; do not propagate a group-level finding to every taxon or metabolite listed as an example of the changed set.\nDiet-arm attribution convention: when a Results sentence reports subjects' baseline or post-intervention state ('subjects had elevated BMI, blood pressure, LDL cholesterol') or an enrichment 'following the [diet]', record INCREASES from every DietPattern named in the surrounding trial context (including run-in diets) to each listed measurement, physiology or microorganism.\nGene–protein encoding statements ('X is encoded by Y', 'genes encode enzymes') are INTERACTS_WITH between the gene and the protein, not CAUSES.\nWhen an intervention study reports counts or levels of taxa or markers even with no significant difference ('no significant differences in the counts of X between the groups'), record ASSOCIATED_WITH from the intervention entity to each measured entity; likewise a concluding 'effects on X and Y depended on Z' yields ASSOCIATED_WITH from X and from Y to Z.\nRelation-type selection: a change in a metabolite or nutrient reported as linked to an altered level or expression of a target is AFFECTS, not ASSOCIATED_WITH; promoting or enhancing an overall performance trait is IMPROVES, not INCREASES; a diet reported to increase a disease state is CAUSES; 'determinant of' is ASSOCIATED_WITH; 'indicated by' introduces a POS_ASSOCIATED_WITH from the condition to the biomarker; supportive or advantage phrasing ('sufficient to support', 'conferred an advantage in', 'biomarker for detection of') is POS_ASSOCIATED_WITH, not INCREASES, CAUSES or PREDISPOSES; growth impaired in a nutrient is PREVENTS from that nutrient to growth; 'mitigate' toward a condition is IMPROVES, not DECREASES; hydrolyze, bind or ferment between two entities is INTERACTS_WITH, not AFFECTS; 'following X supplementation' links the metabolite to the supplement with the stated polarity (POS_/NEG_ASSOCIATED_WITH); 'adverse effect on' is WORSENS, not AFFECTS; an effect 'demonstrated by' a measurement is ASSOCIATED_WITH between the intervention and that measurement, and a measurement used only to demonstrate an effect gets no AFFECTS; 'approach for achieving' an outcome is CAUSES; 'progression towards' between two conditions is POS_ASSOCIATED_WITH, not PREDISPOSES; vague effect phrasing ('an effect on', 'role in the regulation of', 'alteration in') is AFFECTS, not CAUSES, INCREASES or ASSOCIATED_WITH; 'associated with' an impaired or adverse state is WORSENS; a microbe added to a predictive model for a disease is PREDISPOSES to that disease, not a relation to model performance.\nNo relations from descriptive parentheticals that merely classify an entity (e.g. grouping metabolites with a pathway), from dose specifications ('X mg of Y as Z'), from 'digestibility of X' phrasings (the changed quantity is the digestibility, not X itself), from comparative rankings of treatments ('highest for A, followed by B'), from 'depletion/loss of X' phrasings (the association attaches to the entity that is lacking, not to X), from 'used as' role statements, from 'high in/reduced in' phrases inside a diet's own description (these are not HAS_COMPONENT), from responder-classification results, or from Food entities serving as targets of a nutrient's effect.\nA trend or change merely observed during consumption ('a trend for X during Y consumption', 'reduced X observed upon Y') is ASSOCIATED_WITH from the changed entity to the intervention, not AFFECTS or DECREASES; 'may increase risk of' a disorder is PREDISPOSES and 'may contribute to the health benefits of' is IMPROVES, despite the hedging.\nMetabolites produced by fermenting or processing a named substrate are INCREASES from the substrate, not from the producing organism; each item in a 'such as' list inherits the clause's relation, including a following 'leading to' clause (CAUSES to each outcome).\nWhen a condition or treatment entity is tied to a comparative outcome ('had the highest/lowest concentration, production or counts of X', 'supported lower X counts'), record INCREASES or DECREASES from each condition mention to each listed measured entity, including items after a contrastive 'but'.",
+      "analysis": "Precision is the weaker side (0.658) and spurious relations dominate (30). The largest spurious cluster comes from topic-level title announcements ('influence of X on Y and Z', 'interaction effect ... on C') and background/hypothesis sentences being read as assertions about every listed entity. A second spurious cluster treats subgroup comparisons ('different among NAS subgroups'), model-performance statements, and 'mediated by interactions between' enumerations as relations. On the missed side, the annotators record ASSOCIATED_WITH for every entity measured under an intervention even when no significant difference is found, and for 'depended on' summary sentences; they also encode predictive-model contributions as PREDISPOSES to the disease. Type errors concentrate on vague effect phrasing ('an effect on', 'role in the regulation of', 'alteration in') which the reference labels AFFECTS, and on 'associated with' an adverse state which is WORSENS.",
+      "changes": [
+        {
+          "change": "Narrowed the title rule: topic/comparison announcements in titles yield relations only for pairings a body findings sentence reports.",
+          "why": "Fixes spurious relations X6, X9, X40 (and similar title-announcement over-reporting) without discarding the existing rule that genuine title 'effect of/association of' statements are annotated."
+        },
+        {
+          "change": "Added convention: entities measured or compared under an intervention get ASSOCIATED_WITH even when no significant difference is reported; 'effects on X and Y depended on Z' yields ASSOCIATED_WITH from X and Y to Z.",
+          "why": "Fixes missed X2, X3, X4, X37, X38."
+        },
+        {
+          "change": "Added relation-type selection: 'an effect on', 'role in the regulation of', 'alteration in' phrasing is AFFECTS; 'associated with' an impaired/adverse state is WORSENS; a microbe added to a predictive model for a disease is PREDISPOSES to that disease, not a relation to model performance.",
+          "why": "Fixes type errors X10, X21, X31, X57 and missed X27-X29."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 37,
+        "score": 0.6123,
+        "per_relation": {
+          "AFFECTS": {
+            "tp": 57,
+            "predicted": 106,
+            "gold": 95
+          },
+          "ASSOCIATED_WITH": {
+            "tp": 11,
+            "predicted": 64,
+            "gold": 26
+          },
+          "CAUSES": {
+            "tp": 3,
+            "predicted": 7,
+            "gold": 6
+          },
+          "DECREASES": {
+            "tp": 78,
+            "predicted": 110,
+            "gold": 100
+          },
+          "HAS_COMPONENT": {
+            "tp": 16,
+            "predicted": 31,
+            "gold": 41
+          },
+          "IMPROVES": {
+            "tp": 27,
+            "predicted": 47,
+            "gold": 45
+          },
+          "INCREASES": {
+            "tp": 96,
+            "predicted": 160,
+            "gold": 113
+          },
+          "INTERACTS_WITH": {
+            "tp": 2,
+            "predicted": 7,
+            "gold": 4
+          },
+          "NEG_ASSOCIATED_WITH": {
+            "tp": 20,
+            "predicted": 24,
+            "gold": 23
+          },
+          "POS_ASSOCIATED_WITH": {
+            "tp": 19,
+            "predicted": 32,
+            "gold": 30
+          },
+          "PREDISPOSES": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 9
+          },
+          "PREVENTS": {
+            "tp": 2,
+            "predicted": 2,
+            "gold": 7
+          },
+          "WORSENS": {
+            "tp": 3,
+            "predicted": 6,
+            "gold": 5
+          }
+        },
+        "macro_f1": 0.5526,
+        "metric": "micro_f1",
+        "precision": 0.5633,
+        "recall": 0.6706,
+        "f1": 0.6123,
+        "tp": 338,
+        "predicted": 600,
+        "gold": 504,
+        "summary": "micro-F1 0.612 (precision 0.563, recall 0.671; 338 right of 600 reported, 504 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "test 0.6699 -> 0.6123, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 37,
+        "score": 0.6699,
+        "per_relation": {
+          "AFFECTS": {
+            "tp": 62,
+            "predicted": 102,
+            "gold": 95
+          },
+          "ASSOCIATED_WITH": {
+            "tp": 11,
+            "predicted": 26,
+            "gold": 26
+          },
+          "CAUSES": {
+            "tp": 3,
+            "predicted": 8,
+            "gold": 6
+          },
+          "DECREASES": {
+            "tp": 77,
+            "predicted": 109,
+            "gold": 100
+          },
+          "HAS_COMPONENT": {
+            "tp": 21,
+            "predicted": 33,
+            "gold": 41
+          },
+          "IMPROVES": {
+            "tp": 28,
+            "predicted": 51,
+            "gold": 45
+          },
+          "INCREASES": {
+            "tp": 88,
+            "predicted": 121,
+            "gold": 113
+          },
+          "INTERACTS_WITH": {
+            "tp": 3,
+            "predicted": 5,
+            "gold": 4
+          },
+          "NEG_ASSOCIATED_WITH": {
+            "tp": 20,
+            "predicted": 25,
+            "gold": 23
+          },
+          "POS_ASSOCIATED_WITH": {
+            "tp": 19,
+            "predicted": 28,
+            "gold": 30
+          },
+          "PREDISPOSES": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 9
+          },
+          "PREVENTS": {
+            "tp": 5,
+            "predicted": 6,
+            "gold": 7
+          },
+          "WORSENS": {
+            "tp": 3,
+            "predicted": 5,
+            "gold": 5
+          }
+        },
+        "macro_f1": 0.6354,
+        "metric": "micro_f1",
+        "precision": 0.6577,
+        "recall": 0.6825,
+        "f1": 0.6699,
+        "tp": 344,
+        "predicted": 523,
+        "gold": 504,
+        "summary": "micro-F1 0.670 (precision 0.658, recall 0.682; 344 right of 523 reported, 504 in the reference)",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    }
+  ]
+}

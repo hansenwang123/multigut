@@ -1,0 +1,143 @@
+{
+  "versions": [
+    {
+      "version": 0,
+      "text": "# Task\nSingle sentences from PubMed abstracts that mention bacteria and diseases. You are given one sentence of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Bacteria\n- Disease\n\n# Relation types\n- pathogen\n- connecting\n- contrasting\n\n# Permitted combinations (head type -> tail type: relation types)\n- Bacteria -> Disease: pathogen / connecting / contrasting\nNo other combination is ever recorded.\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n(Nothing has been learned yet.)",
+      "step": 0,
+      "analysis": "generated from the dataset spec",
+      "changes": [],
+      "valid": {
+        "task": "extract",
+        "items": 679,
+        "score": 0.3793,
+        "per_relation": {
+          "connecting": {
+            "tp": 64,
+            "predicted": 232,
+            "gold": 272
+          },
+          "contrasting": {
+            "tp": 31,
+            "predicted": 95,
+            "gold": 32
+          },
+          "pathogen": {
+            "tp": 150,
+            "predicted": 508,
+            "gold": 153
+          }
+        },
+        "macro_f1": 0.3987,
+        "metric": "micro_f1",
+        "precision": 0.2934,
+        "recall": 0.5361,
+        "f1": 0.3793,
+        "tp": 245,
+        "predicted": 835,
+        "gold": 457,
+        "summary": "micro-F1 0.379 (precision 0.293, recall 0.536; 245 right of 835 reported, 457 in the reference); 3 calls failed, 0 answered by the fast setting",
+        "failed_calls": 3,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "version": 1,
+      "text": "# Task\nSingle sentences from PubMed abstracts that mention bacteria and diseases. You are given one sentence of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Bacteria\n- Disease\n\n# Relation types\n- pathogen\n- connecting\n- contrasting\n\n# Permitted combinations (head type -> tail type: relation types)\n- Bacteria -> Disease: pathogen / connecting / contrasting\nNo other combination is ever recorded.\n\n# How to decide: general method\n- Decide the relation type only from what the sentence itself states, never from background knowledge about the organism; a causal verb applies only to the entity it directly governs, not to an intermediate step's consequence or to other diseases listed nearby.\n\n# How to decide: conventions of this dataset\n- Use 'pathogen' only when the sentence says the bacterium itself causes, induces or infects to produce the disease; association, risk factor, odds ratio, isolation or detection in cases, playing a role in, co-occurrence, improvement after eradication or an effect seen in an experiment get 'connecting'.\n- A bacterium reported to have no effect or no association with a disease gets no relation, and being compared with another bacterium does not by itself make a 'contrasting' relation.",
+      "step": 1,
+      "analysis": "Almost all errors come from over-using 'pathogen': 12 of 13 reference relations of type 'connecting' were labelled 'pathogen' (pathogen reported 19, right 7). The Extractor infers causation from background knowledge, from improvement after eradication, from isolation or detection at a disease site, from odds ratios or 'risk factor', from 'plays a role', and from a causal verb that governs a different entity. The two spurious relations turned null findings ('no effect') into 'contrasting'. Held-out precision (0.29) is weaker than recall, so the new statements restrict and do not widen.",
+      "changes": [
+        {
+          "change": "Added a general-method statement: judge the type only from what the sentence states, not from background knowledge, and apply a causal verb only to the entity it governs.",
+          "why": "X2, X3, X5, X6 and X13 used known pathogenicity or a causal word that attached to an intermediate step or to another disease."
+        },
+        {
+          "change": "Added a convention: 'pathogen' only when the sentence says the bacterium itself causes, induces or infects to produce the disease; association, risk factor, odds ratio, isolation or detection in cases, 'role in', co-occurrence, improvement after eradication or an experimental effect get 'connecting'.",
+          "why": "Covers the 12 relation_type errors (X1-X6, X9-X14)."
+        },
+        {
+          "change": "Added a convention: a bacterium reported to have no effect or no association gets no relation, and being compared with another bacterium does not make a 'contrasting' relation.",
+          "why": "X7 and X8, the two spurious 'contrasting' relations."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 679,
+        "score": 0.6308,
+        "per_relation": {
+          "connecting": {
+            "tp": 244,
+            "predicted": 604,
+            "gold": 272
+          },
+          "contrasting": {
+            "tp": 24,
+            "predicted": 34,
+            "gold": 32
+          },
+          "pathogen": {
+            "tp": 131,
+            "predicted": 170,
+            "gold": 153
+          }
+        },
+        "macro_f1": 0.6985,
+        "metric": "micro_f1",
+        "precision": 0.4938,
+        "recall": 0.8731,
+        "f1": 0.6308,
+        "tp": 399,
+        "predicted": 808,
+        "gold": 457,
+        "summary": "micro-F1 0.631 (precision 0.494, recall 0.873; 399 right of 808 reported, 457 in the reference); 3 calls failed, 0 answered by the fast setting",
+        "failed_calls": 3,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "version": 2,
+      "text": "# Task\nSingle sentences from PubMed abstracts that mention bacteria and diseases. You are given one sentence of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- Bacteria\n- Disease\n\n# Relation types\n- pathogen\n- connecting\n- contrasting\n\n# Permitted combinations (head type -> tail type: relation types)\n- Bacteria -> Disease: pathogen / connecting / contrasting\nNo other combination is ever recorded.\n\n# How to decide: general method\n- Decide the relation type only from what the sentence itself states, never from background knowledge about the organism; a causal verb applies only to the entity it directly governs, not to an intermediate step's consequence or to other diseases listed nearby.\n\n# How to decide: conventions of this dataset\n- Use 'pathogen' only when the sentence says the bacterium itself causes, induces or infects to produce the disease; association, risk factor, odds ratio, isolation or detection in cases, playing a role in, co-occurrence, improvement after eradication or an effect seen in an experiment get 'connecting'.\n- A bacterium reported to have no effect or no association with a disease gets no relation, and being compared with another bacterium does not by itself make a 'contrasting' relation.\n- When the disease only labels another organism, strain or group of patients, or is linked to the bacterium only through a chain of intermediate experimental steps, record no relation between that bacterium and the disease.",
+      "step": 2,
+      "analysis": "The batch has only one error, a spurious 'connecting'. The Extractor followed a chain of experimental steps (immunization, antibodies, cross-reaction with a strain of another organism that is labelled by the disease) and recorded it as a direct link between the bacterium and the disease. The disease only served as a modifier naming which strains of another organism were tested. Held-out precision (0.494) is much weaker than recall (0.873), so the Extractor records too much in general. A narrow rule against linking a bacterium to a disease that only labels another organism, or that is reached only through intermediate steps, fits this error and the precision problem without cutting direct links.",
+      "changes": [
+        {
+          "change": "Added a convention: when the disease only labels another organism, strain or group, or is reached only through a chain of intermediate experimental steps, record no relation between the bacterium and that disease.",
+          "why": "X1 recorded 'connecting' from such a chain, and the held-out precision of 0.494 shows that over-recording is the main cost."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 679,
+        "score": 0.6371,
+        "per_relation": {
+          "connecting": {
+            "tp": 238,
+            "predicted": 561,
+            "gold": 272
+          },
+          "contrasting": {
+            "tp": 23,
+            "predicted": 30,
+            "gold": 32
+          },
+          "pathogen": {
+            "tp": 127,
+            "predicted": 170,
+            "gold": 153
+          }
+        },
+        "macro_f1": 0.6999,
+        "metric": "micro_f1",
+        "precision": 0.5099,
+        "recall": 0.849,
+        "f1": 0.6371,
+        "tp": 388,
+        "predicted": 761,
+        "gold": 457,
+        "summary": "micro-F1 0.637 (precision 0.510, recall 0.849; 388 right of 761 reported, 457 in the reference); 3 calls failed, 0 answered by the fast setting",
+        "failed_calls": 3,
+        "fallback_calls": 0
+      }
+    }
+  ],
+  "rejected": []
+}

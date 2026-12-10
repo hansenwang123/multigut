@@ -1,0 +1,529 @@
+=== 2026-12-06 11:39:10 dimbre: training (claude-haiku-5-5, {"reasoning_effort": "medium"}, test texts decide)
+DiMB-RE: 126 update texts, 37 test texts; instruction v0, 0 memory cases
+test before this run: micro-F1 0.564 (precision 0.641, recall 0.504; 254 right of 396 reported, 504 in the reference)
+usage limit reached on the first API key; continuing with GB_LLM_API_KEY_BACKUP
+step 1: batch 0.688 (after hint 0.795), 64 errors, 33 fixed after hint | kept (both): test 0.5644 -> 0.5857 | instruction v1, 3 cases, 79.3s
+step 2: batch 0.619 (after hint 0.773), 104 errors, 66 fixed after hint | kept (both): test 0.5857 -> 0.6094 | instruction v2, 6 cases, 86.2s
+step 3: batch 0.398 (after hint 0.520), 87 errors, 38 fixed after hint | kept (both): test 0.6094 -> 0.6223 | instruction v3, 9 cases, 84.7s
+step 4: batch 0.794 (after hint 0.925), 58 errors, 42 fixed after hint | dropped: test 0.6223 -> 0.5785, not kept (rule delta, threshold 0.003) | instruction v3, 9 cases, 90.8s
+step 5: batch 0.519 (after hint 0.670), 94 errors, 56 fixed after hint | dropped: test 0.6223 -> 0.6230, not kept (rule delta, threshold 0.003) | instruction v3, 9 cases, 114.0s
+step 6: batch 0.775 (after hint 0.874), 85 errors, 55 fixed after hint | dropped: test 0.6223 -> 0.6123, not kept (rule delta, threshold 0.003) | instruction v3, 9 cases, 110.0s
+step 7: batch 0.661 (after hint 0.939), 74 errors, 64 fixed after hint | kept (both): test 0.6223 -> 0.6310 | instruction v4, 13 cases, 90.0s
+step 8: batch 0.659 (after hint 0.797), 83 errors, 54 fixed after hint | dropped: test 0.6310 -> 0.6272, not kept (rule delta, threshold 0.003) | instruction v4, 13 cases, 99.4s
+step 9: batch 0.675 (after hint 0.839), 67 errors, 47 fixed after hint | dropped: test 0.6310 -> 0.5509, not kept (rule delta, threshold 0.003) | instruction v4, 13 cases, 93.5s
+step 10: batch 0.678 (after hint 0.839), 82 errors, 57 fixed after hint | dropped: test 0.6310 -> 0.6133, not kept (rule delta, threshold 0.003) | instruction v4, 13 cases, 90.8s
+step 11: batch 0.641 (after hint 0.794), 78 errors, 50 fixed after hint | dropped: test 0.6310 -> 0.6331, not kept (rule delta, threshold 0.003) | instruction v4, 13 cases, 96.1s
+step 12: batch 0.511 (after hint 0.732), 99 errors, 66 fixed after hint | dropped: test 0.6310 -> 0.6247, not kept (rule delta, threshold 0.003) | instruction v4, 13 cases, 105.3s
+step 13: batch 0.763 (after hint 0.878), 93 errors, 65 fixed after hint | kept (both): test 0.6310 -> 0.6404 | instruction v5, 16 cases, 90.9s
+step 14: batch 0.644 (after hint 0.803), 72 errors, 49 fixed after hint | dropped: test 0.6404 -> 0.5944, not kept (rule delta, threshold 0.003) | instruction v5, 16 cases, 90.1s
+step 15: batch 0.714 (after hint 0.784), 52 errors, 28 fixed after hint | dropped: test 0.6404 -> 0.5822, not kept (rule delta, threshold 0.003) | instruction v5, 16 cases, 88.2s
+step 16: batch 0.583 (after hint 0.783), 56 errors, 36 fixed after hint | dropped: test 0.6404 -> 0.6004, not kept (rule delta, threshold 0.003) | instruction v5, 16 cases, 92.8s
+step 17: batch 0.677 (after hint 0.878), 104 errors, 81 fixed after hint | dropped: test 0.6404 -> 0.6134, not kept (rule delta, threshold 0.003) | instruction v5, 16 cases, 93.4s
+step 18: batch 0.595 (after hint 0.834), 99 errors, 73 fixed after hint | dropped: test 0.6404 -> 0.6311, not kept (rule delta, threshold 0.003) | instruction v5, 16 cases, 97.9s
+step 19: batch 0.781 (after hint 0.846), 44 errors, 25 fixed after hint | dropped: test 0.6404 -> 0.6181, not kept (rule delta, threshold 0.003) | instruction v5, 16 cases, 82.5s
+{
+  "dataset": "DiMB-RE",
+  "steps": 19,
+  "stopped": "6 steps in a row without anything kept",
+  "instruction_version": 5,
+  "memory_cases": 16,
+  "versions": [
+    {
+      "version": 0,
+      "step": 0,
+      "valid": 0.5644
+    },
+    {
+      "version": 1,
+      "step": 1,
+      "valid": 0.5857
+    },
+    {
+      "version": 2,
+      "step": 2,
+      "valid": 0.6094
+    },
+    {
+      "version": 3,
+      "step": 3,
+      "valid": 0.6223
+    },
+    {
+      "version": 4,
+      "step": 7,
+      "valid": 0.631
+    },
+    {
+      "version": 5,
+      "step": 13,
+      "valid": 0.6404
+    }
+  ],
+  "rejected_rewrites": 14
+}
+validation: micro-F1 0.640 (precision 0.621, recall 0.661; 333 right of 536 reported, 504 in the reference)
+results in /home/haochuan/multigut/new/results_new/claude-haiku-5-5_medium/dimbre/testsel1
+=== 2026-12-06 12:08:46 dimbre: test with the starting instruction
+dimbre test (37 items), instruction v0, 0 memory cases: micro-F1 0.564 (precision 0.641, recall 0.504; 254 right of 396 reported, 504 in the reference); 95% interval [0.4957, 0.6328]
+written to /home/haochuan/multigut/new/results_new/claude-haiku-5-5_medium/dimbre/testsel1/eval_test_v0
+=== 2026-12-06 12:08:46 dimbre: test with the final instruction and memory
+dimbre test (37 items), instruction v5, 16 memory cases: micro-F1 0.640 (precision 0.621, recall 0.661; 333 right of 536 reported, 504 in the reference); 95% interval [0.5672, 0.7067]
+written to /home/haochuan/multigut/new/results_new/claude-haiku-5-5_medium/dimbre/testsel1/eval_test_v5
+=== 2026-12-06 12:08:47 gutbrainie: training (claude-haiku-5-5, {"reasoning_effort": "medium"}, test texts decide)
+GutBrainIE 2026: 596 update texts, 80 test texts; instruction v0, 0 memory cases
+usage limit reached on the first API key; continuing with GB_LLM_API_KEY_BACKUP
+test before this run: micro-F1 0.315 (precision 0.470, recall 0.237; 270 right of 574 reported, 1139 in the reference)
+step 1: batch 0.260 (after hint 0.455), 281 errors, 110 fixed after hint | kept (both): test 0.3152 -> 0.3575 | instruction v1, 3 cases, 119.1s
+step 2: batch 0.529 (after hint 0.656), 198 errors, 113 fixed after hint | dropped: test 0.3575 -> 0.3274, not kept (rule delta, threshold 0.003) | instruction v1, 3 cases, 116.9s
+step 3: batch 0.408 (after hint 0.648), 239 errors, 151 fixed after hint | dropped: test 0.3575 -> 0.3415, not kept (rule delta, threshold 0.003) | instruction v1, 3 cases, 138.1s
+step 4: batch 0.306 (after hint 0.568), 260 errors, 152 fixed after hint | kept (both): test 0.3575 -> 0.3644 | instruction v2, 6 cases, 127.4s
+step 5: batch 0.346 (after hint 0.584), 250 errors, 130 fixed after hint | dropped: test 0.3644 -> 0.3599, not kept (rule delta, threshold 0.003) | instruction v2, 6 cases, 133.9s
+step 6: batch 0.430 (after hint 0.688), 214 errors, 136 fixed after hint | kept (both): test 0.3644 -> 0.3937 | instruction v3, 8 cases, 137.7s
+=== 2026-12-06 12:59:40 resumed after the pause (medium)
+=== 2026-12-06 12:59:40 gutbrainie: training (claude-haiku-5-5, {"reasoning_effort": "medium"}, test texts decide)
+GutBrainIE 2026: 596 update texts, 80 test texts; instruction v3, 8 memory cases
+test before this run: micro-F1 0.394 (precision 0.429, recall 0.363; 414 right of 964 reported, 1139 in the reference)
+usage limit reached on the first API key; continuing with GB_LLM_API_KEY_BACKUP
+step 7: batch 0.425 (after hint 0.663), 216 errors, 149 fixed after hint | dropped: test 0.3937 -> 0.3394, not kept (rule delta, threshold 0.003) | instruction v3, 8 cases, 93.2s
+step 8: batch 0.384 (after hint 0.567), 211 errors, 119 fixed after hint | dropped: test 0.3937 -> 0.3354, not kept (rule delta, threshold 0.003) | instruction v3, 8 cases, 120.6s
+step 9: batch 0.377 (after hint 0.661), 239 errors, 170 fixed after hint | dropped: test 0.3937 -> 0.3701, not kept (rule delta, threshold 0.003) | instruction v3, 8 cases, 131.6s
+step 10: batch 0.334 (after hint 0.663), 277 errors, 189 fixed after hint | dropped: test 0.3937 -> 0.3402, not kept (rule delta, threshold 0.003) | instruction v3, 8 cases, 143.7s
+step 11: batch 0.465 (after hint 0.761), 224 errors, 167 fixed after hint | dropped: test 0.3937 -> 0.3817, not kept (rule delta, threshold 0.003) | instruction v3, 8 cases, 134.6s
+step 12: batch 0.407 (after hint 0.702), 199 errors, 142 fixed after hint | dropped: test 0.3937 -> 0.3797, not kept (rule delta, threshold 0.003) | instruction v3, 8 cases, 124.7s
+{
+  "dataset": "GutBrainIE 2026",
+  "steps": 12,
+  "stopped": "6 steps in a row without anything kept",
+  "instruction_version": 3,
+  "memory_cases": 8,
+  "versions": [
+    {
+      "version": 0,
+      "step": 0,
+      "valid": 0.3152
+    },
+    {
+      "version": 1,
+      "step": 1,
+      "valid": 0.3575
+    },
+    {
+      "version": 2,
+      "step": 4,
+      "valid": 0.3644
+    },
+    {
+      "version": 3,
+      "step": 6,
+      "valid": 0.3937
+    }
+  ],
+  "rejected_rewrites": 9
+}
+validation: micro-F1 0.394 (precision 0.429, recall 0.363; 414 right of 964 reported, 1139 in the reference)
+results in /home/haochuan/multigut/new/results_new/claude-haiku-5-5_medium/gutbrainie/testsel1
+=== 2026-12-06 13:12:09 gutbrainie: test with the starting instruction
+gutbrainie test (80 items), instruction v0, 0 memory cases: micro-F1 0.315 (precision 0.470, recall 0.237; 270 right of 574 reported, 1139 in the reference); 95% interval [0.2687, 0.3687]
+written to /home/haochuan/multigut/new/results_new/claude-haiku-5-5_medium/gutbrainie/testsel1/eval_test_v0
+=== 2026-12-06 13:12:10 gutbrainie: test with the final instruction and memory
+gutbrainie test (80 items), instruction v3, 8 memory cases: micro-F1 0.394 (precision 0.429, recall 0.363; 414 right of 964 reported, 1139 in the reference); 95% interval [0.3536, 0.4372]
+written to /home/haochuan/multigut/new/results_new/claude-haiku-5-5_medium/gutbrainie/testsel1/eval_test_v3
+=== 2026-12-06 13:12:10 microbiorel: training (claude-haiku-5-5, {"reasoning_effort": "medium"}, test texts decide)
+MicrobioRel-cur: 191 update texts, 48 test texts; instruction v0, 0 memory cases
+usage limit reached on the first API key; continuing with GB_LLM_API_KEY_BACKUP
+test before this run: accuracy 0.511 (222 of 434 pairs), macro-F1 0.359
+step 1: batch 0.719 (after hint 0.786), 25 errors, 6 fixed after hint | kept (both): test 0.5115 -> 0.5760 | instruction v1, 4 cases, 65.3s
+step 2: batch 0.525 (after hint 0.743), 48 errors, 22 fixed after hint | dropped: test 0.5760 -> 0.5438, not kept (rule delta, threshold 0.003) | instruction v1, 4 cases, 87.9s
+step 3: batch 0.625 (after hint 0.821), 21 errors, 11 fixed after hint | dropped: test 0.5760 -> 0.5415, not kept (rule delta, threshold 0.003) | instruction v1, 4 cases, 68.0s
+step 4: batch 0.566 (after hint 0.843), 36 errors, 23 fixed after hint | kept (both): test 0.5760 -> 0.5991 | instruction v2, 7 cases, 87.2s
+step 5: batch 0.473 (after hint 0.516), 49 errors, 4 fixed after hint | dropped: test 0.5991 -> 0.5645, not kept (rule delta, threshold 0.003) | instruction v2, 7 cases, 86.7s
+step 6: batch 0.529 (after hint 0.741), 40 errors, 18 fixed after hint | dropped: test 0.5991 -> 0.5230, not kept (rule delta, threshold 0.003) | instruction v2, 7 cases, 85.6s
+step 7: batch 0.494 (after hint 0.675), 42 errors, 15 fixed after hint | kept (both): test 0.5991 -> 0.6406 | instruction v3, 10 cases, 75.8s
+step 8: batch 0.620 (after hint 0.787), 41 errors, 18 fixed after hint | dropped: test 0.6406 -> 0.5783, not kept (rule delta, threshold 0.003) | instruction v3, 10 cases, 76.8s
+step 9: batch 0.605 (after hint 0.767), 17 errors, 7 fixed after hint | kept (both): test 0.6406 -> 0.6521 | instruction v4, 13 cases, 71.9s
+step 10: batch 0.549 (after hint 0.758), 41 errors, 19 fixed after hint | kept (both): test 0.6521 -> 0.6567 | instruction v5, 16 cases, 71.5s
+step 11: batch 0.636 (after hint 0.705), 16 errors, 3 fixed after hint | dropped: test 0.6567 -> 0.5991, not kept (rule delta, threshold 0.003) | instruction v5, 16 cases, 71.0s
+step 12: batch 0.573 (after hint 0.717), 59 errors, 20 fixed after hint | kept (both): test 0.6567 -> 0.6912 | instruction v6, 20 cases, 84.8s
+step 13: batch 0.527 (after hint 0.635), 35 errors, 8 fixed after hint | dropped: test 0.6912 -> 0.6728, not kept (rule delta, threshold 0.003) | instruction v6, 20 cases, 87.8s
+step 14: batch 0.687 (after hint 0.828), 31 errors, 14 fixed after hint | dropped: test 0.6912 -> 0.6751, not kept (rule delta, threshold 0.003) | instruction v6, 20 cases, 83.1s
+step 15: batch 0.593 (after hint 0.747), 37 errors, 14 fixed after hint | kept (both): test 0.6912 -> 0.6959 | instruction v7, 24 cases, 89.8s
+step 16: batch 0.529 (after hint 0.627), 24 errors, 5 fixed after hint | dropped: test 0.6959 -> 0.6198, not kept (rule delta, threshold 0.003) | instruction v7, 24 cases, 75.4s
+step 17: batch 0.586 (after hint 0.713), 36 errors, 11 fixed after hint | dropped: test 0.6959 -> 0.6889, not kept (rule delta, threshold 0.003) | instruction v7, 24 cases, 85.4s
+step 18: batch 0.508 (after hint 0.636), 58 errors, 15 fixed after hint | kept (both): test 0.6959 -> 0.7051 | instruction v8, 26 cases, 82.7s
+step 19: batch 0.441 (after hint 0.632), 38 errors, 13 fixed after hint | dropped: test 0.7051 -> 0.6567, not kept (rule delta, threshold 0.003) | instruction v8, 26 cases, 76.0s
+step 20: batch 0.541 (after hint 0.716), 50 errors, 19 fixed after hint | dropped: test 0.7051 -> 0.6475, not kept (rule delta, threshold 0.003) | instruction v8, 26 cases, 84.9s
+step 21: batch 0.604 (after hint 0.760), 38 errors, 15 fixed after hint | dropped: test 0.7051 -> 0.6406, not kept (rule delta, threshold 0.003) | instruction v8, 26 cases, 86.4s
+step 22: batch 0.707 (after hint 0.788), 29 errors, 8 fixed after hint | dropped: test 0.7051 -> 0.7074, not kept (rule delta, threshold 0.003) | instruction v8, 26 cases, 72.7s
+step 23: batch 0.765 (after hint 0.840), 19 errors, 6 fixed after hint | dropped: test 0.7051 -> 0.6406, not kept (rule delta, threshold 0.003) | instruction v8, 26 cases, 81.9s
+step 24: batch 0.521 (after hint 0.620), 34 errors, 7 fixed after hint | dropped: test 0.7051 -> 0.6728, not kept (rule delta, threshold 0.003) | instruction v8, 26 cases, 90.9s
+{
+  "dataset": "MicrobioRel-cur",
+  "steps": 24,
+  "stopped": "6 steps in a row without anything kept",
+  "instruction_version": 8,
+  "memory_cases": 26,
+  "versions": [
+    {
+      "version": 0,
+      "step": 0,
+      "valid": 0.5115
+    },
+    {
+      "version": 1,
+      "step": 1,
+      "valid": 0.576
+    },
+    {
+      "version": 2,
+      "step": 4,
+      "valid": 0.5991
+    },
+    {
+      "version": 3,
+      "step": 7,
+      "valid": 0.6406
+    },
+    {
+      "version": 4,
+      "step": 9,
+      "valid": 0.6521
+    },
+    {
+      "version": 5,
+      "step": 10,
+      "valid": 0.6567
+    },
+    {
+      "version": 6,
+      "step": 12,
+      "valid": 0.6912
+    },
+    {
+      "version": 7,
+      "step": 15,
+      "valid": 0.6959
+    },
+    {
+      "version": 8,
+      "step": 18,
+      "valid": 0.7051
+    }
+  ],
+  "rejected_rewrites": 16
+}
+validation: accuracy 0.705 (306 of 434 pairs), macro-F1 0.551
+results in /home/haochuan/multigut/new/results_new/claude-haiku-5-5_medium/microbiorel/testsel1
+=== 2026-12-06 13:44:40 microbiorel: test with the starting instruction
+microbiorel test (48 items), instruction v0, 0 memory cases: accuracy 0.511 (222 of 434 pairs), macro-F1 0.359; 95% interval [0.4328, 0.5982]
+written to /home/haochuan/multigut/new/results_new/claude-haiku-5-5_medium/microbiorel/testsel1/eval_test_v0
+=== 2026-12-06 13:44:41 microbiorel: test with the final instruction and memory
+microbiorel test (48 items), instruction v8, 26 memory cases: accuracy 0.705 (306 of 434 pairs), macro-F1 0.551; 95% interval [0.6195, 0.7787]
+written to /home/haochuan/multigut/new/results_new/claude-haiku-5-5_medium/microbiorel/testsel1/eval_test_v8
+=== 2026-12-06 13:44:41 recode: training (claude-haiku-5-5, {"reasoning_effort": "medium"}, test texts decide)
+RECoDe: 352 update texts, 374 test texts; instruction v0, 0 memory cases
+usage limit reached on the first API key; continuing with GB_LLM_API_KEY_BACKUP
+test before this run: accuracy 0.709 (988 of 1393 pairs), macro-F1 0.628
+step 1: batch 0.618 (after hint 0.750), 26 errors, 9 fixed after hint | dropped: test 0.7093 -> 0.6561, not kept (rule delta, threshold 0.003) | instruction v0, 0 cases, 120.3s
+step 2: batch 0.621 (after hint 0.741), 22 errors, 7 fixed after hint | dropped: test 0.7093 -> 0.6030, not kept (rule delta, threshold 0.003) | instruction v0, 0 cases, 128.7s
+step 3: batch 0.771 (after hint 0.900), 16 errors, 9 fixed after hint | dropped: test 0.7093 -> 0.6741, not kept (rule delta, threshold 0.003) | instruction v0, 0 cases, 157.5s
+step 4: batch 0.544 (after hint 0.794), 31 errors, 17 fixed after hint | dropped: test 0.7093 -> 0.7114, not kept (rule delta, threshold 0.003) | instruction v0, 0 cases, 117.6s
+step 5: batch 0.645 (after hint 0.947), 27 errors, 23 fixed after hint | dropped: test 0.7093 -> 0.6877, not kept (rule delta, threshold 0.003) | instruction v0, 0 cases, 113.6s
+step 6: batch 0.695 (after hint 0.768), 29 errors, 7 fixed after hint | dropped: test 0.7093 -> 0.6726, not kept (rule delta, threshold 0.003) | instruction v0, 0 cases, 120.4s
+{
+  "dataset": "RECoDe",
+  "steps": 6,
+  "stopped": "6 steps in a row without anything kept",
+  "instruction_version": 0,
+  "memory_cases": 0,
+  "versions": [
+    {
+      "version": 0,
+      "step": 0,
+      "valid": 0.7093
+    }
+  ],
+  "rejected_rewrites": 6
+}
+validation: accuracy 0.709 (988 of 1393 pairs), macro-F1 0.628
+results in /home/haochuan/multigut/new/results_new/claude-haiku-5-5_medium/recode/testsel1
+=== 2026-12-06 13:58:31 recode: test with the starting instruction
+recode test (374 items), instruction v0, 0 memory cases: accuracy 0.709 (988 of 1393 pairs), macro-F1 0.628; 95% interval [0.6577, 0.7539]
+written to /home/haochuan/multigut/new/results_new/claude-haiku-5-5_medium/recode/testsel1/eval_test_v0
+=== 2026-12-06 13:58:32 recode: test with the final instruction and memory
+recode test (374 items), instruction v0, 0 memory cases: accuracy 0.709 (988 of 1393 pairs), macro-F1 0.628; 95% interval [0.6577, 0.7539]
+written to /home/haochuan/multigut/new/results_new/claude-haiku-5-5_medium/recode/testsel1/eval_test_v0
+=== 2026-12-06 13:58:32 midred: training (claude-haiku-5-5, {"reasoning_effort": "medium"}, test texts decide)
+MiDRED: 1935 update texts, 679 test texts; instruction v0, 0 memory cases
+usage limit reached on the first API key; continuing with GB_LLM_API_KEY_BACKUP
+test before this run: micro-F1 0.319 (precision 0.252, recall 0.433; 198 right of 786 reported, 457 in the reference); 1 calls failed, 0 answered by the fast setting
+step 1: batch 0.333 (after hint 0.750), 15 errors, 10 fixed after hint | kept (both): test 0.3186 -> 0.5597 | instruction v1, 4 cases, 149.1s
+step 2: batch 0.800 (after hint 0.889), 5 errors, 3 fixed after hint | kept (both): test 0.5597 -> 0.6005 | instruction v2, 6 cases, 156.7s
+step 3: batch 0.920 (after hint 0.958), 3 errors, 3 fixed after hint | kept (both): test 0.6005 -> 0.6302 (1 test calls failed, 0 answered by the fast setting) | instruction v3, 8 cases, 149.6s
+step 4: batch 0.765 (after hint 0.765), 6 errors, 2 fixed after hint | dropped: test 0.6302 -> 0.6000, not kept (rule delta, threshold 0.003) (1 test calls failed, 0 answered by the fast setting) | instruction v3, 8 cases, 157.7s
+step 5: batch 0.872 (after hint 0.895), 4 errors, 2 fixed after hint | kept (both): test 0.6302 -> 0.6470 | instruction v4, 10 cases, 157.2s
+step 6: batch 0.565 (after hint 0.750), 14 errors, 9 fixed after hint | kept (both): test 0.6470 -> 0.6649 (1 test calls failed, 0 answered by the fast setting) | instruction v5, 14 cases, 174.6s
+step 7: batch 0.765 (after hint 0.800), 5 errors, 2 fixed after hint | dropped: test 0.6649 -> 0.6093, not kept (rule delta, threshold 0.003) (1 test calls failed, 0 answered by the fast setting) | instruction v5, 14 cases, 160.0s
+step 8: batch 0.743 (after hint 0.900), 8 errors, 6 fixed after hint | dropped: test 0.6649 -> 0.6177, not kept (rule delta, threshold 0.003) | instruction v5, 14 cases, 159.7s
+step 9: batch 0.769 (after hint 0.944), 6 errors, 5 fixed after hint | dropped: test 0.6649 -> 0.6568, not kept (rule delta, threshold 0.003) (1 test calls failed, 0 answered by the fast setting) | instruction v5, 14 cases, 164.9s
+step 10: batch 0.857 (after hint 0.889), 4 errors, 2 fixed after hint | dropped: test 0.6649 -> 0.6346, not kept (rule delta, threshold 0.003) | instruction v5, 14 cases, 160.9s
+step 11: batch 0.833 (after hint 0.903), 6 errors, 3 fixed after hint | dropped: test 0.6649 -> 0.6372, not kept (rule delta, threshold 0.003) | instruction v5, 14 cases, 157.8s
+stopped: extractor: HTTP 429: {"type":"error","error":{"type":"GoUsageLimitError","message":"OpenCode Go usage limit reached (5-hour, resets in 2h 42m). To keep going now, turn on Extra Usage at https://opencode.ai/console/org_01M92GKMQ4B4846ZHZA8P985YB/go."},"metadata":{"workspace":"org_01M92GKMQ4B4846ZHZA8
+The run is saved; the same command continues it.
+=== midred: training stopped
+=== 2026-12-06 17:18:14 midred: training (claude-haiku-5-5, {"reasoning_effort": "medium"}, test texts decide)
+MiDRED: 1935 update texts, 679 test texts; instruction v5, 14 memory cases
+test before this run: micro-F1 0.665 (precision 0.561, recall 0.816; 373 right of 665 reported, 457 in the reference); 1 calls failed, 0 answered by the fast setting
+usage limit reached on the first API key; continuing with GB_LLM_API_KEY_BACKUP
+=== 2026-12-06 17:18:15 midred: training (claude-haiku-5-5, {"reasoning_effort": "medium"}, test texts decide)
+MiDRED: 1935 update texts, 679 test texts; instruction v5, 14 memory cases
+test before this run: micro-F1 0.665 (precision 0.561, recall 0.816; 373 right of 665 reported, 457 in the reference); 1 calls failed, 0 answered by the fast setting
+usage limit reached on the first API key; continuing with GB_LLM_API_KEY_BACKUP
+step 12: batch 0.757 (after hint 0.842), 6 errors, 3 fixed after hint | kept (both): test 0.6649 -> 0.6690 | instruction v6, 16 cases, 142.9s
+stopped: extractor: HTTP 429: {"type":"error","error":{"type":"GoUsageLimitError","message":"OpenCode Go usage limit reached (weekly, resets in 14h 39m). To keep going now, turn on Extra Usage at https://opencode.ai/console/org_01M92GKMQ4B4846ZHZA8P985YB/go."},"metadata":{"workspace":"org_01M92GKMQ4B4846ZHZA
+The run is saved; the same command continues it.
+=== midred: training stopped
+=== 2026-12-07 08:07:12 midred: training (claude-haiku-5-5, {"reasoning_effort": "medium"}, test texts decide)
+MiDRED: 1935 update texts, 679 test texts; instruction v6, 16 memory cases
+test before this run: micro-F1 0.669 (precision 0.562, recall 0.827; 378 right of 673 reported, 457 in the reference)
+usage limit reached on the first API key; continuing with GB_LLM_API_KEY_BACKUP
+step 13: batch 0.700 (after hint 0.952), 7 errors, 6 fixed after hint | dropped: test 0.6690 -> 0.6487, not kept (rule delta, threshold 0.003) | instruction v6, 16 cases, 164.0s
+step 14: batch 0.789 (after hint 0.947), 7 errors, 6 fixed after hint | dropped: test 0.6690 -> 0.6556, not kept (rule delta, threshold 0.003) | instruction v6, 16 cases, 172.4s
+step 15: batch 0.909 (after hint 0.941), 2 errors, 1 fixed after hint | dropped: test 0.6690 -> 0.6690, not kept (rule delta, threshold 0.003) | instruction v6, 16 cases, 156.4s
+step 16: batch 0.968 (after hint 1.000), 1 errors, 1 fixed after hint | dropped: test 0.6690 -> 0.6661, not kept (rule delta, threshold 0.003) | instruction v6, 16 cases, 85.0s
+step 17: batch 0.978 (after hint 0.978), 1 errors, 1 fixed after hint | dropped: test 0.6690 -> 0.6713, not kept (rule delta, threshold 0.003) | instruction v6, 16 cases, 159.4s
+step 18: batch 0.652 (after hint 1.000), 14 errors, 14 fixed after hint | kept (both): test 0.6690 -> 0.6817 (1 test calls failed, 0 answered by the fast setting) | instruction v7, 20 cases, 194.3s
+step 19: batch 0.895 (after hint 0.947), 3 errors, 2 fixed after hint | kept (both): test 0.6817 -> 0.7019 | instruction v8, 22 cases, 167.8s
+step 20: batch 0.540 (after hint 0.700), 10 errors, 4 fixed after hint | dropped: test 0.7019 -> 0.6841, not kept (rule delta, threshold 0.003) | instruction v8, 22 cases, 175.9s
+step 21: batch 0.811 (after hint 0.900), 7 errors, 5 fixed after hint | dropped: test 0.7019 -> 0.6880, not kept (rule delta, threshold 0.003) | instruction v8, 22 cases, 172.8s
+step 22: batch 0.759 (after hint 0.938), 5 errors, 4 fixed after hint | dropped: test 0.7019 -> 0.6824, not kept (rule delta, threshold 0.003) | instruction v8, 22 cases, 175.3s
+=== 2026-12-07 08:34:32 midred: training continued (claude-haiku-5-5, {"reasoning_effort": "medium"}, test texts decide), at most 8 more steps (30 in total)
+MiDRED: 1935 update texts, 679 test texts; instruction v8, 22 memory cases
+test before this run: micro-F1 0.702 (precision 0.645, recall 0.770; 352 right of 546 reported, 457 in the reference)
+usage limit reached on the first API key; continuing with GB_LLM_API_KEY_BACKUP
+step 23: batch 0.824 (after hint 0.833), 5 errors, 2 fixed after hint | dropped: test 0.7019 -> 0.7038, not kept (rule delta, threshold 0.003) | instruction v8, 22 cases, 176.7s
+step 24: batch 0.788 (after hint 0.944), 5 errors, 4 fixed after hint | dropped: test 0.7019 -> 0.6969, not kept (rule delta, threshold 0.003) | instruction v8, 22 cases, 169.8s
+step 25: batch 0.857 (after hint 0.947), 4 errors, 3 fixed after hint | dropped: test 0.7019 -> 0.6914, not kept (rule delta, threshold 0.003) | instruction v8, 22 cases, 168.1s
+{
+  "dataset": "MiDRED",
+  "steps": 25,
+  "stopped": "6 steps in a row without anything kept",
+  "instruction_version": 8,
+  "memory_cases": 22,
+  "versions": [
+    {
+      "version": 0,
+      "step": 0,
+      "valid": 0.3186
+    },
+    {
+      "version": 1,
+      "step": 1,
+      "valid": 0.5597
+    },
+    {
+      "version": 2,
+      "step": 2,
+      "valid": 0.6005
+    },
+    {
+      "version": 3,
+      "step": 3,
+      "valid": 0.6302
+    },
+    {
+      "version": 4,
+      "step": 5,
+      "valid": 0.647
+    },
+    {
+      "version": 5,
+      "step": 6,
+      "valid": 0.6649
+    },
+    {
+      "version": 6,
+      "step": 12,
+      "valid": 0.669
+    },
+    {
+      "version": 7,
+      "step": 18,
+      "valid": 0.6817
+    },
+    {
+      "version": 8,
+      "step": 19,
+      "valid": 0.7019
+    }
+  ],
+  "rejected_rewrites": 16
+}
+validation: micro-F1 0.702 (precision 0.645, recall 0.770; 352 right of 546 reported, 457 in the reference)
+results in /home/haochuan/multigut/new/results_new/claude-haiku-5-5_medium/midred/testsel1
+=== 2026-12-07 08:43:07 midred: test with the starting instruction
+usage limit reached on the first API key; continuing with GB_LLM_API_KEY_BACKUP
+midred test (679 items), instruction v0, 0 memory cases: micro-F1 0.319 (precision 0.252, recall 0.433; 198 right of 786 reported, 457 in the reference); 95% interval [0.2812, 0.3598]; 1 calls failed
+written to /home/haochuan/multigut/new/results_new/claude-haiku-5-5_medium/midred/testsel1/eval_test_v0
+=== 2026-12-07 08:43:10 midred: test with the final instruction and memory
+midred test (679 items), instruction v8, 22 memory cases: micro-F1 0.702 (precision 0.645, recall 0.770; 352 right of 546 reported, 457 in the reference); 95% interval [0.6607, 0.7416]
+written to /home/haochuan/multigut/new/results_new/claude-haiku-5-5_medium/midred/testsel1/eval_test_v8
+=== 2026-12-07 08:43:11 biored: training (claude-haiku-5-5, {"reasoning_effort": "medium"}, test texts decide)
+BioRED: 493 update texts, 100 test texts; instruction v0, 0 memory cases
+usage limit reached on the first API key; continuing with GB_LLM_API_KEY_BACKUP
+test before this run: micro-F1 0.377 (precision 0.468, recall 0.316; 368 right of 787 reported, 1163 in the reference)
+step 1: batch 0.399 (after hint 0.539), 170 errors, 67 fixed after hint | kept (both): test 0.3774 -> 0.4077 | instruction v1, 3 cases, 109.8s
+step 2: batch 0.504 (after hint 0.659), 103 errors, 40 fixed after hint | dropped: test 0.4077 -> 0.4056, not kept (rule delta, threshold 0.003) | instruction v1, 3 cases, 109.9s
+step 3: batch 0.424 (after hint 0.469), 94 errors, 24 fixed after hint | kept (both): test 0.4077 -> 0.4468 | instruction v2, 7 cases, 107.2s
+step 4: batch 0.386 (after hint 0.494), 129 errors, 40 fixed after hint | kept (both): test 0.4468 -> 0.4670 | instruction v3, 11 cases, 99.3s
+step 5: batch 0.423 (after hint 0.543), 159 errors, 51 fixed after hint | kept (both): test 0.4670 -> 0.4795 | instruction v4, 15 cases, 113.1s
+step 6: batch 0.372 (after hint 0.472), 125 errors, 34 fixed after hint | dropped: test 0.4795 -> 0.4107, not kept (rule delta, threshold 0.003) | instruction v4, 15 cases, 122.4s
+step 7: batch 0.420 (after hint 0.496), 137 errors, 27 fixed after hint | dropped: test 0.4795 -> 0.4621, not kept (rule delta, threshold 0.003) | instruction v4, 15 cases, 120.3s
+step 8: batch 0.522 (after hint 0.579), 128 errors, 29 fixed after hint | dropped: test 0.4795 -> 0.4604, not kept (rule delta, threshold 0.003) | instruction v4, 15 cases, 127.2s
+step 9: batch 0.376 (after hint 0.492), 182 errors, 58 fixed after hint | kept (both): test 0.4795 -> 0.4882 | instruction v5, 19 cases, 116.6s
+step 10: batch 0.356 (after hint 0.462), 217 errors, 58 fixed after hint | dropped: test 0.4882 -> 0.4268, not kept (rule delta, threshold 0.003) | instruction v5, 19 cases, 124.4s
+step 11: batch 0.429 (after hint 0.530), 104 errors, 28 fixed after hint | dropped: test 0.4882 -> 0.4786, not kept (rule delta, threshold 0.003) | instruction v5, 19 cases, 113.3s
+step 12: batch 0.364 (after hint 0.491), 140 errors, 35 fixed after hint | dropped: test 0.4882 -> 0.4562, not kept (rule delta, threshold 0.003) | instruction v5, 19 cases, 118.9s
+step 13: batch 0.481 (after hint 0.670), 66 errors, 30 fixed after hint | dropped: test 0.4882 -> 0.4654, not kept (rule delta, threshold 0.003) | instruction v5, 19 cases, 105.8s
+step 14: batch 0.384 (after hint 0.509), 125 errors, 37 fixed after hint | dropped: test 0.4882 -> 0.4613, not kept (rule delta, threshold 0.003) | instruction v5, 19 cases, 122.9s
+step 15: batch 0.610 (after hint 0.762), 74 errors, 36 fixed after hint | kept (both): test 0.4882 -> 0.4968 | instruction v6, 23 cases, 111.1s
+step 16: batch 0.539 (after hint 0.523), 113 errors, 33 fixed after hint | dropped: test 0.4968 -> 0.4809, not kept (rule delta, threshold 0.003) | instruction v6, 23 cases, 112.0s
+step 17: batch 0.552 (after hint 0.640), 101 errors, 35 fixed after hint | kept (both): test 0.4968 -> 0.5070 | instruction v7, 27 cases, 116.1s
+step 18: batch 0.463 (after hint 0.640), 143 errors, 52 fixed after hint | dropped: test 0.5070 -> 0.4811, not kept (rule delta, threshold 0.003) | instruction v7, 27 cases, 121.4s
+step 19: batch 0.616 (after hint 0.709), 87 errors, 36 fixed after hint | dropped: test 0.5070 -> 0.4615, not kept (rule delta, threshold 0.003) | instruction v7, 27 cases, 122.6s
+step 20: batch 0.431 (after hint 0.589), 166 errors, 61 fixed after hint | dropped: test 0.5070 -> 0.5019, not kept (rule delta, threshold 0.003) | instruction v7, 27 cases, 121.1s
+step 21: batch 0.539 (after hint 0.693), 102 errors, 46 fixed after hint | dropped: test 0.5070 -> 0.4580, not kept (rule delta, threshold 0.003) | instruction v7, 27 cases, 126.3s
+step 22: batch 0.369 (after hint 0.446), 173 errors, 35 fixed after hint | kept (both): test 0.5070 -> 0.5368 | instruction v8, 30 cases, 131.0s
+step 23: batch 0.498 (after hint 0.685), 97 errors, 45 fixed after hint | dropped: test 0.5368 -> 0.5212, not kept (rule delta, threshold 0.003) | instruction v8, 30 cases, 123.5s
+step 24: batch 0.476 (after hint 0.541), 113 errors, 27 fixed after hint | dropped: test 0.5368 -> 0.4894, not kept (rule delta, threshold 0.003) | instruction v8, 30 cases, 134.4s
+step 25: batch 0.397 (after hint 0.591), 160 errors, 70 fixed after hint | dropped: test 0.5368 -> 0.4852, not kept (rule delta, threshold 0.003) | instruction v8, 30 cases, 121.3s
+step 26: batch 0.574 (after hint 0.686), 87 errors, 36 fixed after hint | dropped: test 0.5368 -> 0.4801, not kept (rule delta, threshold 0.003) | instruction v8, 30 cases, 130.4s
+step 27: batch 0.567 (after hint 0.630), 107 errors, 51 fixed after hint | dropped: test 0.5368 -> 0.5302, not kept (rule delta, threshold 0.003) | instruction v8, 30 cases, 134.5s
+step 28: batch 0.532 (after hint 0.682), 128 errors, 48 fixed after hint | kept (both): test 0.5368 -> 0.5464 | instruction v9, 33 cases, 130.0s
+step 29: batch 0.611 (after hint 0.671), 98 errors, 32 fixed after hint | dropped: test 0.5464 -> 0.5021, not kept (rule delta, threshold 0.003) | instruction v9, 33 cases, 131.0s
+step 30: batch 0.469 (after hint 0.567), 126 errors, 33 fixed after hint | dropped: test 0.5464 -> 0.5168, not kept (rule delta, threshold 0.003) | instruction v9, 33 cases, 140.0s
+step 31: batch 0.567 (after hint 0.631), 90 errors, 25 fixed after hint | dropped: test 0.5464 -> 0.4989, not kept (rule delta, threshold 0.003) | instruction v9, 33 cases, 119.8s
+{
+  "dataset": "BioRED",
+  "steps": 31,
+  "stopped": "finished 1 passes over the update texts",
+  "instruction_version": 9,
+  "memory_cases": 33,
+  "versions": [
+    {
+      "version": 0,
+      "step": 0,
+      "valid": 0.3774
+    },
+    {
+      "version": 1,
+      "step": 1,
+      "valid": 0.4077
+    },
+    {
+      "version": 2,
+      "step": 3,
+      "valid": 0.4468
+    },
+    {
+      "version": 3,
+      "step": 4,
+      "valid": 0.467
+    },
+    {
+      "version": 4,
+      "step": 5,
+      "valid": 0.4795
+    },
+    {
+      "version": 5,
+      "step": 9,
+      "valid": 0.4882
+    },
+    {
+      "version": 6,
+      "step": 15,
+      "valid": 0.4968
+    },
+    {
+      "version": 7,
+      "step": 17,
+      "valid": 0.507
+    },
+    {
+      "version": 8,
+      "step": 22,
+      "valid": 0.5368
+    },
+    {
+      "version": 9,
+      "step": 28,
+      "valid": 0.5464
+    }
+  ],
+  "rejected_rewrites": 22
+}
+validation: micro-F1 0.546 (precision 0.694, recall 0.451; 524 right of 755 reported, 1163 in the reference)
+results in /home/haochuan/multigut/new/results_new/claude-haiku-5-5_medium/biored/testsel1
+=== 2026-12-07 09:46:06 biored: test with the starting instruction
+biored test (100 items), instruction v0, 0 memory cases: micro-F1 0.377 (precision 0.468, recall 0.316; 368 right of 787 reported, 1163 in the reference); 95% interval [0.3163, 0.4424]
+written to /home/haochuan/multigut/new/results_new/claude-haiku-5-5_medium/biored/testsel1/eval_test_v0
+=== 2026-12-07 09:46:06 biored: test with the final instruction and memory
+biored test (100 items), instruction v9, 33 memory cases: micro-F1 0.546 (precision 0.694, recall 0.451; 524 right of 755 reported, 1163 in the reference); 95% interval [0.4646, 0.6248]
+written to /home/haochuan/multigut/new/results_new/claude-haiku-5-5_medium/biored/testsel1/eval_test_v9
+=== 2026-12-07 09:46:07 all done
+=== 2026-12-07 21:33:48 recode: training continued to the end of one pass, without the early stop (claude-haiku-5-5, {"reasoning_effort": "medium"}, test texts decide)
+RECoDe: 352 update texts, 374 test texts; instruction v0, 0 memory cases
+test before this run: accuracy 0.709 (988 of 1393 pairs), macro-F1 0.628
+usage limit reached on the first API key; continuing with GB_LLM_API_KEY_BACKUP
+step 7: batch 0.620 (after hint 0.940), 19 errors, 16 fixed after hint | dropped: test 0.7093 -> 0.6791, not kept (rule delta, threshold 0.003) | instruction v0, 0 cases, 114.5s
+step 8: batch 0.657 (after hint 0.914), 12 errors, 9 fixed after hint | dropped: test 0.7093 -> 0.6985, not kept (rule delta, threshold 0.003) | instruction v0, 0 cases, 109.5s
+step 9: batch 0.848 (after hint 0.962), 16 errors, 12 fixed after hint | dropped: test 0.7093 -> 0.5944, not kept (rule delta, threshold 0.003) | instruction v0, 0 cases, 126.5s
+step 10: batch 0.662 (after hint 0.919), 25 errors, 19 fixed after hint | kept (both): test 0.7093 -> 0.7143 | instruction v1, 4 cases, 127.2s
+step 11: batch 0.657 (after hint 0.857), 24 errors, 14 fixed after hint | dropped: test 0.7143 -> 0.6504, not kept (rule delta, threshold 0.003) | instruction v1, 4 cases, 130.5s
+step 12: batch 0.575 (after hint 0.872), 40 errors, 28 fixed after hint | dropped: test 0.7143 -> 0.5973, not kept (rule delta, threshold 0.003) | instruction v1, 4 cases, 160.0s
+step 13: batch 0.853 (after hint 0.951), 9 errors, 6 fixed after hint | dropped: test 0.7143 -> 0.6576, not kept (rule delta, threshold 0.003) | instruction v1, 4 cases, 139.8s
+step 14: batch 0.780 (after hint 0.864), 13 errors, 5 fixed after hint | dropped: test 0.7143 -> 0.6547, not kept (rule delta, threshold 0.003) | instruction v1, 4 cases, 127.2s
+step 15: batch 0.792 (after hint 0.979), 10 errors, 9 fixed after hint | dropped: test 0.7143 -> 0.6554, not kept (rule delta, threshold 0.003) | instruction v1, 4 cases, 132.2s
+step 16: batch 0.485 (after hint 0.706), 35 errors, 15 fixed after hint | dropped: test 0.7143 -> 0.6942, not kept (rule delta, threshold 0.003) | instruction v1, 4 cases, 140.3s
+step 17: batch 0.543 (after hint 0.814), 32 errors, 19 fixed after hint | dropped: test 0.7143 -> 0.7143, not kept (rule delta, threshold 0.003) | instruction v1, 4 cases, 142.6s
+step 18: batch 0.288 (after hint 0.879), 47 errors, 39 fixed after hint | dropped: test 0.7143 -> 0.6791, not kept (rule delta, threshold 0.003) | instruction v1, 4 cases, 146.4s
+stopped: extractor: HTTP 403: {"error":{"type":"server_error","message":"Upstream request failed: Endpoint is unavailable."}}
+The run is saved; the same command continues it.
+=== recode: training stopped
+=== 2026-12-07 22:09:53 recode: training continued to the end of one pass, without the early stop (claude-haiku-5-5, {"reasoning_effort": "medium"}, test texts decide)
+RECoDe: 352 update texts, 374 test texts; instruction v1, 4 memory cases
+test before this run: accuracy 0.714 (995 of 1393 pairs), macro-F1 0.652
+usage limit reached on the first API key; continuing with GB_LLM_API_KEY_BACKUP
+step 19: batch 0.733 (after hint 0.900), 16 errors, 10 fixed after hint | dropped: test 0.7143 -> 0.6827, not kept (rule delta, threshold 0.003) | instruction v1, 4 cases, 93.0s
+step 20: batch 0.676 (after hint 0.824), 22 errors, 10 fixed after hint | dropped: test 0.7143 -> 0.6691, not kept (rule delta, threshold 0.003) | instruction v1, 4 cases, 131.9s
+step 21: batch 0.682 (after hint 0.879), 21 errors, 13 fixed after hint | dropped: test 0.7143 -> 0.7107, not kept (rule delta, threshold 0.003) | instruction v1, 4 cases, 135.1s
+step 22: batch 0.761 (after hint 0.881), 16 errors, 8 fixed after hint | dropped: test 0.7143 -> 0.6863, not kept (rule delta, threshold 0.003) | instruction v1, 4 cases, 155.6s
+{
+  "dataset": "RECoDe",
+  "steps": 22,
+  "stopped": "finished 1 passes over the update texts",
+  "instruction_version": 1,
+  "memory_cases": 4,
+  "versions": [
+    {
+      "version": 0,
+      "step": 0,
+      "valid": 0.7093
+    },
+    {
+      "version": 1,
+      "step": 10,
+      "valid": 0.7143
+    }
+  ],
+  "rejected_rewrites": 21
+}
+validation: accuracy 0.714 (995 of 1393 pairs), macro-F1 0.652
+results in /home/haochuan/multigut/new/results_new/claude-haiku-5-5_medium/recode/testsel1
+=== 2026-12-07 22:18:28 recode: test with the starting instruction
+recode test (374 items), instruction v0, 0 memory cases: accuracy 0.709 (988 of 1393 pairs), macro-F1 0.628; 95% interval [0.6577, 0.7539]
+written to /home/haochuan/multigut/new/results_new/claude-haiku-5-5_medium/recode/testsel1/eval_test_v0
+=== 2026-12-07 22:18:29 recode: test with the final instruction and memory
+recode test (374 items), instruction v1, 4 memory cases: accuracy 0.714 (995 of 1393 pairs), macro-F1 0.652; 95% interval [0.6633, 0.7651]
+written to /home/haochuan/multigut/new/results_new/claude-haiku-5-5_medium/recode/testsel1/eval_test_v1
+=== 2026-12-07 22:18:29 recode: full pass done

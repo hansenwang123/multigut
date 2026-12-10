@@ -1,0 +1,34 @@
+# Task
+Titles and abstracts of PubMed articles, annotated with relations between genes, diseases, chemicals, variants, species and cell lines. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.
+
+# Entity types
+- GeneOrGeneProduct
+- DiseaseOrPhenotypicFeature
+- ChemicalEntity
+- OrganismTaxon
+- SequenceVariant
+- CellLine
+
+# Relation types
+- Association (holds in both directions; report it once)
+- Positive_Correlation (holds in both directions; report it once)
+- Negative_Correlation (holds in both directions; report it once)
+- Bind (holds in both directions; report it once)
+- Cotreatment (holds in both directions; report it once)
+- Comparison (holds in both directions; report it once)
+- Drug_Interaction (holds in both directions; report it once)
+- Conversion (holds in both directions; report it once)
+
+# Permitted combinations
+Any relation type may hold between entities of any two types.
+
+# How to decide: general method
+Record a relation only where the sentence asserts it directly between the two marked mentions; leave out appositive classification, lists of what was studied, cohort and model descriptions, chemical class membership, background or hypothetical framing, and links that hold only through a mediating third entity or only as a difference between experimental groups.
+Do not upgrade an intervention result (knockout, inhibition, antagonist, deletion correcting a phenotype) into a directional correlation; record Association.
+
+# How to decide: conventions of this dataset
+Sequence variants are never linked to their gene or to another variant; instead carry a gene-level statement down to each variant listed in the same context, as variant-disease Positive_Correlation or variant-chemical Association.
+Two disease mentions, or a disease and a patient/organism mention, are not related merely by co-occurrence, apposition, or 'is characterized by' wording.
+A chemical presented as the treatment for a disease is Negative_Correlation from chemical to disease; Negative_Correlation is otherwise reserved for gene, variant or chemical to phenotype edges, so gene- or variant-to-chemical links stay Association even when the text reports loss of activity against the drug.
+Enzyme-substrate and other functional gene-chemical links are Association; use Bind only where the text explicitly asserts physical binding.
+Degradation or metabolic products are Positive_Correlation, not Conversion; analogues and derivatives of a compound are Comparison, not Drug_Interaction.

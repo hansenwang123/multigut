@@ -1,0 +1,2767 @@
+[
+ {
+  "item": "35667265",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "DECREASES",
+     "tail": "E1",
+     "reason": "Title reports reduced fecal butyrate in elders with low skeletal muscle mass."
+    },
+    {
+     "head": "E18",
+     "relation": "DECREASES",
+     "tail": "E16",
+     "reason": "Richness was significantly decreased in subjects with low muscle mass."
+    },
+    {
+     "head": "E18",
+     "relation": "DECREASES",
+     "tail": "E17",
+     "reason": "Evenness was significantly decreased in subjects with low muscle mass."
+    },
+    {
+     "head": "E22",
+     "relation": "DECREASES",
+     "tail": "E21",
+     "reason": "Firmicutes/Bacteroidetes ratio was significantly reduced in the LM group."
+    },
+    {
+     "head": "E25",
+     "relation": "DECREASES",
+     "tail": "E23",
+     "reason": "Marvinbryantia abundance significantly decreased in LM elders."
+    },
+    {
+     "head": "E25",
+     "relation": "INCREASES",
+     "tail": "E24",
+     "reason": "Flavonifractor was remarkably enriched in LM elders."
+    },
+    {
+     "head": "E28",
+     "relation": "DECREASES",
+     "tail": "E27",
+     "reason": "Fecal butyrate significantly diminished in the LM group."
+    },
+    {
+     "head": "E27",
+     "relation": "POS_ASSOCIATED_WITH",
+     "tail": "E29",
+     "reason": "Fecal butyrate correlated with skeletal muscle mass index."
+    },
+    {
+     "head": "E31",
+     "relation": "DECREASES",
+     "tail": "E30",
+     "reason": "Conclusion reports reduced fecal butyrate in elders with low muscle mass."
+    },
+    {
+     "head": "E32",
+     "relation": "ASSOCIATED_WITH",
+     "tail": "E33",
+     "reason": "Fecal butyrate level proposed as a biomarker for sarcopenic patients."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "6 of your 10 relations are in the reference.\nNot in the reference, in either direction: E2 -[DECREASES]-> E1; E27 -[POS_ASSOCIATED_WITH]-> E29; E31 -[DECREASES]-> E30.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E32 -[ASSOCIATED_WITH]-> E33.\nThe reference has 1 relation(s) you did not report. Their head entities: E28 \"LM\" (Physiology).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E18",
+     "relation": "DECREASES",
+     "tail": "E16",
+     "reason": "Richness was significantly decreased in subjects with low muscle mass."
+    },
+    {
+     "head": "E18",
+     "relation": "DECREASES",
+     "tail": "E17",
+     "reason": "Evenness was significantly decreased in subjects with low muscle mass."
+    },
+    {
+     "head": "E22",
+     "relation": "DECREASES",
+     "tail": "E21",
+     "reason": "Firmicutes/Bacteroidetes ratio was significantly reduced in the LM group."
+    },
+    {
+     "head": "E25",
+     "relation": "DECREASES",
+     "tail": "E23",
+     "reason": "Marvinbryantia abundance significantly decreased in LM elders."
+    },
+    {
+     "head": "E25",
+     "relation": "INCREASES",
+     "tail": "E24",
+     "reason": "Flavonifractor was remarkably enriched in LM elders."
+    },
+    {
+     "head": "E28",
+     "relation": "DECREASES",
+     "tail": "E27",
+     "reason": "Fecal butyrate significantly diminished in the LM group."
+    },
+    {
+     "head": "E28",
+     "relation": "ASSOCIATED_WITH",
+     "tail": "E29",
+     "reason": "The LM group finding is stated as correlated with the skeletal muscle mass index."
+    },
+    {
+     "head": "E32",
+     "relation": "NEG_ASSOCIATED_WITH",
+     "tail": "E33",
+     "reason": "Reduced fecal butyrate level is proposed as a biomarker of sarcopenic patients."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X1",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "DECREASES",
+     "E1"
+    ],
+    "reference": null,
+    "reason": "Title reports reduced fecal butyrate in elders with low skeletal muscle mass.",
+    "status": "fixed",
+    "comment": "The title only says that fecal butyrate is lower in a group of elders. It does not say that low skeletal muscle mass acts on butyrate, and the annotators did not record a directional DECREASES link from the low-muscle-mass condition to the metabolite. The Extractor read a group comparison ('reduced X in people with Y') as Y causing a decrease in X. The annotators appear to follow a convention of not turning such cohort-comparison phrasing into a causal Physiology->Metabolite relation."
+   },
+   {
+    "id": "X2",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E27",
+     "POS_ASSOCIATED_WITH",
+     "E29"
+    ],
+    "reference": null,
+    "reason": "Fecal butyrate correlated with skeletal muscle mass index.",
+    "status": "fixed",
+    "comment": "The sentence correlates butyrate with the skeletal muscle mass *index*, a measured quantity, and the annotators did not link the metabolite E27 to the physiology mention E29. The Extractor turned the correlation with an index into a positive association with the physiology, but the annotators kept E29 only as what defines the LM group (see X5). This looks like a convention: a correlation with a measurement index is not annotated as a metabolite-physiology association."
+   },
+   {
+    "id": "X3",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E31",
+     "DECREASES",
+     "E30"
+    ],
+    "reference": null,
+    "reason": "Conclusion reports reduced fecal butyrate in elders with low muscle mass.",
+    "status": "fixed",
+    "comment": "The conclusion repeats the title's group-comparison wording ('reduced fecal butyrate in elders with low muscle mass'). As with X1, the annotators did not record a DECREASES relation from the low-muscle-mass condition to butyrate. The Extractor again read 'reduced X in subjects with Y' as Y decreasing X. The annotators do not record that kind of causal relation from a cohort comparison."
+   },
+   {
+    "id": "X4",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E32",
+     "ASSOCIATED_WITH",
+     "E33"
+    ],
+    "reference": [
+     "E32",
+     "POS_ASSOCIATED_WITH",
+     "E33"
+    ],
+    "reason": "Fecal butyrate level proposed as a biomarker for sarcopenic patients.",
+    "status": "still wrong",
+    "comment": "The annotators label the 'butyrate level may serve as a biomarker for sarcopenic patients' statement as POS_ASSOCIATED_WITH, not plain ASSOCIATED_WITH. The convention seems to be that a metabolite proposed as a biomarker for a disease gets the positive-association label. The Extractor fell back to the generic ASSOCIATED_WITH because the direction was not stated in that sentence. Under this convention it should use POS_ASSOCIATED_WITH for biomarker statements."
+   },
+   {
+    "id": "X5",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E28",
+     "ASSOCIATED_WITH",
+     "E29"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "In the sentence 'the fecal butyrate significantly diminished in the LM group and correlated with skeletal muscle mass index', the annotators link the group label LM (E28) to skeletal muscle mass (E29) with ASSOCIATED_WITH. The LM group is defined by low skeletal muscle mass, and both mentions appear in the same finding. The Extractor focused only on the butyrate relations and missed this group-to-physiology link. The annotators appear to record a group abbreviation as associated with the physiological trait that defines it when both occur in the same sentence."
+   }
+  ]
+ },
+ {
+  "item": "18218753",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "AFFECTS",
+     "tail": "E3",
+     "reason": "Title states effects of propionibacteria on nutrient intake."
+    },
+    {
+     "head": "E1",
+     "relation": "AFFECTS",
+     "tail": "E4",
+     "reason": "Title states effects of propionibacteria on digestion."
+    },
+    {
+     "head": "E2",
+     "relation": "AFFECTS",
+     "tail": "E3",
+     "reason": "Title states effects of yeast culture on nutrient intake."
+    },
+    {
+     "head": "E2",
+     "relation": "AFFECTS",
+     "tail": "E4",
+     "reason": "Title states effects of yeast culture on digestion."
+    },
+    {
+     "head": "E5",
+     "relation": "AFFECTS",
+     "tail": "E9",
+     "reason": "Methods state effects of feeding P169 on nutrient intake."
+    },
+    {
+     "head": "E5",
+     "relation": "AFFECTS",
+     "tail": "E10",
+     "reason": "Methods state effects of feeding P169 on digestion."
+    },
+    {
+     "head": "E5",
+     "relation": "AFFECTS",
+     "tail": "E11",
+     "reason": "Methods state effects of feeding P169 on ruminal kinetics."
+    },
+    {
+     "head": "E7",
+     "relation": "AFFECTS",
+     "tail": "E9",
+     "reason": "Methods state effects of yeast culture on nutrient intake."
+    },
+    {
+     "head": "E7",
+     "relation": "AFFECTS",
+     "tail": "E10",
+     "reason": "Methods state effects of yeast culture on digestion."
+    },
+    {
+     "head": "E7",
+     "relation": "AFFECTS",
+     "tail": "E11",
+     "reason": "Methods state effects of yeast culture on ruminal kinetics."
+    },
+    {
+     "head": "E19",
+     "relation": "DECREASES",
+     "tail": "E20",
+     "reason": "Feeding XPY tended to decrease organic matter intake."
+    },
+    {
+     "head": "E19",
+     "relation": "DECREASES",
+     "tail": "E21",
+     "reason": "Feeding XPY decreased NDF intake."
+    },
+    {
+     "head": "E22",
+     "relation": "INCREASES",
+     "tail": "E23",
+     "reason": "XPY alone tended to increase total tract OM digestibility."
+    },
+    {
+     "head": "E12",
+     "relation": "AFFECTS",
+     "tail": "E26",
+     "reason": "Ruminal digestibility not affected by dietary treatments."
+    },
+    {
+     "head": "E12",
+     "relation": "AFFECTS",
+     "tail": "E27",
+     "reason": "Duodenal flow not affected by dietary treatments."
+    },
+    {
+     "head": "E12",
+     "relation": "AFFECTS",
+     "tail": "E28",
+     "reason": "Microbial N synthesis not affected by dietary treatments."
+    },
+    {
+     "head": "E12",
+     "relation": "AFFECTS",
+     "tail": "E29",
+     "reason": "Microbial efficiency not affected by dietary treatments."
+    },
+    {
+     "head": "E12",
+     "relation": "AFFECTS",
+     "tail": "E30",
+     "reason": "Passage rates not affected by dietary treatments."
+    },
+    {
+     "head": "E14",
+     "relation": "AFFECTS",
+     "tail": "E26",
+     "reason": "Ruminal digestibility not affected by dietary treatments."
+    },
+    {
+     "head": "E14",
+     "relation": "AFFECTS",
+     "tail": "E27",
+     "reason": "Duodenal flow not affected by dietary treatments."
+    },
+    {
+     "head": "E14",
+     "relation": "AFFECTS",
+     "tail": "E28",
+     "reason": "Microbial N synthesis not affected by dietary treatments."
+    },
+    {
+     "head": "E14",
+     "relation": "AFFECTS",
+     "tail": "E29",
+     "reason": "Microbial efficiency not affected by dietary treatments."
+    },
+    {
+     "head": "E14",
+     "relation": "AFFECTS",
+     "tail": "E30",
+     "reason": "Passage rates not affected by dietary treatments."
+    },
+    {
+     "head": "E16",
+     "relation": "AFFECTS",
+     "tail": "E26",
+     "reason": "Ruminal digestibility not affected by dietary treatments."
+    },
+    {
+     "head": "E16",
+     "relation": "AFFECTS",
+     "tail": "E27",
+     "reason": "Duodenal flow not affected by dietary treatments."
+    },
+    {
+     "head": "E16",
+     "relation": "AFFECTS",
+     "tail": "E28",
+     "reason": "Microbial N synthesis not affected by dietary treatments."
+    },
+    {
+     "head": "E16",
+     "relation": "AFFECTS",
+     "tail": "E29",
+     "reason": "Microbial efficiency not affected by dietary treatments."
+    },
+    {
+     "head": "E16",
+     "relation": "AFFECTS",
+     "tail": "E30",
+     "reason": "Passage rates not affected by dietary treatments."
+    },
+    {
+     "head": "E31",
+     "relation": "DECREASES",
+     "tail": "E32",
+     "reason": "P169 tended to decrease acetate proportion."
+    },
+    {
+     "head": "E31",
+     "relation": "INCREASES",
+     "tail": "E33",
+     "reason": "P169 increased propionate proportion."
+    },
+    {
+     "head": "E31",
+     "relation": "DECREASES",
+     "tail": "E34",
+     "reason": "P169 tended to decrease acetate:propionate ratio."
+    },
+    {
+     "head": "E35",
+     "relation": "AFFECTS",
+     "tail": "E37",
+     "reason": "No other effects of XPY on ruminal fermentation."
+    },
+    {
+     "head": "E36",
+     "relation": "AFFECTS",
+     "tail": "E37",
+     "reason": "No other effects of P169 on ruminal fermentation."
+    },
+    {
+     "head": "E12",
+     "relation": "AFFECTS",
+     "tail": "E38",
+     "reason": "Plasma glucose not affected by dietary treatment."
+    },
+    {
+     "head": "E12",
+     "relation": "AFFECTS",
+     "tail": "E39",
+     "reason": "Plasma insulin not affected by dietary treatment."
+    },
+    {
+     "head": "E14",
+     "relation": "AFFECTS",
+     "tail": "E38",
+     "reason": "Plasma glucose not affected by dietary treatment."
+    },
+    {
+     "head": "E14",
+     "relation": "AFFECTS",
+     "tail": "E39",
+     "reason": "Plasma insulin not affected by dietary treatment."
+    },
+    {
+     "head": "E16",
+     "relation": "AFFECTS",
+     "tail": "E38",
+     "reason": "Plasma glucose not affected by dietary treatment."
+    },
+    {
+     "head": "E16",
+     "relation": "AFFECTS",
+     "tail": "E39",
+     "reason": "Plasma insulin not affected by dietary treatment."
+    },
+    {
+     "head": "E40",
+     "relation": "AFFECTS",
+     "tail": "E41",
+     "reason": "P169 alters ruminal metabolism."
+    },
+    {
+     "head": "E40",
+     "relation": "INCREASES",
+     "tail": "E42",
+     "reason": "P169 shifts ruminal metabolism toward increased propionate."
+    },
+    {
+     "head": "E40",
+     "relation": "AFFECTS",
+     "tail": "E43",
+     "reason": "P169 did not affect feed intake."
+    },
+    {
+     "head": "E40",
+     "relation": "AFFECTS",
+     "tail": "E44",
+     "reason": "P169 did not affect ruminal kinetics."
+    },
+    {
+     "head": "E45",
+     "relation": "INCREASES",
+     "tail": "E46",
+     "reason": "XPY alone tended to increase total tract nutrient digestibilities."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "23 of your 44 relations are in the reference.\nNot in the reference, in either direction: E12 -[AFFECTS]-> E26; E12 -[AFFECTS]-> E27; E12 -[AFFECTS]-> E28; E12 -[AFFECTS]-> E29; E12 -[AFFECTS]-> E30; E12 -[AFFECTS]-> E38; E12 -[AFFECTS]-> E39; E14 -[AFFECTS]-> E26; E14 -[AFFECTS]-> E27; E14 -[AFFECTS]-> E28; E14 -[AFFECTS]-> E29; E14 -[AFFECTS]-> E30; E14 -[AFFECTS]-> E38; E14 -[AFFECTS]-> E39; E16 -[AFFECTS]-> E26; E16 -[AFFECTS]-> E27; E16 -[AFFECTS]-> E28; E16 -[AFFECTS]-> E29; E16 -[AFFECTS]-> E30; E16 -[AFFECTS]-> E38; E16 -[AFFECTS]-> E39.\nThe reference has 16 relation(s) you did not report. Their head entities: E5 \"Propionibacterium strain P169\" (Microorganism), E7 \"yeast culture\" (Microorganism), E22 \"XPY\" (Microorganism), E35 \"XPY\" (Microorganism), E36 \"P169\" (Microorganism).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "AFFECTS",
+     "tail": "E3",
+     "reason": "Title states effects of propionibacteria on nutrient intake."
+    },
+    {
+     "head": "E1",
+     "relation": "AFFECTS",
+     "tail": "E4",
+     "reason": "Title states effects of propionibacteria on digestion."
+    },
+    {
+     "head": "E2",
+     "relation": "AFFECTS",
+     "tail": "E3",
+     "reason": "Title states effects of yeast culture on nutrient intake."
+    },
+    {
+     "head": "E2",
+     "relation": "AFFECTS",
+     "tail": "E4",
+     "reason": "Title states effects of yeast culture on digestion."
+    },
+    {
+     "head": "E5",
+     "relation": "AFFECTS",
+     "tail": "E9",
+     "reason": "Methods state effects of feeding P169 on nutrient intake."
+    },
+    {
+     "head": "E5",
+     "relation": "AFFECTS",
+     "tail": "E10",
+     "reason": "Methods state effects of feeding P169 on digestion."
+    },
+    {
+     "head": "E5",
+     "relation": "AFFECTS",
+     "tail": "E11",
+     "reason": "Methods state effects of feeding P169 on ruminal kinetics."
+    },
+    {
+     "head": "E7",
+     "relation": "AFFECTS",
+     "tail": "E9",
+     "reason": "Methods state effects of yeast culture on nutrient intake."
+    },
+    {
+     "head": "E7",
+     "relation": "AFFECTS",
+     "tail": "E10",
+     "reason": "Methods state effects of yeast culture on digestion."
+    },
+    {
+     "head": "E7",
+     "relation": "AFFECTS",
+     "tail": "E11",
+     "reason": "Methods state effects of yeast culture on ruminal kinetics."
+    },
+    {
+     "head": "E19",
+     "relation": "DECREASES",
+     "tail": "E20",
+     "reason": "Feeding XPY tended to decrease organic matter intake."
+    },
+    {
+     "head": "E19",
+     "relation": "DECREASES",
+     "tail": "E21",
+     "reason": "Feeding XPY decreased NDF intake."
+    },
+    {
+     "head": "E22",
+     "relation": "INCREASES",
+     "tail": "E23",
+     "reason": "XPY alone tended to increase total tract OM digestibility."
+    },
+    {
+     "head": "E22",
+     "relation": "INCREASES",
+     "tail": "E24",
+     "reason": "XPY alone tended to increase total tract digestibility of NDF."
+    },
+    {
+     "head": "E22",
+     "relation": "INCREASES",
+     "tail": "E25",
+     "reason": "XPY alone tended to increase total tract digestibility of ADF."
+    },
+    {
+     "head": "E5",
+     "relation": "AFFECTS",
+     "tail": "E26",
+     "reason": "Ruminal digestibility not affected by the P169 treatment."
+    },
+    {
+     "head": "E5",
+     "relation": "AFFECTS",
+     "tail": "E27",
+     "reason": "Duodenal flow not affected by the P169 treatment."
+    },
+    {
+     "head": "E5",
+     "relation": "AFFECTS",
+     "tail": "E28",
+     "reason": "Microbial N synthesis not affected by the P169 treatment."
+    },
+    {
+     "head": "E5",
+     "relation": "AFFECTS",
+     "tail": "E29",
+     "reason": "Microbial efficiency not affected by the P169 treatment."
+    },
+    {
+     "head": "E5",
+     "relation": "AFFECTS",
+     "tail": "E30",
+     "reason": "Particulate passage rates not affected by the P169 treatment."
+    },
+    {
+     "head": "E7",
+     "relation": "AFFECTS",
+     "tail": "E26",
+     "reason": "Ruminal digestibility not affected by the yeast culture treatment."
+    },
+    {
+     "head": "E7",
+     "relation": "AFFECTS",
+     "tail": "E27",
+     "reason": "Duodenal flow not affected by the yeast culture treatment."
+    },
+    {
+     "head": "E7",
+     "relation": "AFFECTS",
+     "tail": "E28",
+     "reason": "Microbial N synthesis not affected by the yeast culture treatment."
+    },
+    {
+     "head": "E7",
+     "relation": "AFFECTS",
+     "tail": "E29",
+     "reason": "Microbial efficiency not affected by the yeast culture treatment."
+    },
+    {
+     "head": "E7",
+     "relation": "AFFECTS",
+     "tail": "E30",
+     "reason": "Particulate passage rates not affected by the yeast culture treatment."
+    },
+    {
+     "head": "E31",
+     "relation": "DECREASES",
+     "tail": "E32",
+     "reason": "P169 tended to decrease acetate proportion."
+    },
+    {
+     "head": "E31",
+     "relation": "INCREASES",
+     "tail": "E33",
+     "reason": "P169 increased propionate proportion."
+    },
+    {
+     "head": "E31",
+     "relation": "DECREASES",
+     "tail": "E34",
+     "reason": "P169 tended to decrease acetate:propionate ratio."
+    },
+    {
+     "head": "E35",
+     "relation": "AFFECTS",
+     "tail": "E37",
+     "reason": "No other effects of XPY on ruminal fermentation."
+    },
+    {
+     "head": "E36",
+     "relation": "AFFECTS",
+     "tail": "E37",
+     "reason": "No other effects of P169 on ruminal fermentation."
+    },
+    {
+     "head": "E35",
+     "relation": "AFFECTS",
+     "tail": "E38",
+     "reason": "Plasma glucose not affected by XPY treatment."
+    },
+    {
+     "head": "E35",
+     "relation": "AFFECTS",
+     "tail": "E39",
+     "reason": "Plasma insulin not affected by XPY treatment."
+    },
+    {
+     "head": "E36",
+     "relation": "AFFECTS",
+     "tail": "E38",
+     "reason": "Plasma glucose not affected by P169 treatment."
+    },
+    {
+     "head": "E36",
+     "relation": "AFFECTS",
+     "tail": "E39",
+     "reason": "Plasma insulin not affected by P169 treatment."
+    },
+    {
+     "head": "E40",
+     "relation": "AFFECTS",
+     "tail": "E41",
+     "reason": "P169 alters ruminal metabolism."
+    },
+    {
+     "head": "E40",
+     "relation": "INCREASES",
+     "tail": "E42",
+     "reason": "P169 shifts ruminal metabolism toward increased propionate."
+    },
+    {
+     "head": "E40",
+     "relation": "AFFECTS",
+     "tail": "E43",
+     "reason": "P169 did not affect feed intake."
+    },
+    {
+     "head": "E40",
+     "relation": "AFFECTS",
+     "tail": "E44",
+     "reason": "P169 did not affect ruminal kinetics."
+    },
+    {
+     "head": "E45",
+     "relation": "INCREASES",
+     "tail": "E46",
+     "reason": "XPY alone tended to increase total tract nutrient digestibilities."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X6",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E12",
+     "AFFECTS",
+     "E26"
+    ],
+    "reference": null,
+    "reason": "Ruminal digestibility not affected by dietary treatments.",
+    "status": "fixed",
+    "comment": "'Ruminal digestibility ... not affected by dietary treatments' never names a microorganism, and the annotators attach this null result to the full defining names (E5 'Propionibacterium strain P169', E7 'yeast culture'), not to the treatment-group labels in the design sentence. The Extractor picked E12, a mention that only names the group 2 arm, and it should anchor on the canonical mention the reference uses."
+   },
+   {
+    "id": "X7",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E12",
+     "AFFECTS",
+     "E27"
+    ],
+    "reference": null,
+    "reason": "Duodenal flow not affected by dietary treatments.",
+    "status": "fixed",
+    "comment": "Same pattern: the reference links the unaffected duodenal flow to E5 (full strain name), not to E12, the group label in the treatment list. The Extractor attached the relation to the wrong mention of P169."
+   },
+   {
+    "id": "X8",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E12",
+     "AFFECTS",
+     "E28"
+    ],
+    "reference": null,
+    "reason": "Microbial N synthesis not affected by dietary treatments.",
+    "status": "fixed",
+    "comment": "The reference records P169's null effect on microbial N synthesis via E5, the defining mention 'Propionibacterium strain P169'. E12 only labels the treatment arm in the methods, so the reference has no relation for it."
+   },
+   {
+    "id": "X9",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E12",
+     "AFFECTS",
+     "E29"
+    ],
+    "reference": null,
+    "reason": "Microbial efficiency not affected by dietary treatments.",
+    "status": "fixed",
+    "comment": "Microbial efficiency 'not affected by dietary treatments' is annotated against E5, not E12. The Extractor should not anchor a generic 'dietary treatments' result on a treatment-group label mention."
+   },
+   {
+    "id": "X10",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E12",
+     "AFFECTS",
+     "E30"
+    ],
+    "reference": null,
+    "reason": "Passage rates not affected by dietary treatments.",
+    "status": "fixed",
+    "comment": "The particulate passage rate null result is annotated with E5 as head. E12 is a methods-section group label and gets no relation in the reference."
+   },
+   {
+    "id": "X11",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E12",
+     "AFFECTS",
+     "E38"
+    ],
+    "reference": null,
+    "reason": "Plasma glucose not affected by dietary treatment.",
+    "status": "fixed",
+    "comment": "In the reference, the glucose/insulin null result is attached to E36 'P169' (and E35 'XPY'), the mentions in the sentence just before 'Plasma glucose and insulin ... not affected by dietary treatment.' The annotators seem to pick the nearest preceding mention of each agent, not a group label from the design sentence. The Extractor chose E12, a mention the reference never links."
+   },
+   {
+    "id": "X12",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E12",
+     "AFFECTS",
+     "E39"
+    ],
+    "reference": null,
+    "reason": "Plasma insulin not affected by dietary treatment.",
+    "status": "fixed",
+    "comment": "As with glucose, the reference attaches the insulin null result to E36 (the nearest preceding P169 mention), not to E12, which only names the treatment arm in the methods."
+   },
+   {
+    "id": "X13",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E14",
+     "AFFECTS",
+     "E26"
+    ],
+    "reference": null,
+    "reason": "Ruminal digestibility not affected by dietary treatments.",
+    "status": "fixed",
+    "comment": "The reference anchors the unaffected ruminal digestibility on E7 'yeast culture', the defining name, not on E14 'XPY', which labels the group 3 arm. The Extractor used the wrong mention."
+   },
+   {
+    "id": "X14",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E14",
+     "AFFECTS",
+     "E27"
+    ],
+    "reference": null,
+    "reason": "Duodenal flow not affected by dietary treatments.",
+    "status": "fixed",
+    "comment": "The duodenal flow null result belongs to E7 in the reference. The treatment-list label E14 is not a relation endpoint there."
+   },
+   {
+    "id": "X15",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E14",
+     "AFFECTS",
+     "E28"
+    ],
+    "reference": null,
+    "reason": "Microbial N synthesis not affected by dietary treatments.",
+    "status": "fixed",
+    "comment": "Microbial N synthesis 'not affected by dietary treatments' is annotated with E7 'yeast culture', not with E14, the group label in the methods."
+   },
+   {
+    "id": "X16",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E14",
+     "AFFECTS",
+     "E29"
+    ],
+    "reference": null,
+    "reason": "Microbial efficiency not affected by dietary treatments.",
+    "status": "fixed",
+    "comment": "Microbial efficiency is linked to E7 in the reference. E14 only names the XPY treatment arm and gets no relation."
+   },
+   {
+    "id": "X17",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E14",
+     "AFFECTS",
+     "E30"
+    ],
+    "reference": null,
+    "reason": "Passage rates not affected by dietary treatments.",
+    "status": "fixed",
+    "comment": "The particulate passage rate null result is annotated against E7, not E14. The Extractor should use the mention the annotators treat as canonical for a generic 'dietary treatments' statement."
+   },
+   {
+    "id": "X18",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E14",
+     "AFFECTS",
+     "E38"
+    ],
+    "reference": null,
+    "reason": "Plasma glucose not affected by dietary treatment.",
+    "status": "fixed",
+    "comment": "The reference links glucose to E35 'XPY', the mention right before the plasma sentence ('No other effects of XPY or P169...'), not to E14, the group label in the methods."
+   },
+   {
+    "id": "X19",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E14",
+     "AFFECTS",
+     "E39"
+    ],
+    "reference": null,
+    "reason": "Plasma insulin not affected by dietary treatment.",
+    "status": "fixed",
+    "comment": "Insulin is linked to E35, the nearest preceding XPY mention, not to E14. The Extractor anchored on a design-sentence label that the reference never uses."
+   },
+   {
+    "id": "X20",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E16",
+     "AFFECTS",
+     "E26"
+    ],
+    "reference": null,
+    "reason": "Ruminal digestibility not affected by dietary treatments.",
+    "status": "fixed",
+    "comment": "E16 'P169 + XPY' is the combination-treatment label, and the annotators did not give it any relation. The null results are recorded only for the individual agents (E5, E7). The Extractor should not extend 'dietary treatments' findings to the combination-arm mention."
+   },
+   {
+    "id": "X21",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E16",
+     "AFFECTS",
+     "E27"
+    ],
+    "reference": null,
+    "reason": "Duodenal flow not affected by dietary treatments.",
+    "status": "fixed",
+    "comment": "The reference gives no relation to the combination label E16. Duodenal flow is linked only to E5 and E7, so this one is spurious."
+   },
+   {
+    "id": "X22",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E16",
+     "AFFECTS",
+     "E28"
+    ],
+    "reference": null,
+    "reason": "Microbial N synthesis not affected by dietary treatments.",
+    "status": "fixed",
+    "comment": "Combination-arm labels like E16 are not relation heads in the reference. The microbial N synthesis null result is anchored only on E5 and E7."
+   },
+   {
+    "id": "X23",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E16",
+     "AFFECTS",
+     "E29"
+    ],
+    "reference": null,
+    "reason": "Microbial efficiency not affected by dietary treatments.",
+    "status": "fixed",
+    "comment": "The reference gives E16 no relation. Microbial efficiency is annotated only for the single agents' defining mentions (E5, E7)."
+   },
+   {
+    "id": "X24",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E16",
+     "AFFECTS",
+     "E30"
+    ],
+    "reference": null,
+    "reason": "Passage rates not affected by dietary treatments.",
+    "status": "fixed",
+    "comment": "The passage rate result is attached to E5 and E7 only. The combination label E16 gets no relation, so the Extractor over-generated."
+   },
+   {
+    "id": "X25",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E16",
+     "AFFECTS",
+     "E38"
+    ],
+    "reference": null,
+    "reason": "Plasma glucose not affected by dietary treatment.",
+    "status": "fixed",
+    "comment": "The glucose null result is linked only to E35 and E36, the individual-agent mentions right before it. The combination label E16 is not annotated."
+   },
+   {
+    "id": "X26",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E16",
+     "AFFECTS",
+     "E39"
+    ],
+    "reference": null,
+    "reason": "Plasma insulin not affected by dietary treatment.",
+    "status": "fixed",
+    "comment": "Insulin is linked only to E35 and E36 in the reference. The combination-arm mention E16 gets no relation."
+   },
+   {
+    "id": "X27",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E22",
+     "INCREASES",
+     "E24"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "'Feeding XPY alone tended to increase total tract digestibility of organic matter, N, neutral detergent fiber, and acid detergent fiber': the annotators read the coordinated list as XPY increasing (the digestibility of) each nutrient, and annotated E22 INCREASES E24. The Extractor missed that the elided 'digestibility of' carries over to every list item, and that a 'tended to increase' trend still counts as INCREASES."
+   },
+   {
+    "id": "X28",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E22",
+     "INCREASES",
+     "E25"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "By the same coordination, E22 'XPY' INCREASES E25 'acid detergent fiber', the last item in the list governed by 'tended to increase total tract digestibility of'. The Extractor should spread the verb across all coordinated entity mentions."
+   },
+   {
+    "id": "X29",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E35",
+     "AFFECTS",
+     "E38"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "'Plasma glucose and insulin concentrations were not affected by dietary treatment' is annotated as AFFECTS from the nearest preceding agent mentions, E35 'XPY' and E36 'P169'. The annotators record tested-but-null effects as AFFECTS. The Extractor missed this pairing, or put it on other mentions."
+   },
+   {
+    "id": "X30",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E35",
+     "AFFECTS",
+     "E39"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "Likewise, E35 'XPY' AFFECTS E39 'insulin': a null result for a named dietary treatment is still annotated as AFFECTS, anchored on the agent mention closest to the plasma sentence."
+   },
+   {
+    "id": "X31",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E36",
+     "AFFECTS",
+     "E38"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "E36 'P169' in 'No other effects of XPY or P169...' is the mention the reference uses for P169's null effect on plasma glucose. The Extractor should have reported E36 AFFECTS E38 instead of using a methods-section label."
+   },
+   {
+    "id": "X32",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E36",
+     "AFFECTS",
+     "E39"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The reference links E36 'P169' to E39 'insulin' (null effect of dietary treatment, annotated as AFFECTS). The Extractor missed this mention-level pairing."
+   },
+   {
+    "id": "X33",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E5",
+     "AFFECTS",
+     "E26"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The treatments are Propionibacterium strain P169 and yeast culture, so 'not affected by dietary treatments' is annotated as AFFECTS from the defining full-name mention E5. The Extractor gave this to E12 instead. It should anchor generic treatment null results on the agent's first full-name mention."
+   },
+   {
+    "id": "X34",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E5",
+     "AFFECTS",
+     "E27"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "E5 AFFECTS E27 'duodenal flow': per the convention, the null 'dietary treatments' result is recorded as AFFECTS from the full defining mention of each tested microorganism, and the Extractor used E12 instead."
+   },
+   {
+    "id": "X35",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E5",
+     "AFFECTS",
+     "E28"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The reference has E5 AFFECTS E28 'microbial N synthesis' (tested, no effect). The Extractor needed to report it on E5, not on the group label E12."
+   },
+   {
+    "id": "X36",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E5",
+     "AFFECTS",
+     "E29"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "E5 AFFECTS E29 'microbial efficiency' follows the same convention: the defining mention of P169 is the head for the 'dietary treatments' null outcome."
+   },
+   {
+    "id": "X37",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E5",
+     "AFFECTS",
+     "E30"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "E5 AFFECTS E30 'particulate passage rates' is annotated because P169 was a tested treatment with no effect, anchored on its full-name mention. The Extractor anchored on E12."
+   },
+   {
+    "id": "X38",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E7",
+     "AFFECTS",
+     "E26"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "Yeast culture was one of the 'dietary treatments', so the reference records E7 'yeast culture' AFFECTS E26 'Ruminal digestibility' on the defining mention (E7, with XPY as its abbreviation). The Extractor used E14 instead."
+   },
+   {
+    "id": "X39",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E7",
+     "AFFECTS",
+     "E27"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "E7 AFFECTS E27 'duodenal flow': the null treatment result is annotated from yeast culture's defining mention, not from the group label E14."
+   },
+   {
+    "id": "X40",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E7",
+     "AFFECTS",
+     "E28"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The reference has E7 AFFECTS E28 'microbial N synthesis'. The Extractor should attach generic 'dietary treatments' null results to the defining full name of each tested agent."
+   },
+   {
+    "id": "X41",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E7",
+     "AFFECTS",
+     "E29"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "E7 AFFECTS E29 'microbial efficiency' is annotated on the defining mention 'yeast culture'. The Extractor misplaced it on E14."
+   },
+   {
+    "id": "X42",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E7",
+     "AFFECTS",
+     "E30"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "E7 AFFECTS E30 'particulate passage rates' follows the same convention: tested-but-unaffected outcomes are AFFECTS, with the head on the agent's defining full-name mention E7."
+   }
+  ]
+ },
+ {
+  "item": "28161181",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "AFFECTS",
+     "tail": "E2",
+     "reason": "Title states effects of bacterial DFM on ruminal characteristics."
+    },
+    {
+     "head": "E1",
+     "relation": "AFFECTS",
+     "tail": "E3",
+     "reason": "Title states effects of bacterial DFM on methane emission."
+    },
+    {
+     "head": "E1",
+     "relation": "AFFECTS",
+     "tail": "E4",
+     "reason": "Title states effects of bacterial DFM on milk fatty acid composition."
+    },
+    {
+     "head": "E5",
+     "relation": "AFFECTS",
+     "tail": "E7",
+     "reason": "Aim: effects of DFM on ruminal fermentation."
+    },
+    {
+     "head": "E5",
+     "relation": "AFFECTS",
+     "tail": "E8",
+     "reason": "Aim: effects of DFM on methane emission."
+    },
+    {
+     "head": "E5",
+     "relation": "AFFECTS",
+     "tail": "E9",
+     "reason": "Aim: effects of DFM on diet digestibility."
+    },
+    {
+     "head": "E5",
+     "relation": "AFFECTS",
+     "tail": "E10",
+     "reason": "Aim: effects of DFM on milk FA composition."
+    },
+    {
+     "head": "E38",
+     "relation": "INCREASES",
+     "tail": "E35",
+     "reason": "HS diet had a greater proportion of propionate."
+    },
+    {
+     "head": "E38",
+     "relation": "DECREASES",
+     "tail": "E36",
+     "reason": "Propionate rose at the expense of acetate in the HS diet."
+    },
+    {
+     "head": "E38",
+     "relation": "DECREASES",
+     "tail": "E37",
+     "reason": "Propionate rose at the expense of butyrate in the HS diet."
+    },
+    {
+     "head": "E40",
+     "relation": "INCREASES",
+     "tail": "E39",
+     "reason": "Greater concentrations of methanogenic Archaea for the HS diet."
+    },
+    {
+     "head": "E42",
+     "relation": "DECREASES",
+     "tail": "E41",
+     "reason": "Protozoa concentration decreased in HS."
+    },
+    {
+     "head": "E43",
+     "relation": "INCREASES",
+     "tail": "E44",
+     "reason": "Bacterial DFM supplementation raised ruminal pH."
+    },
+    {
+     "head": "E45",
+     "relation": "INCREASES",
+     "tail": "E47",
+     "reason": "P63 + Lp increased ruminal cellulase activity."
+    },
+    {
+     "head": "E46",
+     "relation": "INCREASES",
+     "tail": "E47",
+     "reason": "P63 + Lr increased ruminal cellulase activity."
+    },
+    {
+     "head": "E48",
+     "relation": "AFFECTS",
+     "tail": "E49",
+     "reason": "No effect of bacterial DFM on ruminal VFA was observed."
+    },
+    {
+     "head": "E51",
+     "relation": "DECREASES",
+     "tail": "E52",
+     "reason": "P63 + Lr tended to decrease CH4 emission."
+    },
+    {
+     "head": "E50",
+     "relation": "DECREASES",
+     "tail": "E52",
+     "reason": "The CH4 decrease was reported within the LS diet subgroup."
+    },
+    {
+     "head": "E53",
+     "relation": "AFFECTS",
+     "tail": "E55",
+     "reason": "P63 supplementation affected concentration of some milk FA."
+    },
+    {
+     "head": "E54",
+     "relation": "AFFECTS",
+     "tail": "E55",
+     "reason": "The milk FA change was reported within the HS diet subgroup."
+    },
+    {
+     "head": "E58",
+     "relation": "IMPROVES",
+     "tail": "E59",
+     "reason": "Bacterial DFM could stabilize ruminal pH."
+    },
+    {
+     "head": "E62",
+     "relation": "AFFECTS",
+     "tail": "E60",
+     "reason": "DFM effects on CH4 production mitigation depended on strain and diet."
+    },
+    {
+     "head": "E62",
+     "relation": "AFFECTS",
+     "tail": "E61",
+     "reason": "DFM effects on milk FA profile depended on strain and diet."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "19 of your 23 relations are in the reference.\nNot in the reference, in either direction: E50 -[DECREASES]-> E52; E54 -[AFFECTS]-> E55.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E62 -[AFFECTS]-> E60; E62 -[AFFECTS]-> E61.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "AFFECTS",
+     "tail": "E2",
+     "reason": "Title states effects of bacterial DFM on ruminal characteristics."
+    },
+    {
+     "head": "E1",
+     "relation": "AFFECTS",
+     "tail": "E3",
+     "reason": "Title states effects of bacterial DFM on methane emission."
+    },
+    {
+     "head": "E1",
+     "relation": "AFFECTS",
+     "tail": "E4",
+     "reason": "Title states effects of bacterial DFM on milk fatty acid composition."
+    },
+    {
+     "head": "E5",
+     "relation": "AFFECTS",
+     "tail": "E7",
+     "reason": "Aim: effects of DFM on ruminal fermentation."
+    },
+    {
+     "head": "E5",
+     "relation": "AFFECTS",
+     "tail": "E8",
+     "reason": "Aim: effects of DFM on methane emission."
+    },
+    {
+     "head": "E5",
+     "relation": "AFFECTS",
+     "tail": "E9",
+     "reason": "Aim: effects of DFM on diet digestibility."
+    },
+    {
+     "head": "E5",
+     "relation": "AFFECTS",
+     "tail": "E10",
+     "reason": "Aim: effects of DFM on milk FA composition."
+    },
+    {
+     "head": "E38",
+     "relation": "INCREASES",
+     "tail": "E35",
+     "reason": "HS diet had a greater proportion of propionate."
+    },
+    {
+     "head": "E38",
+     "relation": "DECREASES",
+     "tail": "E36",
+     "reason": "Propionate rose at the expense of acetate in the HS diet."
+    },
+    {
+     "head": "E38",
+     "relation": "DECREASES",
+     "tail": "E37",
+     "reason": "Propionate rose at the expense of butyrate in the HS diet."
+    },
+    {
+     "head": "E40",
+     "relation": "INCREASES",
+     "tail": "E39",
+     "reason": "Greater concentrations of methanogenic Archaea for the HS diet."
+    },
+    {
+     "head": "E42",
+     "relation": "DECREASES",
+     "tail": "E41",
+     "reason": "Protozoa concentration decreased in HS."
+    },
+    {
+     "head": "E43",
+     "relation": "INCREASES",
+     "tail": "E44",
+     "reason": "Bacterial DFM supplementation raised ruminal pH."
+    },
+    {
+     "head": "E45",
+     "relation": "INCREASES",
+     "tail": "E47",
+     "reason": "P63 + Lp increased ruminal cellulase activity."
+    },
+    {
+     "head": "E46",
+     "relation": "INCREASES",
+     "tail": "E47",
+     "reason": "P63 + Lr increased ruminal cellulase activity."
+    },
+    {
+     "head": "E48",
+     "relation": "AFFECTS",
+     "tail": "E49",
+     "reason": "No effect of bacterial DFM on ruminal VFA was observed."
+    },
+    {
+     "head": "E51",
+     "relation": "DECREASES",
+     "tail": "E52",
+     "reason": "P63 + Lr tended to decrease CH4 emission."
+    },
+    {
+     "head": "E53",
+     "relation": "AFFECTS",
+     "tail": "E55",
+     "reason": "P63 supplementation affected concentration of some milk FA."
+    },
+    {
+     "head": "E58",
+     "relation": "IMPROVES",
+     "tail": "E59",
+     "reason": "Bacterial DFM could stabilize ruminal pH."
+    },
+    {
+     "head": "E62",
+     "relation": "DECREASES",
+     "tail": "E60",
+     "reason": "DFM effects on CH4 production mitigation, i.e. lowering CH4 production."
+    },
+    {
+     "head": "E62",
+     "relation": "ASSOCIATED_WITH",
+     "tail": "E61",
+     "reason": "DFM effects on milk FA profile are stated as strain- and diet-dependent, without a direction."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X43",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E50",
+     "DECREASES",
+     "E52"
+    ],
+    "reference": null,
+    "reason": "The CH4 decrease was reported within the LS diet subgroup.",
+    "status": "fixed",
+    "comment": "In 'For the LS diet, supplementing cows with P63 + Lr tended to decrease CH4 emission', the thing doing the decreasing is the P63 + Lr supplement. The LS diet only names the subgroup where the effect was seen, so the annotators linked no relation between the diet and CH4. The Extractor wrongly treated the subgroup that frames a result as the cause of that result."
+   },
+   {
+    "id": "X44",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E54",
+     "AFFECTS",
+     "E55"
+    ],
+    "reference": null,
+    "reason": "The milk FA change was reported within the HS diet subgroup.",
+    "status": "fixed",
+    "comment": "'Only P63 supplementation to cows fed the HS diet affected the concentration of some milk FA' names P63 as the agent. The HS diet just sets the condition under which P63 had its effect, so the annotators did not link the diet to milk FA. The Extractor should not relate a diet condition to an outcome that a supplement in that condition changed."
+   },
+   {
+    "id": "X45",
+    "kind": "direction",
+    "pair": "",
+    "said": [
+     "E62",
+     "AFFECTS",
+     "E60"
+    ],
+    "reference": [
+     "E60",
+     "ASSOCIATED_WITH",
+     "E62"
+    ],
+    "reason": "DFM effects on CH4 production mitigation depended on strain and diet.",
+    "status": "still wrong",
+    "comment": "The concluding sentence ('Their effects on CH4 production mitigation ... depended on DFM strain and diet and should be confirmed') reports a hedged effect that depends on conditions and still needs confirmation, not a clear causal result. The annotators appear to follow a convention for such tentative conclusions: they record a loose ASSOCIATED_WITH relation with the outcome as head and the microbe as tail (CH4 production -[ASSOCIATED_WITH]-> DFM). The Extractor needs to change both the label (AFFECTS to ASSOCIATED_WITH) and the direction (outcome first, DFM second), not just one of them."
+   },
+   {
+    "id": "X46",
+    "kind": "direction",
+    "pair": "",
+    "said": [
+     "E62",
+     "AFFECTS",
+     "E61"
+    ],
+    "reference": [
+     "E61",
+     "ASSOCIATED_WITH",
+     "E62"
+    ],
+    "reason": "DFM effects on milk FA profile depended on strain and diet.",
+    "status": "fixed",
+    "comment": "This is the same hedged conclusion as X45: the DFM effect on milk FA profile 'depended on DFM strain and diet' and is not established. By the annotators' convention it is recorded as milk FA -[ASSOCIATED_WITH]-> DFM, with the outcome as head. The Extractor read the conditional statement as a clear DFM -[AFFECTS]-> outcome result."
+   }
+  ]
+ },
+ {
+  "item": "PMC6424929",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "AFFECTS",
+     "tail": "E2",
+     "reason": "Title states the impact of the biscuits on gut microbiota metabolic activity."
+    },
+    {
+     "head": "E3",
+     "relation": "HAS_COMPONENT",
+     "tail": "E4",
+     "reason": "Olive pomace is rich in polyphenols."
+    },
+    {
+     "head": "E3",
+     "relation": "HAS_COMPONENT",
+     "tail": "E5",
+     "reason": "Olive pomace is rich in fibres."
+    },
+    {
+     "head": "E6",
+     "relation": "AFFECTS",
+     "tail": "E7",
+     "reason": "Aim: potential of the biscuit to modulate microbiota composition and metabolic activity."
+    },
+    {
+     "head": "E11",
+     "relation": "AFFECTS",
+     "tail": "E12",
+     "reason": "OEP biscuits did not impact faecal microbiota diversity (unchanged outcome)."
+    },
+    {
+     "head": "E11",
+     "relation": "AFFECTS",
+     "tail": "E13",
+     "reason": "No significant effect of OEP biscuits on CVD markers."
+    },
+    {
+     "head": "E15",
+     "relation": "DECREASES",
+     "tail": "E14",
+     "reason": "Trend towards reduced oxidized LDL following OEP ingestion."
+    },
+    {
+     "head": "E18",
+     "relation": "DECREASES",
+     "tail": "E16",
+     "reason": "Lactobacilli reduced with OEP."
+    },
+    {
+     "head": "E18",
+     "relation": "DECREASES",
+     "tail": "E17",
+     "reason": "Ruminococcus reduced with OEP."
+    },
+    {
+     "head": "E20",
+     "relation": "INCREASES",
+     "tail": "E19",
+     "reason": "Trend towards increased bifidobacteria after OEP ingestion."
+    },
+    {
+     "head": "E22",
+     "relation": "INCREASES",
+     "tail": "E21",
+     "reason": "Urinary phenolic acid concentrations increased following OEP."
+    },
+    {
+     "head": "E22",
+     "relation": "INCREASES",
+     "tail": "E23",
+     "reason": "DOPAC elevated in blood following OEP."
+    },
+    {
+     "head": "E22",
+     "relation": "INCREASES",
+     "tail": "E25",
+     "reason": "Homovanillic acid elevated in blood following OEP."
+    },
+    {
+     "head": "E27",
+     "relation": "AFFECTS",
+     "tail": "E28",
+     "reason": "A sex effect was apparent in urinary phenolic acid concentrations."
+    },
+    {
+     "head": "E30",
+     "relation": "INCREASES",
+     "tail": "E31",
+     "reason": "OEP biscuits significantly increased microbiota metabolic output."
+    },
+    {
+     "head": "E32",
+     "relation": "ASSOCIATED_WITH",
+     "tail": "E33",
+     "reason": "Sex effect possibly linked to differences in microbiota makeup."
+    },
+    {
+     "head": "E37",
+     "relation": "INCREASES",
+     "tail": "E34",
+     "reason": "Increased homovanillic acid upon OEP ingestion."
+    },
+    {
+     "head": "E37",
+     "relation": "INCREASES",
+     "tail": "E35",
+     "reason": "Increased DOPAC upon OEP ingestion."
+    },
+    {
+     "head": "E34",
+     "relation": "DECREASES",
+     "tail": "E36",
+     "reason": "Homovanillic acid thought to be involved in reducing oxidative LDL."
+    },
+    {
+     "head": "E35",
+     "relation": "DECREASES",
+     "tail": "E36",
+     "reason": "DOPAC thought to be involved in reducing oxidative LDL."
+    },
+    {
+     "head": "E38",
+     "relation": "AFFECTS",
+     "tail": "E39",
+     "reason": "OEP did not significantly change ox-LDL (unchanged outcome)."
+    },
+    {
+     "head": "E38",
+     "relation": "AFFECTS",
+     "tail": "E40",
+     "reason": "OEP did not significantly change urinary isoprostane (unchanged outcome)."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "20 of your 22 relations are in the reference.\nNot in the reference, in either direction: E27 -[AFFECTS]-> E28; E32 -[ASSOCIATED_WITH]-> E33.\nThe reference has 1 relation(s) you did not report. Their head entities: E22 \"OEP\" (Food).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "AFFECTS",
+     "tail": "E2",
+     "reason": "Title states the impact of the biscuits on gut microbiota metabolic activity."
+    },
+    {
+     "head": "E3",
+     "relation": "HAS_COMPONENT",
+     "tail": "E4",
+     "reason": "Olive pomace is rich in polyphenols."
+    },
+    {
+     "head": "E3",
+     "relation": "HAS_COMPONENT",
+     "tail": "E5",
+     "reason": "Olive pomace is rich in fibres."
+    },
+    {
+     "head": "E6",
+     "relation": "AFFECTS",
+     "tail": "E7",
+     "reason": "Aim: potential of the biscuit to modulate microbiota composition and metabolic activity."
+    },
+    {
+     "head": "E11",
+     "relation": "AFFECTS",
+     "tail": "E12",
+     "reason": "OEP biscuits did not impact faecal microbiota diversity (unchanged outcome)."
+    },
+    {
+     "head": "E11",
+     "relation": "AFFECTS",
+     "tail": "E13",
+     "reason": "No significant effect of OEP biscuits on CVD markers."
+    },
+    {
+     "head": "E15",
+     "relation": "DECREASES",
+     "tail": "E14",
+     "reason": "Trend towards reduced oxidized LDL following OEP ingestion."
+    },
+    {
+     "head": "E18",
+     "relation": "DECREASES",
+     "tail": "E16",
+     "reason": "Lactobacilli reduced with OEP."
+    },
+    {
+     "head": "E18",
+     "relation": "DECREASES",
+     "tail": "E17",
+     "reason": "Ruminococcus reduced with OEP."
+    },
+    {
+     "head": "E20",
+     "relation": "INCREASES",
+     "tail": "E19",
+     "reason": "Trend towards increased bifidobacteria after OEP ingestion."
+    },
+    {
+     "head": "E22",
+     "relation": "INCREASES",
+     "tail": "E21",
+     "reason": "Urinary phenolic acid concentrations increased following OEP."
+    },
+    {
+     "head": "E22",
+     "relation": "INCREASES",
+     "tail": "E23",
+     "reason": "DOPAC elevated in blood following OEP."
+    },
+    {
+     "head": "E22",
+     "relation": "INCREASES",
+     "tail": "E25",
+     "reason": "Homovanillic acid elevated in blood following OEP."
+    },
+    {
+     "head": "E22",
+     "relation": "INCREASES",
+     "tail": "E26",
+     "reason": "Derivatives of hydroxytyrosol were elevated in blood following OEP."
+    },
+    {
+     "head": "E30",
+     "relation": "INCREASES",
+     "tail": "E31",
+     "reason": "OEP biscuits significantly increased microbiota metabolic output."
+    },
+    {
+     "head": "E37",
+     "relation": "INCREASES",
+     "tail": "E34",
+     "reason": "Increased homovanillic acid upon OEP ingestion."
+    },
+    {
+     "head": "E37",
+     "relation": "INCREASES",
+     "tail": "E35",
+     "reason": "Increased DOPAC upon OEP ingestion."
+    },
+    {
+     "head": "E34",
+     "relation": "DECREASES",
+     "tail": "E36",
+     "reason": "Homovanillic acid thought to be involved in reducing oxidative LDL."
+    },
+    {
+     "head": "E35",
+     "relation": "DECREASES",
+     "tail": "E36",
+     "reason": "DOPAC thought to be involved in reducing oxidative LDL."
+    },
+    {
+     "head": "E38",
+     "relation": "AFFECTS",
+     "tail": "E39",
+     "reason": "OEP did not significantly change ox-LDL (unchanged outcome)."
+    },
+    {
+     "head": "E38",
+     "relation": "AFFECTS",
+     "tail": "E40",
+     "reason": "OEP did not significantly change urinary isoprostane (unchanged outcome)."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X47",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E27",
+     "AFFECTS",
+     "E28"
+    ],
+    "reference": null,
+    "reason": "A sex effect was apparent in urinary phenolic acid concentrations.",
+    "status": "fixed",
+    "comment": "The annotators did not link sex to phenolic acid even though the text says 'a sex effect was apparent in urine small phenolic acid concentrations'. This looks like a convention: sex as a demographic variable is not treated as a physiological agent that affects metabolites, so stratification findings ('differences between men and women') are not recorded as relations. The Extractor read a statistical sex difference as a causal AFFECTS relation, which it is not."
+   },
+   {
+    "id": "X48",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E32",
+     "ASSOCIATED_WITH",
+     "E33"
+    ],
+    "reference": null,
+    "reason": "Sex effect possibly linked to differences in microbiota makeup.",
+    "status": "fixed",
+    "comment": "The phrase 'an apparent sex effect possibly linked to differences in microbiota makeup' is speculative ('possibly') and uses sex as a grouping variable. The annotators appear not to record relations that start from sex used as a stratifying factor, or hedged explanatory links like this one. The Extractor should not build ASSOCIATED_WITH from a tentative interpretation of a subgroup difference."
+   },
+   {
+    "id": "X49",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E22",
+     "INCREASES",
+     "E26"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "Sentence 20 says DOPAC and homovanillic acid, described as 'derivatives of hydroxytyrosol', 'were elevated in blood' after OEP ingestion. The annotators carried the increase over to the appositive class mention E26, so OEP INCREASES derivatives of hydroxytyrosol. The Extractor linked OEP only to the specific metabolites and missed that an appositive naming the class of the increased compounds also takes the INCREASES relation from the same food."
+   }
+  ]
+ },
+ {
+  "item": "PMC7524158",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "AFFECTS",
+     "tail": "E3",
+     "reason": "Title states the effect of the prebiotic supplementation on gastrointestinal transit."
+    },
+    {
+     "head": "E2",
+     "relation": "AFFECTS",
+     "tail": "E4",
+     "reason": "Title states the effect of the prebiotic supplementation on metabolic health."
+    },
+    {
+     "head": "E7",
+     "relation": "IMPROVES",
+     "tail": "E8",
+     "reason": "AXOS intake improves stool characteristics."
+    },
+    {
+     "head": "E7",
+     "relation": "IMPROVES",
+     "tail": "E9",
+     "reason": "AXOS intake improves postprandial glycemia."
+    },
+    {
+     "head": "E10",
+     "relation": "AFFECTS",
+     "tail": "E11",
+     "reason": "Aim asks how long-term AXOS intake influences GI functioning."
+    },
+    {
+     "head": "E10",
+     "relation": "AFFECTS",
+     "tail": "E12",
+     "reason": "Aim asks how long-term AXOS intake influences metabolic health."
+    },
+    {
+     "head": "E13",
+     "relation": "AFFECTS",
+     "tail": "E14",
+     "reason": "Study evaluated effects of AXOS on GI function."
+    },
+    {
+     "head": "E13",
+     "relation": "AFFECTS",
+     "tail": "E15",
+     "reason": "Study evaluated effects of AXOS on metabolic health."
+    },
+    {
+     "head": "E34",
+     "relation": "AFFECTS",
+     "tail": "E32",
+     "reason": "WGTT was unchanged after AXOS."
+    },
+    {
+     "head": "E34",
+     "relation": "AFFECTS",
+     "tail": "E33",
+     "reason": "Stool consistency softened after AXOS."
+    },
+    {
+     "head": "E35",
+     "relation": "INCREASES",
+     "tail": "E36",
+     "reason": "AXOS intake increased Bifidobacterium."
+    },
+    {
+     "head": "E35",
+     "relation": "DECREASES",
+     "tail": "E37",
+     "reason": "AXOS intake decreased microbial alpha-diversity."
+    },
+    {
+     "head": "E39",
+     "relation": "DECREASES",
+     "tail": "E38",
+     "reason": "Responders showed decreased WGTT after AXOS."
+    },
+    {
+     "head": "E42",
+     "relation": "DECREASES",
+     "tail": "E41",
+     "reason": "GLP-1 was reduced after AXOS compared to placebo."
+    },
+    {
+     "head": "E42",
+     "relation": "AFFECTS",
+     "tail": "E43",
+     "reason": "Energy expenditure was unchanged with AXOS."
+    },
+    {
+     "head": "E42",
+     "relation": "AFFECTS",
+     "tail": "E44",
+     "reason": "Plasma metabolites were unchanged with AXOS."
+    },
+    {
+     "head": "E42",
+     "relation": "AFFECTS",
+     "tail": "E45",
+     "reason": "AT parameters were unchanged with AXOS."
+    },
+    {
+     "head": "E42",
+     "relation": "AFFECTS",
+     "tail": "E46",
+     "reason": "SCFA were unchanged with AXOS."
+    },
+    {
+     "head": "E42",
+     "relation": "AFFECTS",
+     "tail": "E47",
+     "reason": "Gut permeability was unchanged with AXOS."
+    },
+    {
+     "head": "E48",
+     "relation": "INCREASES",
+     "tail": "E49",
+     "reason": "Wheat bran extract intake increases fecal Bifidobacterium."
+    },
+    {
+     "head": "E48",
+     "relation": "AFFECTS",
+     "tail": "E50",
+     "reason": "Wheat bran extract softens stool consistency."
+    },
+    {
+     "head": "E48",
+     "relation": "AFFECTS",
+     "tail": "E51",
+     "reason": "Wheat bran extract had no major effects on energy metabolism."
+    },
+    {
+     "head": "E53",
+     "relation": "DECREASES",
+     "tail": "E52",
+     "reason": "Responders had decreased WGTT after AXOS."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "19 of your 23 relations are in the reference.\nNot in the reference, in either direction: E39 -[DECREASES]-> E38; E53 -[DECREASES]-> E52; E7 -[IMPROVES]-> E8; E7 -[IMPROVES]-> E9.\nThe reference has 4 relation(s) you did not report. Their head entities: E1 \"wheat bran\" (Food), E6 \"Arabinoxylan - Oligosaccharide\" (Nutrient), E54 \"GI transit\" (Physiology).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "AFFECTS",
+     "tail": "E3",
+     "reason": "Title states the effect of the prebiotic supplementation on gastrointestinal transit."
+    },
+    {
+     "head": "E2",
+     "relation": "AFFECTS",
+     "tail": "E4",
+     "reason": "Title states the effect of the prebiotic supplementation on metabolic health."
+    },
+    {
+     "head": "E1",
+     "relation": "HAS_COMPONENT",
+     "tail": "E2",
+     "reason": "The prebiotic is derived from wheat bran."
+    },
+    {
+     "head": "E6",
+     "relation": "IMPROVES",
+     "tail": "E8",
+     "reason": "Acute intake of arabinoxylan-oligosaccharide improves stool characteristics."
+    },
+    {
+     "head": "E6",
+     "relation": "IMPROVES",
+     "tail": "E9",
+     "reason": "Acute intake of arabinoxylan-oligosaccharide improves postprandial glycemia."
+    },
+    {
+     "head": "E10",
+     "relation": "AFFECTS",
+     "tail": "E11",
+     "reason": "Aim asks how long-term AXOS intake influences GI functioning."
+    },
+    {
+     "head": "E10",
+     "relation": "AFFECTS",
+     "tail": "E12",
+     "reason": "Aim asks how long-term AXOS intake influences metabolic health."
+    },
+    {
+     "head": "E13",
+     "relation": "AFFECTS",
+     "tail": "E14",
+     "reason": "Study evaluated effects of AXOS on GI function."
+    },
+    {
+     "head": "E13",
+     "relation": "AFFECTS",
+     "tail": "E15",
+     "reason": "Study evaluated effects of AXOS on metabolic health."
+    },
+    {
+     "head": "E34",
+     "relation": "AFFECTS",
+     "tail": "E32",
+     "reason": "WGTT was unchanged after AXOS."
+    },
+    {
+     "head": "E34",
+     "relation": "AFFECTS",
+     "tail": "E33",
+     "reason": "Stool consistency softened after AXOS."
+    },
+    {
+     "head": "E35",
+     "relation": "INCREASES",
+     "tail": "E36",
+     "reason": "AXOS intake increased Bifidobacterium."
+    },
+    {
+     "head": "E35",
+     "relation": "DECREASES",
+     "tail": "E37",
+     "reason": "AXOS intake decreased microbial alpha-diversity."
+    },
+    {
+     "head": "E42",
+     "relation": "DECREASES",
+     "tail": "E41",
+     "reason": "GLP-1 was reduced after AXOS compared to placebo."
+    },
+    {
+     "head": "E42",
+     "relation": "AFFECTS",
+     "tail": "E43",
+     "reason": "Energy expenditure was unchanged with AXOS."
+    },
+    {
+     "head": "E42",
+     "relation": "AFFECTS",
+     "tail": "E44",
+     "reason": "Plasma metabolites were unchanged with AXOS."
+    },
+    {
+     "head": "E42",
+     "relation": "AFFECTS",
+     "tail": "E45",
+     "reason": "AT parameters were unchanged with AXOS."
+    },
+    {
+     "head": "E42",
+     "relation": "AFFECTS",
+     "tail": "E46",
+     "reason": "SCFA were unchanged with AXOS."
+    },
+    {
+     "head": "E42",
+     "relation": "AFFECTS",
+     "tail": "E47",
+     "reason": "Gut permeability was unchanged with AXOS."
+    },
+    {
+     "head": "E48",
+     "relation": "INCREASES",
+     "tail": "E49",
+     "reason": "Wheat bran extract intake increases fecal Bifidobacterium."
+    },
+    {
+     "head": "E48",
+     "relation": "AFFECTS",
+     "tail": "E50",
+     "reason": "Wheat bran extract softens stool consistency."
+    },
+    {
+     "head": "E48",
+     "relation": "AFFECTS",
+     "tail": "E51",
+     "reason": "Wheat bran extract had no major effects on energy metabolism."
+    },
+    {
+     "head": "E54",
+     "relation": "ASSOCIATED_WITH",
+     "tail": "E55",
+     "reason": "GI transit is discussed as associated with gut microbiota in relation to Bifidobacterium."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X50",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E39",
+     "DECREASES",
+     "E38"
+    ],
+    "reference": null,
+    "reason": "Responders showed decreased WGTT after AXOS.",
+    "status": "fixed",
+    "comment": "The sentence is about a microbiota classifier that picked out a subgroup of 'responders' whose WGTT dropped, and the text says outright that WGTT was unchanged after AXOS (E32). The annotators therefore record no AXOS-decreases-WGTT relation. The Extractor read a statement about a responder subgroup and a classifier as a causal effect of the intervention on WGTT."
+   },
+   {
+    "id": "X51",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E53",
+     "DECREASES",
+     "E52"
+    ],
+    "reference": null,
+    "reason": "Responders had decreased WGTT after AXOS.",
+    "status": "fixed",
+    "comment": "Like X50, 'overall gut microbiota classified responders with decreased WGTT after AXOS' describes how a subgroup was classified, not an effect of AXOS on transit. The trial found WGTT unchanged, so the annotators record no DECREASES relation. The Extractor should not turn subgroup or responder findings into intervention-outcome relations when the main result is null."
+   },
+   {
+    "id": "X52",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E7",
+     "IMPROVES",
+     "E8"
+    ],
+    "reference": null,
+    "reason": "AXOS intake improves stool characteristics.",
+    "status": "fixed",
+    "comment": "The reference records the improvement of stool characteristics on the full name 'Arabinoxylan - Oligosaccharide' (E6), not on the abbreviation 'AXOS' (E7) in the parentheses right after it. This looks like an annotator convention: when an entity appears as 'Full name (ABBR)', the relation goes on the full-name mention only. The Extractor attached it to the abbreviation instead."
+   },
+   {
+    "id": "X53",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E7",
+     "IMPROVES",
+     "E9"
+    ],
+    "reference": null,
+    "reason": "AXOS intake improves postprandial glycemia.",
+    "status": "fixed",
+    "comment": "As in X52, the annotators attach 'improves postprandial glycemia' to the full-name mention E6 'Arabinoxylan - Oligosaccharide', not to the parenthetical abbreviation E7 'AXOS'. The relation itself is right, but the Extractor chose the wrong mention of the pair 'Full name (ABBR)'."
+   },
+   {
+    "id": "X54",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "HAS_COMPONENT",
+     "E2"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The title phrase 'wheat bran derived prebiotic' says the prebiotic is a constituent obtained from wheat bran, so the annotators record wheat bran HAS_COMPONENT prebiotic. The Extractor missed this compositional relation because it sits in a modifier phrase ('X derived Y') rather than a full clause."
+   },
+   {
+    "id": "X55",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E54",
+     "ASSOCIATED_WITH",
+     "E55"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The last sentence ties GI transit to gut microbiota and names Bifidobacterium in the same association statement. The annotators record GI transit ASSOCIATED_WITH Bifidobacterium even though the wording is 'independent of'. The convention appears to be that a taxon named inside an association statement about a physiological variable is linked to it with ASSOCIATED_WITH, and the qualifier 'independent of' does not block the relation. The Extractor probably read 'independent of' as a negation and skipped the pair."
+   },
+   {
+    "id": "X56",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E6",
+     "IMPROVES",
+     "E8"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The sentence says the wheat bran extract Arabinoxylan - Oligosaccharide (AXOS) 'improves stool characteristics', so IMPROVES is correct. Following the full-name convention, the annotators place it on E6 rather than the abbreviation E7. The Extractor reported the relation only on the abbreviation and so missed the full-name mention."
+   },
+   {
+    "id": "X57",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E6",
+     "IMPROVES",
+     "E9"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The same sentence states that the compound improves postprandial glycemia, and the annotators record it on the full-name mention E6 'Arabinoxylan - Oligosaccharide'. The Extractor put the relation on the parenthetical abbreviation E7 instead, so the full-name relation was missed."
+   }
+  ]
+ },
+ {
+  "item": "22099384",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "AFFECTS",
+     "tail": "E4",
+     "reason": "Study aim investigates effects of polydextrose on immune parameters."
+    },
+    {
+     "head": "E2",
+     "relation": "AFFECTS",
+     "tail": "E5",
+     "reason": "Study aim investigates effects of polydextrose on bowel habits."
+    },
+    {
+     "head": "E11",
+     "relation": "INCREASES",
+     "tail": "E13",
+     "reason": "PDX significantly increased Ruminococcus intestinalis."
+    },
+    {
+     "head": "E11",
+     "relation": "INCREASES",
+     "tail": "E14",
+     "reason": "PDX significantly increased Clostridium clusters I."
+    },
+    {
+     "head": "E11",
+     "relation": "DECREASES",
+     "tail": "E15",
+     "reason": "Decreases in the Lactobacillus-Enterococcus group were shown with PDX."
+    },
+    {
+     "head": "E11",
+     "relation": "DECREASES",
+     "tail": "E16",
+     "reason": "Decreases in the Lactobacillus-Enterococcus group were shown with PDX."
+    },
+    {
+     "head": "E18",
+     "relation": "DECREASES",
+     "tail": "E19",
+     "reason": "PDX fermentation significantly reduced faecal water genotoxicity."
+    },
+    {
+     "head": "E20",
+     "relation": "AFFECTS",
+     "tail": "E21",
+     "reason": "PDX affected bowel habits of the subjects."
+    },
+    {
+     "head": "E24",
+     "relation": "DECREASES",
+     "tail": "E22",
+     "reason": "Less abdominal discomfort was recorded during PDX consumption."
+    },
+    {
+     "head": "E24",
+     "relation": "IMPROVES",
+     "tail": "E23",
+     "reason": "PDX consumption showed a trend toward less hard and more formed stools."
+    },
+    {
+     "head": "E26",
+     "relation": "DECREASES",
+     "tail": "E25",
+     "reason": "Reduced snacking was observed upon PDX consumption."
+    },
+    {
+     "head": "E27",
+     "relation": "PREVENTS",
+     "tail": "E28",
+     "reason": "PDX showed potential for reducing risk factors for colon cancer initiation."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "9 of your 12 relations are in the reference.\nNot in the reference, in either direction: E24 -[DECREASES]-> E22; E26 -[DECREASES]-> E25.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E24 -[IMPROVES]-> E23.\nThe reference has 2 relation(s) you did not report. Their head entities: E13 \"Ruminococcus intestinalis\" (Microorganism), E20 \"PDX\" (Nutrient).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "AFFECTS",
+     "tail": "E4",
+     "reason": "Study aim investigates effects of polydextrose on immune parameters."
+    },
+    {
+     "head": "E2",
+     "relation": "AFFECTS",
+     "tail": "E5",
+     "reason": "Study aim investigates effects of polydextrose on bowel habits."
+    },
+    {
+     "head": "E11",
+     "relation": "INCREASES",
+     "tail": "E13",
+     "reason": "PDX significantly increased Ruminococcus intestinalis."
+    },
+    {
+     "head": "E11",
+     "relation": "INCREASES",
+     "tail": "E14",
+     "reason": "PDX significantly increased Clostridium clusters I."
+    },
+    {
+     "head": "E11",
+     "relation": "DECREASES",
+     "tail": "E15",
+     "reason": "Decreases in the Lactobacillus-Enterococcus group were shown with PDX."
+    },
+    {
+     "head": "E11",
+     "relation": "DECREASES",
+     "tail": "E16",
+     "reason": "Decreases in the Lactobacillus-Enterococcus group were shown with PDX."
+    },
+    {
+     "head": "E13",
+     "relation": "INCREASES",
+     "tail": "E12",
+     "reason": "Ruminococcus intestinalis is stated to be a butyrate producer."
+    },
+    {
+     "head": "E18",
+     "relation": "DECREASES",
+     "tail": "E19",
+     "reason": "PDX fermentation significantly reduced faecal water genotoxicity."
+    },
+    {
+     "head": "E20",
+     "relation": "AFFECTS",
+     "tail": "E21",
+     "reason": "PDX affected bowel habits of the subjects."
+    },
+    {
+     "head": "E20",
+     "relation": "DECREASES",
+     "tail": "E22",
+     "reason": "PDX affected bowel habits as less abdominal discomfort was recorded."
+    },
+    {
+     "head": "E24",
+     "relation": "INCREASES",
+     "tail": "E23",
+     "reason": "A trend toward less hard and more formed stools occurred during PDX consumption."
+    },
+    {
+     "head": "E27",
+     "relation": "PREVENTS",
+     "tail": "E28",
+     "reason": "PDX showed potential for reducing risk factors for colon cancer initiation."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X58",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E24",
+     "DECREASES",
+     "E22"
+    ],
+    "reference": null,
+    "reason": "Less abdominal discomfort was recorded during PDX consumption.",
+    "status": "fixed",
+    "comment": "The reference does record PDX and abdominal discomfort, but it attaches the relation to E20, the PDX mention that is the grammatical subject of the sentence ('PDX also affected bowel habits ... as less abdominal discomfort was recorded'). It does not use E24, which sits in the trailing clause 'during PDX consumption'. The annotators seem to link the outcome to the sentence's main subject mention, and they label a reduced unpleasant symptom IMPROVES, not DECREASES. The Extractor picked the wrong mention and the wrong label, so it should anchor to the subject mention and use IMPROVES (see X62)."
+   },
+   {
+    "id": "X59",
+    "kind": "direction",
+    "pair": "",
+    "said": [
+     "E24",
+     "IMPROVES",
+     "E23"
+    ],
+    "reference": [
+     "E23",
+     "ASSOCIATED_WITH",
+     "E24"
+    ],
+    "reason": "PDX consumption showed a trend toward less hard and more formed stools.",
+    "status": "still wrong",
+    "comment": "The text gives only 'a trend for less hard and more formed stools during PDX consumption'. A non-significant trend does not support a directional claim, so the annotators recorded a weak link, E23 ASSOCIATED_WITH E24, with the physiological outcome as head and the nutrient as tail. The Extractor overstated the evidence by calling it IMPROVES and put the arguments in the wrong order. Hedged findings ('trend', 'tendency') should be ASSOCIATED_WITH, and for this label the annotators place the outcome first."
+   },
+   {
+    "id": "X60",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E26",
+     "DECREASES",
+     "E25"
+    ],
+    "reference": null,
+    "reason": "Reduced snacking was observed upon PDX consumption.",
+    "status": "fixed",
+    "comment": "Snacking is a behaviour, typed here as Food. The annotators did not link it to PDX, apparently treating reduced snacking as an incidental behavioural observation and not as an effect of the nutrient on a food entity. The Extractor turned a behavioural note into a Nutrient-DECREASES-Food relation, which the annotators do not record."
+   },
+   {
+    "id": "X61",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E13",
+     "INCREASES",
+     "E12"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The appositive 'the known butyrate producer Ruminococcus intestinalis' says outright that this bacterium produces butyrate. The annotators encode a microbe producing a metabolite as Microorganism INCREASES Metabolite. The Extractor saw this as background description of the PDX finding and skipped it, but descriptive modifiers that state a production capability count as relations."
+   },
+   {
+    "id": "X62",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E20",
+     "IMPROVES",
+     "E22"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The sentence makes E20 'PDX' the subject that 'affected bowel habits ... as less abdominal discomfort was recorded'. Less of an unpleasant symptom is a beneficial effect, so the annotators label it PDX IMPROVES abdominal discomfort and attach it to the subject mention E20. The Extractor either missed this pair or put it on E24 with DECREASES. It should anchor to the sentence-subject mention and use IMPROVES when an intervention reduces an adverse symptom."
+   }
+  ]
+ },
+ {
+  "item": "24513849",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "INCREASES",
+     "tail": "E2",
+     "reason": "Title states xylooligosaccharide increases bifidobacteria."
+    },
+    {
+     "head": "E1",
+     "relation": "AFFECTS",
+     "tail": "E3",
+     "reason": "Title reports lactobacilli unchanged by the administered xylooligosaccharide."
+    },
+    {
+     "head": "E5",
+     "relation": "AFFECTS",
+     "tail": "E7",
+     "reason": "Study aim frames short chain fatty acids as an effect of XOS."
+    },
+    {
+     "head": "E5",
+     "relation": "AFFECTS",
+     "tail": "E4",
+     "reason": "Study aim determines the tolerance of the XOS intervention."
+    },
+    {
+     "head": "E13",
+     "relation": "AFFECTS",
+     "tail": "E14",
+     "reason": "XOS was tolerated without significant side effects."
+    },
+    {
+     "head": "E16",
+     "relation": "INCREASES",
+     "tail": "E15",
+     "reason": "Bifidobacterium counts increased in both XOS groups."
+    },
+    {
+     "head": "E18",
+     "relation": "INCREASES",
+     "tail": "E17",
+     "reason": "Bacteroides fragilis group counts were higher with 2.8 g XOS."
+    },
+    {
+     "head": "E22",
+     "relation": "AFFECTS",
+     "tail": "E23",
+     "reason": "XOS had no significant effect on stool pH."
+    },
+    {
+     "head": "E22",
+     "relation": "AFFECTS",
+     "tail": "E24",
+     "reason": "XOS had no significant effect on SCFA."
+    },
+    {
+     "head": "E22",
+     "relation": "AFFECTS",
+     "tail": "E25",
+     "reason": "XOS had no significant effect on lactic acid."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "7 of your 10 relations are in the reference.\nNot in the reference, in either direction: E13 -[AFFECTS]-> E14; E5 -[AFFECTS]-> E4.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[AFFECTS]-> E3.\nThe reference has 3 relation(s) you did not report. Their head entities: E18 \"XOS\" (Nutrient).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "INCREASES",
+     "tail": "E2",
+     "reason": "Title states xylooligosaccharide increases bifidobacteria."
+    },
+    {
+     "head": "E1",
+     "relation": "INCREASES",
+     "tail": "E3",
+     "reason": "Title frames the increase claim of xylooligosaccharide with respect to lactobacilli as well."
+    },
+    {
+     "head": "E5",
+     "relation": "AFFECTS",
+     "tail": "E7",
+     "reason": "Study aim frames short chain fatty acids as an effect of XOS."
+    },
+    {
+     "head": "E16",
+     "relation": "INCREASES",
+     "tail": "E15",
+     "reason": "Bifidobacterium counts increased in both XOS groups."
+    },
+    {
+     "head": "E18",
+     "relation": "INCREASES",
+     "tail": "E17",
+     "reason": "Bacteroides fragilis group counts were higher with 2.8 g XOS."
+    },
+    {
+     "head": "E18",
+     "relation": "AFFECTS",
+     "tail": "E19",
+     "reason": "Lactobacillus counts did not differ significantly between XOS and placebo groups."
+    },
+    {
+     "head": "E18",
+     "relation": "AFFECTS",
+     "tail": "E20",
+     "reason": "Enterobacteriaceae counts did not differ significantly between XOS and placebo groups."
+    },
+    {
+     "head": "E18",
+     "relation": "AFFECTS",
+     "tail": "E21",
+     "reason": "Clostridium counts did not differ significantly between XOS and placebo groups."
+    },
+    {
+     "head": "E22",
+     "relation": "AFFECTS",
+     "tail": "E23",
+     "reason": "XOS had no significant effect on stool pH."
+    },
+    {
+     "head": "E22",
+     "relation": "AFFECTS",
+     "tail": "E24",
+     "reason": "XOS had no significant effect on SCFA."
+    },
+    {
+     "head": "E22",
+     "relation": "AFFECTS",
+     "tail": "E25",
+     "reason": "XOS had no significant effect on lactic acid."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X63",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "AFFECTS",
+     "E3"
+    ],
+    "reference": [
+     "E1",
+     "INCREASES",
+     "E3"
+    ],
+    "reason": "Title reports lactobacilli unchanged by the administered xylooligosaccharide.",
+    "status": "fixed",
+    "comment": "The title is a single 'X increases A but not B' construction, and the annotators applied its verb 'increases' to both bacteria it names, so E1 -> E3 is INCREASES even though lactobacilli are negated. This looks like an annotator convention: in a title or headline statement, the main verb sets the relation type for every taxon listed with it. The Extractor read the negation literally and downgraded to AFFECTS instead of reusing the title's verb."
+   },
+   {
+    "id": "X64",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E13",
+     "AFFECTS",
+     "E14"
+    ],
+    "reference": null,
+    "reason": "XOS was tolerated without significant side effects.",
+    "status": "fixed",
+    "comment": "'XOS was tolerated without significant gastrointestinal side effects' reports a safety or tolerability outcome, not an effect of XOS on a physiological variable. The annotators do not link a Nutrient to tolerance/tolerated mentions. The Extractor wrongly counted 'being tolerated' as XOS affecting a physiology."
+   },
+   {
+    "id": "X65",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E5",
+     "AFFECTS",
+     "E4"
+    ],
+    "reference": null,
+    "reason": "Study aim determines the tolerance of the XOS intervention.",
+    "status": "fixed",
+    "comment": "This sentence states the study aim ('to determine the tolerance and effects of...'), not a finding, so the annotators recorded no relation between XOS and 'tolerance'. The Extractor treated an objective statement as evidence of a relation. Statements of purpose or method should not produce relations."
+   },
+   {
+    "id": "X66",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E18",
+     "ASSOCIATED_WITH",
+     "E19"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The sentence 'no significant differences in the counts of Lactobacillus ... between the three groups' compares the XOS groups with placebo, so it is a tested XOS-microbe link, and the annotators recorded it as ASSOCIATED_WITH (their label for null or non-directional findings). The sentence contains no XOS mention, so they anchored it to the nearest preceding XOS mention, E18. The Extractor skipped it because the outcome was 'no difference' and no XOS mention appeared in the same sentence."
+   },
+   {
+    "id": "X67",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E18",
+     "ASSOCIATED_WITH",
+     "E20"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "As with Lactobacillus, Enterobacteriaceae counts were compared across the XOS and placebo groups and showed no difference. The annotators recorded this null result as ASSOCIATED_WITH and anchored it to the nearest preceding XOS mention, E18. The Extractor wrongly treated the null comparison, and the missing XOS mention in that sentence, as reasons to report nothing."
+   },
+   {
+    "id": "X68",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E18",
+     "ASSOCIATED_WITH",
+     "E21"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "Clostridium is the third taxon in the same 'no significant differences between the three groups' sentence, so it gets the same treatment: ASSOCIATED_WITH from E18, the closest preceding XOS mention. The Extractor should report every taxon in a null intervention comparison as ASSOCIATED_WITH, linked to the nearest intervention mention, instead of dropping them."
+   }
+  ]
+ }
+]

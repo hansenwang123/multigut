@@ -1,0 +1,365 @@
+{
+  "versions": [
+    {
+      "version": 0,
+      "text": "# Task\nSingle sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- diseasePhenotype\n- foodRelated\n- metabolites\n- microbiome\n- dietMethod\n- proteinEnzyme\n- geneSNP\n- unsureCoDiet\n\n# Relation types\n- association\n- consists\n- causalEffect\n- decreaseAssociation\n- increaseAssociation\n- Unrelated\n- NoAssociation\n- positiveCorrelation\n- negativeCorrelation\n- substitution\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n(Nothing has been learned yet.)",
+      "step": 0,
+      "analysis": "generated from the dataset spec",
+      "changes": [],
+      "valid": {
+        "task": "classify",
+        "items": 99,
+        "score": 0.7386,
+        "macro_f1": 0.7603,
+        "metric": "accuracy",
+        "accuracy": 0.7386,
+        "correct": 325,
+        "pairs": 440,
+        "summary": "accuracy 0.739 (325 of 440 pairs), macro-F1 0.760",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "version": 1,
+      "text": "# Task\nSingle sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- diseasePhenotype\n- foodRelated\n- metabolites\n- microbiome\n- dietMethod\n- proteinEnzyme\n- geneSNP\n- unsureCoDiet\n\n# Relation types\n- association\n- consists\n- causalEffect\n- decreaseAssociation\n- increaseAssociation\n- Unrelated\n- NoAssociation\n- positiveCorrelation\n- negativeCorrelation\n- substitution\n\n# How to decide: general method\nA predicate holds between every pair of entities it covers, including coordinated items that share a verb, a list or a linked-to phrase; do not require an explicit pairwise phrase.\n\n# How to decide: conventions of this dataset\n- Record increaseAssociation when the clause asserts an increase or addition touching either mention — an add/increase verb, or an upward modifier on one or on both mentions — even under generic \"associated with\" wording; record decreaseAssociation when the verb reduces or inactivates.\n- Record causalEffect when an agent is said to affect, control or act on a phenotype, including through a stated mechanism; record consists for set-membership and for source or composition wording, directed from the whole or the source to the member.",
+      "step": 4,
+      "analysis": "Two dominant patterns behind the 21 errors. First, 'association' is over-used (reported 20, right 7): the Extractor flattens specific predicates into a generic link whenever the surface is not an explicit pairwise statement — an agent controlling a phenotype through a mechanism (causalEffect), an inactivating verb (decreaseAssociation), set-membership or source wording (consists), and above all adding/increasing wording (increaseAssociation). Second, increaseAssociation is heavily under-recorded (right 5, reference 12): the Extractor keys on 'associated with' and ignores the add/increase verb or upward modifier carried by one or both mentions. Third, the Extractor demands an explicit pairwise phrase and so misses pairs joined by coordination or a shared predicate. Single odd errors (importance wording read as positiveCorrelation; a reported diet–microbiome shift read as causalEffect) go to memory.",
+      "changes": [
+        {
+          "change": "Replaced the empty general-method placeholder with a statement that a predicate covers every entity it joins, including coordinated items in a list or linked-to phrase.",
+          "why": "X2, X3, X4, X5, X6: pairs coordinated after 'linked to' were called Unrelated because no direct wording existed."
+        },
+        {
+          "change": "Added the increase/decrease convention: increaseAssociation for an add/increase verb or an upward modifier on one or either mention even under 'associated with'; decreaseAssociation for reducing/inactivating verbs.",
+          "why": "X6, X11, X12, X13, X17, X18, X19 (increaseAssociation missed, 12 in the reference vs 5 right) and X16 (inactivates → decreaseAssociation)."
+        },
+        {
+          "change": "Added the causalEffect and consists convention: influence/control/mechanism predicates by an agent on a phenotype are causalEffect; set-membership and source/composition are consists, directed from the whole or source to the member.",
+          "why": "X7, X8, X9, X10, X14 (association too weak for a mediated causal claim) and X15, X20 (consists missed; direction follows the earlier mention)."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 99,
+        "score": 0.7955,
+        "macro_f1": 0.8019,
+        "metric": "accuracy",
+        "accuracy": 0.7955,
+        "correct": 350,
+        "pairs": 440,
+        "summary": "accuracy 0.795 (350 of 440 pairs), macro-F1 0.802",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "step": 1,
+      "based_on": 0,
+      "text": "# Task\nSingle sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- diseasePhenotype\n- foodRelated\n- metabolites\n- microbiome\n- dietMethod\n- proteinEnzyme\n- geneSNP\n- unsureCoDiet\n\n# Relation types\n- association\n- consists\n- causalEffect\n- decreaseAssociation\n- increaseAssociation\n- Unrelated\n- NoAssociation\n- positiveCorrelation\n- negativeCorrelation\n- substitution\n\n# How to decide: general method\nRead the whole sentence before labelling and decide whether the claim is asserted, negated, contrastive, contextual, or evaluative; record a relation only between entities that participate in the same claim. An entity that only modifies a compound noun or supplies background is not a participant, and the pair is Unrelated.\n\n# How to decide: conventions of this dataset\nUse increaseAssociation or decreaseAssociation only for explicit directional or positive/negative benefit wording; generic improvement, amelioration, management, or a diet named as background remains association, while explicit benefit to an outcome is increaseAssociation.\nRecord NoAssociation when the governing claim is negated, contrastive, or reports absence of association; record causalEffect for mediation and intervention-outcome framing; record consists when one entity is the route or source constituting the other's exposure; record association when a factor and disease are jointly reported in a study finding even if the disease is only population or context.",
+      "analysis": "The batch shows three main recurring mistakes. First, the Extractor over-interprets evaluative wording: generic improvement, amelioration, management, or background diet wording is turned into decreaseAssociation or increaseAssociation, while the reference keeps it as association; only explicit benefit or directional wording licenses increase/decrease. Second, negated or contrastive claims are read as positive associations when the governing claim reports absence of association. Third, causal, compositional, and contextual constructions are mislabelled: mediation and intervention-outcome framing are causalEffect, route/source wording is consists, disease-context co-reporting supports association, and modifier-only mentions are Unrelated.",
+      "changes": [
+        {
+          "change": "Added a general-method statement: read the whole sentence, decide whether the claim is asserted, negated, contrastive, contextual, or evaluative, and record only entities participating in the same claim; modifier or background mentions are not participants and are Unrelated.",
+          "why": "Addresses modifier-only and background-mention errors such as dairy cows, and supports the negation/contrast and context decisions."
+        },
+        {
+          "change": "Added a direction convention: directional labels require explicit directional or positive/negative benefit wording; generic improvement, amelioration, management, or background diet wording stays association, while explicit benefit to an outcome is increaseAssociation.",
+          "why": "Addresses the largest group of errors, where improve/amelioration/management/background diet were over-recorded as decreaseAssociation or increaseAssociation, and benefit wording was under-recorded as increaseAssociation."
+        },
+        {
+          "change": "Added a convention for negation, causation, composition, and disease context: negated or contrastive claims are NoAssociation; mediation and intervention-outcome framing are causalEffect; route/source exposure wording is consists; factor-disease co-reporting in a study finding is association even when the disease is population/context.",
+          "why": "Addresses the remaining repeated errors: negated predictor claims, mediator wording, route/source exposure wording, and disease-context co-participation in study findings."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 99,
+        "score": 0.6659,
+        "macro_f1": 0.6828,
+        "metric": "accuracy",
+        "accuracy": 0.6659,
+        "correct": 293,
+        "pairs": 440,
+        "summary": "accuracy 0.666 (293 of 440 pairs), macro-F1 0.683",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "validation 0.7386 -> 0.6659, not above the threshold 0.003"
+    },
+    {
+      "step": 2,
+      "based_on": 0,
+      "text": "# Task\nSingle sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- diseasePhenotype\n- foodRelated\n- metabolites\n- microbiome\n- dietMethod\n- proteinEnzyme\n- geneSNP\n- unsureCoDiet\n\n# Relation types\n- association\n- consists\n- causalEffect\n- decreaseAssociation\n- increaseAssociation\n- Unrelated\n- NoAssociation\n- positiveCorrelation\n- negativeCorrelation\n- substitution\n\n# How to decide: general method\nDecide the label from the relation the clause asserts as a whole, not from a single trigger word; read hedges, negation, and the roles of both entities before choosing. Set direction from the entity that acts, is administered, or changes to the entity that is activated, maintained, reduced, or responds; if the clause only co-reports, compares, or states a shared mechanism without asserting an effect, use the non-causal label.\n\n# How to decide: conventions of this dataset\nRecord causalEffect when one entity is presented as producing, maintaining, or inducing an activation, response, state, or downstream pathological condition in the other, even if the surface wording is associative; do not record causalEffect when conditions merely participate in or likely involve the mechanisms of an outcome—record association. Hedged or probabilistic reduction wording is decreaseAssociation, while an explicit increase in an entity's amount or consumption within a stated context is increaseAssociation; reserve causalEffect for an asserted effect.",
+      "analysis": "The batch is small but the pattern is clear: the Extractor overuses causalEffect for hedged mechanistic involvement and underuses it when associative surface wording describes an induced activation, response, maintained state, or downstream condition. It also misses increaseAssociation when an explicit increase in consumption/amount occurs within a context, and confuses hedged reduction wording with causalEffect. The relation table shows association and causalEffect as the main problem types, with association over-reported and causalEffect both over-reported in hedged clauses and missed in convention-driven causal clauses.",
+      "changes": [
+        {
+          "change": "Added a general-method statement: judge the asserted relation from the whole clause, set direction from actor/treatment/change to activated/maintained/reduced/responding entity, and use the non-causal label for mere co-reporting, comparison, or shared mechanism.",
+          "why": "Addresses trigger-word decisions, direction errors such as treatment-response, and the over-recording of causalEffect for shared-mechanism clauses."
+        },
+        {
+          "change": "Added a dataset convention: record causalEffect when one entity produces, maintains, or induces an activation, response, state, or downstream pathological condition in the other even under associative wording; but record association when conditions merely participate in or likely involve mechanisms of an outcome.",
+          "why": "Covers the still-wrong errors where associated with activation/downstream condition was labeled association, while also covering the fixed errors where hedged involvement was over-labeled causalEffect."
+        },
+        {
+          "change": "Added a dataset convention: hedged or probabilistic reduction wording is decreaseAssociation, and explicit increase in an entity's amount or consumption within a stated context is increaseAssociation, reserving causalEffect for asserted effects.",
+          "why": "Addresses the hedged reduction error and the missed increaseAssociation error in the batch."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 99,
+        "score": 0.6932,
+        "macro_f1": 0.7126,
+        "metric": "accuracy",
+        "accuracy": 0.6932,
+        "correct": 305,
+        "pairs": 440,
+        "summary": "accuracy 0.693 (305 of 440 pairs), macro-F1 0.713",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "validation 0.7386 -> 0.6932, not above the threshold 0.003"
+    },
+    {
+      "step": 3,
+      "based_on": 0,
+      "text": "# Task\nSingle sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- diseasePhenotype\n- foodRelated\n- metabolites\n- microbiome\n- dietMethod\n- proteinEnzyme\n- geneSNP\n- unsureCoDiet\n\n# Relation types\n- association\n- consists\n- causalEffect\n- decreaseAssociation\n- increaseAssociation\n- Unrelated\n- NoAssociation\n- positiveCorrelation\n- negativeCorrelation\n- substitution\n\n# How to decide: general method\nJudge the relation from what the sentence asserts between the two entities, not from what is true in the world; hedged, hypothetical, conditional or purely contextual wording supports at most association.\n\n# How to decide: conventions of this dataset\nRecord causalEffect only when an explicit causal or purpose connective in the sentence links the two entities; necessity, risk-factor, co-occurrence and context phrasing give association.\nWhen the sentence reports that an intervention, food, nutrient or exposure reduced or increased a measured outcome, record decreaseAssociation or increaseAssociation by the direction of change rather than causalEffect.",
+      "analysis": "Two patterns dominate and both are about causalEffect (13 times reported, 3 right, 4 in the reference). First, necessity, risk-factor, hedged/hypothetical and background-framing wording was read as causation; the annotators keep those as association and reserve causalEffect for an explicit causal or purpose connective actually present in the sentence. Second, when a study reports that an intervention, food or nutrient reduced or raised a measured outcome, the annotators record the direction (decreaseAssociation / increaseAssociation), not causalEffect, which is why those two types are under-recorded in the reference. The remaining errors are boundaries too fine for a rule: a defining feature of a disease inheriting the disease's stated association, and two outcomes co-reported as moving the same way in one intervention group.",
+      "changes": [
+        {
+          "change": "Added a general-method statement: judge the relation from what the sentence asserts between the two entities, not from world knowledge, and hedged, hypothetical, conditional or background wording supports at most association.",
+          "why": "X7, X8, X11 (and the 'essential for' cases X1-X3): hypothesised or contextual links and real-world causal knowledge were turned into causalEffect."
+        },
+        {
+          "change": "Added a dataset convention: causalEffect only when an explicit causal or purpose connective in the sentence links the two entities; necessity, risk-factor, co-occurrence and context phrasing give association.",
+          "why": "X1-X3, X7, X8, X11 — causalEffect is over-recorded; this states when NOT to record it, while keeping X9 ('compensate for') as causalEffect."
+        },
+        {
+          "change": "Added a dataset convention: when the sentence reports that an intervention, food, nutrient or exposure reduced or increased a measured outcome, record decreaseAssociation or increaseAssociation by the direction of change rather than causalEffect.",
+          "why": "X4-X6, X12 — directional reductions and increases were labelled causalEffect, leaving decreaseAssociation and increaseAssociation under-recorded."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 99,
+        "score": 0.7318,
+        "macro_f1": 0.7548,
+        "metric": "accuracy",
+        "accuracy": 0.7318,
+        "correct": 322,
+        "pairs": 440,
+        "summary": "accuracy 0.732 (322 of 440 pairs), macro-F1 0.755",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "validation 0.7386 -> 0.7318, not above the threshold 0.003"
+    },
+    {
+      "step": 5,
+      "based_on": 1,
+      "text": "# Task\nSingle sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- diseasePhenotype\n- foodRelated\n- metabolites\n- microbiome\n- dietMethod\n- proteinEnzyme\n- geneSNP\n- unsureCoDiet\n\n# Relation types\n- association\n- consists\n- causalEffect\n- decreaseAssociation\n- increaseAssociation\n- Unrelated\n- NoAssociation\n- positiveCorrelation\n- negativeCorrelation\n- substitution\n\n# How to decide: general method\nA predicate holds between every pair of entities it covers, including coordinated items that share a verb, a list or a linked-to phrase; do not require an explicit pairwise phrase.\n\n# How to decide: conventions of this dataset\n- Record increaseAssociation when a verb or modifier states that one mention raises, adds to or stimulates the other, even under generic \"associated with\" wording; record decreaseAssociation when a verb lowers or inactivates the other. When the sentence only reports that a higher or lower level of one entity goes with a directional change in the other, record positiveCorrelation or negativeCorrelation.\n- Record causalEffect when an agent is said to influence, control or act on another entity's state, establishment or occurrence, even as one factor in a list, but record increaseAssociation or decreaseAssociation when it only raises or lowers that entity's production or level. Record consists for set-membership and for source, composition or exposure-route wording, directed from the substance or part to the food or whole that carries it.\n- When the sentence denies or undercuts an effect — no effect, not enough, failed to, may not — record NoAssociation even if a reduce or prevent verb is present.",
+      "analysis": "The batch is small but three patterns stand out. First, two still-wrong errors come from a negating context: 'may be not enough to prevent' denies an effect, yet the Extractor read the purpose verb 'prevent' as decreaseAssociation; the instruction says nothing about denied or insufficient effects, and NoAssociation is under-reported (2 of 4 reference pairs). Second, a still-wrong error on correlational wording: 'higher X was associated with greater increases in Y' is positiveCorrelation (a type never reported, 1 in the reference), but the current increaseAssociation rule, which fires on an increase modifier 'touching either mention', swallows it. Third, consists is under-reported (4 reported vs 6 reference): exposure-route wording ('through seafood consumption') was flattened to association, and the bullet on consists does not say which direction route/source wording takes. A smaller item, causalEffect vs increaseAssociation for 'stimulate the production of', was fixed after the hint and is left to memory.",
+      "changes": [
+        {
+          "change": "Added a convention: when the sentence denies or undercuts an effect (no effect, not enough, failed to, may not), record NoAssociation even if a reduce/prevent verb is present.",
+          "why": "X2 and X3: 'may be not enough to prevent' was labelled decreaseAssociation instead of NoAssociation; NoAssociation is the type most under-reported relative to the reference."
+        },
+        {
+          "change": "Reworded the increase/decrease convention: increaseAssociation only when a verb or modifier states one mention raises, adds or stimulates the other; when the sentence only reports that a higher or lower level of one entity goes with a directional change in the other, record positiveCorrelation or negativeCorrelation.",
+          "why": "X4: an increase modifier on the second entity under 'associated with' wording was read as increaseAssociation instead of positiveCorrelation; positiveCorrelation was never reported although it occurs in the reference."
+        },
+        {
+          "change": "Reworded the causal/consists convention: causalEffect when an agent influences another entity's state, establishment or occurrence (even in a factor list), but increase/decreaseAssociation when it only raises or lowers that entity's production or level; consists for set-membership and for source, composition or exposure-route wording, directed from the substance or part to the food or whole that carries it.",
+          "why": "X5 and X6: route/containment wording was labelled association rather than consists, and the direction and the substance-to-carrier convention were unstated; also keeps X1-type regulation-of-production out of causalEffect and X7-type factor influence inside it."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 99,
+        "score": 0.7,
+        "macro_f1": 0.7004,
+        "metric": "accuracy",
+        "accuracy": 0.7,
+        "correct": 308,
+        "pairs": 440,
+        "summary": "accuracy 0.700 (308 of 440 pairs), macro-F1 0.700",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "validation 0.7955 -> 0.7000, not above the threshold 0.003"
+    },
+    {
+      "step": 6,
+      "based_on": 1,
+      "text": "# Task\nSingle sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- diseasePhenotype\n- foodRelated\n- metabolites\n- microbiome\n- dietMethod\n- proteinEnzyme\n- geneSNP\n- unsureCoDiet\n\n# Relation types\n- association\n- consists\n- causalEffect\n- decreaseAssociation\n- increaseAssociation\n- Unrelated\n- NoAssociation\n- positiveCorrelation\n- negativeCorrelation\n- substitution\n\n# How to decide: general method\nA predicate holds between every pair of entities it covers, including coordinated items that share a verb, a list or a linked-to phrase; do not require an explicit pairwise phrase.\n\n# How to decide: conventions of this dataset\n- Record increaseAssociation when a verb asserts that one mention raises, adds or stimulates the other, and decreaseAssociation when a verb or noun states a reduction, deficiency, lack, depletion or inactivation of one mention, even under generic \"associated with\" wording.\n- Leave the pair as association when the only directional or causal cue is a modifier inside an entity's name, importance or relevance wording, or the sign, size or wording of a statistical estimate reported with \"associated with\"; record causalEffect when one mention is said to depend on or be determined by the other.\n- Record NoAssociation when the clause denies or negates responsiveness between the mentions, or when the only link is a consequence that is expected or implied rather than asserted.\n- Record causalEffect when an agent is said to affect, control or act on a phenotype, including through a stated mechanism; record consists for set-membership, for source or composition wording, and for a phenotype said to occur in or to be a feature of a disease, directed from the whole or the source to the member.",
+      "analysis": "Three repeated over-readings dominate. (1) Directional labels are inferred from cues that are not relational: an adjective inside an entity's name ('higher metabolic risk'), an importance/relevance phrase ('plays a role in', 'crucial for'), or the sign/word of a statistical estimate under 'was associated with' — the reference keeps these as plain association, while the current wording ('an upward modifier on one or both mentions, even under generic associated-with wording') actively invites the error. (2) NoAssociation is under-recorded (5 in reference, 2 right): denied or negated responsiveness ('insensitivity to') and consequences only expected or implied after a denial are labelled NoAssociation. (3) decreaseAssociation is missed when the reduction is carried by a noun of lack ('deficiency of ...') rather than a reduce verb. Two further cases show consists for a phenotype said to occur in a disease, which the instruction's consists statement does not cover.",
+      "changes": [
+        {
+          "change": "Reworded the increase/decrease convention: direction only when a verb states one mention raises/adds/stimulates the other, or a verb or noun states a reduction, deficiency, lack, depletion or inactivation of one mention.",
+          "why": "X5 and X7 (deficiency of a neurotransmitter tied to a disease is decreaseAssociation) were missed because only reduce/inactivate verbs were named, and the old 'upward modifier on either mention' clause was the direct cause of over-recording."
+        },
+        {
+          "change": "Added a statement that a modifier inside an entity's name, importance/relevance wording, or the sign/word of a reported statistical estimate leaves the pair as association, and that dependency wording gives causalEffect.",
+          "why": "X4, X10 and X11 over-recorded increase/decrease/causalEffect from non-relational cues; X9 missed causalEffect for 'was dependent on'."
+        },
+        {
+          "change": "Added a NoAssociation statement for denied or negated responsiveness and for consequences only expected or implied; extended consists to a phenotype said to occur in or be a feature of a disease.",
+          "why": "X1, X2 and X3 (NoAssociation references, 3 of 5 missing) and X6 (phenotype-in-disease consists, still wrong)."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 99,
+        "score": 0.7341,
+        "macro_f1": 0.758,
+        "metric": "accuracy",
+        "accuracy": 0.7341,
+        "correct": 323,
+        "pairs": 440,
+        "summary": "accuracy 0.734 (323 of 440 pairs), macro-F1 0.758",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "validation 0.7955 -> 0.7341, not above the threshold 0.003"
+    },
+    {
+      "step": 7,
+      "based_on": 1,
+      "text": "# Task\nSingle sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- diseasePhenotype\n- foodRelated\n- metabolites\n- microbiome\n- dietMethod\n- proteinEnzyme\n- geneSNP\n- unsureCoDiet\n\n# Relation types\n- association\n- consists\n- causalEffect\n- decreaseAssociation\n- increaseAssociation\n- Unrelated\n- NoAssociation\n- positiveCorrelation\n- negativeCorrelation\n- substitution\n\n# How to decide: general method\nA predicate holds between every pair of entities it covers, including coordinated items that share a verb, a list or a linked-to phrase; do not require an explicit pairwise phrase.\n\n# How to decide: conventions of this dataset\n- Record association for two entities co-mentioned within the same reported finding, study scope or mechanism when no more specific type fits, even across separate clauses; reserve Unrelated for pairs not co-mentioned or appearing only in citation or metadata. A concessive or background treatment frame alone gives NoAssociation.\n- Record positiveCorrelation for an unqualified correlation with no inverse or negative marker; record increaseAssociation when the clause asserts an increase or addition touching either mention — an add/increase verb, or an upward modifier on one or both mentions — even under generic associated wording; record decreaseAssociation when the verb reduces or inactivates, and when a substance is presented as a drug or suppressant against a disease. A therapeutic anti-disease predicate gives decreaseAssociation to the disease it targets and causalEffect to an anti-disease phenotype mention that is the pair member.\n- Record causalEffect when an agent is said to directly affect, control or act on a phenotype, including through a stated mechanism; a hedged possible or facilitated effect with no direct causative predicate stays association. Record consists for set-membership, is-a/copular category wording, and source, composition or containment wording, directed as the sentence presents the named constituent to its product or excipient and the specific item to its category.",
+      "analysis": "Most errors are misses of dataset-specific conventions rather than true extraction failures: co-mentioned entities in one sentence/study scope are often association even across clauses, while Unrelated was over-recorded; unqualified 'correlated with' is positiveCorrelation; composition/containment and copular is-a are consists; and anti-disease drug wording gives decreaseAssociation. A few boundaries remain: concessive treatment context is NoAssociation, hedged 'effect' is not causalEffect, and polarity carried inside an entity mention should not be re-encoded as increaseAssociation.",
+      "changes": [
+        {
+          "change": "Added a convention that co-mentioned entities within the same reported finding, study scope or mechanism are association when no more specific type fits, even across clauses, that Unrelated is reserved for non-co-mentioned/citation-only pairs, and that a concessive background treatment frame alone gives NoAssociation.",
+          "why": "Covers the large group of missed associations (X7, X11-X15), the over-recorded Unrelated counts, and the still-wrong concessive case X2."
+        },
+        {
+          "change": "Reworded the polarity convention to add positiveCorrelation for unqualified correlation, and to handle anti-disease/suppressant therapeutic wording as decreaseAssociation to the targeted disease and causalEffect to an anti-disease phenotype mention.",
+          "why": "Addresses the missed positiveCorrelation pairs X3-X6 and the anti-obesity decrease/causal distinctions X17-X20."
+        },
+        {
+          "change": "Reworded the causal/consists convention to require a direct causative predicate for causalEffect, keep hedged or facilitated 'effect' wording as association, and extend consists to is-a/copular and containment/composition with sentence-given direction.",
+          "why": "Addresses X8 and the missed consists cases X1, X9, X10, while correcting the direction problem for set-membership and containment."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 99,
+        "score": 0.6773,
+        "macro_f1": 0.696,
+        "metric": "accuracy",
+        "accuracy": 0.6773,
+        "correct": 298,
+        "pairs": 440,
+        "summary": "accuracy 0.677 (298 of 440 pairs), macro-F1 0.696",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "validation 0.7955 -> 0.6773, not above the threshold 0.003"
+    },
+    {
+      "step": 8,
+      "based_on": 1,
+      "text": "# Task\nSingle sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- diseasePhenotype\n- foodRelated\n- metabolites\n- microbiome\n- dietMethod\n- proteinEnzyme\n- geneSNP\n- unsureCoDiet\n\n# Relation types\n- association\n- consists\n- causalEffect\n- decreaseAssociation\n- increaseAssociation\n- Unrelated\n- NoAssociation\n- positiveCorrelation\n- negativeCorrelation\n- substitution\n\n# How to decide: general method\nA predicate holds between every pair of entities it covers, including coordinated items that share a verb, a list or a linked-to phrase; do not require an explicit pairwise phrase.\n\n# How to decide: conventions of this dataset\n- Record increaseAssociation or decreaseAssociation only when the verb itself says one mention raises, adds, stimulates, lowers or depletes the other; a modifier on the other mention's level, an intensifier scoping over the noun 'association', or one mention's inclusion in the other does not make the relation directional. When the text's own predicate is a plain association or 'related to', record association even when it is modified as positive, negative, higher or enhanced.\n- Record causalEffect when an agent affects, induces or simulates another entity's state, and when diets or interventions are studied for their effects on a disease, even when they are only listed. Record consists for set-membership, copular or is-a statements, presence-in, composition, a food cited as an example of a metabolite-rich food, and a food or nutrient incorporated in the diet.\n- A null or no-change finding that pairs a diet with a measured outcome is association, not NoAssociation.",
+      "analysis": "Three patterns dominate. (1) increaseAssociation is over-recorded (11 reported, 4 reference): the Extractor turns any directional language near the pair into a direction — an object-level modifier ('higher level of serum lipids'), an intensifier scoping over the noun 'association' ('enhanced the associations of'), or 'inclusion in the diet' — where the annotators keep association (or consists). The same over-reading makes it upgrade 'a positive association' reported in prior studies to positiveCorrelation. (2) causalEffect is missed (5 right of 11 in reference): diets merely listed under 'studies on the effects of dietary modification on X', and 'simulate/induce a state', are causal for the annotators. (3) consists is missed (13 right of 21): copular/is-a, 'naturally present in', 'X-rich foods including Y' and incorporation into the diet are all consists, and the old direction clause ('from the whole or the source to the member') does not match the reference pairs. Also, a null 'no changes ... following a diet' result is association, not NoAssociation.",
+      "changes": [
+        {
+          "change": "Reworded the increase/decrease convention: direction only when the verb itself raises/adds/stimulates/lowers/depletes the other mention; a modifier on the other mention's level, an intensifier over the noun 'association', or inclusion of one mention in the other does not make it directional; a plain association/related-to predicate stays association even when modified as positive, negative, higher or enhanced.",
+          "why": "X2-X5, X7, X8, X23 (increaseAssociation over 'higher level', 'enhanced the associations', 'inclusion'), and X6 (positiveCorrelation from 'positive association')."
+        },
+        {
+          "change": "Reworded the causal/consists convention: causalEffect when an agent affects, induces or simulates another entity's state and when diets or interventions are studied for their effects on a disease even if only listed; consists for set-membership, copular/is-a, presence-in, composition, a food given as an example of a metabolite-rich food, and a food or nutrient incorporated in the diet; dropped the whole/source-to-member direction clause.",
+          "why": "X9-X14 and X15 (missed causalEffect), X17-X19, X21, X22, X23, X26 (missed consists, including Unrelated calls); the old direction clause contradicted the reference pairs."
+        },
+        {
+          "change": "Added: a null or no-change finding pairing a diet with a measured outcome is association, not NoAssociation.",
+          "why": "X24, X25 (null results labelled NoAssociation)."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 99,
+        "score": 0.5773,
+        "macro_f1": 0.5267,
+        "metric": "accuracy",
+        "accuracy": 0.5773,
+        "correct": 254,
+        "pairs": 440,
+        "summary": "accuracy 0.577 (254 of 440 pairs), macro-F1 0.527",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "validation 0.7955 -> 0.5773, not above the threshold 0.003"
+    },
+    {
+      "step": 9,
+      "based_on": 1,
+      "text": "# Task\nSingle sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- diseasePhenotype\n- foodRelated\n- metabolites\n- microbiome\n- dietMethod\n- proteinEnzyme\n- geneSNP\n- unsureCoDiet\n\n# Relation types\n- association\n- consists\n- causalEffect\n- decreaseAssociation\n- increaseAssociation\n- Unrelated\n- NoAssociation\n- positiveCorrelation\n- negativeCorrelation\n- substitution\n\n# How to decide: general method\nA predicate holds between every pair of entities it covers, including coordinated items that share a verb, a list or a linked-to phrase; do not require an explicit pairwise phrase.\n\n# How to decide: conventions of this dataset\n- Record increaseAssociation when the clause asserts an increase or addition touching either mention — an add/increase verb, or an upward modifier on one or on both mentions — even under generic \"associated with\" wording; also when a food, product or substance is said to improve or benefit a phenotype, or to have agonistic or activating activity on a receptor. Record decreaseAssociation when the verb reduces or inactivates.\n- Record causalEffect only for an explicit causal verb or a stated mechanism with a causal marker, in the surface order in which the two mentions appear; investigational wording, therapeutic purpose and a hedged \"associated with\" clause whose participle merely describes the associated phenomenon stay association.\n- Record consists for set-membership and for source or composition wording, directed from the whole or the source to the member; an item of an explicit composition or consumption enumeration takes consists with the co-mentioned entities rather than an association read from proximity. An abbreviation, or a mention explicitly contained in or composing a product or diet, inherits the relation recorded for that product or diet and is not Unrelated.",
+      "analysis": "Three patterns dominate. (1) causalEffect is over-recorded (19 reported, 12 right): 'has been shown to improve', investigational 'investigated the effect of', therapeutic 'used to treat', and a hedged 'associated with ... regulating' clause were all upgraded to causation. Relatedly, increaseAssociation is badly under-recorded (4 reported, 13 in reference) because benefit/improvement wording and agonist/activating activity were not recognised as directional. (2) In a composition/consumption enumeration, pairs involving a listed item were turned into associations read from proximity to an adjacent attribute, whereas the annotators record consists for list membership. (3) A mention explicitly contained in a product (or an abbreviation of it) was marked Unrelated although the annotators propagate the product's relation to its components. Everything else in the batch is right, so the existing increase/decrease and consists statements are only narrowed/extended, not reversed.",
+      "changes": [
+        {
+          "change": "Reworded the increase/decrease convention: added improve/benefit-of-a-phenotype wording and agonistic/activating activity on a receptor as increaseAssociation, alongside the existing add/increase-verb and upward-modifier triggers.",
+          "why": "X12, X15, X16, X19 (benefit wording labelled causalEffect) and X9 (agonist labelled association); increaseAssociation is the most under-recorded type in the batch."
+        },
+        {
+          "change": "Narrowed the causal/consists convention: causalEffect only for an explicit causal verb or a stated mechanism with a causal marker, recorded in the surface order of the mentions; investigational wording, therapeutic purpose and a hedged 'associated with' clause with a descriptive participle stay association.",
+          "why": "X7, X8, X11 (fixed after hint) and X10; causalEffect over-reported relative to the reference."
+        },
+        {
+          "change": "Extended consists to items of an explicit composition or consumption enumeration (which take consists rather than an association inferred from proximity), and added that an abbreviation, or a mention explicitly contained in or composing a product or diet, inherits that mention's relation rather than being Unrelated.",
+          "why": "X1–X6 (list items labelled association instead of consists) and X13, X14, X17, X18 (ingredients marked Unrelated instead of increaseAssociation)."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 99,
+        "score": 0.6477,
+        "macro_f1": 0.6749,
+        "metric": "accuracy",
+        "accuracy": 0.6477,
+        "correct": 285,
+        "pairs": 440,
+        "summary": "accuracy 0.648 (285 of 440 pairs), macro-F1 0.675",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "validation 0.7955 -> 0.6477, not above the threshold 0.003"
+    },
+    {
+      "step": 10,
+      "based_on": 1,
+      "text": "# Task\nSingle sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- diseasePhenotype\n- foodRelated\n- metabolites\n- microbiome\n- dietMethod\n- proteinEnzyme\n- geneSNP\n- unsureCoDiet\n\n# Relation types\n- association\n- consists\n- causalEffect\n- decreaseAssociation\n- increaseAssociation\n- Unrelated\n- NoAssociation\n- positiveCorrelation\n- negativeCorrelation\n- substitution\n\n# How to decide: general method\nA predicate holds between every pair of entities it covers — a verb or modifier that distributes over coordinated items, or a linked-to phrase; do not require an explicit pairwise phrase. A bare enumeration of distinct items joined only by commas or \"and\" states no relation: mark those pairs Unrelated, unless a predicate such as containment or effect governs the whole list.\n\n# How to decide: conventions of this dataset\n- Record increaseAssociation when the clause asserts an increase or addition touching either mention — an add/increase verb, or an upward modifier on one or on both mentions — even under generic \"associated with\" wording; record decreaseAssociation when the verb reduces or inactivates.\n- Record causalEffect only for an explicit causal verb or a stated mechanism acting on a phenotype; hedged or merely documented \"influence\"/\"effect\" wording is association. Record consists for set-membership, composition and containment, directed as the surface phrase orders its subject and object; when a mention is \"found in\" a group or item, every enumerated member, however deeply nested, takes a direct consists edge from that mention.\n- Record NoAssociation when the wording asserts resistance, absence or lack of an effect, or no change; such negation is not a directional association, and it is not Unrelated when both mentions figure in the same statement.",
+      "analysis": "Two dominant patterns. First, the general-method sentence that says a predicate holds over 'coordinated items that share a verb, a list or a linked-to phrase' made the Extractor emit association for every pair of distinct foods in a consumed-food enumeration (about two dozen errors; Unrelated is in the reference 25 times but never right, association reported 42 times with 8 right). Second, 'found in X (e.g., ...)' enumerations were labelled association instead of consists (9 errors; consists 16 in the reference, 7 right), and the existing consists direction clause ('from the whole or the source to the member') is contradicted by these cases, where the contained mention is the first entity. Third, smaller: hedged 'influence ... is documented' was read as causalEffect (3), and 'resistant to degradation by X' was read as decreaseAssociation where the reference has NoAssociation (2) — both within reach after the hint but worth a rule.",
+      "changes": [
+        {
+          "change": "General method: replaced 'including coordinated items that share a verb, a list or a linked-to phrase' with a verb/modifier over coordinated items or a linked-to phrase, and added that a bare comma/'and' enumeration of distinct items states no relation and yields Unrelated unless a containment or effect predicate governs the whole list.",
+          "why": "The old wording licensed association for every co-listed food pair (X17-X40, the largest error group; Unrelated 0 right of 25 in the reference)."
+        },
+        {
+          "change": "Reworded the causal/consists convention: causalEffect only for an explicit causal verb or stated mechanism, hedged or documented 'influence'/'effect' stays association; consists extended to containment with direction following the surface subject-object order, and every enumerated member of a 'found in' group taking a direct consists edge.",
+          "why": "Causal errors X4-X6 (documented influence) and consists errors X8-X16 (found-in lists labelled association, wrong direction against the old 'whole or source to member' clause)."
+        },
+        {
+          "change": "Added a statement that resistance, absence or lack of effect, or no change is NoAssociation, not a directional association and not Unrelated.",
+          "why": "X2 and X3, where 'resistant to degradation by' an enzyme was recorded as decreaseAssociation while the reference has NoAssociation."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 99,
+        "score": 0.7545,
+        "macro_f1": 0.7763,
+        "metric": "accuracy",
+        "accuracy": 0.7545,
+        "correct": 332,
+        "pairs": 440,
+        "summary": "accuracy 0.754 (332 of 440 pairs), macro-F1 0.776",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "validation 0.7955 -> 0.7545, not above the threshold 0.003"
+    }
+  ]
+}

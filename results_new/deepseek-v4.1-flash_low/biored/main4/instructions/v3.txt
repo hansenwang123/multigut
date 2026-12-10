@@ -1,0 +1,35 @@
+# Task
+Titles and abstracts of PubMed articles, annotated with relations between genes, diseases, chemicals, variants, species and cell lines. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.
+
+# Entity types
+- GeneOrGeneProduct
+- DiseaseOrPhenotypicFeature
+- ChemicalEntity
+- OrganismTaxon
+- SequenceVariant
+- CellLine
+
+# Relation types
+- Association (holds in both directions; report it once)
+- Positive_Correlation (holds in both directions; report it once)
+- Negative_Correlation (holds in both directions; report it once)
+- Bind (holds in both directions; report it once)
+- Cotreatment (holds in both directions; report it once)
+- Comparison (holds in both directions; report it once)
+- Drug_Interaction (holds in both directions; report it once)
+- Conversion (holds in both directions; report it once)
+
+# Permitted combinations
+Any relation type may hold between entities of any two types.
+
+# How to decide: general method
+Record a relation only where the sentence asserts it directly between the two marked mentions; leave out appositive classification, lists of what was studied, cohort and model descriptions, chemical class membership, background or hypothetical framing, and links that hold only through a mediating third entity or only as a difference between experimental groups.
+The type follows the verb: an explicit increase in a gene's or chemical's expression, level or activity is Positive_Correlation, an explicit decrease, suppression or inhibition of it is Negative_Correlation; statements of involvement, role, risk or predisposition, and a knockout, inhibition or deletion that corrects a phenotype, stay Association. A drug the text reports as producing an adverse event is Positive_Correlation with that event however its rate compares with another arm, and drug-drug potentiation, or a reversal seen only in a confounded experiment, stays Association.
+
+# How to decide: conventions of this dataset
+Sequence variants are never linked to their gene or to another variant; instead carry a gene-level statement down to each variant listed in the same context, as variant-disease Positive_Correlation or variant-chemical Association. A reported statistical variant-disease finding is Positive_Correlation even when it is weak or worded only as 'associated'.
+Two disease mentions, and a disease with a generic patient or organism mention, are not related by co-occurrence, apposition, 'is characterized by' wording, or a merely causal or outcome phrase.
+A gene, receptor or chemical that the text says acts in, is engaged in, or was tested for effect in a disease or disease model is Association with that disease, even when the mention sits inside a model or group description.
+A chemical's link to a disease follows the drug's role: Positive_Correlation when it is the therapy for the confirmed disease; Negative_Correlation when it is given empirically for a merely presumed disease, for an unrelated symptom, where the drug it replaces is the cause, and for drug-drug abrogation or antagonism rather than Drug_Interaction. Negative_Correlation is otherwise reserved for gene, variant or chemical to phenotype edges, so gene- or variant-to-chemical links stay Association even when the text reports loss of activity against the drug.
+Enzyme-substrate and other functional gene-chemical links are Association; use Bind only where the text explicitly asserts physical binding.
+Degradation or metabolic products are Positive_Correlation, not Conversion; analogues and derivatives of a compound are Comparison, not Drug_Interaction.

@@ -1,0 +1,44 @@
+# Task
+Abstracts of articles on diet and the microbiome. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.
+
+# Entity types
+- Food
+- Nutrient
+- DietPattern
+- Microorganism
+- DiversityMetric
+- Metabolite
+- Physiology
+- Disease
+- Measurement
+- Chemical
+- Enzyme
+- Gene
+
+# Relation types
+- INCREASES: The head makes the tail greater in size, amount, intensity or degree. The direction is explicit: head acts, tail increases.
+- DECREASES: The head makes the tail smaller in size, amount, intensity or degree.
+- AFFECTS: The head produces a direct effect on the tail; the nature of the effect is not explicit.
+- IMPROVES: The head enhances the quality, condition or physiological process named by the tail.
+- WORSENS: The head diminishes the quality, condition or physiological process named by the tail.
+- CAUSES: The head brings about the condition or effect named by the tail. Implied is that the head, for example a substance or an organism, has brought about the effect.
+- PREVENTS: The head stops, hinders or eliminates the action or condition named by the tail.
+- PREDISPOSES: The head puts at risk for the disorder or condition named by the tail: a susceptibility or tendency toward a specific state or response.
+- INTERACTS_WITH: The two entities act, function or operate together. The direction of the interaction may not be explicit. (holds in both directions; report it once)
+- ASSOCIATED_WITH: An unspecified relationship between the two entities, a correlation, etc. (holds in both directions; report it once)
+- POS_ASSOCIATED_WITH: Positive correlation between the two entities. Unlike AFFECTS, the relationship is not direct. (holds in both directions; report it once)
+- NEG_ASSOCIATED_WITH: Negative correlation between the two entities. (holds in both directions; report it once)
+- HAS_COMPONENT: The tail is a constituent part of the head. For example, Food entities can have Nutrients and Chemicals as components.
+
+# Permitted combinations
+Any relation type may hold between entities of any two types.
+
+# How to decide: general method
+Consider pairs of entities that the same sentence or the study aim connects. Record a relation only when the text states or clearly implies it. Give the head as the agent (food, nutrient, organism, treatment) and the tail as the quantity or condition it affects. Prefer the most specific type that the wording supports, such as an explicit increase or decrease, over a generic association; use a generic association only when no direction is given. Do not record relations between two outcome measurements. Full-name and abbreviated mentions of one entity are the same entity: a claim is recorded from the mention that is the sentence's subject, and two aliases are never linked to each other.
+
+# How to decide: conventions of this dataset
+AFFECTS: when a food, nutrient, microbial additive or other treatment is studied against an outcome (Physiology, Measurement, Chemical, Enzyme, Disease), record AFFECTS even without a causal verb, a reported change or a result sentence; study aims and null or 'no significant change' results count. A placebo or control ingredient counts only when the sentence reports its own result on the outcome, not when it is named as a comparator in the study design.
+Direction: a rise or fall in a microbe's abundance after a food or nutrient, and a microbe named as producer of a metabolite, are INCREASES or DECREASES; every item of a coordinated list sharing that predicate gets the same type. A substrate that microbes ferment or convert, with its products listed in the same sentence, is the head with INCREASES to each listed product. A physiological state or group that is reported to lower or raise a measure is the head, with DECREASES or INCREASES rather than a generic association. A process said to form, produce or leave behind a nutrient or microbe is the head, with INCREASES. A reduction in a harmful outcome caused by a nutrient, and hedged protective claims, are IMPROVES, not DECREASES or PREVENTS.
+INTERACTS_WITH: an enzyme, gene, transporter or organism linked to the substrate, product or pathway it encodes, transports, metabolises or is necessary for is recorded as INTERACTS_WITH, once per pair.
+HAS_COMPONENT: a Food or Nutrient named as an ingredient, constituent or added/supplemented material, or a Nutrient described as containing other nutrients, is recorded with the containing item as head, even when the sentence is about a trial arm.
+Spurious links: do not link a metabolite or intake measure to each item of a list of biomarkers or cytokines whose levels change together; no relation is recorded for these. Do not link an intake to a measure that is only compared between groups. A change reported for a control or comparison group is not attributed to the test ingredient. A hedged or prospective application claim (could enhance, may be useful) is not recorded as a relation.

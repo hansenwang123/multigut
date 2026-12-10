@@ -1,0 +1,663 @@
+[
+ {
+  "item": "RT0043",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "association",
+     "reason": "Text states hyperuricemia is associated with endothelial dysfunction."
+    },
+    "P2": {
+     "relation": "causalEffect",
+     "reason": "Text links pre-glomerular vascular diseases to pathogenic mechanisms of salt-sensitive hypertension."
+    },
+    "P3": {
+     "relation": "association",
+     "reason": "Text states hyperuricemia is associated with pre-glomerular vascular diseases."
+    },
+    "P4": {
+     "relation": "causalEffect",
+     "reason": "Text links renin-angiotensin activation to pathogenic mechanisms of salt-sensitive hypertension."
+    },
+    "P5": {
+     "relation": "causalEffect",
+     "reason": "Text links RAS activation to pathogenic mechanisms of salt-sensitive hypertension."
+    },
+    "P6": {
+     "relation": "association",
+     "reason": "Text states hyperuricemia is associated with activation of the renin-angiotensin system."
+    },
+    "P7": {
+     "relation": "association",
+     "reason": "Text states hyperuricemia is associated with activation of RAS."
+    }
+   }
+  },
+  "hint": "1 of 7 pairs are labelled as in the reference. Labelled differently in the reference: P2, P3, P4, P5, P6, P7. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "association",
+     "reason": "The sentence explicitly states hyperuricemia is associated with endothelial dysfunction."
+    },
+    "P2": {
+     "relation": "association",
+     "reason": "The clause links these conditions to pathogenic mechanisms of salt-sensitive hypertension, indicating association rather than direct causation."
+    },
+    "P3": {
+     "relation": "increaseAssociation",
+     "reason": "Hyperuricemia is presented as positively associated with pre-glomerular vascular diseases."
+    },
+    "P4": {
+     "relation": "association",
+     "reason": "RAS is described as a pathogenic mechanism of salt-sensitive hypertension, indicating association."
+    },
+    "P5": {
+     "relation": "association",
+     "reason": "RAS is described as a pathogenic mechanism of salt-sensitive hypertension, indicating association."
+    },
+    "P6": {
+     "relation": "increaseAssociation",
+     "reason": "Hyperuricemia is associated with activation of the renin-angiotensin system, implying increased activation."
+    },
+    "P7": {
+     "relation": "increaseAssociation",
+     "reason": "Hyperuricemia is associated with activation of RAS, implying increased activation."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X1",
+    "kind": "wrong_label",
+    "pair": "P2",
+    "said": [
+     "E5",
+     "causalEffect",
+     "E6"
+    ],
+    "reference": [
+     "E5",
+     "association",
+     "E6"
+    ],
+    "reason": "Text links pre-glomerular vascular diseases to pathogenic mechanisms of salt-sensitive hypertension.",
+    "status": "fixed",
+    "comment": "The clause \"these likely involve pathogenic mechanisms of salt-sensitive hypertension\" is hedged (\"likely\") and uses \"involve ... mechanisms of,\" which links the listed conditions to the mechanisms underlying E6 rather than asserting that pre-glomerular vascular diseases cause salt-sensitive hypertension; the annotators therefore record association. The Extractor treated the mere co-occurrence in this sentence as a causal claim, but a shared mechanism/contribution statement is not causalEffect."
+   },
+   {
+    "id": "X2",
+    "kind": "wrong_label",
+    "pair": "P3",
+    "said": [
+     "E1",
+     "association",
+     "E5"
+    ],
+    "reference": [
+     "E1",
+     "causalEffect",
+     "E5"
+    ],
+    "reason": "Text states hyperuricemia is associated with pre-glomerular vascular diseases.",
+    "status": "still wrong",
+    "comment": "Although the surface trigger is \"associated with,\" the reference records causalEffect for hyperuricemia → pre-glomerular vascular diseases, consistent with the corpus convention that hyperuricemia's association with downstream vascular lesions in this list is annotated as causal (the same convention applies to E1→renin-angiotensin and E1→RAS). The Extractor relied only on the literal verb \"associated with\" and ignored this convention, so it must not decide the label from the trigger word alone."
+   },
+   {
+    "id": "X3",
+    "kind": "wrong_label",
+    "pair": "P4",
+    "said": [
+     "E3",
+     "causalEffect",
+     "E6"
+    ],
+    "reference": [
+     "E3",
+     "association",
+     "E6"
+    ],
+    "reason": "Text links renin-angiotensin activation to pathogenic mechanisms of salt-sensitive hypertension.",
+    "status": "fixed",
+    "comment": "\"These likely involve pathogenic mechanisms of salt-sensitive hypertension\" merely says the preceding conditions participate in the mechanisms underlying E6; it does not assert that renin-angiotensin activation causes salt-sensitive hypertension, so the annotators recorded association. The Extractor read \"pathogenic mechanisms of\" as a causal signal, but a hedged involvement statement is not a causalEffect."
+   },
+   {
+    "id": "X4",
+    "kind": "wrong_label",
+    "pair": "P5",
+    "said": [
+     "E4",
+     "causalEffect",
+     "E6"
+    ],
+    "reference": [
+     "E4",
+     "association",
+     "E6"
+    ],
+    "reason": "Text links RAS activation to pathogenic mechanisms of salt-sensitive hypertension.",
+    "status": "fixed",
+    "comment": "Same as X3: the sentence only says the listed conditions (including RAS) likely involve mechanisms of salt-sensitive hypertension, a hedged mechanistic link, not a claim that RAS causes it, so the reference is association. The Extractor over-interpreted \"pathogenic mechanisms of\" as causation."
+   },
+   {
+    "id": "X5",
+    "kind": "wrong_label",
+    "pair": "P6",
+    "said": [
+     "E1",
+     "association",
+     "E3"
+    ],
+    "reference": [
+     "E1",
+     "causalEffect",
+     "E3"
+    ],
+    "reason": "Text states hyperuricemia is associated with activation of the renin-angiotensin system.",
+    "status": "still wrong",
+    "comment": "The reference labels hyperuricemia → renin-angiotensin as causalEffect even though the sentence says \"associated with activation of the renin-angiotensin system\"; the annotators treat \"associated with activation of [system]\" as hyperuricemia causing that activation, a convention of this corpus. The Extractor answered from the surface wording \"associated with\" instead of recognizing that activation of a system/process is annotated as an effect."
+   },
+   {
+    "id": "X6",
+    "kind": "wrong_label",
+    "pair": "P7",
+    "said": [
+     "E1",
+     "association",
+     "E4"
+    ],
+    "reference": [
+     "E1",
+     "causalEffect",
+     "E4"
+    ],
+    "reason": "Text states hyperuricemia is associated with activation of RAS.",
+    "status": "still wrong",
+    "comment": "Same convention as X5: \"hyperuricemia is associated with activation of ... RAS\" is annotated causalEffect, since the object is an activation process induced by hyperuricemia, not a mere co-occurring state. The Extractor again keyed on the literal \"associated with\" phrasing rather than on the activation/effect structure the annotators use."
+   }
+  ]
+ },
+ {
+  "item": "RT0104",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "causalEffect",
+     "reason": "Orlistat administration is reported to reduce VF accumulation."
+    }
+   }
+  },
+  "hint": "0 of 1 pairs are labelled as in the reference. Labelled differently in the reference: P1. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "decreaseAssociation",
+     "reason": "The sentence states that orlistat administration is efficacious in reducing VF accumulation."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X7",
+    "kind": "wrong_label",
+    "pair": "P1",
+    "said": [
+     "E1",
+     "causalEffect",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "decreaseAssociation",
+     "E2"
+    ],
+    "reason": "Orlistat administration is reported to reduce VF accumulation.",
+    "status": "fixed",
+    "comment": "The text only says orlistat \"may be efficacious in reducing\" VF accumulation, a hedged, probabilistic statement in a combination regimen (with diet and exercise), so it asserts a decrease association rather than a causal effect. The Extractor over-read the hedged \"may be\" and the co-administered interventions as a direct causal claim; when a reduction is reported without an explicit causal assertion (and especially with hedging or confounders like diet/exercise), use decreaseAssociation."
+   }
+  ]
+ },
+ {
+  "item": "RT0081",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "negativeCorrelation",
+     "reason": "The sentence states MD values had significant negative correlations with age."
+    },
+    "P2": {
+     "relation": "negativeCorrelation",
+     "reason": "The sentence states MD values had significant negative correlations with last year median."
+    },
+    "P3": {
+     "relation": "negativeCorrelation",
+     "reason": "The sentence states MD values had significant negative correlations with mean Phe."
+    },
+    "P4": {
+     "relation": "negativeCorrelation",
+     "reason": "The sentence states MD values had significant negative correlations with concurrent Phe."
+    },
+    "P5": {
+     "relation": "negativeCorrelation",
+     "reason": "The sentence states RD values had significant negative correlations with age."
+    },
+    "P6": {
+     "relation": "negativeCorrelation",
+     "reason": "The sentence states RD values had significant negative correlations with last year median."
+    },
+    "P7": {
+     "relation": "negativeCorrelation",
+     "reason": "The sentence states RD values had significant negative correlations with mean Phe."
+    },
+    "P8": {
+     "relation": "negativeCorrelation",
+     "reason": "The sentence states RD values had significant negative correlations with concurrent Phe."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "RT0129",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "substitution",
+     "reason": "The sentence states that saturated FAs were replaced with unsaturated fats."
+    },
+    "P2": {
+     "relation": "NoAssociation",
+     "reason": "The diets replacing saturated with unsaturated fats did not alter arterial stiffness markers."
+    },
+    "P3": {
+     "relation": "NoAssociation",
+     "reason": "The sentence reports no alteration of arterial stiffness markers by the treatment diets."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "RT0002",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "increaseAssociation",
+     "reason": "The sentence reports an increase in iron absorption after weight loss intervention, indicating an increase association between the two entities."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "RT0301",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "consists",
+     "reason": "Leptin is one of the adipokines mentioned."
+    },
+    "P2": {
+     "relation": "consists",
+     "reason": "Adiponectin is one of the adipokines mentioned."
+    },
+    "P3": {
+     "relation": "association",
+     "reason": "Adipokines are linked to metabolic homeostasis through leptin and adiponectin."
+    },
+    "P4": {
+     "relation": "causalEffect",
+     "reason": "Leptin plays a role in maintaining metabolic homeostasis."
+    },
+    "P5": {
+     "relation": "causalEffect",
+     "reason": "Adiponectin plays a role in maintaining metabolic homeostasis."
+    }
+   }
+  },
+  "hint": "4 of 5 pairs are labelled as in the reference. Labelled differently in the reference: P3. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "consists",
+     "reason": "Leptin is one of the adipokines mentioned."
+    },
+    "P2": {
+     "relation": "consists",
+     "reason": "Adiponectin is one of the adipokines mentioned."
+    },
+    "P3": {
+     "relation": "Unrelated",
+     "reason": "The sentence links leptin and adiponectin, not adipokines as a class, to metabolic homeostasis."
+    },
+    "P4": {
+     "relation": "causalEffect",
+     "reason": "Leptin plays a role in maintaining metabolic homeostasis."
+    },
+    "P5": {
+     "relation": "causalEffect",
+     "reason": "Adiponectin plays a role in maintaining metabolic homeostasis."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X8",
+    "kind": "wrong_label",
+    "pair": "P3",
+    "said": [
+     "E1",
+     "association",
+     "E4"
+    ],
+    "reference": [
+     "E1",
+     "causalEffect",
+     "E4"
+    ],
+    "reason": "Adipokines are linked to metabolic homeostasis through leptin and adiponectin.",
+    "status": "still wrong",
+    "comment": "The clause \"the prominent role each plays in maintaining metabolic homeostasis\" expresses that these adipokines actively sustain homeostasis, i.e. a causalEffect, not a mere association; \"maintain\" is the causal trigger word. The Extractor downgraded it to \"linked to\" and inserted leptin/adiponectin as intermediaries, but the reference applies the relation directly between the adipokine class and metabolic homeostasis, since leptin and adiponectin are members of that class."
+   }
+  ]
+ },
+ {
+  "item": "RT0151",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "association",
+     "reason": "The sentence links fructose consumption with Western diets without a causal or compositional relation."
+    },
+    "P2": {
+     "relation": "consists",
+     "reason": "High fructose corn syrup is described as an added ingredient in prepared beverages."
+    },
+    "P3": {
+     "relation": "consists",
+     "reason": "High fructose corn syrup is described as an added ingredient in prepared foods."
+    },
+    "P4": {
+     "relation": "consists",
+     "reason": "Sucrose is described as an added ingredient in prepared beverages."
+    },
+    "P5": {
+     "relation": "consists",
+     "reason": "Sucrose is described as an added ingredient in prepared foods."
+    }
+   }
+  },
+  "hint": "4 of 5 pairs are labelled as in the reference. Labelled differently in the reference: P1. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "increaseAssociation",
+     "reason": "The sentence states that fructose consumption has significantly increased in Western diets."
+    },
+    "P2": {
+     "relation": "consists",
+     "reason": "High fructose corn syrup is described as an added ingredient in prepared beverages."
+    },
+    "P3": {
+     "relation": "consists",
+     "reason": "High fructose corn syrup is described as an added ingredient in prepared foods."
+    },
+    "P4": {
+     "relation": "consists",
+     "reason": "Sucrose is described as an added ingredient in prepared beverages."
+    },
+    "P5": {
+     "relation": "consists",
+     "reason": "Sucrose is described as an added ingredient in prepared foods."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X9",
+    "kind": "wrong_label",
+    "pair": "P1",
+    "said": [
+     "E1",
+     "association",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "increaseAssociation",
+     "E2"
+    ],
+    "reason": "The sentence links fructose consumption with Western diets without a causal or compositional relation.",
+    "status": "fixed",
+    "comment": "The text explicitly says that fructose consumption “has significantly increased in Western diets,” so the reference records an increaseAssociation between Fructose and Western diets; the Extractor wrongly dismissed it as a mere association because it looked for causal or compositional links and ignored the explicit increase predicate plus the “in” context. Treat an increase in an entity’s consumption/amount within a stated context entity as increaseAssociation even when the relation is not causal or part-of."
+   }
+  ]
+ },
+ {
+  "item": "RT0075",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "decreaseAssociation",
+     "reason": "Adherence to the Mediterranean dietary pattern is associated with lower overall mortality risk."
+    },
+    "P2": {
+     "relation": "decreaseAssociation",
+     "reason": "Adherence to the Mediterranean dietary pattern is associated with lower cardiovascular mortality risk."
+    },
+    "P3": {
+     "relation": "decreaseAssociation",
+     "reason": "Adherence to the Mediterranean dietary pattern is associated with lower dementia incidence."
+    },
+    "P4": {
+     "relation": "decreaseAssociation",
+     "reason": "Adherence to the Mediterranean dietary pattern is associated with lower cancer mortality risk."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "RT0084",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "NoAssociation",
+     "reason": "The sentence states that despite microstructural damage, processing speed was not affected, indicating no association."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "RT0311",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "association",
+     "reason": "The sentence states that the AL ratio is a measure of adipose tissue dysfunction, indicating an association between them."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "RT0007",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "association",
+     "reason": "The sentence states that metals levels are associated with obesity."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "RT0207",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "association",
+     "reason": "PBMCs responded to ATRA treatment, indicating an association between the cells and treatment."
+    },
+    "P2": {
+     "relation": "association",
+     "reason": "The gene response was dependent on BMI, indicating an association between genes and BMI."
+    },
+    "P3": {
+     "relation": "decreaseAssociation",
+     "reason": "PBMC response was lower in OW-OB donors than NW donors, indicating a decreased association with OW-OB."
+    }
+   }
+  },
+  "hint": "2 of 3 pairs are labelled as in the reference. Labelled differently in the reference: P1. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "causalEffect",
+     "reason": "PBMCs responded to ATRA treatment, indicating a causal effect of ATRA on the cells."
+    },
+    "P2": {
+     "relation": "association",
+     "reason": "The gene response was dependent on BMI, indicating an association between genes and BMI."
+    },
+    "P3": {
+     "relation": "decreaseAssociation",
+     "reason": "PBMC response was lower in OW-OB donors than NW donors, indicating a decreased association with OW-OB."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X10",
+    "kind": "wrong_label",
+    "pair": "P1",
+    "said": [
+     "E1",
+     "association",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "causalEffect",
+     "E2"
+    ],
+    "reason": "PBMCs responded to ATRA treatment, indicating an association between the cells and treatment.",
+    "status": "fixed",
+    "comment": "The text says the PBMCs 'responded to ATRA treatment', which reports that ATRA treatment produced a response in the cells; the reference therefore treats it as a causalEffect from ATRA to PBMCs, not a symmetric association. The Extractor over-read 'responded to' as mere co-occurrence/association and missed the treatment-induced causal direction."
+   }
+  ]
+ },
+ {
+  "item": "RT0108",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "decreaseAssociation",
+     "reason": "Orlistat is presented as an intervention for obesity, indicating it reduces obesity."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "RT0149",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "decreaseAssociation",
+     "reason": "Antibiotic treatment significantly reduced microbial diversity."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "RT0114",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "consists",
+     "reason": "Plant-based products are described as rich in fermentable polysaccharides, indicating they contain them."
+    },
+    "P2": {
+     "relation": "causalEffect",
+     "reason": "A change in diet is said to rapidly alter the composition and function of the gut microbiota."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "RT0093",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "decreaseAssociation",
+     "reason": "The sentence states that RD values were decreased in PKU patients."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ }
+]

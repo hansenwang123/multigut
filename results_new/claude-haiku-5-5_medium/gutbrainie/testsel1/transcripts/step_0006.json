@@ -1,0 +1,5442 @@
+[
+ {
+  "item": "33194817",
+  "first": {
+   "relations": [
+    {
+     "head": "E27",
+     "relation": "influence",
+     "tail": "E9",
+     "reason": "Alteration of Escherichia coli is proposed to be responsible for the enrichment seen in IBS-D, so it is recorded as influencing IBS-D."
+    },
+    {
+     "head": "E28",
+     "relation": "influence",
+     "tail": "E7",
+     "reason": "Alteration of Enterobacter cloacae is proposed to be responsible for the enrichment seen in depression."
+    },
+    {
+     "head": "E9",
+     "relation": "target",
+     "tail": "E23",
+     "reason": "IBS-D patients are a group defined by the IBS-D condition."
+    },
+    {
+     "head": "E7",
+     "relation": "target",
+     "tail": "E26",
+     "reason": "Depression patients are a group defined by the depression condition."
+    },
+    {
+     "head": "E14",
+     "relation": "used by",
+     "tail": "E12",
+     "reason": "The 65 individuals provided samples for fecal metagenome-wide sequencing."
+    },
+    {
+     "head": "E14",
+     "relation": "used by",
+     "tail": "E13",
+     "reason": "The 65 individuals provided samples for serum metabolomics profiling."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "2 of your 6 relations are in the reference.\nNot in the reference, in either direction: E7 -[target]-> E26; E9 -[target]-> E23.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E27 -[influence]-> E9; E28 -[influence]-> E7.\nThe reference has 15 relation(s) you did not report. Their head entities: E5 \"Irritable bowel syndrome\" (DDF), E7 \"depression\" (DDF), E8 \"diarrhea-predominant IBS\" (DDF), E9 \"IBS-D\" (DDF), E14 \"individuals\" (human), E15 \"comorbid patients\" (human), E16 \"healthy controls\" (human).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E14",
+     "relation": "used by",
+     "tail": "E12",
+     "reason": "The 65 individuals provided samples for fecal metagenome-wide sequencing."
+    },
+    {
+     "head": "E14",
+     "relation": "used by",
+     "tail": "E13",
+     "reason": "The 65 individuals provided samples for serum metabolomics profiling."
+    },
+    {
+     "head": "E15",
+     "relation": "used by",
+     "tail": "E12",
+     "reason": "Comorbid patients were part of the cohort that provided fecal samples for sequencing."
+    },
+    {
+     "head": "E15",
+     "relation": "used by",
+     "tail": "E13",
+     "reason": "Comorbid patients were part of the cohort that provided serum samples for metabolomics profiling."
+    },
+    {
+     "head": "E16",
+     "relation": "used by",
+     "tail": "E12",
+     "reason": "Healthy controls were part of the cohort that provided fecal samples for sequencing."
+    },
+    {
+     "head": "E16",
+     "relation": "used by",
+     "tail": "E13",
+     "reason": "Healthy controls were part of the cohort that provided serum samples for metabolomics profiling."
+    },
+    {
+     "head": "E9",
+     "relation": "target",
+     "tail": "E14",
+     "reason": "The individuals are partly defined by having IBS-D, so the condition defines this human group."
+    },
+    {
+     "head": "E7",
+     "relation": "target",
+     "tail": "E14",
+     "reason": "The individuals are partly defined by having depression, so the condition defines this human group."
+    },
+    {
+     "head": "E9",
+     "relation": "target",
+     "tail": "E15",
+     "reason": "Comorbid patients have IBS-D together with depression, so the condition defines this human group."
+    },
+    {
+     "head": "E7",
+     "relation": "target",
+     "tail": "E15",
+     "reason": "Comorbid patients have depression together with IBS-D, so the condition defines this human group."
+    },
+    {
+     "head": "E9",
+     "relation": "change abundance",
+     "tail": "E27",
+     "reason": "Escherichia coli is reported as altered in IBS-D, so the disease is linked to a change in its abundance."
+    },
+    {
+     "head": "E7",
+     "relation": "change abundance",
+     "tail": "E28",
+     "reason": "Enterobacter cloacae is reported as altered in depression, so the disease is linked to a change in its abundance."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 2,
+  "errors": [
+   {
+    "id": "X1",
+    "kind": "direction",
+    "pair": "",
+    "said": [
+     "E27",
+     "influence",
+     "E9"
+    ],
+    "reference": [
+     "E9",
+     "change abundance",
+     "E27"
+    ],
+    "reason": "Alteration of Escherichia coli is proposed to be responsible for the enrichment seen in IBS-D, so it is recorded as influencing IBS-D.",
+    "status": "fixed",
+    "comment": "The text says alteration of E. coli is responsible for the enrichment seen in IBS-D, i.e., IBS-D is the condition whose microbiota changes the bacterium, so the reference records IBS-D as the subject that changes abundance of E. coli. The Extractor reversed the arrow and treated the bacterium as the agent influencing the disease; the direction should follow the 'alteration in X in Y' phrasing, with the disease as the source."
+   },
+   {
+    "id": "X2",
+    "kind": "direction",
+    "pair": "",
+    "said": [
+     "E28",
+     "influence",
+     "E7"
+    ],
+    "reference": [
+     "E7",
+     "change abundance",
+     "E28"
+    ],
+    "reason": "Alteration of Enterobacter cloacae is proposed to be responsible for the enrichment seen in depression.",
+    "status": "fixed",
+    "comment": "Same reversal as X1: the sentence says Enterobacter cloacae alteration in depression, so depression is the condition that changes the bacterium's abundance. The reference is depression -[change abundance]-> Enterobacter cloacae; the Extractor should use the 'change abundance' relation with the disease as subject."
+   },
+   {
+    "id": "X3",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E7",
+     "target",
+     "E26"
+    ],
+    "reference": null,
+    "reason": "Depression patients are a group defined by the depression condition.",
+    "status": "fixed",
+    "comment": "The annotators treat 'depression' and 'depression patients' as the same condition referenced twice, not as a relation between a disease and a group of people defined by it. No relation is recorded between these two mentions, so the Extractor should not create target links from a condition to a population it merely describes."
+   },
+   {
+    "id": "X4",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E9",
+     "target",
+     "E23"
+    ],
+    "reference": null,
+    "reason": "IBS-D patients are a group defined by the IBS-D condition.",
+    "status": "fixed",
+    "comment": "Likewise, 'IBS-D' and 'IBS-D patients' refer to the same underlying group; the annotators did not link a disease to a patient population defined by that disease. The Extractor should avoid creating a target relation between a condition and the patient group labeled with it."
+   },
+   {
+    "id": "X5",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E14",
+     "used by",
+     "E11"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text states the study used multiomics with 65 individuals including IBS-D, depression, comorbid, and control groups, so the individuals are the subjects of the multiomics study. The annotators link the human sample group to the technique it was used in; the Extractor missed this 'used by' link, which is a convention of linking the study cohort to the technique applied to it."
+   },
+   {
+    "id": "X6",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E15",
+     "used by",
+     "E11"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The comorbid patients were among the 65 individuals on whom the multiomics study was performed, so the reference records them as used by the multiomics study. The Extractor missed the 'used by' link for this group, which requires recognising the cohort as the study's sample even though the sentence lists them as a parenthetical count."
+   },
+   {
+    "id": "X7",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E15",
+     "used by",
+     "E12"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The text says the fecal metagenome-wide sequencing was performed on the 65 individuals, including the comorbid group with n=13. The annotators record the cohort as used by each sequencing technique, so the missed 'used by' link should have been extracted."
+   },
+   {
+    "id": "X8",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E15",
+     "used by",
+     "E13"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The serum metabolomics profiling was performed on the same 65 individuals, including the comorbid patients. The reference links the comorbid group as used by this technique, following the convention that the cohort is linked to each measurement method applied to it."
+   },
+   {
+    "id": "X9",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E16",
+     "used by",
+     "E11"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The healthy controls are among the 65 individuals in the multiomics study described in the sentence. The annotators link the control group as used by the overall multiomics study, and the Extractor missed this link."
+   },
+   {
+    "id": "X10",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E16",
+     "used by",
+     "E12"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The healthy controls (n=15) were included in the fecal metagenome-wide sequencing of the 65 individuals, so the reference links them as used by this technique. The Extractor omitted this link."
+   },
+   {
+    "id": "X11",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E16",
+     "used by",
+     "E13"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The healthy controls were also profiled by serum metabolomics in the same study. The annotators record this as a 'used by' link from the control group to the technique, which the Extractor missed."
+   },
+   {
+    "id": "X12",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E5",
+     "affect",
+     "E7"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text says IBS and depression have high comorbidity tendencies and that IBS-D and depression share similar microbiota signatures; the annotators record IBS as affecting depression. The Extractor missed the 'affect' relation, which is supported by the stated disease-to-disease influence in the framing of brain-gut interaction."
+   },
+   {
+    "id": "X13",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E7",
+     "affect",
+     "E9"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text proposes that depression's microbiota interacts with IBS-D through the brain-gut axis and host metabolism, so the reference records depression as affecting IBS-D. The Extractor missed this 'affect' relation linking the two conditions in that direction."
+   },
+   {
+    "id": "X14",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E7",
+     "change abundance",
+     "E27"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text says depression exhibits similar fecal microbiota signatures and that alteration of Escherichia coli in depression-related enrichment is proposed. The reference records depression changing E. coli abundance, which the Extractor missed. Its omission reflects the same unrecognised 'change abundance' pattern as in X1."
+   },
+   {
+    "id": "X15",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E7",
+     "target",
+     "E14"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The depression condition is the subject of the study's patient group and the individuals are the target of its study; the annotators link the condition to the sampled individuals as targets. The Extractor missed this target relation, which follows the convention of linking the disease to the sampled human group."
+   },
+   {
+    "id": "X16",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E8",
+     "affect",
+     "E7"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The diarrhea-predominant IBS is the subtype of IBS named in the sentence, and the text links IBS-D to depression through comorbidity and microbiota similarity, so the reference records IBS-D as affecting depression. The Extractor missed this 'affect' relation."
+   },
+   {
+    "id": "X17",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E9",
+     "change abundance",
+     "E10"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text states that the differences in gut microbiota between IBS-D and depression give rise to distinct clinical phenotypes, which the annotators record as IBS-D changing the depression gut microbiota. The Extractor missed this 'change abundance' link to the microbiome entity."
+   },
+   {
+    "id": "X18",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E9",
+     "change abundance",
+     "E28"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text says alteration of Enterobacter cloacae is responsible for the enrichment in depression, while IBS-D shares similar microbiota signatures. The reference records IBS-D as changing Enterobacter cloacae abundance; the Extractor missed this link, which is a 'change abundance' relation drawn from the shared microbiota signature."
+   },
+   {
+    "id": "X19",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E9",
+     "target",
+     "E14"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The 65 individuals include the IBS-D cohort (n=22), so the IBS-D condition is the target of the study on these individuals. The Extractor missed this target relation, which follows the convention of linking the condition to the sampled human group."
+   }
+  ]
+ },
+ {
+  "item": "33244049",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "located in",
+     "tail": "E3",
+     "reason": "The gut microbiota is explicitly situated in the gut."
+    },
+    {
+     "head": "E15",
+     "relation": "located in",
+     "tail": "E3",
+     "reason": "The gut microbiota community is in the gut."
+    },
+    {
+     "head": "E17",
+     "relation": "located in",
+     "tail": "E3",
+     "reason": "The gut microbiome is in the gut."
+    },
+    {
+     "head": "E9",
+     "relation": "part of",
+     "tail": "E15",
+     "reason": "Bacteroides is a genus dominating the gut microbiota community whose enterotype is described."
+    },
+    {
+     "head": "E10",
+     "relation": "part of",
+     "tail": "E15",
+     "reason": "Prevotella is a genus dominating the gut microbiota community whose enterotype is described."
+    },
+    {
+     "head": "E14",
+     "relation": "part of",
+     "tail": "E17",
+     "reason": "The novel genus from the family Lachnospiraceae is a member of the gut microbiome."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "1 of your 6 relations are in the reference.\nNot in the reference, in either direction: E10 -[part of]-> E15; E14 -[part of]-> E17; E15 -[located in]-> E3; E17 -[located in]-> E3; E9 -[part of]-> E15.\nThe reference has 4 relation(s) you did not report. Their head entities: E1 \"gut microbiota\" (microbiome), E4 \"healthy Korean adults\" (human), E17 \"gut microbiome\" (microbiome).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "located in",
+     "tail": "E3",
+     "reason": "The gut microbiota is explicitly situated in the gut."
+    },
+    {
+     "head": "E1",
+     "relation": "located in",
+     "tail": "E4",
+     "reason": "The gut microbiota profiles were measured in healthy Korean adults, so the microbiome is located in that human group."
+    },
+    {
+     "head": "E17",
+     "relation": "located in",
+     "tail": "E4",
+     "reason": "The gut microbiome profiles were examined among healthy Korean adults, so the microbiome is located in that human group."
+    },
+    {
+     "head": "E4",
+     "relation": "used by",
+     "tail": "E5",
+     "reason": "The healthy Korean adults were the group on which high-throughput 16S rRNA gene sequencing was performed to obtain their gut microbiome profiles."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 1,
+  "errors": [
+   {
+    "id": "X20",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E10",
+     "part of",
+     "E15"
+    ],
+    "reference": null,
+    "reason": "Prevotella is a genus dominating the gut microbiota community whose enterotype is described.",
+    "status": "fixed",
+    "comment": "The text mentions Prevotella only as a dominant genus defining an enterotype, not as a component or subset of the gut microbiota community. The annotators treat the genus and the community as parallel entities, so no part-of relation is recorded between them."
+   },
+   {
+    "id": "X21",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E14",
+     "part of",
+     "E17"
+    ],
+    "reference": null,
+    "reason": "The novel genus from the family Lachnospiraceae is a member of the gut microbiome.",
+    "status": "fixed",
+    "comment": "The text names Lachnospiraceae as the family of a novel genus associated with emotion, but does not state that it is a member of the gut microbiome. Annotators record no link between this bacterial taxon and the general microbiome entity."
+   },
+   {
+    "id": "X22",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E15",
+     "located in",
+     "E3"
+    ],
+    "reference": null,
+    "reason": "The gut microbiota community is in the gut.",
+    "status": "fixed",
+    "comment": "The phrase 'gut microbiota community' is a general microbiome reference, and the 'gut' location is attached to the microbiota in E1 rather than to E15. The annotators do not record a separate location relation for E15 to the gut."
+   },
+   {
+    "id": "X23",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E17",
+     "located in",
+     "E3"
+    ],
+    "reference": null,
+    "reason": "The gut microbiome is in the gut.",
+    "status": "fixed",
+    "comment": "The text mentions the gut microbiome in the context of mental health and bidirectional communication, but does not state that this microbiome is located in the gut. The annotators apparently do not add a location relation for this generic microbiome mention."
+   },
+   {
+    "id": "X24",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E9",
+     "part of",
+     "E15"
+    ],
+    "reference": null,
+    "reason": "Bacteroides is a genus dominating the gut microbiota community whose enterotype is described.",
+    "status": "fixed",
+    "comment": "Bacteroides is described as a dominant genus defining an enterotype, not as a part of the gut microbiota community. Annotators treat these as separate entities with no part-of link."
+   },
+   {
+    "id": "X25",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "located in",
+     "E4"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The text says the study examines gut microbiome profiles among healthy Korean adults, so the gut microbiota is located in these participants. The annotators recorded this location relation, and the Extractor should capture it for study-population microbiome mentions."
+   },
+   {
+    "id": "X26",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "used by",
+     "E5"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text states that high-throughput 16S rRNA sequencing was used to obtain gut microbiome profiles, which makes the gut microbiota the object used by that technique. The reference records this usage relation, so the Extractor should link the microbiota to the technique."
+   },
+   {
+    "id": "X27",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E17",
+     "located in",
+     "E16"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The study examines the gut microbiome among healthy adults, so the microbiome is located in these participants. The annotators recorded this location relation and the Extractor missed it."
+   },
+   {
+    "id": "X28",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "used by",
+     "E5"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The text states that the research used high-throughput 16S sequencing on the healthy Korean adult sample, so the participants are the subjects on which the technique is used. The annotators recorded this usage relation, and the Extractor should link the human entity to the technique."
+   }
+  ]
+ },
+ {
+  "item": "37960197",
+  "first": {
+   "relations": [
+    {
+     "head": "E15",
+     "relation": "influence",
+     "tail": "E18",
+     "reason": "Ruminococcaceae genus is reported as associated with increased risk of OSA onset."
+    },
+    {
+     "head": "E16",
+     "relation": "influence",
+     "tail": "E18",
+     "reason": "UCG009, the abbreviated form of the Ruminococcaceae genus, is reported as associated with increased risk of OSA onset."
+    },
+    {
+     "head": "E17",
+     "relation": "influence",
+     "tail": "E18",
+     "reason": "Subdoligranulum genus is reported as associated with increased risk of OSA onset."
+    },
+    {
+     "head": "E19",
+     "relation": "influence",
+     "tail": "E4",
+     "reason": "Family Ruminococcaceae is negatively related to the risk of OSA."
+    },
+    {
+     "head": "E20",
+     "relation": "influence",
+     "tail": "E4",
+     "reason": "Coprococcus2 genus is negatively related to the risk of OSA."
+    },
+    {
+     "head": "E21",
+     "relation": "influence",
+     "tail": "E4",
+     "reason": "Eggerthella genus is negatively related to the risk of OSA."
+    },
+    {
+     "head": "E22",
+     "relation": "influence",
+     "tail": "E4",
+     "reason": "Eubacterium genus is negatively related to the risk of OSA."
+    },
+    {
+     "head": "E23",
+     "relation": "influence",
+     "tail": "E4",
+     "reason": "The xylanophilum group of Eubacterium is negatively related to the risk of OSA."
+    },
+    {
+     "head": "E24",
+     "relation": "influence",
+     "tail": "E4",
+     "reason": "3-dehydrocarnitine is identified as a potential independent risk factor for OSA."
+    },
+    {
+     "head": "E25",
+     "relation": "influence",
+     "tail": "E4",
+     "reason": "Epiandrosterone sulfate is identified as a potential independent risk factor for OSA."
+    },
+    {
+     "head": "E26",
+     "relation": "influence",
+     "tail": "E4",
+     "reason": "Leucine is identified as a potential independent risk factor for OSA."
+    },
+    {
+     "head": "E5",
+     "relation": "is linked to",
+     "tail": "E3",
+     "reason": "The abstract describes important associations between gut microbiota and obstructive sleep apnea."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "7 of your 12 relations are in the reference.\nNot in the reference, in either direction: E19 -[influence]-> E4; E20 -[influence]-> E4; E21 -[influence]-> E4; E22 -[influence]-> E4; E23 -[influence]-> E4.\nThe reference has 12 relation(s) you did not report. Their head entities: E1 \"Gut Microbiota\" (microbiome), E5 \"gut microbiota\" (microbiome), E15 \"<i>genus</i>_<i>Ruminococcaceae</i>\" (bacteria), E16 \"UCG009\" (bacteria), E17 \"<i>genus</i>_<i>Subdoligranulum</i>\" (bacteria), E19 \"<i>Family</i>_<i>Ruminococcaceae</i>\" (bacteria), E20 \"<i>genus</i>_<i>Coprococcus2</i>\" (bacteria), E21 \"<i>genus</i>_<i>Eggerthella</i>\" (bacteria), E22 \"<i>genus</i>_<i>Eubacterium</i>\" (bacteria), E23 \"<i>xylanophilum</i>_<i>group</i>\" (bacteria).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E15",
+     "relation": "influence",
+     "tail": "E18",
+     "reason": "The Ruminococcaceae genus is reported as associated with increased risk of OSA onset."
+    },
+    {
+     "head": "E16",
+     "relation": "influence",
+     "tail": "E18",
+     "reason": "UCG009, the abbreviated form of the Ruminococcaceae genus, is reported as associated with increased risk of OSA onset."
+    },
+    {
+     "head": "E17",
+     "relation": "influence",
+     "tail": "E18",
+     "reason": "The Subdoligranulum genus is reported as associated with increased risk of OSA onset."
+    },
+    {
+     "head": "E19",
+     "relation": "influence",
+     "tail": "E18",
+     "reason": "Family Ruminococcaceae is reported as negatively related to OSA risk, so it bears on the OSA onset outcome."
+    },
+    {
+     "head": "E20",
+     "relation": "influence",
+     "tail": "E18",
+     "reason": "The Coprococcus2 genus is reported as negatively related to OSA risk, so it bears on the OSA onset outcome."
+    },
+    {
+     "head": "E21",
+     "relation": "influence",
+     "tail": "E18",
+     "reason": "The Eggerthella genus is reported as negatively related to OSA risk, so it bears on the OSA onset outcome."
+    },
+    {
+     "head": "E22",
+     "relation": "influence",
+     "tail": "E18",
+     "reason": "The Eubacterium genus is reported as negatively related to OSA risk, so it bears on the OSA onset outcome."
+    },
+    {
+     "head": "E23",
+     "relation": "influence",
+     "tail": "E18",
+     "reason": "The xylanophilum group of Eubacterium is reported as negatively related to OSA risk, so it bears on the OSA onset outcome."
+    },
+    {
+     "head": "E24",
+     "relation": "influence",
+     "tail": "E4",
+     "reason": "3-dehydrocarnitine is identified as a potential independent risk factor for OSA."
+    },
+    {
+     "head": "E25",
+     "relation": "influence",
+     "tail": "E4",
+     "reason": "Epiandrosterone sulfate is identified as a potential independent risk factor for OSA."
+    },
+    {
+     "head": "E26",
+     "relation": "influence",
+     "tail": "E4",
+     "reason": "Leucine is identified as a potential independent risk factor for OSA."
+    },
+    {
+     "head": "E5",
+     "relation": "is linked to",
+     "tail": "E3",
+     "reason": "The abstract describes important associations between gut microbiota and obstructive sleep apnea."
+    },
+    {
+     "head": "E1",
+     "relation": "is linked to",
+     "tail": "E2",
+     "reason": "The gut microbiota is studied for a causal association with obstructive sleep apnea."
+    },
+    {
+     "head": "E5",
+     "relation": "is linked to",
+     "tail": "E4",
+     "reason": "Gut microbiota is studied as a causal factor in OSA risk, linked to the OSA condition."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 5,
+  "errors": [
+   {
+    "id": "X29",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E19",
+     "influence",
+     "E4"
+    ],
+    "reference": null,
+    "reason": "Family Ruminococcaceae is negatively related to the risk of OSA.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X30",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E20",
+     "influence",
+     "E4"
+    ],
+    "reference": null,
+    "reason": "Coprococcus2 genus is negatively related to the risk of OSA.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X31",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E21",
+     "influence",
+     "E4"
+    ],
+    "reference": null,
+    "reason": "Eggerthella genus is negatively related to the risk of OSA.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X32",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E22",
+     "influence",
+     "E4"
+    ],
+    "reference": null,
+    "reason": "Eubacterium genus is negatively related to the risk of OSA.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X33",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E23",
+     "influence",
+     "E4"
+    ],
+    "reference": null,
+    "reason": "The xylanophilum group of Eubacterium is negatively related to the risk of OSA.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X34",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "is linked to",
+     "E2"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X35",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "is linked to",
+     "E3"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X36",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "is linked to",
+     "E4"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X37",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E15",
+     "part of",
+     "E5"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X38",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E16",
+     "part of",
+     "E5"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X39",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E17",
+     "part of",
+     "E5"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X40",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E19",
+     "part of",
+     "E5"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X41",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E20",
+     "part of",
+     "E5"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X42",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E21",
+     "part of",
+     "E5"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X43",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E22",
+     "part of",
+     "E5"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X44",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E23",
+     "part of",
+     "E5"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X45",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E5",
+     "is linked to",
+     "E4"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "35472144",
+  "first": {
+   "relations": [
+    {
+     "head": "E7",
+     "relation": "is linked to",
+     "tail": "E22",
+     "reason": "The text says the fungal microbiome may influence MS disease, which is a microbiome-to-condition link."
+    },
+    {
+     "head": "E2",
+     "relation": "is linked to",
+     "tail": "E11",
+     "reason": "The gut mycobiome is characterized and compared in RRMS patients versus healthy controls, linking it to the disease."
+    },
+    {
+     "head": "E8",
+     "relation": "is linked to",
+     "tail": "E12",
+     "reason": "The mycobiome is studied in RRMS patients and found altered compared with healthy controls, linking it to RRMS."
+    },
+    {
+     "head": "E11",
+     "relation": "target",
+     "tail": "E15",
+     "reason": "The RRMS patient group is defined by the condition RRMS."
+    },
+    {
+     "head": "E6",
+     "relation": "target",
+     "tail": "E21",
+     "reason": "The MS patient group is defined by the MS condition."
+    },
+    {
+     "head": "E5",
+     "relation": "target",
+     "tail": "E1",
+     "reason": "The Multiple sclerosis patient group is defined by the multiple sclerosis condition."
+    },
+    {
+     "head": "E8",
+     "relation": "used by",
+     "tail": "E17",
+     "reason": "Mycobiome is profiled using Internal Transcribed Spacer 2 sequencing."
+    },
+    {
+     "head": "E8",
+     "relation": "used by",
+     "tail": "E18",
+     "reason": "Mycobiome is profiled using ITS2, the abbreviation of the same technique."
+    },
+    {
+     "head": "E14",
+     "relation": "used by",
+     "tail": "E19",
+     "reason": "The bacterial microbiome is analysed using 16S rRNA sequencing."
+    },
+    {
+     "head": "E2",
+     "relation": "located in",
+     "tail": "E1",
+     "reason": "The gut mycobiome is reported as altered within the Multiple sclerosis patients."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "6 of your 10 relations are in the reference.\nNot in the reference, in either direction: E14 -[used by]-> E19; E2 -[is linked to]-> E11; E5 -[target]-> E1; E8 -[is linked to]-> E12.\nThe reference has 10 relation(s) you did not report. Their head entities: E2 \"gut mycobiome\" (microbiome), E5 \"multiple sclerosis\" (DDF), E8 \"mycobiome\" (microbiome), E11 \"relapsing-remitting multiple sclerosis\" (DDF), E12 \"RRMS\" (DDF), E14 \"bacterial microbiome\" (microbiome), E20 \"altered mycobiome\" (DDF).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E7",
+     "relation": "is linked to",
+     "tail": "E22",
+     "reason": "The text says the fungal microbiome can influence MS disease, a microbiome-to-condition link."
+    },
+    {
+     "head": "E11",
+     "relation": "is a",
+     "tail": "E5",
+     "reason": "Relapsing-remitting multiple sclerosis is a form of multiple sclerosis, so the text defines one condition as a kind of the other."
+    },
+    {
+     "head": "E11",
+     "relation": "target",
+     "tail": "E15",
+     "reason": "The RRMS patient group is defined by the RRMS condition."
+    },
+    {
+     "head": "E6",
+     "relation": "target",
+     "tail": "E21",
+     "reason": "The MS patient group is defined by the MS condition."
+    },
+    {
+     "head": "E2",
+     "relation": "is linked to",
+     "tail": "E5",
+     "reason": "The gut mycobiome is studied and reported as altered in multiple sclerosis, linking the microbiome to the disease."
+    },
+    {
+     "head": "E20",
+     "relation": "change abundance",
+     "tail": "E2",
+     "reason": "The altered mycobiome describes a change in the gut mycobiome abundance pattern in RRMS patients."
+    },
+    {
+     "head": "E8",
+     "relation": "compared to",
+     "tail": "E14",
+     "reason": "The mycobiome and the bacterial microbiome are compared in their associations and ratio in RRMS patients."
+    },
+    {
+     "head": "E2",
+     "relation": "located in",
+     "tail": "E1",
+     "reason": "The gut mycobiome is reported as altered within the multiple sclerosis patients."
+    },
+    {
+     "head": "E8",
+     "relation": "used by",
+     "tail": "E17",
+     "reason": "The mycobiome is profiled using Internal Transcribed Spacer 2 sequencing."
+    },
+    {
+     "head": "E8",
+     "relation": "used by",
+     "tail": "E18",
+     "reason": "The mycobiome is profiled using ITS2, the abbreviation of the same technique."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 4,
+  "errors": [
+   {
+    "id": "X46",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E14",
+     "used by",
+     "E19"
+    ],
+    "reference": null,
+    "reason": "The bacterial microbiome is analysed using 16S rRNA sequencing.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X47",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "is linked to",
+     "E11"
+    ],
+    "reference": null,
+    "reason": "The gut mycobiome is characterized and compared in RRMS patients versus healthy controls, linking it to the disease.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X48",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E5",
+     "target",
+     "E1"
+    ],
+    "reference": null,
+    "reason": "The Multiple sclerosis patient group is defined by the multiple sclerosis condition.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X49",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E8",
+     "is linked to",
+     "E12"
+    ],
+    "reference": null,
+    "reason": "The mycobiome is studied in RRMS patients and found altered compared with healthy controls, linking it to RRMS.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X50",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E11",
+     "target",
+     "E10"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X51",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E12",
+     "target",
+     "E10"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X52",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E12",
+     "target",
+     "E15"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X53",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E14",
+     "located in",
+     "E10"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X54",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E14",
+     "located in",
+     "E15"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X55",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "located in",
+     "E10"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X56",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "located in",
+     "E13"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X57",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E20",
+     "target",
+     "E15"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X58",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E5",
+     "target",
+     "E21"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X59",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E8",
+     "located in",
+     "E15"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "37571393",
+  "first": {
+   "relations": [
+    {
+     "head": "E11",
+     "relation": "change expression",
+     "tail": "E35",
+     "reason": "Phytochemicals are said to modulate the dysfunction of key genes, including TREM2."
+    },
+    {
+     "head": "E11",
+     "relation": "change expression",
+     "tail": "E36",
+     "reason": "Phytochemicals are said to modulate the dysfunction of key genes, including C3."
+    },
+    {
+     "head": "E11",
+     "relation": "change expression",
+     "tail": "E37",
+     "reason": "Phytochemicals are said to modulate the dysfunction of key genes, including C3aR1."
+    },
+    {
+     "head": "E11",
+     "relation": "change expression",
+     "tail": "E38",
+     "reason": "Phytochemicals are said to modulate the dysfunction of key genes, including TNFA."
+    },
+    {
+     "head": "E11",
+     "relation": "change expression",
+     "tail": "E39",
+     "reason": "Phytochemicals are said to modulate the dysfunction of key genes, including NF-kb."
+    },
+    {
+     "head": "E11",
+     "relation": "change expression",
+     "tail": "E40",
+     "reason": "Phytochemicals are said to modulate the dysfunction of key genes, including TGFB1&2."
+    },
+    {
+     "head": "E11",
+     "relation": "change expression",
+     "tail": "E41",
+     "reason": "Phytochemicals are said to modulate the dysfunction of key genes, including SIRT1&6."
+    },
+    {
+     "head": "E11",
+     "relation": "change expression",
+     "tail": "E42",
+     "reason": "Phytochemicals are said to modulate the dysfunction of key genes, including HMGB1."
+    },
+    {
+     "head": "E11",
+     "relation": "change expression",
+     "tail": "E43",
+     "reason": "Phytochemicals are said to modulate the dysfunction of key genes, including STING."
+    },
+    {
+     "head": "E11",
+     "relation": "influence",
+     "tail": "E44",
+     "reason": "Phytochemicals are reported to slow the progression of age-related brain diseases."
+    },
+    {
+     "head": "E11",
+     "relation": "influence",
+     "tail": "E12",
+     "reason": "Phytochemicals are said to modulate age-associated molecular dysfunctions."
+    },
+    {
+     "head": "E13",
+     "relation": "affect",
+     "tail": "E7",
+     "reason": "Microglia gene dysregulation is listed among factors playing roles in neurodegeneration."
+    },
+    {
+     "head": "E14",
+     "relation": "affect",
+     "tail": "E7",
+     "reason": "Neuroinflammation is listed among factors playing roles in neurodegeneration."
+    },
+    {
+     "head": "E15",
+     "relation": "affect",
+     "tail": "E7",
+     "reason": "Telomere attrition is listed among factors playing roles in neurodegeneration."
+    },
+    {
+     "head": "E16",
+     "relation": "affect",
+     "tail": "E7",
+     "reason": "Neuronal stem cell degradation is listed among factors playing roles in neurodegeneration."
+    },
+    {
+     "head": "E17",
+     "relation": "affect",
+     "tail": "E7",
+     "reason": "Vascular system dysfunction is listed among factors playing roles in neurodegeneration."
+    },
+    {
+     "head": "E18",
+     "relation": "affect",
+     "tail": "E7",
+     "reason": "Loss of X chromosome inactivation is listed among factors playing roles in neurodegeneration."
+    },
+    {
+     "head": "E20",
+     "relation": "affect",
+     "tail": "E7",
+     "reason": "Gut microbiome dysbiosis is listed among factors playing roles in neurodegeneration."
+    },
+    {
+     "head": "E18",
+     "relation": "target",
+     "tail": "E19",
+     "reason": "Loss of X chromosome inactivation is characterised in females."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "18 of your 19 relations are in the reference.\nNot in the reference, in either direction: E20 -[affect]-> E7.\nThe reference has 23 relation(s) you did not report. Their head entities: E2 \"Phytochemicals\" (dietary supplement), E4 \"neurodegenerative, inflammatory, metabolic, and cardiovascular diseases\" (DDF), E5 \"cancer\" (DDF), E6 \"senescence\" (DDF), E7 \"neurodegeneration\" (DDF), E8 \"age-associated brain diseases\" (DDF), E10 \"nutrients\" (dietary supplement), E21 \"curcumin\" (dietary supplement), E22 \"EGCG\" (dietary supplement), E23 \"fucoidan\" (dietary supplement), E24 \"galangin\" (dietary supplement), E25 \"astin C\" (dietary supplement), E26 \"apigenin\" (dietary supplement), E27 \"resveratrol\" (dietary supplement), E28 \"phytic acid\" (dietary supplement), E29 \"acacetin\" (dietary supplement), E30 \"daucosterol\" (dietary supplement), E31 \"silibinin\" (dietary supplement), E32 \"sulforaphane\" (dietary supplement), E33 \"withaferin A\" (dietary supplement), E34 \"betulinic acid\" (dietary supplement), E45 \"neurodegenerative diseases\" (DDF).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E11",
+     "relation": "change expression",
+     "tail": "E35",
+     "reason": "Phytochemicals are said to modulate the dysfunction of key genes, including TREM2."
+    },
+    {
+     "head": "E11",
+     "relation": "change expression",
+     "tail": "E36",
+     "reason": "Phytochemicals are said to modulate the dysfunction of key genes, including C3."
+    },
+    {
+     "head": "E11",
+     "relation": "change expression",
+     "tail": "E37",
+     "reason": "Phytochemicals are said to modulate the dysfunction of key genes, including C3aR1."
+    },
+    {
+     "head": "E11",
+     "relation": "change expression",
+     "tail": "E38",
+     "reason": "Phytochemicals are said to modulate the dysfunction of key genes, including TNFA."
+    },
+    {
+     "head": "E11",
+     "relation": "change expression",
+     "tail": "E39",
+     "reason": "Phytochemicals are said to modulate the dysfunction of key genes, including NF-kb."
+    },
+    {
+     "head": "E11",
+     "relation": "change expression",
+     "tail": "E40",
+     "reason": "Phytochemicals are said to modulate the dysfunction of key genes, including TGFB1&2."
+    },
+    {
+     "head": "E11",
+     "relation": "change expression",
+     "tail": "E41",
+     "reason": "Phytochemicals are said to modulate the dysfunction of key genes, including SIRT1&6."
+    },
+    {
+     "head": "E11",
+     "relation": "change expression",
+     "tail": "E42",
+     "reason": "Phytochemicals are said to modulate the dysfunction of key genes, including HMGB1."
+    },
+    {
+     "head": "E11",
+     "relation": "change expression",
+     "tail": "E43",
+     "reason": "Phytochemicals are said to modulate the dysfunction of key genes, including STING."
+    },
+    {
+     "head": "E11",
+     "relation": "influence",
+     "tail": "E44",
+     "reason": "Phytochemicals are reported to slow the progression of age-related brain diseases."
+    },
+    {
+     "head": "E11",
+     "relation": "influence",
+     "tail": "E12",
+     "reason": "Phytochemicals are said to modulate age-associated molecular dysfunctions."
+    },
+    {
+     "head": "E13",
+     "relation": "affect",
+     "tail": "E7",
+     "reason": "Microglia gene dysregulation is listed among factors playing roles in neurodegeneration."
+    },
+    {
+     "head": "E14",
+     "relation": "affect",
+     "tail": "E7",
+     "reason": "Neuroinflammation is listed among factors playing roles in neurodegeneration."
+    },
+    {
+     "head": "E15",
+     "relation": "affect",
+     "tail": "E7",
+     "reason": "Telomere attrition is listed among factors playing roles in neurodegeneration."
+    },
+    {
+     "head": "E16",
+     "relation": "affect",
+     "tail": "E7",
+     "reason": "Neuronal stem cell degradation is listed among factors playing roles in neurodegeneration."
+    },
+    {
+     "head": "E17",
+     "relation": "affect",
+     "tail": "E7",
+     "reason": "Vascular system dysfunction is listed among factors playing roles in neurodegeneration."
+    },
+    {
+     "head": "E18",
+     "relation": "affect",
+     "tail": "E7",
+     "reason": "Loss of X chromosome inactivation is listed among factors playing roles in neurodegeneration."
+    },
+    {
+     "head": "E18",
+     "relation": "target",
+     "tail": "E19",
+     "reason": "Loss of X chromosome inactivation is characterised in females."
+    },
+    {
+     "head": "E2",
+     "relation": "influence",
+     "tail": "E45",
+     "reason": "Phytochemicals are proposed as nutritional strategies to manage neurodegenerative diseases."
+    },
+    {
+     "head": "E10",
+     "relation": "influence",
+     "tail": "E45",
+     "reason": "Nutrients are proposed as nutritional strategies to manage neurodegenerative diseases."
+    },
+    {
+     "head": "E21",
+     "relation": "influence",
+     "tail": "E45",
+     "reason": "Curcumin is a phytochemical whose preventive or therapeutic benefits concern neurodegenerative diseases."
+    },
+    {
+     "head": "E22",
+     "relation": "influence",
+     "tail": "E45",
+     "reason": "EGCG is a phytochemical whose preventive or therapeutic benefits concern neurodegenerative diseases."
+    },
+    {
+     "head": "E23",
+     "relation": "influence",
+     "tail": "E45",
+     "reason": "Fucoidan is a phytochemical whose preventive or therapeutic benefits concern neurodegenerative diseases."
+    },
+    {
+     "head": "E24",
+     "relation": "influence",
+     "tail": "E45",
+     "reason": "Galangin is a phytochemical whose preventive or therapeutic benefits concern neurodegenerative diseases."
+    },
+    {
+     "head": "E25",
+     "relation": "influence",
+     "tail": "E45",
+     "reason": "Astin C is a phytochemical whose preventive or therapeutic benefits concern neurodegenerative diseases."
+    },
+    {
+     "head": "E26",
+     "relation": "influence",
+     "tail": "E45",
+     "reason": "Apigenin is a phytochemical whose preventive or therapeutic benefits concern neurodegenerative diseases."
+    },
+    {
+     "head": "E27",
+     "relation": "influence",
+     "tail": "E45",
+     "reason": "Resveratrol is a phytochemical whose preventive or therapeutic benefits concern neurodegenerative diseases."
+    },
+    {
+     "head": "E28",
+     "relation": "influence",
+     "tail": "E45",
+     "reason": "Phytic acid is a phytochemical whose preventive or therapeutic benefits concern neurodegenerative diseases."
+    },
+    {
+     "head": "E29",
+     "relation": "influence",
+     "tail": "E45",
+     "reason": "Acacetin is a phytochemical whose preventive or therapeutic benefits concern neurodegenerative diseases."
+    },
+    {
+     "head": "E30",
+     "relation": "influence",
+     "tail": "E45",
+     "reason": "Daucosterol is a phytochemical whose preventive or therapeutic benefits concern neurodegenerative diseases."
+    },
+    {
+     "head": "E31",
+     "relation": "influence",
+     "tail": "E45",
+     "reason": "Silibinin is a phytochemical whose preventive or therapeutic benefits concern neurodegenerative diseases."
+    },
+    {
+     "head": "E32",
+     "relation": "influence",
+     "tail": "E45",
+     "reason": "Sulforaphane is a phytochemical whose preventive or therapeutic benefits concern neurodegenerative diseases."
+    },
+    {
+     "head": "E33",
+     "relation": "influence",
+     "tail": "E45",
+     "reason": "Withaferin A is a phytochemical whose preventive or therapeutic benefits concern neurodegenerative diseases."
+    },
+    {
+     "head": "E34",
+     "relation": "influence",
+     "tail": "E45",
+     "reason": "Betulinic acid is a phytochemical whose preventive or therapeutic benefits concern neurodegenerative diseases."
+    },
+    {
+     "head": "E45",
+     "relation": "target",
+     "tail": "E46",
+     "reason": "Neurodegenerative diseases are the condition targeted in humans by the proposed nutritional strategies."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 16,
+  "errors": [
+   {
+    "id": "X60",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E20",
+     "affect",
+     "E7"
+    ],
+    "reference": null,
+    "reason": "Gut microbiome dysbiosis is listed among factors playing roles in neurodegeneration.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X61",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E10",
+     "influence",
+     "E12"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X62",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "influence",
+     "E1"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X63",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E21",
+     "change expression",
+     "E35"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X64",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E21",
+     "change expression",
+     "E36"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X65",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E22",
+     "change expression",
+     "E35"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X66",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E23",
+     "change expression",
+     "E35"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X67",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E24",
+     "change expression",
+     "E35"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X68",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E25",
+     "change expression",
+     "E35"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X69",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E26",
+     "change expression",
+     "E35"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X70",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E27",
+     "change expression",
+     "E35"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X71",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E28",
+     "change expression",
+     "E35"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X72",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E29",
+     "change expression",
+     "E35"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X73",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E30",
+     "change expression",
+     "E35"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X74",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E31",
+     "change expression",
+     "E35"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X75",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E32",
+     "change expression",
+     "E35"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X76",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E33",
+     "change expression",
+     "E35"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X77",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E34",
+     "change expression",
+     "E35"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X78",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "affect",
+     "E3"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X79",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E45",
+     "target",
+     "E46"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X80",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E5",
+     "is a",
+     "E3"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X81",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E6",
+     "affect",
+     "E9"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X82",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E7",
+     "affect",
+     "E9"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X83",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E8",
+     "affect",
+     "E7"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "33318317",
+  "first": {
+   "relations": [
+    {
+     "head": "E12",
+     "relation": "influence",
+     "tail": "E11",
+     "reason": "Ruminococcus abundance is reported as cognition-score-dependent, so it is recorded as influencing cognitive impairment."
+    },
+    {
+     "head": "E21",
+     "relation": "influence",
+     "tail": "E11",
+     "reason": "Coprococcus abundance is reported as tied to cognitive test scores, so it is recorded as influencing cognitive impairment."
+    },
+    {
+     "head": "E26",
+     "relation": "influence",
+     "tail": "E11",
+     "reason": "Parabacteroides abundance is reported as tied to cognitive test scores, so it is recorded as influencing cognitive impairment."
+    },
+    {
+     "head": "E27",
+     "relation": "influence",
+     "tail": "E11",
+     "reason": "Fusobacterium abundance is reported as tied to cognitive test scores, so it is recorded as influencing cognitive impairment."
+    },
+    {
+     "head": "E28",
+     "relation": "influence",
+     "tail": "E11",
+     "reason": "Enterobacteriaceae abundance is reported as tied to cognitive test scores, so it is recorded as influencing cognitive impairment."
+    },
+    {
+     "head": "E29",
+     "relation": "influence",
+     "tail": "E11",
+     "reason": "Ruminococcaceae abundance is reported as tied to cognitive test scores, so it is recorded as influencing cognitive impairment."
+    },
+    {
+     "head": "E30",
+     "relation": "influence",
+     "tail": "E11",
+     "reason": "Phascolarctobacterium abundance is reported as tied to cognitive test scores, so it is recorded as influencing cognitive impairment."
+    },
+    {
+     "head": "E3",
+     "relation": "is linked to",
+     "tail": "E11",
+     "reason": "Cognitive impairment is reported as associated with changes in the gut microbiota profile."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "0 of your 8 relations are in the reference.\nNot in the reference, in either direction: E12 -[influence]-> E11; E21 -[influence]-> E11; E26 -[influence]-> E11; E27 -[influence]-> E11; E28 -[influence]-> E11; E29 -[influence]-> E11; E3 -[is linked to]-> E11; E30 -[influence]-> E11.\nThe reference has 6 relation(s) you did not report. Their head entities: E1 \"mild cognitive impairment\" (DDF), E3 \"gut microbiota\" (microbiome), E7 \"Elderly patients\" (human), E32 \"gut microbes\" (microbiome).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E7",
+     "relation": "used by",
+     "tail": "E9",
+     "reason": "Elderly patients were assessed with neuropsychological assessments, so the human group uses this technique."
+    },
+    {
+     "head": "E7",
+     "relation": "used by",
+     "tail": "E10",
+     "reason": "Inflammatory markers were tested in the elderly patient group."
+    },
+    {
+     "head": "E7",
+     "relation": "used by",
+     "tail": "E8",
+     "reason": "Elderly patients underwent the randomized-control trial of mindful awareness practice."
+    },
+    {
+     "head": "E1",
+     "relation": "target",
+     "tail": "E7",
+     "reason": "The elderly patient group is defined by a diagnosis of mild cognitive impairment."
+    },
+    {
+     "head": "E3",
+     "relation": "is linked to",
+     "tail": "E1",
+     "reason": "Gut microbiota profiles are examined in relation to mild cognitive impairment in the study cohort."
+    },
+    {
+     "head": "E32",
+     "relation": "is linked to",
+     "tail": "E1",
+     "reason": "Gut microbes are reported to shift with cognitive status, linking them to mild cognitive impairment."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 2,
+  "errors": [
+   {
+    "id": "X84",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E12",
+     "influence",
+     "E11"
+    ],
+    "reference": null,
+    "reason": "Ruminococcus abundance is reported as cognition-score-dependent, so it is recorded as influencing cognitive impairment.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X85",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E21",
+     "influence",
+     "E11"
+    ],
+    "reference": null,
+    "reason": "Coprococcus abundance is reported as tied to cognitive test scores, so it is recorded as influencing cognitive impairment.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X86",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E26",
+     "influence",
+     "E11"
+    ],
+    "reference": null,
+    "reason": "Parabacteroides abundance is reported as tied to cognitive test scores, so it is recorded as influencing cognitive impairment.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X87",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E27",
+     "influence",
+     "E11"
+    ],
+    "reference": null,
+    "reason": "Fusobacterium abundance is reported as tied to cognitive test scores, so it is recorded as influencing cognitive impairment.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X88",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E28",
+     "influence",
+     "E11"
+    ],
+    "reference": null,
+    "reason": "Enterobacteriaceae abundance is reported as tied to cognitive test scores, so it is recorded as influencing cognitive impairment.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X89",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E29",
+     "influence",
+     "E11"
+    ],
+    "reference": null,
+    "reason": "Ruminococcaceae abundance is reported as tied to cognitive test scores, so it is recorded as influencing cognitive impairment.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X90",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E3",
+     "is linked to",
+     "E11"
+    ],
+    "reference": null,
+    "reason": "Cognitive impairment is reported as associated with changes in the gut microbiota profile.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X91",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E30",
+     "influence",
+     "E11"
+    ],
+    "reference": null,
+    "reason": "Phascolarctobacterium abundance is reported as tied to cognitive test scores, so it is recorded as influencing cognitive impairment.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X92",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "target",
+     "E7"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X93",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "located in",
+     "E4"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X94",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E32",
+     "located in",
+     "E4"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X95",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E7",
+     "used by",
+     "E10"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X96",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E7",
+     "used by",
+     "E8"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X97",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E7",
+     "used by",
+     "E9"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "38059755",
+  "first": {
+   "relations": [
+    {
+     "head": "E7",
+     "relation": "influence",
+     "tail": "E8",
+     "reason": "SF shows a positive association with executive function, so the chemical is recorded as influencing that condition."
+    },
+    {
+     "head": "E7",
+     "relation": "influence",
+     "tail": "E9",
+     "reason": "SF is positively associated with EF (executive function), recorded as influence."
+    },
+    {
+     "head": "E7",
+     "relation": "influence",
+     "tail": "E3",
+     "reason": "The text states the associations of SF with cognition, so SF is recorded as influencing cognition."
+    },
+    {
+     "head": "E21",
+     "relation": "influence",
+     "tail": "E8",
+     "reason": "Klebsiella pneumoniae is negatively associated with executive function, recorded as bacteria influencing the condition."
+    },
+    {
+     "head": "E22",
+     "relation": "influence",
+     "tail": "E8",
+     "reason": "Klebsiella michiganensis is negatively associated with executive function."
+    },
+    {
+     "head": "E23",
+     "relation": "influence",
+     "tail": "E8",
+     "reason": "Unclassified Escherichia is negatively associated with executive function."
+    },
+    {
+     "head": "E20",
+     "relation": "influence",
+     "tail": "E8",
+     "reason": "The Proteobacteria phylum is negatively associated with executive function."
+    },
+    {
+     "head": "E21",
+     "relation": "interact",
+     "tail": "E7",
+     "reason": "Klebsiella pneumoniae is negatively associated with SF, recorded as a bacteria-chemical interaction."
+    },
+    {
+     "head": "E22",
+     "relation": "interact",
+     "tail": "E7",
+     "reason": "Klebsiella michiganensis is negatively associated with SF."
+    },
+    {
+     "head": "E23",
+     "relation": "interact",
+     "tail": "E7",
+     "reason": "Unclassified Escherichia is negatively associated with SF."
+    },
+    {
+     "head": "E20",
+     "relation": "interact",
+     "tail": "E7",
+     "reason": "The Proteobacteria phylum is negatively associated with SF."
+    },
+    {
+     "head": "E24",
+     "relation": "influence",
+     "tail": "E9",
+     "reason": "Phenylacetylglutamine is negatively associated with EF."
+    },
+    {
+     "head": "E24",
+     "relation": "influence",
+     "tail": "E26",
+     "reason": "Phenylacetylglutamine is negatively associated with semantic memory."
+    },
+    {
+     "head": "E27",
+     "relation": "influence",
+     "tail": "E9",
+     "reason": "Ureidobutyric acid is negatively associated with EF."
+    },
+    {
+     "head": "E27",
+     "relation": "influence",
+     "tail": "E26",
+     "reason": "Ureidobutyric acid is negatively associated with semantic memory."
+    },
+    {
+     "head": "E28",
+     "relation": "influence",
+     "tail": "E9",
+     "reason": "19,20-DiHDPA is negatively associated with EF."
+    },
+    {
+     "head": "E28",
+     "relation": "influence",
+     "tail": "E26",
+     "reason": "19,20-DiHDPA is negatively associated with semantic memory."
+    },
+    {
+     "head": "E30",
+     "relation": "influence",
+     "tail": "E9",
+     "reason": "Plasma eicosapentaenoic acid is positively associated with EF."
+    },
+    {
+     "head": "E30",
+     "relation": "influence",
+     "tail": "E26",
+     "reason": "Plasma eicosapentaenoic acid is positively associated with semantic memory."
+    },
+    {
+     "head": "E1",
+     "relation": "is linked to",
+     "tail": "E3",
+     "reason": "The gut microbiota is linked to cognition in the text."
+    },
+    {
+     "head": "E6",
+     "relation": "is linked to",
+     "tail": "E3",
+     "reason": "The gut microbiota plays a critical role in iron metabolism and cognition."
+    },
+    {
+     "head": "E16",
+     "relation": "used by",
+     "tail": "E18",
+     "reason": "The gut microbiome was analyzed using shotgun metagenomics."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "21 of your 22 relations are in the reference.\nNot in the reference, in either direction: E16 -[used by]-> E18.\nThe reference has 11 relation(s) you did not report. Their head entities: E2 \"serum ferritin\" (chemical), E4 \"Iron\" (chemical), E24 \"phenylacetylglutamine\" (chemical), E27 \"ureidobutyric acid\" (chemical), E28 \"19,20-DiHDPA\" (chemical), E29 \"DHA-derived oxylipin\" (chemical), E30 \"plasma eicosapentaenoic acid\" (chemical), E31 \"microbial-derived metabolites\" (chemical).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E7",
+     "relation": "influence",
+     "tail": "E8",
+     "reason": "SF shows a positive association with executive function, so the chemical is recorded as influencing that condition."
+    },
+    {
+     "head": "E7",
+     "relation": "influence",
+     "tail": "E9",
+     "reason": "SF is positively associated with EF (executive function), recorded as influence."
+    },
+    {
+     "head": "E7",
+     "relation": "influence",
+     "tail": "E3",
+     "reason": "The text states the associations of SF with cognition, so SF is recorded as influencing cognition."
+    },
+    {
+     "head": "E2",
+     "relation": "influence",
+     "tail": "E3",
+     "reason": "Serum ferritin is the same measure as SF and is linked with cognition, so it is recorded as influencing cognition."
+    },
+    {
+     "head": "E2",
+     "relation": "influence",
+     "tail": "E8",
+     "reason": "Serum ferritin is positively associated with executive function."
+    },
+    {
+     "head": "E4",
+     "relation": "influence",
+     "tail": "E3",
+     "reason": "The text describes an iron-microbiome-cognition crosstalk, so iron is recorded as influencing cognition."
+    },
+    {
+     "head": "E4",
+     "relation": "impact",
+     "tail": "E6",
+     "reason": "Iron is described as playing a role in iron metabolism with the gut microbiota, a chemical impacting the microbiome."
+    },
+    {
+     "head": "E21",
+     "relation": "influence",
+     "tail": "E8",
+     "reason": "Klebsiella pneumoniae is negatively associated with executive function, recorded as bacteria influencing the condition."
+    },
+    {
+     "head": "E22",
+     "relation": "influence",
+     "tail": "E8",
+     "reason": "Klebsiella michiganensis is negatively associated with executive function."
+    },
+    {
+     "head": "E23",
+     "relation": "influence",
+     "tail": "E8",
+     "reason": "Unclassified Escherichia is negatively associated with executive function."
+    },
+    {
+     "head": "E20",
+     "relation": "influence",
+     "tail": "E8",
+     "reason": "The Proteobacteria phylum is negatively associated with executive function."
+    },
+    {
+     "head": "E21",
+     "relation": "interact",
+     "tail": "E7",
+     "reason": "Klebsiella pneumoniae is negatively associated with SF, recorded as a bacteria-chemical interaction."
+    },
+    {
+     "head": "E22",
+     "relation": "interact",
+     "tail": "E7",
+     "reason": "Klebsiella michiganensis is negatively associated with SF."
+    },
+    {
+     "head": "E23",
+     "relation": "interact",
+     "tail": "E7",
+     "reason": "Unclassified Escherichia is negatively associated with SF."
+    },
+    {
+     "head": "E20",
+     "relation": "interact",
+     "tail": "E7",
+     "reason": "The Proteobacteria phylum is negatively associated with SF."
+    },
+    {
+     "head": "E24",
+     "relation": "influence",
+     "tail": "E9",
+     "reason": "Phenylacetylglutamine is negatively associated with EF."
+    },
+    {
+     "head": "E24",
+     "relation": "influence",
+     "tail": "E26",
+     "reason": "Phenylacetylglutamine is negatively associated with semantic memory."
+    },
+    {
+     "head": "E24",
+     "relation": "interact",
+     "tail": "E7",
+     "reason": "Phenylacetylglutamine is negatively associated with SF, a chemical-chemical association."
+    },
+    {
+     "head": "E27",
+     "relation": "influence",
+     "tail": "E9",
+     "reason": "Ureidobutyric acid is negatively associated with EF."
+    },
+    {
+     "head": "E27",
+     "relation": "influence",
+     "tail": "E26",
+     "reason": "Ureidobutyric acid is negatively associated with semantic memory."
+    },
+    {
+     "head": "E27",
+     "relation": "interact",
+     "tail": "E7",
+     "reason": "Ureidobutyric acid is negatively associated with SF."
+    },
+    {
+     "head": "E28",
+     "relation": "influence",
+     "tail": "E9",
+     "reason": "19,20-DiHDPA is negatively associated with EF."
+    },
+    {
+     "head": "E28",
+     "relation": "influence",
+     "tail": "E26",
+     "reason": "19,20-DiHDPA is negatively associated with semantic memory."
+    },
+    {
+     "head": "E28",
+     "relation": "interact",
+     "tail": "E7",
+     "reason": "19,20-DiHDPA is negatively associated with SF."
+    },
+    {
+     "head": "E29",
+     "relation": "influence",
+     "tail": "E9",
+     "reason": "The DHA-derived oxylipin 19,20-DiHDPA is negatively associated with EF, so the class is recorded as influencing EF."
+    },
+    {
+     "head": "E29",
+     "relation": "influence",
+     "tail": "E26",
+     "reason": "The DHA-derived oxylipin is negatively associated with semantic memory."
+    },
+    {
+     "head": "E30",
+     "relation": "influence",
+     "tail": "E9",
+     "reason": "Plasma eicosapentaenoic acid is positively associated with EF."
+    },
+    {
+     "head": "E30",
+     "relation": "influence",
+     "tail": "E26",
+     "reason": "Plasma eicosapentaenoic acid is positively associated with semantic memory."
+    },
+    {
+     "head": "E30",
+     "relation": "interact",
+     "tail": "E7",
+     "reason": "Plasma eicosapentaenoic acid is associated with SF, a chemical-chemical association."
+    },
+    {
+     "head": "E31",
+     "relation": "influence",
+     "tail": "E3",
+     "reason": "The text says the associations of SF with cognition could be mediated by microbial-derived metabolites, so they are recorded as influencing cognition."
+    },
+    {
+     "head": "E1",
+     "relation": "is linked to",
+     "tail": "E3",
+     "reason": "The gut microbiota is linked to cognition in the text."
+    },
+    {
+     "head": "E6",
+     "relation": "is linked to",
+     "tail": "E3",
+     "reason": "The gut microbiota plays a critical role in iron metabolism and cognition."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 3,
+  "errors": [
+   {
+    "id": "X98",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E16",
+     "used by",
+     "E18"
+    ],
+    "reference": null,
+    "reason": "The gut microbiome was analyzed using shotgun metagenomics.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X99",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "influence",
+     "E8"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X100",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "influence",
+     "E9"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X101",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E24",
+     "interact",
+     "E7"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X102",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E27",
+     "interact",
+     "E7"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X103",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E28",
+     "interact",
+     "E7"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X104",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E29",
+     "influence",
+     "E26"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X105",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E29",
+     "influence",
+     "E9"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X106",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E29",
+     "interact",
+     "E7"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X107",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E30",
+     "interact",
+     "E7"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X108",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E31",
+     "influence",
+     "E3"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X109",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "interact",
+     "E5"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "30258234",
+  "first": {
+   "relations": [
+    {
+     "head": "E10",
+     "relation": "affect",
+     "tail": "E3",
+     "reason": "Injury to neurons is said to result from disruption of the sentinel or housekeeping functions."
+    },
+    {
+     "head": "E11",
+     "relation": "affect",
+     "tail": "E3",
+     "reason": "Injury to neurons is said to result from dysregulation of the defense function."
+    },
+    {
+     "head": "E2",
+     "relation": "affect",
+     "tail": "E3",
+     "reason": "Injury to neurons is said to result from neuroinflammation."
+    },
+    {
+     "head": "E15",
+     "relation": "affect",
+     "tail": "E3",
+     "reason": "Peripheral systemic inflammation can alter the progression of neuronal injury."
+    },
+    {
+     "head": "E16",
+     "relation": "is linked to",
+     "tail": "E3",
+     "reason": "The gut microbiome is said to alter the progression of neuronal injury from the periphery."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "3 of your 5 relations are in the reference.\nNot in the reference, in either direction: E15 -[affect]-> E3; E16 -[is linked to]-> E3.\nThe reference has 7 relation(s) you did not report. Their head entities: E3 \"Injury to neurons\" (DDF), E16 \"gut microbiome\" (microbiome).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E10",
+     "relation": "affect",
+     "tail": "E3",
+     "reason": "Injury to neurons is said to result from disruption of the sentinel or housekeeping functions."
+    },
+    {
+     "head": "E11",
+     "relation": "affect",
+     "tail": "E3",
+     "reason": "Injury to neurons is said to result from dysregulation of the defense function."
+    },
+    {
+     "head": "E2",
+     "relation": "affect",
+     "tail": "E3",
+     "reason": "Injury to neurons is said to result from neuroinflammation."
+    },
+    {
+     "head": "E3",
+     "relation": "affect",
+     "tail": "E4",
+     "reason": "Neuronal injury is described as occurring in Alzheimer's disease."
+    },
+    {
+     "head": "E3",
+     "relation": "affect",
+     "tail": "E5",
+     "reason": "Neuronal injury is described as occurring in Parkinson's disease."
+    },
+    {
+     "head": "E3",
+     "relation": "affect",
+     "tail": "E6",
+     "reason": "Neuronal injury is described as occurring in Huntington's disease."
+    },
+    {
+     "head": "E3",
+     "relation": "affect",
+     "tail": "E7",
+     "reason": "Neuronal injury is described as occurring in amyotrophic lateral sclerosis."
+    },
+    {
+     "head": "E3",
+     "relation": "affect",
+     "tail": "E8",
+     "reason": "Neuronal injury is described as occurring in frontotemporal dementia."
+    },
+    {
+     "head": "E3",
+     "relation": "affect",
+     "tail": "E9",
+     "reason": "Neuronal injury is described as occurring in chronic traumatic encephalopathy."
+    },
+    {
+     "head": "E16",
+     "relation": "is linked to",
+     "tail": "E1",
+     "reason": "The gut microbiome is said to influence the initiation or progression of neurodegeneration through peripheral interference."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X110",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E15",
+     "affect",
+     "E3"
+    ],
+    "reference": null,
+    "reason": "Peripheral systemic inflammation can alter the progression of neuronal injury.",
+    "status": "fixed",
+    "comment": "The text says systemic inflammation can alter progression of injury, but the annotators did not record a relation here, likely because the sentence is a general peripheral-influence statement that is not tied to a specific neuronal injury relation in the annotation scheme. The Extractor should only link entities where the text makes a direct, specific causal or association claim between those two entity mentions, and treat 'peripheral interference' statements about injury as non-annotated background. The Extractor's 'affect' label was also an over-read of a hedged, general sentence."
+   },
+   {
+    "id": "X111",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E16",
+     "is linked to",
+     "E3"
+    ],
+    "reference": null,
+    "reason": "The gut microbiome is said to alter the progression of neuronal injury from the periphery.",
+    "status": "fixed",
+    "comment": "The reference treats the gut microbiome's influence on injury as not a direct link to 'Injury to neurons'; the annotators appear to have linked the microbiome only to the overarching entity neurodegeneration (see X112). The Extractor's hedged 'is said to alter' phrasing from the periphery does not license a relation to the injury entity. Relations should target the entity the sentence is primarily about, which here is neurodegeneration, not the intermediate injury mention."
+   },
+   {
+    "id": "X112",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E16",
+     "is linked to",
+     "E1"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The sentence 'Initiation or exacerbation of neurodegeneration results from an imbalance...' and the preceding 'Peripheral interference from ... the gut microbiome can also alter progression of such injury' together establish that the microbiome is linked to neurodegeneration as the disease-level entity. The Extractor should recognize that the microbiome's influence on progression of the overall disease is annotated at the neurodegeneration level, even when the sentence names injury as the proximal object."
+   },
+   {
+    "id": "X113",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "affect",
+     "E4"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The sentence 'Injury to neurons in Alzheimer's, Parkinson's, ... results from ...' is a list construction where the injury entity is the subject and each named disease is a disease it occurs in. The annotators recorded an affect-type link from the injury entity to each disease in the list. The Extractor should treat such coordinated disease lists as one relation per listed disease, not skip them as general background."
+   },
+   {
+    "id": "X114",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "affect",
+     "E5"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "This is the same list construction as Alzheimer's: 'Injury to neurons in ... Parkinson's ... results from' makes Parkinson's a disease in which the injury occurs. The reference records the link, so the Extractor should apply the same rule to each disease in the enumerated list rather than selecting only some."
+   },
+   {
+    "id": "X115",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "affect",
+     "E6"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "Huntington's appears in the same enumerated list governed by 'Injury to neurons in'. The reference annotates each disease in such a list as affected by the injury entity, so the Extractor should report it for every listed disease."
+   },
+   {
+    "id": "X116",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "affect",
+     "E7"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "ALS appears in the second part of the coordinated list ('as well as in amyotrophic lateral sclerosis, frontotemporal dementia, and chronic traumatic encephalopathy') under the same governing phrase 'Injury to neurons in'. The annotators linked every disease in the list, so the Extractor should not stop after the first list segment."
+   },
+   {
+    "id": "X117",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "affect",
+     "E8"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "Frontotemporal dementia is in the second coordinated segment of the same list governed by 'Injury to neurons in'. The reference records the injury-to-disease link here, so the Extractor should cover the full list including the later items."
+   },
+   {
+    "id": "X118",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "affect",
+     "E9"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "Chronic traumatic encephalopathy is the last item in the same list governed by 'Injury to neurons in'. The reference annotates it, so the Extractor should apply the list rule through the final element rather than omitting the trailing items."
+   }
+  ]
+ },
+ {
+  "item": "36442206",
+  "first": {
+   "relations": [
+    {
+     "head": "E3",
+     "relation": "is linked to",
+     "tail": "E4",
+     "reason": "The text connects the gut microbiome to Parkinson's disease etiology."
+    },
+    {
+     "head": "E3",
+     "relation": "is linked to",
+     "tail": "E5",
+     "reason": "The study explores the association between the gut microbiome and PD."
+    },
+    {
+     "head": "E4",
+     "relation": "target",
+     "tail": "E8",
+     "reason": "The PD patient group is defined by the Parkinson's disease condition."
+    },
+    {
+     "head": "E5",
+     "relation": "target",
+     "tail": "E8",
+     "reason": "The PD patient group is defined by the PD condition."
+    },
+    {
+     "head": "E1",
+     "relation": "target",
+     "tail": "E8",
+     "reason": "The title's Parkinson's disease is the condition defining the PD patient group."
+    },
+    {
+     "head": "E11",
+     "relation": "located in",
+     "tail": "E8",
+     "reason": "The gut microbiome of PD patients is measured in that human group."
+    },
+    {
+     "head": "E11",
+     "relation": "used by",
+     "tail": "E10",
+     "reason": "Microbiome data were obtained through 16S rRNA gene sequencing."
+    },
+    {
+     "head": "E12",
+     "relation": "located in",
+     "tail": "E8",
+     "reason": "Proteobacteria abundance is reported in PD patients."
+    },
+    {
+     "head": "E13",
+     "relation": "located in",
+     "tail": "E8",
+     "reason": "Verrucomicrobiota abundance is reported in PD patients."
+    },
+    {
+     "head": "E14",
+     "relation": "located in",
+     "tail": "E8",
+     "reason": "Actinobacteria abundance is reported in PD patients."
+    },
+    {
+     "head": "E15",
+     "relation": "located in",
+     "tail": "E8",
+     "reason": "Akkermansia abundance is reported in PD patients."
+    },
+    {
+     "head": "E16",
+     "relation": "located in",
+     "tail": "E8",
+     "reason": "Enterococcus abundance is reported in PD patients."
+    },
+    {
+     "head": "E17",
+     "relation": "located in",
+     "tail": "E8",
+     "reason": "Hungatella abundance is reported in PD patients."
+    },
+    {
+     "head": "E18",
+     "relation": "located in",
+     "tail": "E8",
+     "reason": "Ruminococcaceae abundance is reported in PD patients."
+    },
+    {
+     "head": "E21",
+     "relation": "located in",
+     "tail": "E8",
+     "reason": "The Synergistota phylum is measured in PD patients."
+    },
+    {
+     "head": "E21",
+     "relation": "influence",
+     "tail": "E20",
+     "reason": "The Synergistota phylum is associated with PD duration."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "2 of your 16 relations are in the reference.\nNot in the reference, in either direction: E1 -[target]-> E8; E11 -[located in]-> E8; E11 -[used by]-> E10; E12 -[located in]-> E8; E13 -[located in]-> E8; E14 -[located in]-> E8; E15 -[located in]-> E8; E16 -[located in]-> E8; E17 -[located in]-> E8; E18 -[located in]-> E8; E21 -[influence]-> E20; E21 -[located in]-> E8; E4 -[target]-> E8; E5 -[target]-> E8.\nThe reference has 7 relation(s) you did not report. Their head entities: E12 \"Proteobacteria\" (bacteria), E13 \"Verrucomicrobiota\" (bacteria), E14 \"Actinobacteria\" (bacteria), E15 \"Akkermansia\" (bacteria), E16 \"Enterococcus\" (bacteria), E17 \"Hungatella\" (bacteria), E18 \"Ruminococcaceae\" (bacteria).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E3",
+     "relation": "is linked to",
+     "tail": "E4",
+     "reason": "The text connects the gut microbiome to Parkinson's disease etiology."
+    },
+    {
+     "head": "E3",
+     "relation": "is linked to",
+     "tail": "E5",
+     "reason": "The study explores the association between the gut microbiome and PD."
+    },
+    {
+     "head": "E12",
+     "relation": "influence",
+     "tail": "E4",
+     "reason": "Proteobacteria abundance is reported as differing in PD patients, so it is recorded as influencing Parkinson's disease."
+    },
+    {
+     "head": "E13",
+     "relation": "influence",
+     "tail": "E4",
+     "reason": "Verrucomicrobiota abundance is reported as differing in PD patients, so it is recorded as influencing Parkinson's disease."
+    },
+    {
+     "head": "E14",
+     "relation": "influence",
+     "tail": "E4",
+     "reason": "Actinobacteria abundance is reported as differing in PD patients, so it is recorded as influencing Parkinson's disease."
+    },
+    {
+     "head": "E15",
+     "relation": "influence",
+     "tail": "E4",
+     "reason": "Akkermansia abundance is reported as differing in PD patients, so it is recorded as influencing Parkinson's disease."
+    },
+    {
+     "head": "E16",
+     "relation": "influence",
+     "tail": "E4",
+     "reason": "Enterococcus abundance is reported as differing in PD patients, so it is recorded as influencing Parkinson's disease."
+    },
+    {
+     "head": "E17",
+     "relation": "influence",
+     "tail": "E4",
+     "reason": "Hungatella abundance is reported as differing in PD patients, so it is recorded as influencing Parkinson's disease."
+    },
+    {
+     "head": "E18",
+     "relation": "influence",
+     "tail": "E4",
+     "reason": "Ruminococcaceae abundance is reported as differing in PD patients, so it is recorded as influencing Parkinson's disease."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 7,
+  "errors": [
+   {
+    "id": "X119",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "target",
+     "E8"
+    ],
+    "reference": null,
+    "reason": "The title's Parkinson's disease is the condition defining the PD patient group.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X120",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E11",
+     "located in",
+     "E8"
+    ],
+    "reference": null,
+    "reason": "The gut microbiome of PD patients is measured in that human group.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X121",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E11",
+     "used by",
+     "E10"
+    ],
+    "reference": null,
+    "reason": "Microbiome data were obtained through 16S rRNA gene sequencing.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X122",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E12",
+     "located in",
+     "E8"
+    ],
+    "reference": null,
+    "reason": "Proteobacteria abundance is reported in PD patients.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X123",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E13",
+     "located in",
+     "E8"
+    ],
+    "reference": null,
+    "reason": "Verrucomicrobiota abundance is reported in PD patients.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X124",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E14",
+     "located in",
+     "E8"
+    ],
+    "reference": null,
+    "reason": "Actinobacteria abundance is reported in PD patients.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X125",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E15",
+     "located in",
+     "E8"
+    ],
+    "reference": null,
+    "reason": "Akkermansia abundance is reported in PD patients.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X126",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E16",
+     "located in",
+     "E8"
+    ],
+    "reference": null,
+    "reason": "Enterococcus abundance is reported in PD patients.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X127",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E17",
+     "located in",
+     "E8"
+    ],
+    "reference": null,
+    "reason": "Hungatella abundance is reported in PD patients.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X128",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E18",
+     "located in",
+     "E8"
+    ],
+    "reference": null,
+    "reason": "Ruminococcaceae abundance is reported in PD patients.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X129",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E21",
+     "influence",
+     "E20"
+    ],
+    "reference": null,
+    "reason": "The Synergistota phylum is associated with PD duration.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X130",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E21",
+     "located in",
+     "E8"
+    ],
+    "reference": null,
+    "reason": "The Synergistota phylum is measured in PD patients.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X131",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E4",
+     "target",
+     "E8"
+    ],
+    "reference": null,
+    "reason": "The PD patient group is defined by the Parkinson's disease condition.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X132",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E5",
+     "target",
+     "E8"
+    ],
+    "reference": null,
+    "reason": "The PD patient group is defined by the PD condition.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X133",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E12",
+     "part of",
+     "E11"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X134",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E13",
+     "part of",
+     "E11"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X135",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E14",
+     "part of",
+     "E11"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X136",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E15",
+     "part of",
+     "E11"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X137",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E16",
+     "part of",
+     "E11"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X138",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E17",
+     "part of",
+     "E11"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X139",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E18",
+     "part of",
+     "E11"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "35083314",
+  "first": {
+   "relations": [
+    {
+     "head": "E9",
+     "relation": "used by",
+     "tail": "E10",
+     "reason": "Older subjects provided the duodenal aspirates used as the sampling technique in the study."
+    },
+    {
+     "head": "E8",
+     "relation": "located in",
+     "tail": "E7",
+     "reason": "The small intestinal microbiome is located in the small intestine."
+    },
+    {
+     "head": "E8",
+     "relation": "located in",
+     "tail": "E9",
+     "reason": "The small intestinal microbiome was measured and compared in the older subject group."
+    },
+    {
+     "head": "E11",
+     "relation": "located in",
+     "tail": "E9",
+     "reason": "Increased Proteobacteria abundance was reported in older subjects."
+    },
+    {
+     "head": "E12",
+     "relation": "located in",
+     "tail": "E9",
+     "reason": "Enterobacteriaceae abundance was reported in older subjects."
+    },
+    {
+     "head": "E13",
+     "relation": "located in",
+     "tail": "E9",
+     "reason": "Coliform genera were reported in older subjects."
+    },
+    {
+     "head": "E14",
+     "relation": "located in",
+     "tail": "E9",
+     "reason": "Escherichia was reported as associated with chronologic age in the human subjects."
+    },
+    {
+     "head": "E15",
+     "relation": "located in",
+     "tail": "E9",
+     "reason": "Klebsiella was reported as associated with medication use in the human subjects."
+    },
+    {
+     "head": "E16",
+     "relation": "located in",
+     "tail": "E9",
+     "reason": "Clostridium was reported as associated with number of diseases in the human subjects."
+    },
+    {
+     "head": "E17",
+     "relation": "located in",
+     "tail": "E9",
+     "reason": "Bilophila was reported as associated with number of diseases in the human subjects."
+    },
+    {
+     "head": "E18",
+     "relation": "located in",
+     "tail": "E9",
+     "reason": "Lactobacillus was reported as associated with chronologic age in the human subjects."
+    },
+    {
+     "head": "E19",
+     "relation": "located in",
+     "tail": "E9",
+     "reason": "Enterococcus was reported as associated with chronologic age in the human subjects."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "1 of your 12 relations are in the reference.\nNot in the reference, in either direction: E11 -[located in]-> E9; E12 -[located in]-> E9; E13 -[located in]-> E9; E14 -[located in]-> E9; E15 -[located in]-> E9; E16 -[located in]-> E9; E17 -[located in]-> E9; E18 -[located in]-> E9; E19 -[located in]-> E9; E8 -[located in]-> E7; E9 -[used by]-> E10.\nThe reference has 4 relation(s) you did not report. Their head entities: E2 \"Gut microbiome changes\" (DDF), E8 \"small intestinal microbiome\" (microbiome).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E8",
+     "relation": "located in",
+     "tail": "E9",
+     "reason": "The small intestinal microbiome was measured and compared in the older subject group."
+    },
+    {
+     "head": "E2",
+     "relation": "affect",
+     "tail": "E3",
+     "reason": "Gut microbiome changes are reported as implicated in age-related diseases."
+    },
+    {
+     "head": "E2",
+     "relation": "affect",
+     "tail": "E4",
+     "reason": "Gut microbiome changes are reported as implicated in Alzheimer's disease within age-related diseases."
+    },
+    {
+     "head": "E2",
+     "relation": "affect",
+     "tail": "E5",
+     "reason": "Gut microbiome changes are reported as implicated in Parkinson's disease within age-related diseases."
+    },
+    {
+     "head": "E2",
+     "relation": "target",
+     "tail": "E9",
+     "reason": "Gut microbiome changes are associated with human ageing, so the older subject group is the human group in which this condition is studied."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 1,
+  "errors": [
+   {
+    "id": "X140",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E11",
+     "located in",
+     "E9"
+    ],
+    "reference": null,
+    "reason": "Increased Proteobacteria abundance was reported in older subjects.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X141",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E12",
+     "located in",
+     "E9"
+    ],
+    "reference": null,
+    "reason": "Enterobacteriaceae abundance was reported in older subjects.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X142",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E13",
+     "located in",
+     "E9"
+    ],
+    "reference": null,
+    "reason": "Coliform genera were reported in older subjects.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X143",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E14",
+     "located in",
+     "E9"
+    ],
+    "reference": null,
+    "reason": "Escherichia was reported as associated with chronologic age in the human subjects.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X144",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E15",
+     "located in",
+     "E9"
+    ],
+    "reference": null,
+    "reason": "Klebsiella was reported as associated with medication use in the human subjects.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X145",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E16",
+     "located in",
+     "E9"
+    ],
+    "reference": null,
+    "reason": "Clostridium was reported as associated with number of diseases in the human subjects.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X146",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E17",
+     "located in",
+     "E9"
+    ],
+    "reference": null,
+    "reason": "Bilophila was reported as associated with number of diseases in the human subjects.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X147",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E18",
+     "located in",
+     "E9"
+    ],
+    "reference": null,
+    "reason": "Lactobacillus was reported as associated with chronologic age in the human subjects.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X148",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E19",
+     "located in",
+     "E9"
+    ],
+    "reference": null,
+    "reason": "Enterococcus was reported as associated with chronologic age in the human subjects.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X149",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E8",
+     "located in",
+     "E7"
+    ],
+    "reference": null,
+    "reason": "The small intestinal microbiome is located in the small intestine.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X150",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E9",
+     "used by",
+     "E10"
+    ],
+    "reference": null,
+    "reason": "Older subjects provided the duodenal aspirates used as the sampling technique in the study.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X151",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "affect",
+     "E3"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X152",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "affect",
+     "E4"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X153",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "affect",
+     "E5"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X154",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E8",
+     "used by",
+     "E10"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "37995475",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "is linked to",
+     "tail": "E4",
+     "reason": "Gut microbiota beta diversity and rare taxa are reported as differing in the narcolepsy type 1 patient group versus controls."
+    },
+    {
+     "head": "E1",
+     "relation": "is linked to",
+     "tail": "E6",
+     "reason": "Gut microbiota beta diversity and rare taxa are reported as differing in the idiopathic hypersomnia patient group versus controls."
+    },
+    {
+     "head": "E1",
+     "relation": "is linked to",
+     "tail": "E15",
+     "reason": "The text states that the role of microbiota in sleep disorders should be studied, linking the microbiota to sleep disorders."
+    },
+    {
+     "head": "E4",
+     "relation": "target",
+     "tail": "E3",
+     "reason": "Narcolepsy type 1 is the condition defining the patient group studied."
+    },
+    {
+     "head": "E5",
+     "relation": "target",
+     "tail": "E3",
+     "reason": "Narcolepsy type 2 is the condition defining the patient group studied."
+    },
+    {
+     "head": "E6",
+     "relation": "target",
+     "tail": "E3",
+     "reason": "Idiopathic hypersomnia is the condition defining the patient group studied."
+    },
+    {
+     "head": "E4",
+     "relation": "target",
+     "tail": "E7",
+     "reason": "Narcolepsy type 1 defines the patient group compared with controls."
+    },
+    {
+     "head": "E6",
+     "relation": "target",
+     "tail": "E7",
+     "reason": "Idiopathic hypersomnia defines the patient group compared with controls."
+    },
+    {
+     "head": "E1",
+     "relation": "located in",
+     "tail": "E7",
+     "reason": "Gut microbiota composition is measured in the patient groups."
+    },
+    {
+     "head": "E1",
+     "relation": "located in",
+     "tail": "E8",
+     "reason": "Gut microbiota composition is measured in the healthy control group."
+    },
+    {
+     "head": "E1",
+     "relation": "used by",
+     "tail": "E13",
+     "reason": "The text proposes using metabolomics to study the microbiota's role."
+    },
+    {
+     "head": "E1",
+     "relation": "used by",
+     "tail": "E14",
+     "reason": "The text proposes using proteomics to study the microbiota's role."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "4 of your 12 relations are in the reference.\nNot in the reference, in either direction: E1 -[is linked to]-> E4; E1 -[is linked to]-> E6; E1 -[located in]-> E7; E1 -[located in]-> E8; E1 -[used by]-> E13; E1 -[used by]-> E14; E4 -[target]-> E7; E6 -[target]-> E7.\nThe reference has 1 relation(s) you did not report. Their head entities: E1 \"gut microbiota\" (microbiome).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E4",
+     "relation": "target",
+     "tail": "E3",
+     "reason": "Narcolepsy type 1 is the condition defining the patient group studied."
+    },
+    {
+     "head": "E5",
+     "relation": "target",
+     "tail": "E3",
+     "reason": "Narcolepsy type 2 is the condition defining the patient group studied."
+    },
+    {
+     "head": "E6",
+     "relation": "target",
+     "tail": "E3",
+     "reason": "Idiopathic hypersomnia is the condition defining the patient group studied."
+    },
+    {
+     "head": "E1",
+     "relation": "is linked to",
+     "tail": "E15",
+     "reason": "The text links the gut microbiota to sleep disorders and calls for studying its role in them."
+    },
+    {
+     "head": "E1",
+     "relation": "is linked to",
+     "tail": "E2",
+     "reason": "The gut microbiota is studied in relation to central hypersomnolence disorders, with differences reported in the patient groups."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 1,
+  "errors": [
+   {
+    "id": "X155",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "is linked to",
+     "E4"
+    ],
+    "reference": null,
+    "reason": "Gut microbiota beta diversity and rare taxa are reported as differing in the narcolepsy type 1 patient group versus controls.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X156",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "is linked to",
+     "E6"
+    ],
+    "reference": null,
+    "reason": "Gut microbiota beta diversity and rare taxa are reported as differing in the idiopathic hypersomnia patient group versus controls.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X157",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "located in",
+     "E7"
+    ],
+    "reference": null,
+    "reason": "Gut microbiota composition is measured in the patient groups.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X158",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "located in",
+     "E8"
+    ],
+    "reference": null,
+    "reason": "Gut microbiota composition is measured in the healthy control group.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X159",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "used by",
+     "E13"
+    ],
+    "reference": null,
+    "reason": "The text proposes using metabolomics to study the microbiota's role.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X160",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "used by",
+     "E14"
+    ],
+    "reference": null,
+    "reason": "The text proposes using proteomics to study the microbiota's role.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X161",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E4",
+     "target",
+     "E7"
+    ],
+    "reference": null,
+    "reason": "Narcolepsy type 1 defines the patient group compared with controls.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X162",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E6",
+     "target",
+     "E7"
+    ],
+    "reference": null,
+    "reason": "Idiopathic hypersomnia defines the patient group compared with controls.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X163",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "located in",
+     "E3"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "37156128",
+  "first": {
+   "relations": [
+    {
+     "head": "E22",
+     "relation": "influence",
+     "tail": "E2",
+     "reason": "Ruminococcus is one of the genera whose abundance differs between schizophrenia patients and controls, so it is recorded as influencing schizophrenia."
+    },
+    {
+     "head": "E23",
+     "relation": "influence",
+     "tail": "E2",
+     "reason": "UCG005 is part of the genus panel that discriminates schizophrenia patients, so it is recorded as influencing schizophrenia."
+    },
+    {
+     "head": "E24",
+     "relation": "influence",
+     "tail": "E2",
+     "reason": "Clostridium_sensu_stricto_1 is part of the genus panel that discriminates schizophrenia patients, so it is recorded as influencing schizophrenia."
+    },
+    {
+     "head": "E25",
+     "relation": "influence",
+     "tail": "E2",
+     "reason": "Bifidobacterium is part of the genus panel that discriminates schizophrenia patients, so it is recorded as influencing schizophrenia."
+    },
+    {
+     "head": "E6",
+     "relation": "is linked to",
+     "tail": "E2",
+     "reason": "The gut microbiome composition is reported to differ in schizophrenia patients and is studied in relation to its pathogenesis."
+    },
+    {
+     "head": "E2",
+     "relation": "target",
+     "tail": "E15",
+     "reason": "The SCZ patient group is defined by schizophrenia."
+    },
+    {
+     "head": "E2",
+     "relation": "target",
+     "tail": "E13",
+     "reason": "The drug-naïve SCZ group is defined by schizophrenia."
+    },
+    {
+     "head": "E2",
+     "relation": "target",
+     "tail": "E10",
+     "reason": "The risperidone-treated SCZ group is defined by schizophrenia."
+    },
+    {
+     "head": "E8",
+     "relation": "used by",
+     "tail": "E14",
+     "reason": "Fecal gut microbiota samples were analyzed using 16S rRNA sequencing."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "1 of your 9 relations are in the reference.\nNot in the reference, in either direction: E2 -[target]-> E10; E2 -[target]-> E13; E2 -[target]-> E15; E8 -[used by]-> E14.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E22 -[influence]-> E2; E23 -[influence]-> E2; E24 -[influence]-> E2; E25 -[influence]-> E2.\nThe reference has 9 relation(s) you did not report. Their head entities: E2 \"schizophrenia\" (DDF), E4 \"human gut microbiome\" (microbiome), E8 \"gut microbiota\" (microbiome), E10 \"RISP SCZ\" (human), E11 \"HCs\" (human), E13 \"DN SCZ\" (human).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E6",
+     "relation": "is linked to",
+     "tail": "E2",
+     "reason": "The gut microbiome composition is reported to differ in schizophrenia and is studied in relation to its pathogenesis."
+    },
+    {
+     "head": "E4",
+     "relation": "is linked to",
+     "tail": "E2",
+     "reason": "The human gut microbiome is implicated in neuropsychiatric disorders, and the study examines its profile in schizophrenia patients."
+    },
+    {
+     "head": "E8",
+     "relation": "is linked to",
+     "tail": "E2",
+     "reason": "The gut microbiota is compared between schizophrenia patients and healthy controls, so it is linked to schizophrenia."
+    },
+    {
+     "head": "E2",
+     "relation": "change abundance",
+     "tail": "E22",
+     "reason": "Ruminococcus abundance differs between schizophrenia patients and controls, so schizophrenia is recorded as changing its abundance."
+    },
+    {
+     "head": "E2",
+     "relation": "change abundance",
+     "tail": "E23",
+     "reason": "UCG005 is part of the genus panel whose abundance differs in schizophrenia patients."
+    },
+    {
+     "head": "E2",
+     "relation": "change abundance",
+     "tail": "E24",
+     "reason": "Clostridium_sensu_stricto_1 is part of the genus panel whose abundance differs in schizophrenia patients."
+    },
+    {
+     "head": "E2",
+     "relation": "change abundance",
+     "tail": "E25",
+     "reason": "Bifidobacterium is part of the genus panel whose abundance differs in schizophrenia patients."
+    },
+    {
+     "head": "E10",
+     "relation": "used by",
+     "tail": "E14",
+     "reason": "The risperidone-treated SCZ group's fecal samples were analyzed by 16S rRNA sequencing."
+    },
+    {
+     "head": "E11",
+     "relation": "used by",
+     "tail": "E14",
+     "reason": "The healthy control group's fecal samples were analyzed by 16S rRNA sequencing."
+    },
+    {
+     "head": "E13",
+     "relation": "used by",
+     "tail": "E14",
+     "reason": "The drug-naïve SCZ group's fecal samples were analyzed by 16S rRNA sequencing."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 2,
+  "errors": [
+   {
+    "id": "X164",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "target",
+     "E10"
+    ],
+    "reference": null,
+    "reason": "The risperidone-treated SCZ group is defined by schizophrenia.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X165",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "target",
+     "E13"
+    ],
+    "reference": null,
+    "reason": "The drug-naïve SCZ group is defined by schizophrenia.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X166",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "target",
+     "E15"
+    ],
+    "reference": null,
+    "reason": "The SCZ patient group is defined by schizophrenia.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X167",
+    "kind": "direction",
+    "pair": "",
+    "said": [
+     "E22",
+     "influence",
+     "E2"
+    ],
+    "reference": [
+     "E2",
+     "change abundance",
+     "E22"
+    ],
+    "reason": "Ruminococcus is one of the genera whose abundance differs between schizophrenia patients and controls, so it is recorded as influencing schizophrenia.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X168",
+    "kind": "direction",
+    "pair": "",
+    "said": [
+     "E23",
+     "influence",
+     "E2"
+    ],
+    "reference": [
+     "E2",
+     "change abundance",
+     "E23"
+    ],
+    "reason": "UCG005 is part of the genus panel that discriminates schizophrenia patients, so it is recorded as influencing schizophrenia.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X169",
+    "kind": "direction",
+    "pair": "",
+    "said": [
+     "E24",
+     "influence",
+     "E2"
+    ],
+    "reference": [
+     "E2",
+     "change abundance",
+     "E24"
+    ],
+    "reason": "Clostridium_sensu_stricto_1 is part of the genus panel that discriminates schizophrenia patients, so it is recorded as influencing schizophrenia.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X170",
+    "kind": "direction",
+    "pair": "",
+    "said": [
+     "E25",
+     "influence",
+     "E2"
+    ],
+    "reference": [
+     "E2",
+     "change abundance",
+     "E25"
+    ],
+    "reason": "Bifidobacterium is part of the genus panel that discriminates schizophrenia patients, so it is recorded as influencing schizophrenia.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X171",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E8",
+     "used by",
+     "E14"
+    ],
+    "reference": null,
+    "reason": "Fecal gut microbiota samples were analyzed using 16S rRNA sequencing.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X172",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E10",
+     "used by",
+     "E14"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X173",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E11",
+     "used by",
+     "E14"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X174",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E13",
+     "used by",
+     "E14"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X175",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "target",
+     "E1"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X176",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "is linked to",
+     "E5"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X177",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E8",
+     "located in",
+     "E10"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X178",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E8",
+     "located in",
+     "E11"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X179",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E8",
+     "located in",
+     "E3"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X180",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E8",
+     "located in",
+     "E9"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "34926316",
+  "first": {
+   "relations": [
+    {
+     "head": "E10",
+     "relation": "influence",
+     "tail": "E12",
+     "reason": "Pg is reported to induce cognitive impairment."
+    },
+    {
+     "head": "E9",
+     "relation": "influence",
+     "tail": "E12",
+     "reason": "The text states that Porphyromonas gingivalis can induce cognitive impairment."
+    },
+    {
+     "head": "E11",
+     "relation": "influence",
+     "tail": "E12",
+     "reason": "The keystone periodontal pathogen is stated to induce cognitive impairment."
+    },
+    {
+     "head": "E10",
+     "relation": "influence",
+     "tail": "E29",
+     "reason": "Pg is said to play an important role in gut dysbiosis."
+    },
+    {
+     "head": "E10",
+     "relation": "influence",
+     "tail": "E16",
+     "reason": "Pg is said to play a role in neuroinflammation."
+    },
+    {
+     "head": "E10",
+     "relation": "influence",
+     "tail": "E30",
+     "reason": "Pg is said to play a role in glymphatic system impairment."
+    },
+    {
+     "head": "E5",
+     "relation": "influence",
+     "tail": "E7",
+     "reason": "The periodontal pathogen is stated to be closely associated with the pathogenesis of Alzheimer's disease."
+    },
+    {
+     "head": "E5",
+     "relation": "influence",
+     "tail": "E8",
+     "reason": "The periodontal pathogen is associated with the pathogenesis of AD, the abbreviation of Alzheimer's disease."
+    },
+    {
+     "head": "E6",
+     "relation": "is linked to",
+     "tail": "E7",
+     "reason": "The gut microbiota is stated to be closely associated with the pathogenesis of Alzheimer's disease."
+    },
+    {
+     "head": "E6",
+     "relation": "located in",
+     "tail": "E13",
+     "reason": "The gut microbiota resides in the gut."
+    },
+    {
+     "head": "E27",
+     "relation": "strike",
+     "tail": "E24",
+     "reason": "Amyloid plaque is reported to appear in the hippocampus."
+    },
+    {
+     "head": "E12",
+     "relation": "target",
+     "tail": "E15",
+     "reason": "Cognitive impairment is the condition measured in the mice exposed to Pg."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "5 of your 12 relations are in the reference.\nNot in the reference, in either direction: E10 -[influence]-> E16; E10 -[influence]-> E29; E10 -[influence]-> E30; E12 -[target]-> E15; E5 -[influence]-> E7; E5 -[influence]-> E8; E6 -[is linked to]-> E7.\nThe reference has 5 relation(s) you did not report. Their head entities: E6 \"gut microbiota\" (microbiome), E10 \"Pg\" (bacteria), E24 \"hippocampus\" (anatomical location), E27 \"amyloid plaque\" (DDF).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E10",
+     "relation": "influence",
+     "tail": "E12",
+     "reason": "Pg is reported to induce cognitive impairment."
+    },
+    {
+     "head": "E9",
+     "relation": "influence",
+     "tail": "E12",
+     "reason": "The text states that Porphyromonas gingivalis can induce cognitive impairment."
+    },
+    {
+     "head": "E11",
+     "relation": "influence",
+     "tail": "E12",
+     "reason": "The keystone periodontal pathogen is stated to induce cognitive impairment."
+    },
+    {
+     "head": "E27",
+     "relation": "strike",
+     "tail": "E24",
+     "reason": "Amyloid plaque is reported to appear in the hippocampus."
+    },
+    {
+     "head": "E6",
+     "relation": "located in",
+     "tail": "E13",
+     "reason": "The gut microbiota resides in the gut."
+    },
+    {
+     "head": "E6",
+     "relation": "is linked to",
+     "tail": "E17",
+     "reason": "The gut microbiota is associated with dysbiosis of the gut microbiota, which is a condition linked to it."
+    },
+    {
+     "head": "E10",
+     "relation": "influence",
+     "tail": "E17",
+     "reason": "Pg is reported to induce dysbiosis of gut microbiota."
+    },
+    {
+     "head": "E24",
+     "relation": "located in",
+     "tail": "E15",
+     "reason": "The hippocampus is a location within the mice where amyloid plaque and neuron loss were measured."
+    },
+    {
+     "head": "E24",
+     "relation": "located in",
+     "tail": "E28",
+     "reason": "The hippocampus is a location within Pg-treated mice where amyloid plaque appeared."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X181",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E10",
+     "influence",
+     "E16"
+    ],
+    "reference": null,
+    "reason": "Pg is said to play a role in neuroinflammation.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X182",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E10",
+     "influence",
+     "E29"
+    ],
+    "reference": null,
+    "reason": "Pg is said to play an important role in gut dysbiosis.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X183",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E10",
+     "influence",
+     "E30"
+    ],
+    "reference": null,
+    "reason": "Pg is said to play a role in glymphatic system impairment.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X184",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E12",
+     "target",
+     "E15"
+    ],
+    "reference": null,
+    "reason": "Cognitive impairment is the condition measured in the mice exposed to Pg.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X185",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E5",
+     "influence",
+     "E7"
+    ],
+    "reference": null,
+    "reason": "The periodontal pathogen is stated to be closely associated with the pathogenesis of Alzheimer's disease.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X186",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E5",
+     "influence",
+     "E8"
+    ],
+    "reference": null,
+    "reason": "The periodontal pathogen is associated with the pathogenesis of AD, the abbreviation of Alzheimer's disease.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X187",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E6",
+     "is linked to",
+     "E7"
+    ],
+    "reference": null,
+    "reason": "The gut microbiota is stated to be closely associated with the pathogenesis of Alzheimer's disease.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X188",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E10",
+     "influence",
+     "E17"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X189",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E24",
+     "located in",
+     "E15"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X190",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E24",
+     "located in",
+     "E28"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X191",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E27",
+     "target",
+     "E28"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X192",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E6",
+     "is linked to",
+     "E17"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "36938477",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "influence",
+     "tail": "E2",
+     "reason": "Probiotics are evaluated for their effect on treating constipation."
+    },
+    {
+     "head": "E22",
+     "relation": "influence",
+     "tail": "E2",
+     "reason": "Probiotic intake is reported to have beneficial effects on constipation."
+    },
+    {
+     "head": "E13",
+     "relation": "influence",
+     "tail": "E14",
+     "reason": "Probiotics are used to treat functional constipation."
+    },
+    {
+     "head": "E6",
+     "relation": "is a",
+     "tail": "E7",
+     "reason": "The text defines PD as a neurodegenerative disease."
+    },
+    {
+     "head": "E16",
+     "relation": "strike",
+     "tail": "E17",
+     "reason": "Dyssynergic contractions are a dysfunction affecting the puborectalis muscle."
+    },
+    {
+     "head": "E3",
+     "relation": "target",
+     "tail": "E5",
+     "reason": "The patient group is defined by Parkinson's disease."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "3 of your 6 relations are in the reference.\nNot in the reference, in either direction: E1 -[influence]-> E2; E16 -[strike]-> E17; E6 -[is a]-> E7.\nThe reference has 4 relation(s) you did not report. Their head entities: E2 \"constipation\" (DDF), E6 \"PD\" (DDF), E11 \"Constipation\" (DDF).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E22",
+     "relation": "influence",
+     "tail": "E2",
+     "reason": "Probiotic intake is reported to have beneficial effects on constipation."
+    },
+    {
+     "head": "E13",
+     "relation": "influence",
+     "tail": "E14",
+     "reason": "Probiotics are used to treat functional constipation."
+    },
+    {
+     "head": "E3",
+     "relation": "target",
+     "tail": "E5",
+     "reason": "The patient group is defined by Parkinson's disease."
+    },
+    {
+     "head": "E6",
+     "relation": "target",
+     "tail": "E5",
+     "reason": "The patient group is defined by PD, the abbreviation of Parkinson's disease."
+    },
+    {
+     "head": "E6",
+     "relation": "target",
+     "tail": "E12",
+     "reason": "PD patients are the group defined by this condition."
+    },
+    {
+     "head": "E2",
+     "relation": "target",
+     "tail": "E12",
+     "reason": "Constipation is measured and treated as an outcome in PD patients."
+    },
+    {
+     "head": "E11",
+     "relation": "target",
+     "tail": "E12",
+     "reason": "The text states constipation is a common complaint reported by PD patients."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 1,
+  "errors": [
+   {
+    "id": "X193",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "influence",
+     "E2"
+    ],
+    "reference": null,
+    "reason": "Probiotics are evaluated for their effect on treating constipation.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X194",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E16",
+     "strike",
+     "E17"
+    ],
+    "reference": null,
+    "reason": "Dyssynergic contractions are a dysfunction affecting the puborectalis muscle.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X195",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E6",
+     "is a",
+     "E7"
+    ],
+    "reference": null,
+    "reason": "The text defines PD as a neurodegenerative disease.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X196",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E11",
+     "target",
+     "E12"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X197",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "target",
+     "E12"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X198",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "target",
+     "E5"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X199",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E6",
+     "target",
+     "E5"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "37175797",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "is linked to",
+     "tail": "E3",
+     "reason": "The title frames the gut microbiota as playing a role in vascular dementia, linking the microbiome to the disease."
+    },
+    {
+     "head": "E8",
+     "relation": "is a",
+     "tail": "E5",
+     "reason": "The text defines VaD as a cognitive impairment following a stroke, so VaD is a kind of cognitive impairment."
+    },
+    {
+     "head": "E7",
+     "relation": "is a",
+     "tail": "E5",
+     "reason": "Vascular dementia is defined in the same appositive as a cognitive impairment following a stroke."
+    },
+    {
+     "head": "E11",
+     "relation": "produced by",
+     "tail": "E2",
+     "reason": "TMAO is described as a gut microbe-dependent pathway product, so it is produced by the gut microbiota."
+    },
+    {
+     "head": "E11",
+     "relation": "change expression",
+     "tail": "E16",
+     "reason": "Higher plasma TMAO levels are reported to induce differential mRNA expression profiles, which involve the DE genes."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "2 of your 5 relations are in the reference.\nNot in the reference, in either direction: E11 -[change expression]-> E16; E11 -[produced by]-> E2; E2 -[is linked to]-> E3.\nThe reference has 3 relation(s) you did not report. Their head entities: E4 \"Stroke\" (DDF), E9 \"stroke\" (DDF).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E8",
+     "relation": "is a",
+     "tail": "E5",
+     "reason": "The text defines VaD as a cognitive impairment following a stroke, so VaD is a kind of cognitive impairment."
+    },
+    {
+     "head": "E7",
+     "relation": "is a",
+     "tail": "E5",
+     "reason": "Vascular dementia is defined in the same appositive as a cognitive impairment following a stroke."
+    },
+    {
+     "head": "E4",
+     "relation": "affect",
+     "tail": "E5",
+     "reason": "Stroke is named as the second most common cause of cognitive impairment, so it affects that condition."
+    },
+    {
+     "head": "E4",
+     "relation": "affect",
+     "tail": "E6",
+     "reason": "Stroke is named as the second most common cause of dementia, so it affects that condition."
+    },
+    {
+     "head": "E9",
+     "relation": "affect",
+     "tail": "E5",
+     "reason": "The text describes cognitive impairment as following a stroke, so the stroke affects cognitive impairment."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X200",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E11",
+     "change expression",
+     "E16"
+    ],
+    "reference": null,
+    "reason": "Higher plasma TMAO levels are reported to induce differential mRNA expression profiles, which involve the DE genes.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X201",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E11",
+     "produced by",
+     "E2"
+    ],
+    "reference": null,
+    "reason": "TMAO is described as a gut microbe-dependent pathway product, so it is produced by the gut microbiota.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X202",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "is linked to",
+     "E3"
+    ],
+    "reference": null,
+    "reason": "The title frames the gut microbiota as playing a role in vascular dementia, linking the microbiome to the disease.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X203",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "affect",
+     "E5"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X204",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "affect",
+     "E6"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X205",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E9",
+     "affect",
+     "E5"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "39874239",
+  "first": {
+   "relations": [
+    {
+     "head": "E11",
+     "relation": "target",
+     "tail": "E10",
+     "reason": "The patient cohorts are defined by the autoimmune condition SLE, so the condition targets this human group."
+    },
+    {
+     "head": "E7",
+     "relation": "target",
+     "tail": "E10",
+     "reason": "The patient cohorts include people with IBD, so the condition targets this human group."
+    },
+    {
+     "head": "E12",
+     "relation": "target",
+     "tail": "E10",
+     "reason": "The patient cohorts include people with multiple sclerosis, so the condition targets this human group."
+    },
+    {
+     "head": "E13",
+     "relation": "target",
+     "tail": "E10",
+     "reason": "The patient cohorts include people with myasthenia gravis, so the condition targets this human group."
+    },
+    {
+     "head": "E14",
+     "relation": "target",
+     "tail": "E10",
+     "reason": "The patient cohorts include people with Graves' disease, so the condition targets this human group."
+    },
+    {
+     "head": "E15",
+     "relation": "target",
+     "tail": "E10",
+     "reason": "The patient cohorts include people with ankylosing spondylitis, so the condition targets this human group."
+    },
+    {
+     "head": "E23",
+     "relation": "is linked to",
+     "tail": "E4",
+     "reason": "The text states that the gut microbiome plays a critical role in autoimmune diseases."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "7 of your 7 relations are in the reference.\nThe reference has 9 relation(s) you did not report. Their head entities: E1 \"Lupus\" (DDF), E2 \"inflammatory bowel disease\" (DDF), E5 \"systemic lupus erythematosus\" (DDF), E6 \"SLE\" (DDF), E7 \"IBD\" (DDF), E21 \"gut bacteria-derived proteins\" (chemical).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E11",
+     "relation": "target",
+     "tail": "E10",
+     "reason": "The patient cohorts are defined by the autoimmune condition SLE, so the condition targets this human group."
+    },
+    {
+     "head": "E7",
+     "relation": "target",
+     "tail": "E10",
+     "reason": "The patient cohorts include people with IBD, so the condition targets this human group."
+    },
+    {
+     "head": "E12",
+     "relation": "target",
+     "tail": "E10",
+     "reason": "The patient cohorts include people with multiple sclerosis, so the condition targets this human group."
+    },
+    {
+     "head": "E13",
+     "relation": "target",
+     "tail": "E10",
+     "reason": "The patient cohorts include people with myasthenia gravis, so the condition targets this human group."
+    },
+    {
+     "head": "E14",
+     "relation": "target",
+     "tail": "E10",
+     "reason": "The patient cohorts include people with Graves' disease, so the condition targets this human group."
+    },
+    {
+     "head": "E15",
+     "relation": "target",
+     "tail": "E10",
+     "reason": "The patient cohorts include people with ankylosing spondylitis, so the condition targets this human group."
+    },
+    {
+     "head": "E23",
+     "relation": "is linked to",
+     "tail": "E4",
+     "reason": "The text states that the gut microbiome plays a critical role in autoimmune diseases."
+    },
+    {
+     "head": "E1",
+     "relation": "target",
+     "tail": "E10",
+     "reason": "Lupus is one of the conditions defining the patient cohorts, so it targets this human group."
+    },
+    {
+     "head": "E2",
+     "relation": "target",
+     "tail": "E10",
+     "reason": "Inflammatory bowel disease is one of the conditions defining the patient cohorts, so it targets this human group."
+    },
+    {
+     "head": "E5",
+     "relation": "target",
+     "tail": "E10",
+     "reason": "Systemic lupus erythematosus is one of the conditions defining the patient cohorts, so it targets this human group."
+    },
+    {
+     "head": "E6",
+     "relation": "target",
+     "tail": "E10",
+     "reason": "SLE, the abbreviation of systemic lupus erythematosus, defines patient cohorts, so it targets this human group."
+    },
+    {
+     "head": "E1",
+     "relation": "is a",
+     "tail": "E3",
+     "reason": "Lupus is named as a kind of autoimmune disorder that is contrasted with the other autoimmune disorders."
+    },
+    {
+     "head": "E2",
+     "relation": "is a",
+     "tail": "E3",
+     "reason": "Inflammatory bowel disease is treated as one of the autoimmune disorders sharing microbiome features."
+    },
+    {
+     "head": "E5",
+     "relation": "is a",
+     "tail": "E4",
+     "reason": "Systemic lupus erythematosus is a specific autoimmune disease studied as a kind of autoimmune disease."
+    },
+    {
+     "head": "E7",
+     "relation": "is a",
+     "tail": "E3",
+     "reason": "IBD is grouped among the autoimmune disorders whose microbial signatures are compared."
+    },
+    {
+     "head": "E21",
+     "relation": "influence",
+     "tail": "E22",
+     "reason": "Gut bacteria-derived proteins interacting with the glucocorticoid receptor may have therapeutic implications for inflammatory disorders."
+    },
+    {
+     "head": "E21",
+     "relation": "influence",
+     "tail": "E6",
+     "reason": "Gut bacteria-derived proteins may have therapeutic implications for SLE, an inflammatory disorder they influence."
+    },
+    {
+     "head": "E21",
+     "relation": "influence",
+     "tail": "E7",
+     "reason": "Gut bacteria-derived proteins may have therapeutic implications for IBD, an inflammatory disorder they influence."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 5,
+  "errors": [
+   {
+    "id": "X206",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "is a",
+     "E3"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X207",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "is a",
+     "E3"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X208",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "is a",
+     "E4"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X209",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E21",
+     "influence",
+     "E22"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X210",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E21",
+     "influence",
+     "E6"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X211",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E21",
+     "influence",
+     "E7"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X212",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E5",
+     "is a",
+     "E4"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X213",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E6",
+     "is a",
+     "E4"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X214",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E7",
+     "is a",
+     "E4"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   }
+  ]
+ }
+]

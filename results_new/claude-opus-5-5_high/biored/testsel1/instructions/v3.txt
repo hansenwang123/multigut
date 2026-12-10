@@ -1,0 +1,33 @@
+# Task
+Titles and abstracts of PubMed articles, annotated with relations between genes, diseases, chemicals, variants, species and cell lines. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.
+
+# Entity types
+- GeneOrGeneProduct
+- DiseaseOrPhenotypicFeature
+- ChemicalEntity
+- OrganismTaxon
+- SequenceVariant
+- CellLine
+
+# Relation types
+- Association (holds in both directions; report it once)
+- Positive_Correlation (holds in both directions; report it once)
+- Negative_Correlation (holds in both directions; report it once)
+- Bind (holds in both directions; report it once)
+- Cotreatment (holds in both directions; report it once)
+- Comparison (holds in both directions; report it once)
+- Drug_Interaction (holds in both directions; report it once)
+- Conversion (holds in both directions; report it once)
+
+# Permitted combinations
+Any relation type may hold between entities of any two types.
+
+# How to decide: general method
+- Record links stated anywhere in the text, including background, methods, and marker or descriptor phrasings (X as a marker of Y, a Y-related X); when a statement is made about a group such as a gene family, panel or drug class, record it for the group mention and for each named member, with Association when no direction is stated.
+- Whenever the text states a direction, even in hedged wording, use Positive_Correlation or Negative_Correlation, with the sign worked out from the amount or activity of each entity: a gene that lowers resistance to a drug is positive, a variant that confers resistance is negative, a gain of one gene co-occurring with loss of another is negative, and two losses are positive. Keep Association for links with no stated direction, such as importance, target or marker statements, correlational findings (association, predictor, risk factor) without causal wording, a treatment's stated aim, or one agent rescuing another's effect.
+- Record Bind only when physical binding of the two named molecules is stated; a drug and its target, or a binding description of a protein family, get Association.
+
+# How to decide: conventions of this dataset
+- Every sequence variant reported in patients with a studied disease is linked to that disease with Association, also when it is found in excess, cosegregates or is associated with it; use Positive_Correlation only when the text says the variant causes the disease or is a risk allele with a stated increase in risk.
+- When the only evidence is that knocking out or lacking a gene changes a disease outcome, record Association, not an inferred direction; but when inactivating or loss-of-function mutations of a gene are said to cause a disease, record Negative_Correlation.
+- When a test compound is given together with a chemical that induces the disease model and the effects of the combined treatment are reported, record Cotreatment between the two and give each measured change to both chemicals; a treatment arm listing two agents with no reported joint effect is not Cotreatment.

@@ -1,0 +1,50 @@
+# Task
+Paragraphs from articles on the human microbiome. You are given a paragraph of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.
+
+# Entity types
+- Disease
+- Species
+- Chemical
+- Cellline
+- Gene
+- Mutation
+
+# Relation types
+- None
+- affects
+- Associated_with
+- part_of
+- increase
+- Location_of
+- causes
+- decrease
+- start
+- experiences
+- improve
+- Interacts_with
+- possible
+- worsen
+- prevents
+- Marker/Mechanism
+- Physically_related_to
+- Negative_correlation
+- treats
+- complicates
+- presence
+- stop
+- reveals
+
+# How to decide: general method
+- Record a relation only when the text contains an explicit statement linking the two entities; do not infer relations from background knowledge, from co-occurrence in a list, or by chaining causes between separately listed effects.
+- Choose the most specific relation verb the text states; never use Interacts_with or Associated_with when a more specific cue (activates, produces, increases, located in, etc.) is present.
+- If the statement is hedged, speculative, or only reported as being investigated ('remains unclear', 'whether', 'has been researched'), record 'possible' instead of an asserted relation.
+- Read the direction of the effect on the named target entity itself, not on a ratio or intermediate quantity mentioned in the same clause.
+
+# How to decide: conventions of this dataset
+- A chemical inducing activation of a protein, or a metabolite/compound produced by or originating from an entity, is 'start'; phosphorylation or other modification of a molecule, and interference or regulation of a molecule's metabolism, are 'affects'.
+- 'Increase the risk of' and other risk-raising statements are 'increase', not 'causes'; a chemical described only as playing a role in the development or susceptibility of a disease is 'Marker/Mechanism', not 'causes' or 'Associated_with'.
+- A chemical stated to be at, transferred to, or delivered to a body site or tissue is 'Location_of' (direction: chemical -> site); a negated causal claim does not remove a stated location.
+- A disease occurring in or modifying a tissue or body site (including a disease name modified by a tissue word, or an abnormal entity accumulating in a site) is 'affects' or 'worsen'; when the accumulation or effect is described as damaging or pathological, use 'worsen'; when it leads to the stoppage of a substance, attach 'stop' to the causal agent.
+- 'X-associated Y' phrasing is read directionally as X affects Y, not as symmetric Associated_with.
+- A model organism engineered to model a disease experiences that disease: use 'experiences', not Marker/Mechanism.
+- Reserve 'part_of' for structural component relations; production or metabolic origin is 'start'.

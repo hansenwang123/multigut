@@ -1,0 +1,31 @@
+# Task
+Single sentences from PubMed abstracts that mention bacteria and diseases. You are given one sentence of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.
+
+# Entity types
+- Bacteria
+- Disease
+
+# Relation types
+- pathogen
+- connecting
+- contrasting
+
+# Permitted combinations (head type -> tail type: relation types)
+- Bacteria -> Disease: pathogen / connecting / contrasting
+No other combination is ever recorded.
+
+# How to decide: general method
+1. Find the marked Bacteria and Disease mentions. For each bacterium-disease pair that the sentence actually links, record a relation. The head is always the bacterium and the tail is always the disease, even if the disease is mentioned first.
+2. Use only what the sentence asserts. Do not use background knowledge about the bacterium, the disease, or the bacterium's known pathogenicity.
+3. Prefer the least specific relation that the sentence supports. Neutral wording about association, co-occurrence, detection, prevalence, risk, presence/absence, or comparison of rates supports `connecting`, not `pathogen`.
+4. Use `pathogen` only when the sentence explicitly states a causal or etiologic link between the bacterium and the disease, for example with wording such as "causes", "induces", "leads to", "is a causative agent of", "is responsible for", or "plays a pathogenic role in".
+5. Use `contrasting` only when the sentence explicitly sets the bacterium and the disease in opposition or contrast, for example presence in cases versus absence in controls, or explicit contrast markers such as "whereas", "unlike", or "in contrast". A mere difference in rates or a co-occurrence statement is not `contrasting`.
+6. If a sentence mentions a bacterium and a disease but gives no relation between them, do not invent one. If it links several pairs, record each linked pair separately.
+
+# How to decide: conventions of this dataset
+- Annotators keep the relation neutral unless the sentence itself makes a causal claim. The default label for bacterium-disease co-occurrence is `connecting`, even for well-known pathogens and even when the disease is a classic outcome of that bacterium.
+- The following kinds of wording are `connecting`, not `pathogen`: "X with Y infection", "X in patients with Y", "X-positive patients had higher rates of Y", "antibodies to X were detectable in patients with Y", "X is associated with Y", and "Y was uncommon in the absence of X".
+- The word "infection" by itself describes the bacterium's state; it does not by itself turn a co-occurrence into a `pathogen` relation to a disease.
+- `pathogen` requires the sentence to assert that the bacterium causes, induces, or is etiologically responsible for that disease. Do not upgrade a relation because the bacterium is a known pathogen or because the entity types are Bacteria and Disease.
+- Record every linked bacterium-disease pair in the sentence separately; one sentence may yield multiple Bacteria -> Disease relations.
+- Direction is always Bacteria -> Disease.

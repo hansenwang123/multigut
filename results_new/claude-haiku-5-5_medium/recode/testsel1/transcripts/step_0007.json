@@ -1,0 +1,925 @@
+[
+ {
+  "item": "RT0308",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "Unrelated",
+     "reason": "Insulin and inflammation are only listed side by side as cardiometabolic biomarkers, with no stated relation between them."
+    },
+    "P2": {
+     "relation": "Unrelated",
+     "reason": "Insulin and glucose are co-listed as biomarker measures without any stated relation between them."
+    },
+    "P3": {
+     "relation": "Unrelated",
+     "reason": "Insulin and lipids are co-listed as biomarkers without any stated relation between them."
+    },
+    "P4": {
+     "relation": "Unrelated",
+     "reason": "Glucose and inflammation are co-listed as biomarkers without any stated relation between them."
+    },
+    "P5": {
+     "relation": "Unrelated",
+     "reason": "Lipids and inflammation are co-listed as biomarkers without any stated relation between them."
+    },
+    "P6": {
+     "relation": "Unrelated",
+     "reason": "Glucose and lipids are co-listed as biomarkers without any stated relation between them."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "RT0174",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "consists",
+     "reason": "The sentence describes added salt as a component present in processed foods."
+    },
+    "P2": {
+     "relation": "association",
+     "reason": "Processed foods are described as major contributors to daily sodium intake, a general link without a stated direction of effect."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "RT0198",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "association",
+     "reason": "The sentence states that the GIT microbiota is influenced by the feeding method, which is a general link rather than a directional or quantified effect."
+    },
+    "P2": {
+     "relation": "association",
+     "reason": "The sentence states that the GIT microbiota is influenced by diet, a general association without a stated direction."
+    },
+    "P3": {
+     "relation": "association",
+     "reason": "The sentence lists age as a factor influencing the GIT microbiota, a general association without a stated direction."
+    },
+    "P4": {
+     "relation": "association",
+     "reason": "The sentence lists gender as a factor influencing the GIT microbiota, a general association without a stated direction."
+    },
+    "P5": {
+     "relation": "association",
+     "reason": "The sentence lists weather as a factor influencing the GIT microbiota, a general association without a stated direction."
+    }
+   }
+  },
+  "hint": "4 of 5 pairs are labelled as in the reference. Labelled differently in the reference: P2. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "association",
+     "reason": "The sentence states that the GIT microbiota is influenced by the feeding method, a general link rather than a directional or quantified effect."
+    },
+    "P2": {
+     "relation": "causalEffect",
+     "reason": "The sentence says the GIT microbiota is influenced by diet, which expresses a direct causal influence of diet on the microbiota."
+    },
+    "P3": {
+     "relation": "association",
+     "reason": "The sentence lists age as a factor influencing the GIT microbiota, a general association without a stated direction."
+    },
+    "P4": {
+     "relation": "association",
+     "reason": "The sentence lists gender as a factor influencing the GIT microbiota, a general association without a stated direction."
+    },
+    "P5": {
+     "relation": "association",
+     "reason": "The sentence lists weather as a factor influencing the GIT microbiota, a general association without a stated direction."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X1",
+    "kind": "wrong_label",
+    "pair": "P2",
+    "said": [
+     "E1",
+     "association",
+     "E3"
+    ],
+    "reference": [
+     "E1",
+     "causalEffect",
+     "E3"
+    ],
+    "reason": "The sentence states that the GIT microbiota is influenced by diet, a general association without a stated direction.",
+    "status": "fixed",
+    "comment": "The sentence says the GIT microbiota is 'influenced by' diet among other factors, which describes a directed effect of diet on the microbiota rather than a neutral co-occurrence. The annotators recorded causalEffect with diet as the cause and the microbiota as the affected entity, so the Extractor should read 'is influenced by' as a causal relation with the listed factor as the agent. A bare association label discards the directionality the text expresses."
+   }
+  ]
+ },
+ {
+  "item": "RT0015",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "association",
+     "reason": "The figures show BMI differences across increasing phthalate exposure quartiles, which indicates a link without stating a direction."
+    }
+   }
+  },
+  "hint": "0 of 1 pairs are labelled as in the reference. Labelled differently in the reference: P1. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "increaseAssociation",
+     "reason": "The figures show adjusted BMI mean differences across increasing phthalate exposure quartiles, which suggests BMI rises with higher exposure."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X2",
+    "kind": "wrong_label",
+    "pair": "P1",
+    "said": [
+     "E1",
+     "association",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "increaseAssociation",
+     "E2"
+    ],
+    "reason": "The figures show BMI differences across increasing phthalate exposure quartiles, which indicates a link without stating a direction.",
+    "status": "fixed",
+    "comment": "The reference label is increaseAssociation, which the text supports through the phrasing 'present adjusted mean differences in BMI ... with increasing quartile of phthalate exposure': the figures are presenting BMI change as exposure rises across quartiles, so the relation is a directional increase in the phenotype with the exposure. The Extractor treated the figure description as a non-directional link and missed that 'increasing quartile' and 'mean differences' together signal the direction; it should label such quartile-trend phrasing as an increase or decrease association rather than a generic association."
+   }
+  ]
+ },
+ {
+  "item": "RT0125",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "consists",
+     "reason": "Walnuts are rich in PUFA, so PUFA is a component of walnuts."
+    },
+    "P2": {
+     "relation": "consists",
+     "reason": "Walnuts contain n-3 PUFA as a constituent nutrient."
+    },
+    "P3": {
+     "relation": "substitution",
+     "reason": "Replacing saturated fatty acids with unsaturated fatty acids is the dietary substitution described."
+    },
+    "P4": {
+     "relation": "causalEffect",
+     "reason": "Replacing SFA with walnut-derived unsaturated fatty acids is proposed to reduce CVD risk, implying a causal effect of walnuts on CVD."
+    },
+    "P5": {
+     "relation": "consists",
+     "reason": "The unsaturated fatty acids come from walnuts, so walnuts are their source and they are a constituent of walnuts."
+    }
+   }
+  },
+  "hint": "4 of 5 pairs are labelled as in the reference. Labelled differently in the reference: P4. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "consists",
+     "reason": "Walnuts are described as rich in PUFA, so PUFA is a constituent of walnuts."
+    },
+    "P2": {
+     "relation": "consists",
+     "reason": "Walnuts contain n-3 PUFA as a constituent nutrient."
+    },
+    "P3": {
+     "relation": "substitution",
+     "reason": "The sentence describes replacing saturated fatty acids with unsaturated fatty acids as a dietary substitution."
+    },
+    "P4": {
+     "relation": "decreaseAssociation",
+     "reason": "Walnut-derived unsaturated fatty acids are proposed to reduce CVD risk, which describes a decreasing association rather than a causal effect."
+    },
+    "P5": {
+     "relation": "consists",
+     "reason": "The unsaturated fatty acids come from walnuts, so they are a constituent derived from walnuts."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X3",
+    "kind": "wrong_label",
+    "pair": "P4",
+    "said": [
+     "E6",
+     "causalEffect",
+     "E7"
+    ],
+    "reference": [
+     "E6",
+     "decreaseAssociation",
+     "E7"
+    ],
+    "reason": "Replacing SFA with walnut-derived unsaturated fatty acids is proposed to reduce CVD risk, implying a causal effect of walnuts on CVD.",
+    "status": "fixed",
+    "comment": "The sentence frames walnut-derived fatty acids as a dietary strategy that 'aligns with guidelines' to 'reduce CVD risk', which describes a protective, risk-lowering relation rather than a mechanistic causal claim. The annotators encode this as decreaseAssociation (walnuts associated with lower CVD), not causalEffect. Use the 'decrease association' label when the text expresses that a food or intervention lowers a disease risk, reserving causalEffect for explicit statements of direct causation or for changes in a measured phenotype caused by the food."
+   }
+  ]
+ },
+ {
+  "item": "RT0266",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "NoAssociation",
+     "reason": "The sentence states that after the treatment there was no increase in fatty acid mobilization, so the treatment is not associated with a rise in it."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "RT0117",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "association",
+     "reason": "The gut microbiota metabolic potential is stated to be associated with the response in irritable bowel syndrome."
+    },
+    "P2": {
+     "relation": "Unrelated",
+     "reason": "The sentence links the fermented milk product only to a response in IBS, with no direct stated relation between the product and the disease."
+    },
+    "P3": {
+     "relation": "association",
+     "reason": "Fasting breath H2 is stated to be associated with the response in irritable bowel syndrome."
+    },
+    "P4": {
+     "relation": "Unrelated",
+     "reason": "Both entities are linked separately to the response, but the sentence does not state a direct relation between the microbiota and the food product."
+    },
+    "P5": {
+     "relation": "Unrelated",
+     "reason": "Both entities are linked separately to the response, but the sentence does not state a direct relation between H2 and the food product."
+    }
+   }
+  },
+  "hint": "2 of 5 pairs are labelled as in the reference. Labelled differently in the reference: P2, P4, P5. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "association",
+     "reason": "The gut microbiota metabolic potential is stated to be associated with the response in irritable bowel syndrome."
+    },
+    "P2": {
+     "relation": "association",
+     "reason": "The fermented milk product is linked to the response in IBS, which the sentence presents as an association with the disease context."
+    },
+    "P3": {
+     "relation": "association",
+     "reason": "Fasting breath H2 is stated to be associated with the response in irritable bowel syndrome."
+    },
+    "P4": {
+     "relation": "association",
+     "reason": "The microbiota potential and the fermented milk product are both tied to the same response, so the sentence links them through an association."
+    },
+    "P5": {
+     "relation": "association",
+     "reason": "Fasting H2 and the fermented milk product are both tied to the same response, so the sentence links them through an association."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X4",
+    "kind": "wrong_label",
+    "pair": "P2",
+    "said": [
+     "E3",
+     "Unrelated",
+     "E4"
+    ],
+    "reference": [
+     "E3",
+     "association",
+     "E4"
+    ],
+    "reason": "The sentence links the fermented milk product only to a response in IBS, with no direct stated relation between the product and the disease.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X5",
+    "kind": "wrong_label",
+    "pair": "P4",
+    "said": [
+     "E2",
+     "Unrelated",
+     "E3"
+    ],
+    "reference": [
+     "E2",
+     "association",
+     "E3"
+    ],
+    "reason": "Both entities are linked separately to the response, but the sentence does not state a direct relation between the microbiota and the food product.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X6",
+    "kind": "wrong_label",
+    "pair": "P5",
+    "said": [
+     "E1",
+     "Unrelated",
+     "E3"
+    ],
+    "reference": [
+     "E1",
+     "association",
+     "E3"
+    ],
+    "reason": "Both entities are linked separately to the response, but the sentence does not state a direct relation between H2 and the food product.",
+    "status": "fixed",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "RT0311",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "association",
+     "reason": "The AL ratio is said to serve as a measure of adipose tissue dysfunction, indicating a general link without a stated direction or causal claim."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "RT0051",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "consists",
+     "reason": "The dietary cholesterol intake is a nutrient component of the egg food item rather than a change caused by it."
+    },
+    "P2": {
+     "relation": "increaseAssociation",
+     "reason": "LDL cholesterol significantly increased during the egg consumption period."
+    },
+    "P3": {
+     "relation": "increaseAssociation",
+     "reason": "HDL cholesterol significantly increased following the egg consumption period."
+    }
+   }
+  },
+  "hint": "2 of 3 pairs are labelled as in the reference. Labelled differently in the reference: P1. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "increaseAssociation",
+     "reason": "Dietary cholesterol intake rose during the egg consumption period, so egg consumption is linked to an increase in cholesterol intake."
+    },
+    "P2": {
+     "relation": "increaseAssociation",
+     "reason": "LDL cholesterol significantly increased during the egg consumption period."
+    },
+    "P3": {
+     "relation": "increaseAssociation",
+     "reason": "HDL cholesterol significantly increased following the egg consumption period."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X7",
+    "kind": "wrong_label",
+    "pair": "P1",
+    "said": [
+     "E1",
+     "consists",
+     "E4"
+    ],
+    "reference": [
+     "E1",
+     "increaseAssociation",
+     "E4"
+    ],
+    "reason": "The dietary cholesterol intake is a nutrient component of the egg food item rather than a change caused by it.",
+    "status": "fixed",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "RT0185",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "association",
+     "reason": "Acetyl-CoA is generated from acetate, so the two are linked by a general metabolic association rather than a directional effect."
+    },
+    "P2": {
+     "relation": "decreaseAssociation",
+     "reason": "Depleting the microbiome suppresses fructose-derived conversion into acetyl-CoA, which lowers acetyl-CoA."
+    },
+    "P3": {
+     "relation": "decreaseAssociation",
+     "reason": "Silencing hepatic ACSS2 suppresses the flux into hepatic acetyl-CoA, decreasing it."
+    },
+    "P4": {
+     "relation": "Unrelated",
+     "reason": "The sentence says the pathway bypasses ACLY, so no relation between the microbiome and ACLY is stated."
+    },
+    "P5": {
+     "relation": "Unrelated",
+     "reason": "The sentence says the fructose conversion bypasses ACLY, so ACSS2 silencing is not linked to ACLY."
+    },
+    "P6": {
+     "relation": "decreaseAssociation",
+     "reason": "Microbiome depletion potently suppresses the generation of acetyl-CoA, decreasing it."
+    },
+    "P7": {
+     "relation": "decreaseAssociation",
+     "reason": "Microbiome depletion potently suppresses the conversion of the fructose bolus."
+    },
+    "P8": {
+     "relation": "decreaseAssociation",
+     "reason": "Silencing ACSS2 suppresses the conversion of the fructose bolus, decreasing it."
+    }
+   }
+  },
+  "hint": "2 of 8 pairs are labelled as in the reference. Labelled differently in the reference: P1, P2, P3, P4, P5, P6. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "causalEffect",
+     "reason": "The sentence describes acetyl-CoA being generated from acetate, a direct production relationship rather than a general association."
+    },
+    "P2": {
+     "relation": "causalEffect",
+     "reason": "Depleting the microbiome is presented as directly suppressing the conversion that feeds acetyl-CoA, a causal effect rather than a directional association."
+    },
+    "P3": {
+     "relation": "causalEffect",
+     "reason": "Silencing hepatic ACSS2 is presented as directly suppressing flux into acetyl-CoA, a causal effect."
+    },
+    "P4": {
+     "relation": "NoAssociation",
+     "reason": "The pathway is said to bypass ACLY, implying the microbiome has no association with ACLY."
+    },
+    "P5": {
+     "relation": "NoAssociation",
+     "reason": "The fructose conversion is said to bypass ACLY, so ACSS2 silencing is explicitly not linked to ACLY."
+    },
+    "P6": {
+     "relation": "causalEffect",
+     "reason": "Microbiome depletion is stated to potently suppress the generation of acetyl-CoA, a direct causal effect."
+    },
+    "P7": {
+     "relation": "decreaseAssociation",
+     "reason": "Microbiome depletion suppresses the conversion of the fructose bolus, decreasing it."
+    },
+    "P8": {
+     "relation": "decreaseAssociation",
+     "reason": "Silencing ACSS2 suppresses the conversion of the fructose bolus, decreasing it."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X8",
+    "kind": "wrong_label",
+    "pair": "P1",
+    "said": [
+     "E4",
+     "association",
+     "E5"
+    ],
+    "reference": [
+     "E4",
+     "causalEffect",
+     "E5"
+    ],
+    "reason": "Acetyl-CoA is generated from acetate, so the two are linked by a general metabolic association rather than a directional effect.",
+    "status": "fixed",
+    "comment": "The verb \"generates\" in \"generates acetyl-CoA from acetate\" states a direct production step, so the relation is causal, not a general association. The annotators appear to label a metabolite-to-metabolite conversion stated with a production verb as causalEffect. The Extractor should read \"generates\" or \"produces\" as a causal link even when both entities are metabolites."
+   },
+   {
+    "id": "X9",
+    "kind": "wrong_label",
+    "pair": "P2",
+    "said": [
+     "E1",
+     "decreaseAssociation",
+     "E4"
+    ],
+    "reference": [
+     "E1",
+     "causalEffect",
+     "E4"
+    ],
+    "reason": "Depleting the microbiome suppresses fructose-derived conversion into acetyl-CoA, which lowers acetyl-CoA.",
+    "status": "fixed",
+    "comment": "The sentence says microbiome depletion \"potently suppresses\" the conversion of fructose into acetyl-CoA, so the microbiome perturbation directly acts on acetyl-CoA production. The annotators record this as causalEffect rather than decreaseAssociation. The convention seems to be that a stated direct suppression by an intervention is causalEffect, and decreaseAssociation is reserved for weaker or correlational decreases."
+   },
+   {
+    "id": "X10",
+    "kind": "wrong_label",
+    "pair": "P3",
+    "said": [
+     "E2",
+     "decreaseAssociation",
+     "E4"
+    ],
+    "reference": [
+     "E2",
+     "causalEffect",
+     "E4"
+    ],
+    "reason": "Silencing hepatic ACSS2 suppresses the flux into hepatic acetyl-CoA, decreasing it.",
+    "status": "fixed",
+    "comment": "\"Silencing of hepatic ACSS2 ... suppresses\" the flux into acetyl-CoA is the same kind of direct causal statement as the microbiome case. The reference uses causalEffect, so the Extractor should not downgrade it to decreaseAssociation just because the result is a decrease."
+   },
+   {
+    "id": "X11",
+    "kind": "wrong_label",
+    "pair": "P4",
+    "said": [
+     "E1",
+     "Unrelated",
+     "E7"
+    ],
+    "reference": [
+     "E1",
+     "NoAssociation",
+     "E7"
+    ],
+    "reason": "The sentence says the pathway bypasses ACLY, so no relation between the microbiome and ACLY is stated.",
+    "status": "fixed",
+    "comment": "The sentence says the fructose conversion \"bypasses ACLY,\" which is an explicit statement that the pathway does not involve ACLY. The reference records this as NoAssociation. The Extractor's reasoning that no relation is stated is close, but the label should be NoAssociation, which is the annotators' term for an explicitly excluded link, not a generic \"Unrelated\"."
+   },
+   {
+    "id": "X12",
+    "kind": "wrong_label",
+    "pair": "P5",
+    "said": [
+     "E2",
+     "Unrelated",
+     "E7"
+    ],
+    "reference": [
+     "E2",
+     "NoAssociation",
+     "E7"
+    ],
+    "reason": "The sentence says the fructose conversion bypasses ACLY, so ACSS2 silencing is not linked to ACLY.",
+    "status": "fixed",
+    "comment": "The bypass of ACLY is explicitly stated, so there is an explicit absence of a link between ACSS2 silencing and ACLY. The annotators use NoAssociation for this case. The Extractor should use the NoAssociation label rather than \"Unrelated.\""
+   },
+   {
+    "id": "X13",
+    "kind": "wrong_label",
+    "pair": "P6",
+    "said": [
+     "E1",
+     "decreaseAssociation",
+     "E3"
+    ],
+    "reference": [
+     "E1",
+     "causalEffect",
+     "E3"
+    ],
+    "reason": "Microbiome depletion potently suppresses the generation of acetyl-CoA, decreasing it.",
+    "status": "fixed",
+    "comment": "\"Microbiome depletion potently suppresses the generation of acetyl-CoA\" is a direct causal suppression of a metabolite's production. Under the annotators' convention this is causalEffect, not decreaseAssociation. The Extractor should treat direct suppression of production by an intervention as causal."
+   }
+  ]
+ },
+ {
+  "item": "RT0025",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "Unrelated",
+     "reason": "Creatinine is only used to normalize the MEHP concentration units, so the sentence does not express a relation between the two metabolites."
+    },
+    "P2": {
+     "relation": "Unrelated",
+     "reason": "Creatinine is only used to normalize the MEP concentration units, so the sentence does not express a relation between the two metabolites."
+    }
+   }
+  },
+  "hint": "0 of 2 pairs are labelled as in the reference. Labelled differently in the reference: P1, P2. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "consists",
+     "reason": "The creatinine mention is part of the unit expression (μg/gm creatinine) that defines how the MEHP concentration is measured."
+    },
+    "P2": {
+     "relation": "consists",
+     "reason": "The creatinine mention is part of the unit expression (μg/gm creatinine) that defines how the MEP concentration is measured."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X14",
+    "kind": "wrong_label",
+    "pair": "P1",
+    "said": [
+     "E1",
+     "Unrelated",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "increaseAssociation",
+     "E2"
+    ],
+    "reason": "Creatinine is only used to normalize the MEHP concentration units, so the sentence does not express a relation between the two metabolites.",
+    "status": "still wrong",
+    "comment": "The sentence reports a rising trend in MEHP across dietary-fat quintiles (3.3 to 3.7), and the values are expressed as μg/gm creatinine, so the creatinine figure is part of the measured quantity being described. The annotators appear to treat a creatinine-normalized concentration as linked to its analyte by an increase association when the sentence describes that concentration increasing. The Extractor's view that creatinine is only a unit label does not match this convention."
+   },
+   {
+    "id": "X15",
+    "kind": "wrong_label",
+    "pair": "P2",
+    "said": [
+     "E3",
+     "Unrelated",
+     "E4"
+    ],
+    "reference": [
+     "E3",
+     "increaseAssociation",
+     "E4"
+    ],
+    "reason": "Creatinine is only used to normalize the MEP concentration units, so the sentence does not express a relation between the two metabolites.",
+    "status": "still wrong",
+    "comment": "The same convention applies here: the MEP medians (147.5 to 163.8 μg/gm creatinine) rise across the quintiles, and the creatinine normalization is an inseparable part of the reported MEP value. The reference records increaseAssociation, so the Extractor should not dismiss the pair as a unit-only mention when the sentence is about an increasing normalized concentration."
+   }
+  ]
+ },
+ {
+  "item": "RT0057",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "NoAssociation",
+     "reason": "The sentence states that two eggs per day do not adversely affect biomarkers associated with CVD risk, which is a no-effect finding."
+    },
+    "P2": {
+     "relation": "Unrelated",
+     "reason": "Oatmeal appears only as the comparator breakfast, and the sentence asserts no direct relation between oatmeal and CVD."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "RT0098",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "decreaseAssociation",
+     "reason": "The sentence states that orlistat reduced visceral fat, so the relation is a decrease in the phenotype."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "RT0101",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "decreaseAssociation",
+     "reason": "The sentence says orlistat could inhibit the absorption of fat-soluble vitamins, which describes a decrease in the vitamins' absorption."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "RT0301",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "consists",
+     "reason": "Leptin is named as one of the identified adipokines, so it is a member of that class."
+    },
+    "P2": {
+     "relation": "consists",
+     "reason": "Adiponectin is named as one of the identified adipokines, so it is a member of that class."
+    },
+    "P3": {
+     "relation": "association",
+     "reason": "The sentence says adipokines play a prominent role in maintaining metabolic homeostasis, which indicates a general association."
+    },
+    "P4": {
+     "relation": "association",
+     "reason": "Leptin is said to play a prominent role in maintaining metabolic homeostasis, an association without a stated direction."
+    },
+    "P5": {
+     "relation": "association",
+     "reason": "Adiponectin is said to play a prominent role in maintaining metabolic homeostasis, an association without a stated direction."
+    }
+   }
+  },
+  "hint": "2 of 5 pairs are labelled as in the reference. Labelled differently in the reference: P3, P4, P5. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "consists",
+     "reason": "Leptin is named as one of the identified adipokines, so it is a member of that class."
+    },
+    "P2": {
+     "relation": "consists",
+     "reason": "Adiponectin is named as one of the identified adipokines, so it is a member of that class."
+    },
+    "P3": {
+     "relation": "causalEffect",
+     "reason": "The sentence describes adipokines as playing a functional role in maintaining metabolic homeostasis, which is a causal-type link rather than a mere association."
+    },
+    "P4": {
+     "relation": "causalEffect",
+     "reason": "Leptin is said to play a prominent functional role in maintaining metabolic homeostasis, a causal-type relation."
+    },
+    "P5": {
+     "relation": "causalEffect",
+     "reason": "Adiponectin is said to play a prominent functional role in maintaining metabolic homeostasis, a causal-type relation."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X16",
+    "kind": "wrong_label",
+    "pair": "P3",
+    "said": [
+     "E1",
+     "association",
+     "E4"
+    ],
+    "reference": [
+     "E1",
+     "causalEffect",
+     "E4"
+    ],
+    "reason": "The sentence says adipokines play a prominent role in maintaining metabolic homeostasis, which indicates a general association.",
+    "status": "fixed",
+    "comment": "The phrase 'play a prominent role in maintaining metabolic homeostasis' describes adipokines actively bringing about or regulating a physiological state, which is a causal relation, not a mere association. The Extractor read 'role in' as correlation, but the text asserts a functional contribution to the outcome, so causalEffect is the reference label."
+   },
+   {
+    "id": "X17",
+    "kind": "wrong_label",
+    "pair": "P4",
+    "said": [
+     "E2",
+     "association",
+     "E4"
+    ],
+    "reference": [
+     "E2",
+     "causalEffect",
+     "E4"
+    ],
+    "reason": "Leptin is said to play a prominent role in maintaining metabolic homeostasis, an association without a stated direction.",
+    "status": "fixed",
+    "comment": "The same functional wording applies to leptin: 'the prominent role each plays in maintaining metabolic homeostasis' attributes a directed effect on homeostasis. The Extractor's claim that no direction is stated overlooks that 'maintaining' implies leptin acts on the homeostatic state, so causalEffect is correct."
+   },
+   {
+    "id": "X18",
+    "kind": "wrong_label",
+    "pair": "P5",
+    "said": [
+     "E3",
+     "association",
+     "E4"
+    ],
+    "reference": [
+     "E3",
+     "causalEffect",
+     "E4"
+    ],
+    "reason": "Adiponectin is said to play a prominent role in maintaining metabolic homeostasis, an association without a stated direction.",
+    "status": "fixed",
+    "comment": "Adiponectin is covered by the same clause ('each plays in maintaining'), which states a causal role in sustaining metabolic homeostasis. Reading it as undirected association misses that the verb phrase specifies the protein's effect on the phenotype, so the reference causalEffect label stands."
+   }
+  ]
+ },
+ {
+  "item": "RT0115",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "decreaseAssociation",
+     "reason": "FMP consumption reduced fasting H2 levels, so the food is associated with a decrease in the metabolite."
+    },
+    "P2": {
+     "relation": "Unrelated",
+     "reason": "The sentence reports H2 production and GI discomfort as separate outcomes of FMP without stating a direct relation between them."
+    }
+   }
+  },
+  "hint": "1 of 2 pairs are labelled as in the reference. Labelled differently in the reference: P2. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "decreaseAssociation",
+     "reason": "The sentence states that FMP consumption reduced fasting H2 levels, so the food is associated with a decrease in the metabolite."
+    },
+    "P2": {
+     "relation": "association",
+     "reason": "H2 production and GI discomfort are both outcomes of the FMP intervention and move together in the reported results, so the sentence implies a link without stating its direction."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X19",
+    "kind": "wrong_label",
+    "pair": "P2",
+    "said": [
+     "E3",
+     "Unrelated",
+     "E4"
+    ],
+    "reference": [
+     "E3",
+     "decreaseAssociation",
+     "E4"
+    ],
+    "reason": "The sentence reports H2 production and GI discomfort as separate outcomes of FMP without stating a direct relation between them.",
+    "status": "still wrong",
+    "comment": "The sentence states that FMP consumption 'tended to decrease GI discomfort (p = 0.05)', so the FMP-driven effect on GI discomfort is the outcome the reference records as a decrease association. The Extractor treated the two outcomes as unrelated because it looked for a direct H2-to-GI link, but the relation here is FMP to GI discomfort via the 'tended to decrease' wording, and the reference pairs the H2 production (E3) with GI discomfort as the decreaseAssociation target. Attend to the 'and ... and tended to decrease' coordination: a shared predicate of decrease links the intervention's effect on both measured outcomes, so separate outcomes reported under one verb are not automatically Unrelated. Note the p = 0.05 value is borderline, but annotators recorded it as a decrease anyway, so do not drop the relation on significance grounds."
+   }
+  ]
+ }
+]

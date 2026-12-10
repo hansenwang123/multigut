@@ -1,0 +1,21 @@
+# Task
+Single sentences from PubMed abstracts that mention bacteria and diseases. You are given one sentence of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.
+
+# Entity types
+- Bacteria
+- Disease
+
+# Relation types
+- pathogen
+- connecting
+- contrasting
+
+# Permitted combinations (head type -> tail type: relation types)
+- Bacteria -> Disease: pathogen / connecting / contrasting
+No other combination is ever recorded.
+
+# How to decide: general method
+Record 'connecting' for a bacterium-disease link only when the sentence itself links the two (see conventions); co-mention alone is not enough. Record 'pathogen' only when the text explicitly states that this bacterium causes, induces or leads to this disease, is its agent, or that the disease is an infection by it; hedging about mechanism does not downgrade this, but a disease that is only a possible or risk outcome of infection is 'connecting', and a causal-sounding inference from context is not enough. Record nothing for entity pairs the sentence does not link, including pairs it explicitly denies.
+
+# How to decide: conventions of this dataset
+Association, co-occurrence, isolation from a site or sample, risk-factor wording, a vague role in a disease, possible outcomes of infection, and effects of eradication or treatment are all 'connecting', not 'pathogen'. An association stated as inverse or protective (the bacterium linked to lower occurrence of the disease) is 'contrasting'. A bacterium named only as a modifier in a case-series, count or list label for a disease is not linked to that disease. When a bacterium is named as responsible for a broader infection category and the specific diseases are given in an apposition or 'namely' clause, do not link the bacterium to each listed disease. Do not record 'contrasting' for a bacterium reported to have no effect in a comparison with another bacterium on the same disease.

@@ -1,0 +1,421 @@
+[
+ {
+  "item": "tr01173",
+  "first": {
+   "relations": [],
+   "labels": {}
+  },
+  "hint": "0 of your 0 relations are in the reference.\nThe reference has 1 relation(s) you did not report. Their head entities: E1 \"C difficile\" (Bacteria).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The sentence links C. difficile infection to patients with IBD, reporting an increasing incidence in that group and a more severe course, which is an association rather than a stated causal agent role."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X1",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "connecting",
+     "E2"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The sentence states that C. difficile infection shows an increasing incidence in patients with IBD, so the reference links E1 to E2 as a direct bacteria-disease relation (infection of IBD patients). The Extractor overlooked this because the link is expressed through the noun phrase 'incidence of C. difficile infection in patients with IBD' rather than an explicit verb like 'causes'. Its reasoning should treat prepositional phrases such as 'infection in patients with X' as a valid connecting relation between the pathogen and the disease, and not require an explicit causal verb. Note the entity mention for E2 is malformed (missing closing parenthesis) but the annotators still kept it as the disease entity, so the Extractor should match on the mention text as given."
+   }
+  ]
+ },
+ {
+  "item": "tr01375",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "H. pylori is a compound modifier defining the disease ('H. pylori-positive gastritis'), which is recorded as connecting."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "0 of your 1 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[connecting]-> E2.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "'H. pylori-positive gastritis' uses H. pylori as a compound modifier defining the disease, which the dataset records as connecting. The grader's feedback describes the same direction and type as my earlier answer, so I have kept it unchanged."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X2",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "connecting",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "pathogen",
+     "E2"
+    ],
+    "reason": "H. pylori is a compound modifier defining the disease ('H. pylori-positive gastritis'), which is recorded as connecting.",
+    "status": "still wrong",
+    "comment": "The text 'H. pylori-positive gastritis' names H. pylori as the causal agent of the gastritis, so the annotators recorded the 'pathogen' relation (bacterium causing disease), not a generic connecting link. The Extractor correctly saw the compound-modifier structure but should map a bacterium-disease pairing in a 'X-positive disease' construction to 'pathogen'. Because the hint did not change its answer, the Extractor should learn that the 'positive for' pattern with a Bacteria entity and a Disease entity is the pathogen relation."
+   }
+  ]
+ },
+ {
+  "item": "tr00511",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "pathogen",
+     "tail": "E1",
+     "reason": "The text names P. acnes as the agent of the cerebral abscess ('cerebral abscess by P. acnes'), so the bacterium causes the disease."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr01726",
+  "first": {
+   "relations": [],
+   "labels": {}
+  },
+  "hint": "0 of your 0 relations are in the reference.\nThe reference has 1 relation(s) you did not report. Their head entities: E1 \"Helicobacter pylori\" (Bacteria).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The sentence links H. pylori eradication to gastric cancer survivors, and effects of eradication are recorded as 'connecting' rather than 'pathogen'."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X3",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "connecting",
+     "E2"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The reference relation links H. pylori eradication to gastric cancer because the sentence describes eradication therapy given to gastric cancer survivors after endoscopic resection, so the bacterium is the treatment target and the cancer is the condition it is being applied in; the 'connecting' label reflects this treatment-context association rather than a causal claim that H. pylori causes the cancer. The Extractor missed it because it likely looked only for explicit causal or etiological wording such as 'causes' or 'associated with'. It should learn that a therapy or intervention phrase ('eradication in ... survivors') linking a microbe to a disease counts as a relation, even when no causal verb appears. The fact that a hint was needed suggests the instruction should explicitly cover intervention-and-target relations."
+   }
+  ]
+ },
+ {
+  "item": "dv00297",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E3",
+     "reason": "The sentence reports S. sobrinus detection rates compared between caries and caries-free groups, an association only, not a causal claim."
+    },
+    {
+     "head": "E2",
+     "relation": "connecting",
+     "tail": "E3",
+     "reason": "The sentence reports S. mutans detection rates compared between rampant caries and caries-free groups, an association only, not a causal claim."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00071",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "M. chelonae is named as the agent in the disease noun phrase 'M. chelonae osteomyelitis', an organism-specific infection."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr01550",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The text describes atrophic gastritis as H. pylori-induced, which explicitly states that H. pylori causes this disease."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "dv00341",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "connecting",
+     "tail": "E1",
+     "reason": "The sentence associates chronic gastritis prevalence with H. pylori-positive status versus uninfected patients, a co-occurrence or association rather than a stated causal agent."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00826",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The sentence describes an H. pylori - colorectal cancer association under investigation, which is a connecting link rather than a causal pathogen relation."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "dv00118",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The disease noun phrase 'C. difficile diarrhoea' names the organism as the agent, so the diarrhoea is an infection by C. difficile."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00747",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The sentence reports increased prevalence of the Helicobacter species in hepatocellular cancer tissue, an association only, not a causal link."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "1 of your 1 relations are in the reference.\nThe reference has 1 relation(s) you did not report. Their head entities: E1 \"Helicobacter\" (Bacteria).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The sentence reports increased prevalence of the Helicobacter species in hepatocellular cancer tissue, an association only, not a causal link."
+    },
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E3",
+     "reason": "Helicobacter prevalence is reported in liver samples infected with hepatitis viruses, an association in that sample setting rather than a causal link to hepatitis."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X4",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "connecting",
+     "E3"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The sentence says Helicobacter was prevalent in liver samples infected with hepatitis viruses, but the annotators did not record a relation between Helicobacter and hepatitis. The reference only links Helicobacter to hepatocellular cancer (where it is the species found in tumour tissue), so the 'liver samples infected with hepatitis' clause is treated as a context modifier of the sampling rather than an association between the bacterium and the viral disease. The Extractor should not infer a Helicobacter–hepatitis link from co-occurrence within a list of sample sources; the 'connecting' relation was not annotated, so the miss is a correct omission and the hint that prompted the fix was misleading."
+   }
+  ]
+ },
+ {
+  "item": "tr01392",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The bacterium is described as an important risk factor for gastric cancer, which is a connecting link rather than an explicit causal agent statement."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr01439",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The bacterium is named as the agent in the organism-specific disease phrase 'Pseudomonas aeruginosa keratitis'."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "dv00060",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "H. pylori is said to have been implicated in atherogenesis, which is a vague role or association rather than an explicit causal statement."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00856",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "Repeated oral inoculation with C. perfringens is presented as a model that reproduces necrotic enteritis, so the bacterium is treated as inducing that disease."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "0 of your 1 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[pathogen]-> E2.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The sentence presents repeated C. perfringens inoculation as a model for necrotic enteritis, which links the bacterium to the disease without explicitly stating that it causes it as its agent."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X5",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "pathogen",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "connecting",
+     "E2"
+    ],
+    "reason": "Repeated oral inoculation with C. perfringens is presented as a model that reproduces necrotic enteritis, so the bacterium is treated as inducing that disease.",
+    "status": "fixed",
+    "comment": "The sentence presents the C. perfringens inoculation regimen as a experimental model for necrotic enteritis, which links the bacterium to the disease only as a reproduction vehicle, not as an established causative agent. The annotators recorded this as 'connecting' rather than 'pathogen', so the Extractor should label a bacterium-disease pair as connecting when the text frames the relation as a model or experimental setup rather than a stated causal agent, and reserve 'pathogen' for cases where the text directly says the organism causes the disease."
+   }
+  ]
+ },
+ {
+  "item": "tr01509",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "contrasting",
+     "tail": "E2",
+     "reason": "The sentence states that P. acnes CWS regresses established tumors and suppresses tumor growth, so the bacterial product reduces the disease, which is recorded as contrasting."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ }
+]

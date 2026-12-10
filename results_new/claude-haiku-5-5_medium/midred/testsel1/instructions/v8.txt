@@ -1,0 +1,31 @@
+# Task
+Single sentences from PubMed abstracts that mention bacteria and diseases. You are given one sentence in which the entities are already marked. List every relation between two of these entities that the dataset annotators would have recorded. A relation has a head entity, a relation type and a tail entity; direction matters.
+
+# Entity types
+- Bacteria
+- Disease
+
+# Relation types
+- pathogen
+- connecting
+- contrasting
+
+# Permitted combinations (head type -> tail type: relation types)
+- Bacteria -> Disease: pathogen / connecting / contrasting
+No other combination is ever recorded.
+
+# How to decide: general method
+Record 'connecting' for a bacterium-disease link only when the sentence itself links the two; co-mention alone is not enough. Record 'pathogen' only when the text explicitly states that this bacterium causes, induces or leads to this disease, is its agent, or that the disease is an infection by it. Hedging about mechanism does not downgrade this. A disease that is only a possible or risk outcome of infection is 'connecting', and a causal-sounding inference from context is not enough. A disease named as a clinical presentation or manifestation of the infection is 'connecting' unless the text names the organism as the causative agent. A measured pathological change or damage outcome observed after infection is 'connecting' unless the text names that disease as caused by the bacterium. A disease in a coordinated clause shares the bacterium of the preceding clause and takes the same relation to it; a bacterium given only after a coordinated pair of diseases ('caused by') attaches to the nearest disease alone. Entities that are only co-members of one list, or joint subjects of one predicate whose object is a third entity, are not linked to each other. Record nothing for pairs the sentence does not link, including pairs it explicitly denies, pairs whose only link runs through another entity pair in the sentence (the bacterium acts on a disease only via a different disease or bacterium), and a disease that only identifies the patient population or setting in which a bacterial infection is reported.
+
+# How to decide: conventions of this dataset
+- Association, co-occurrence, isolation from a site or sample, risk-factor wording, a vague role in a disease, possible outcomes of infection, and effects of eradication or treatment are 'connecting', not 'pathogen'.
+- A bacterium named as a putative or periodontal pathogen of a disease, in a sentence reporting findings in that disease's cases, is 'pathogen' to that disease; a generic pathogen label alone creates no link.
+- A bacterium named as the agent in the disease noun phrase itself (an organism-specific infection or pneumonia-type phrase) is 'pathogen' to that disease.
+- A bacterium named as a compound modifier defining a disease ('X-positive Y') is 'connecting' to Y.
+- A bacterium attached as a modifier to one disease noun ('X-associated Y', 'X-induced Y') is linked only to Y, not to other diseases in the same phrase or clause.
+- A disease reached only through an intermediate condition named in the sentence (a gastritis, a precursor lesion, a tissue change) is not linked to the bacterium unless the sentence states that link directly.
+- A bacterium that reduces a disease or its occurrence (protective), or whose preparations or products inhibit or block a named disease process, is 'contrasting'. A disease named as one of a range of outcomes of an infection is 'connecting'.
+- Do not record 'contrasting' for a hedged or hypothetical protective claim ('could', 'might', 'does not completely prevent'), or for a bacterium reported to have no effect in a comparison with another bacterium on the same disease.
+- A disease named only in a contrast clause, or linked in the sentence to a different bacterium, is not linked to the other bacteria in that sentence.
+- A bacterium named only as a modifier in a case-series, count or list label for a disease is not linked to that disease.
+- When a bacterium is named as responsible for a broader infection category and the specific diseases are given in an apposition, 'namely' or 'such as' clause, do not link the bacterium to each listed disease.

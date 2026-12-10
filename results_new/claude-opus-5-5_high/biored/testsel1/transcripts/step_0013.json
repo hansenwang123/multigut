@@ -1,0 +1,2648 @@
+[
+ {
+  "item": "19918264",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The Gly388Arg ArgArg genotype was found more often in prostate cancer patients and its risk link is studied."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "The heterozygous ArgGly genotype is more frequent in cancer cases than in BPH patients and controls."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "FGFR4 is more abundantly expressed in malignant than in benign prostate cells."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "1 of your 3 relations are in the reference.\nNot in the reference, in either direction: E2 -[Association]-> E6.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Positive_Correlation]-> E3.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The Gly388Arg ArgArg genotype was found more often in prostate cancer patients and its risk link is studied."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "FGFR4 is reported as more abundantly expressed in malignant prostate cells and its polymorphism is studied for prostate cancer risk, a link without a stated causal direction."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X1",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E3"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E3"
+    ],
+    "reason": "FGFR4 is more abundantly expressed in malignant than in benign prostate cells.",
+    "status": "fixed",
+    "comment": "In the reference, the FGFR4-prostate cancer pair is labeled Association because the abstract as a whole is about whether FGFR4 (through its Gly388Arg polymorphism) is linked to prostate cancer risk, and its conclusion is mostly negative or mixed. One background sentence about higher expression in malignant cells does not set the direction. The Extractor took that background expression finding as the gene's overall relation to the disease. The annotators seem to follow a convention: when a gene is studied as a candidate susceptibility or marker gene for a disease and the evidence is mixed or the effect is not clearly increasing, they use Association rather than Positive_Correlation."
+   },
+   {
+    "id": "X2",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Association",
+     "E6"
+    ],
+    "reference": null,
+    "reason": "The heterozygous ArgGly genotype is more frequent in cancer cases than in BPH patients and controls.",
+    "status": "fixed",
+    "comment": "E6 'cancer' is the short form for the prostate cancer cases in the subgroup analysis. The annotators recorded the variant-disease relation only once, on the full disease entity E3 'prostate cancer', and did not repeat it for the generic 'cancer' mention. Also, that subgroup finding is about the ArgGly genotype frequency, not the Gly388Arg mention as such. The Extractor treated a generic, shortened disease mention as a separate relation target. The convention to learn is to link the variant to the specific disease entity and not add a duplicate relation to a generic 'cancer' entity that only refers back to it."
+   }
+  ]
+ },
+ {
+  "item": "28348168",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "FGFR2 signalling correlates with maintenance of SOX2 expression."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "Changes in FGFR2 receptor tyrosine kinase signalling are proposed to explain changes seen in cancer."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "1 of your 2 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Positive_Correlation]-> E5.\nThe reference has 1 relation(s) you did not report. Their head entities: E1 \"FGFR2\" (GeneOrGeneProduct).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "FGFR2 signalling is said to correlate with maintenance of SOX2 expression, a correlational link with no stated direction."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "Changes in FGFR2 receptor tyrosine kinase signalling are proposed to explain changes seen in cancer."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "Mutations in airway stem cell regulators such as FGFR2 may drive degenerative disease."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X3",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E5"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E5"
+    ],
+    "reason": "FGFR2 signalling correlates with maintenance of SOX2 expression.",
+    "status": "fixed",
+    "comment": "The text only says FGFR2 signalling 'correlates with maintenance of expression' of SOX2. That is a reported correlation with no stated direction of effect, so the annotators recorded Association. The Extractor read 'maintenance' as a positive effect and chose Positive_Correlation. It should have used Association, because the verb is a plain 'correlates with' and no increase or decrease is stated."
+   },
+   {
+    "id": "X4",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E3"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The text says mutations in the regulators of airway stem cell self-renewal and differentiation 'may drive cancer or degenerative disease', and the title names FGFR2 as one of those regulators. The annotators linked FGFR2 to both diseases in that sentence with Association. The Extractor probably reported only the FGFR2-cancer link, which is repeated at the end, and dropped degenerative disease because FGFR2 is not named in the same clause. The apparent convention is that when a gene is the subject regulator of a hedged disease statement, it gets an Association with every disease listed together in that statement."
+   }
+  ]
+ },
+ {
+  "item": "16506214",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "COX-2 is overexpressed in prostate cancer tissue."
+    },
+    {
+     "head": "E3",
+     "relation": "Conversion",
+     "tail": "E4",
+     "reason": "Arachidonic acid is converted to prostaglandins."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "COX-2 catalyzes the conversion of arachidonic acid."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "COX-2 produces prostaglandins."
+    },
+    {
+     "head": "E4",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "Prostaglandins are involved in inflammation response."
+    },
+    {
+     "head": "E4",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "Prostaglandins are involved in pain response."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E8",
+     "reason": "COX-2 plays a role in human carcinogenesis."
+    },
+    {
+     "head": "E9",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "The +3100 T/G variant has odds ratio 0.78 and is associated with decreased prostate cancer risk."
+    },
+    {
+     "head": "E10",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "The +8365 C/T variant has odds ratio 0.65 and is associated with decreased prostate cancer risk."
+    },
+    {
+     "head": "E5",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "Inflammation is hypothesized to be involved in prostate carcinogenesis."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "6 of your 10 relations are in the reference.\nNot in the reference, in either direction: E2 -[Association]-> E5.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Association]-> E4; E4 -[Positive_Correlation]-> E5; E4 -[Positive_Correlation]-> E6.\nThe reference has 3 relation(s) you did not report. Their head entities: E1 \"COX-2\" (GeneOrGeneProduct), E9 \"+3100 T/G\" (SequenceVariant).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "COX-2 is overexpressed in prostate cancer tissue."
+    },
+    {
+     "head": "E3",
+     "relation": "Conversion",
+     "tail": "E4",
+     "reason": "Arachidonic acid is converted to prostaglandins."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "COX-2 is the key enzyme converting arachidonic acid."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "COX-2 produces prostaglandins."
+    },
+    {
+     "head": "E4",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "Prostaglandins are involved in inflammation."
+    },
+    {
+     "head": "E4",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "Prostaglandins are involved in pain response."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "Prostaglandins produced by COX-2 are involved in inflammation."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "Prostaglandins produced by COX-2 are involved in pain response."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E8",
+     "reason": "COX-2 plays a role in human carcinogenesis."
+    },
+    {
+     "head": "E9",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "The +3100 T/G variant (OR 0.78) is associated with decreased prostate cancer risk."
+    },
+    {
+     "head": "E10",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "The +8365 C/T variant (OR 0.65) is associated with decreased prostate cancer risk."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "A haplotype carrying the variant alleles of both SNPs was associated with decreased risk."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X5",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E4"
+    ],
+    "reference": [
+     "E1",
+     "Positive_Correlation",
+     "E4"
+    ],
+    "reason": "COX-2 produces prostaglandins.",
+    "status": "fixed",
+    "comment": "The text says COX-2 is the key enzyme converting arachidonic acid to prostaglandins and that prostaglandins are 'produced by COX-2', so the gene increases the amount of the chemical. That is a directional, positive effect, so it is Positive_Correlation. The Extractor fell back to the generic Association label even though an enzyme producing its product is a clear increase."
+   },
+   {
+    "id": "X6",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Association",
+     "E5"
+    ],
+    "reference": null,
+    "reason": "Inflammation is hypothesized to be involved in prostate carcinogenesis.",
+    "status": "fixed",
+    "comment": "The only link between inflammation and prostate cancer is in the closing hypothesis ('supports the hypothesis that inflammation is involved in prostate carcinogenesis'). The annotators did not record that as a disease-disease relation. Their convention appears to be that relations between two DiseaseOrPhenotypicFeature entities, especially in background hypotheses, are not annotated unless the text states a direct finding. The Extractor treated a speculative concluding remark as an annotatable relation."
+   },
+   {
+    "id": "X7",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E4",
+     "Positive_Correlation",
+     "E5"
+    ],
+    "reference": [
+     "E4",
+     "Association",
+     "E5"
+    ],
+    "reason": "Prostaglandins are involved in inflammation response.",
+    "status": "fixed",
+    "comment": "'Involved in inflammation ... response' says prostaglandins take part in inflammation but gives no direction (no increase, induction or worsening), so the reference uses Association. The Extractor read 'involved in' as a positive effect, but 'involved in' or 'plays a role in' without a stated direction should be labeled Association."
+   },
+   {
+    "id": "X8",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E4",
+     "Positive_Correlation",
+     "E6"
+    ],
+    "reference": [
+     "E4",
+     "Association",
+     "E6"
+    ],
+    "reason": "Prostaglandins are involved in pain response.",
+    "status": "fixed",
+    "comment": "As with inflammation, 'involved in ... pain response' gives no direction, so the reference labels prostaglandins-pain as Association. The Extractor wrongly turned the vague 'involved in' into Positive_Correlation."
+   },
+   {
+    "id": "X9",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E5"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The sentence 'The prostaglandins produced by COX-2 are involved in inflammation' ties COX-2 to inflammation through its product, and the annotators recorded the gene-disease link as Association. The Extractor linked only prostaglandins to inflammation and missed that the same sentence also links the producing enzyme, COX-2, to the disease."
+   },
+   {
+    "id": "X10",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E6"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The same sentence links COX-2 to pain through the prostaglandins it produces, so the reference has COX-2-pain as Association. The Extractor should extend the involvement statement to the enzyme named in the sentence, not only to the chemical subject."
+   },
+   {
+    "id": "X11",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E9",
+     "Association",
+     "E10"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The two SNPs are reported together as having significant allele-frequency differences and are combined in one haplotype ('carrying the variant allele from both +3100 T/G and +8365 C/T'). The annotators record co-occurring variants in the same haplotype or joint analysis as an Association between the variants. The Extractor only considered variant-disease links and overlooked variant-variant pairs."
+   }
+  ]
+ },
+ {
+  "item": "18397285",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "The L1503R mutation found in type 2A VWD patients acts through a dominant-negative mechanism of disease development."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "L1503R impairs secretion of VWF multimers, with only trace mutant protein secreted."
+    },
+    {
+     "head": "E4",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "Type 2A VWD is characterized by decreased platelet-dependent function of VWF."
+    },
+    {
+     "head": "E5",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "VWD is characterized by decreased function of VWF."
+    },
+    {
+     "head": "E7",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "ADAMTS13 proteolysis cleaves VWF."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "0 of your 5 relations are in the reference.\nNot in the reference, in either direction: E1 -[Negative_Correlation]-> E2; E2 -[Negative_Correlation]-> E5.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Positive_Correlation]-> E4; E2 -[Negative_Correlation]-> E4; E2 -[Negative_Correlation]-> E7.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "The L1503R variant was found in patients with type 2A von Willebrand disease."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "Type 2A VWD involves VWF, whose gene carries the mutation in these patients."
+    },
+    {
+     "head": "E7",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "ADAMTS13 carries out proteolysis of VWF; no direction is stated between them."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X12",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E2"
+    ],
+    "reference": null,
+    "reason": "L1503R impairs secretion of VWF multimers, with only trace mutant protein secreted.",
+    "status": "fixed",
+    "comment": "L1503R is a substitution inside VWF itself (the 'L1503R in the VWF A2 domain'), and the annotators do not record a relation between a sequence variant and the gene it lies in, even when the text describes how the mutation reduces that gene product's secretion. The Extractor treated an effect of the mutant on its own protein as a variant-gene correlation; a variant should only be linked to its host gene's partners, diseases or chemicals, not to the host gene."
+   },
+   {
+    "id": "X13",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E4"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E4"
+    ],
+    "reason": "The L1503R mutation found in type 2A VWD patients acts through a dominant-negative mechanism of disease development.",
+    "status": "fixed",
+    "comment": "The text says the variant was found in type 2A VWD patients and proposes a dominant-negative mechanism, which the annotators record as Association. Their convention seems to be that a disease-causing mutation identified in patients is linked to the disease with Association, not Positive_Correlation. The Extractor read 'mechanism of disease development' as a quantitative positive correlation, but nothing here says that more of the variant gives more disease."
+   },
+   {
+    "id": "X14",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Negative_Correlation",
+     "E4"
+    ],
+    "reference": [
+     "E2",
+     "Association",
+     "E4"
+    ],
+    "reason": "Type 2A VWD is characterized by decreased platelet-dependent function of VWF.",
+    "status": "fixed",
+    "comment": "The sentence describes the disease as defined by defective VWF function, meaning VWF is the gene underlying type 2A VWD. The annotators label this kind of gene-disease link Association. The Extractor took 'decreased function' as a negative correlation, but it describes the qualitative defect behind the disease, not an inverse relationship between VWF levels and disease, so it should be Association."
+   },
+   {
+    "id": "X15",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Negative_Correlation",
+     "E5"
+    ],
+    "reference": null,
+    "reason": "VWD is characterized by decreased function of VWF.",
+    "status": "fixed",
+    "comment": "'VWD' (E5) appears only as the parenthetical abbreviation in 'Type 2A von Willebrand disease (VWD)', and the annotators recorded the VWF-disease relation only for the specific disease entity E4 (type 2A VWD). The Extractor repeated the same relation for the generic VWD entity. When an abbreviation gets a separate, more general disease ID but every statement concerns the specific subtype, the relation should go only to the subtype entity."
+   },
+   {
+    "id": "X16",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Negative_Correlation",
+     "E7"
+    ],
+    "reference": [
+     "E2",
+     "Association",
+     "E7"
+    ],
+    "reason": "ADAMTS13 proteolysis cleaves VWF.",
+    "status": "fixed",
+    "comment": "The text mentions VWF being 'susceptible to ADAMTS13 proteolysis', an enzyme-substrate interaction that the annotators record as Association between the two gene products. The Extractor read cleavage as ADAMTS13 lowering VWF and chose Negative_Correlation. The annotators seem to treat protease-substrate processing as Association unless the text explicitly reports a change in the amount or activity of one protein caused by the other."
+   }
+  ]
+ },
+ {
+  "item": "17033974",
+  "first": {
+   "relations": [
+    {
+     "head": "E9",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "The c.2406C-->A mutation is stated to cause autosomal recessive cone dystrophy."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E3",
+     "reason": "A truncating (loss-of-function) mutation in CACNA2D4 causes cone dystrophy."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E8",
+     "reason": "The variant was detected in patients initially diagnosed with night blindness."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E8",
+     "reason": "CACNA2D4 mutation found in patients diagnosed with night blindness."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "CACNA2D4 is an auxiliary calcium-channel subunit."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "4 of your 5 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E2 -[Negative_Correlation]-> E3.\nThe reference has 1 relation(s) you did not report. Their head entities: E4 \"Cacna2d4\" (GeneOrGeneProduct).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E9",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "The c.2406C-->A mutation is stated to cause autosomal recessive cone dystrophy."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "A gene defect in CACNA2D4 is linked to cone dystrophy; the gene-disease link is recorded without inferred direction."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E8",
+     "reason": "The variant was detected in patients initially diagnosed with night blindness."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E8",
+     "reason": "CACNA2D4 mutation found in patients diagnosed with night blindness."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "CACNA2D4 is an auxiliary calcium-channel subunit."
+    },
+    {
+     "head": "E4",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "The mouse Cacna2d4 gene encodes an l-type calcium-channel auxiliary subunit."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 1,
+  "errors": [
+   {
+    "id": "X17",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Negative_Correlation",
+     "E3"
+    ],
+    "reference": [
+     "E2",
+     "Association",
+     "E3"
+    ],
+    "reason": "A truncating (loss-of-function) mutation in CACNA2D4 causes cone dystrophy.",
+    "status": "fixed",
+    "comment": "The text only says that a mutation in CACNA2D4 causes cone dystrophy. It never says that lower gene expression or activity correlates with more disease. The annotators seem to follow a convention: when a gene is linked to a disease through a mutation or variant, with no stated direction of change in the gene's level or activity, the gene-disease pair is labeled Association. The Extractor inferred 'loss of function' from the word 'truncating' and turned that into Negative_Correlation, which reads more into the text than it says."
+   },
+   {
+    "id": "X18",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "Association",
+     "E6"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The sentence 'The Cacna2d4 gene encodes an l-type calcium-channel auxiliary subunit of the alpha (2) delta type' directly links two gene/protein entities with separate ids. The annotators appear to label such an encodes or is-a statement between a gene and its product description as Association. The Extractor probably treated E6 as just a description or synonym of E4 and not as a relation partner. When the text says one annotated gene entity encodes, or is defined as, another annotated gene entity, it should report Association between them."
+   }
+  ]
+ },
+ {
+  "item": "20431083",
+  "first": {
+   "relations": [
+    {
+     "head": "E7",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "Warfarin use is linked to an excess of microbleeds and to warfarin-associated intracerebral hemorrhage."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "Antithrombotic drug use is linked to more microbleeds and a higher risk of intracerebral hemorrhage."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "0 of your 2 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Positive_Correlation]-> E2; E2 -[Positive_Correlation]-> E7.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "The study examines microbleeds and intracerebral hemorrhage in relation to antithrombotic drug use, reported as associations without a causal direction."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "Microbleeds are found in excess in warfarin users with ICH and are linked to warfarin-associated ICH, stated as an association."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X19",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E2"
+    ],
+    "reason": "Antithrombotic drug use is linked to more microbleeds and a higher risk of intracerebral hemorrhage.",
+    "status": "fixed",
+    "comment": "The text treats the link between antithrombotic drugs and microbleeds/ICH as an open question: it is 'unclear if they are a contraindication', and the results are mixed by subgroup (the antiplatelet excess is similar in ICH and IS/TIA). Nowhere does it say that antithrombotic use raises microbleeds. Microbleeds are presented as a baseline marker that predicts ICH in drug users. The Extractor read 'MB frequency stratified by antithrombotic use' and 'increased risk of ICH in antithrombotic users with MB' as the drug increasing the disease. The annotators' convention appears to be Association when a drug and a disease are studied together without a clear statement that the drug raises or lowers that disease."
+   },
+   {
+    "id": "X20",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Positive_Correlation",
+     "E7"
+    ],
+    "reference": [
+     "E2",
+     "Association",
+     "E7"
+    ],
+    "reason": "Warfarin use is linked to an excess of microbleeds and to warfarin-associated intracerebral hemorrhage.",
+    "status": "fixed",
+    "comment": "The conclusion says microbleeds 'increase the risk of warfarin-associated ICH'. Here microbleeds are the risk factor that modifies warfarin's bleeding risk, not something warfarin increases. Also, warfarin users with IS/TIA showed no excess of microbleeds (OR 1.3, P=0.33). The Extractor took 'excess of MB in warfarin users with ICH' to mean warfarin positively drives microbleeds, but that is a subgroup co-occurrence finding. Without a direct directional claim, the annotators label the pair Association."
+   }
+  ]
+ },
+ {
+  "item": "18657397",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "Penicillin is stated to induce epileptiform activity."
+    },
+    {
+     "head": "E5",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "Injecting penicillin-G potassium induced the epileptic focus."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "20854438",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "Mal de Meleda is caused by a mutation in the SLURP-1 gene."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The palmoplantar erythrokeratoderma (MDM) is caused by a SLURP-1 mutation."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "SLURP-1 is an allosteric agonist of the nicotinic acetylcholine receptor."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E8",
+     "reason": "Patients with homozygous SLURP1 mutation are prone to melanoma."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E9",
+     "reason": "Patients with homozygous SLURP1 mutation are prone to viral infection."
+    },
+    {
+     "head": "E10",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "The G86R variant is carried by the MDM family patients."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "4 of your 6 relations are in the reference.\nNot in the reference, in either direction: E1 -[Association]-> E3.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E2 -[Association]-> E10.\nThe reference has 2 relation(s) you did not report. Their head entities: E8 \"melanoma\" (DiseaseOrPhenotypicFeature), E9 \"viral infection\" (DiseaseOrPhenotypicFeature).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "Mal de Meleda is caused by a mutation in the SLURP-1 gene."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "SLURP-1 is an allosteric agonist of the nicotinic acetylcholine receptor."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E8",
+     "reason": "Patients with homozygous SLURP1 mutation are prone to melanoma."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E9",
+     "reason": "Patients with homozygous SLURP1 mutation are prone to viral infection."
+    },
+    {
+     "head": "E10",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "MDM is caused by the SLURP1 mutation, here the G86R substitution carried by the MDM family."
+    },
+    {
+     "head": "E8",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "Family members homozygous for the SLURP1 (G86R) mutation are prone to melanoma."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "Family members homozygous for the SLURP1 (G86R) mutation are prone to viral infection."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X21",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E3"
+    ],
+    "reference": null,
+    "reason": "The palmoplantar erythrokeratoderma (MDM) is caused by a SLURP-1 mutation.",
+    "status": "fixed",
+    "comment": "In the text, 'palmoplantar erythrokeratoderma' only names the general class of disease that mal de Meleda belongs to ('MDM is palmoplantar erythrokeratoderma'). The causal claim about the SLURP-1 mutation is about MDM itself (E2), and the annotators do not pass it on to the broader category. The Extractor treated the class label as a coreferent of MDM, even putting 'palmoplantar erythrokeratoderma (MDM)' in its evidence, and so carried the gene-disease relation over to E3. A category named in an 'X is a Y' sentence should not inherit X's relations."
+   },
+   {
+    "id": "X22",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Association",
+     "E10"
+    ],
+    "reference": [
+     "E2",
+     "Positive_Correlation",
+     "E10"
+    ],
+    "reason": "The G86R variant is carried by the MDM family patients.",
+    "status": "fixed",
+    "comment": "The text says MDM 'is caused by a mutation' in SLURP-1, and the family members who carry the G86R variant have MDM. A variant that causes a disease is a Positive_Correlation, not plain Association. The Extractor only saw that the variant is 'carried by' the patients and missed the explicit causal statement. When a variant is described as causing or underlying a disease, use Positive_Correlation."
+   },
+   {
+    "id": "X23",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E8",
+     "Positive_Correlation",
+     "E10"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "'Patients with the homozygous SLURP1 ... mutation are prone to melanoma' states that the mutation raises the risk of melanoma, which is a Positive_Correlation. The mutation in that sentence is the family's G86R variant (E10), named in full later in the text. The Extractor seems to have linked the risk only to the gene, or ignored it because the variant is not named in that sentence. Here the mutation is the variant, so the risk claim should be attached to E10 as Positive_Correlation."
+   },
+   {
+    "id": "X24",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E9",
+     "Association",
+     "E10"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The same 'prone to ... viral infection' sentence ties the SLURP1 mutation (the G86R variant, E10) to viral infection, and the annotators recorded it as Association. The Extractor missed the pair because the variant is not named in that sentence. It should resolve 'the homozygous SLURP1 mutation' to E10. The different labels for melanoma (Positive_Correlation) and viral infection (Association) look like an annotator convention that the text does not explain. As best I can infer it, a cancer risk is labeled a positive correlation, while a hedged susceptibility to infection ('might link to defective T-cell function') is labeled Association."
+   }
+  ]
+ },
+ {
+  "item": "16288199",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "iNOS is implicated in and connected to glaucoma."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "A genetic association of iNOS with POAG is established."
+    },
+    {
+     "head": "E8",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "The (CCTTT)14 allele was more abundant in POAG patients."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "The (CCTTT)10 allele showed a different frequency in POAG patients."
+    },
+    {
+     "head": "E10",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "The (CCTTT)13 allele showed a different frequency in POAG patients."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "Nitric oxide has been studied in relation to neurological and non-neurological disorders."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "6 of your 6 relations are in the reference.\nThe reference has 1 relation(s) you did not report. Their head entities: E1 \"nitric oxide synthase\" (GeneOrGeneProduct).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "iNOS is implicated in and connected to glaucoma."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "A genetic association of iNOS with POAG is established."
+    },
+    {
+     "head": "E8",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "The (CCTTT)14 allele was more abundant in POAG patients."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "The (CCTTT)10 allele showed a different frequency in POAG patients."
+    },
+    {
+     "head": "E10",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "The (CCTTT)13 allele showed a different frequency in POAG patients."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "Nitric oxide has been studied in relation to neurological and non-neurological disorders."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "Inducible nitric oxide synthase is the enzyme producing nitric oxide discussed in the text."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 1,
+  "errors": [
+   {
+    "id": "X25",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E6"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text links iNOS to 'the neuropathological disorder glaucoma, one of the major causes of blindness in the world'. Blindness is given as an appositive description of glaucoma in the same sentence that ties iNOS to the disease. The annotators seem to follow a convention: when a disease is described within the same clause as an outcome or consequence (here blindness), the gene associated with the disease is also recorded as Associated with that outcome. The Extractor treated blindness as background information about glaucoma and not as a relation partner of iNOS. Even after the hint it did not apply this transitive pairing between a gene and a disease's stated consequence when they are in the same sentence."
+   }
+  ]
+ },
+ {
+  "item": "15266215",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "Valdecoxib is described as a COX-2 specific inhibitor, a drug-target statement."
+    },
+    {
+     "head": "E2",
+     "relation": "Comparison",
+     "tail": "E3",
+     "reason": "Valdecoxib is compared with nonselective NSAIDs for thrombotic events."
+    },
+    {
+     "head": "E2",
+     "relation": "Comparison",
+     "tail": "E9",
+     "reason": "Valdecoxib is compared with the NSAID comparator diclofenac."
+    },
+    {
+     "head": "E2",
+     "relation": "Comparison",
+     "tail": "E10",
+     "reason": "Valdecoxib is compared with the NSAID comparator ibuprofen."
+    },
+    {
+     "head": "E2",
+     "relation": "Comparison",
+     "tail": "E11",
+     "reason": "Valdecoxib is compared with the NSAID comparator naproxen."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "The study evaluates thrombotic event risk with valdecoxib, with no increased incidence found."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "Thrombotic event incidence is assessed for NSAIDs as a risk concern."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "Concern that COX-2 specific inhibition carries cardiovascular thrombotic risk."
+    },
+    {
+     "head": "E12",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "Thrombotic risk was consistently higher in aspirin users."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E7",
+     "reason": "Valdecoxib is used to treat osteoarthritis patients."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E8",
+     "reason": "Valdecoxib is used to treat rheumatoid arthritis patients."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E6",
+     "reason": "Valdecoxib is given to patients with arthritis as treatment."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "5 of your 12 relations are in the reference.\nNot in the reference, in either direction: E1 -[Association]-> E4; E2 -[Association]-> E4; E2 -[Comparison]-> E10; E2 -[Comparison]-> E11; E2 -[Comparison]-> E9; E3 -[Association]-> E4.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Association]-> E2.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E1",
+     "reason": "Valdecoxib is a COX-2 specific inhibitor, lowering COX-2 activity."
+    },
+    {
+     "head": "E2",
+     "relation": "Comparison",
+     "tail": "E3",
+     "reason": "Valdecoxib is compared with nonselective NSAIDs for thrombotic events."
+    },
+    {
+     "head": "E12",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "Thrombotic risk was consistently higher in aspirin users."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E7",
+     "reason": "Valdecoxib is used to treat osteoarthritis patients."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E8",
+     "reason": "Valdecoxib is used to treat rheumatoid arthritis patients."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E6",
+     "reason": "Valdecoxib is given to patients with arthritis as treatment."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X26",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "Negative_Correlation",
+     "E2"
+    ],
+    "reason": "Valdecoxib is described as a COX-2 specific inhibitor, a drug-target statement.",
+    "status": "fixed",
+    "comment": "The text calls valdecoxib a 'COX-2-specific inhibitor', meaning the chemical lowers COX-2 activity. The annotators label inhibitor-target pairs as Negative_Correlation, not Association. The Extractor saw the drug-target statement but used the generic type when the direction (inhibition) was stated outright."
+   },
+   {
+    "id": "X27",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E4"
+    ],
+    "reference": null,
+    "reason": "Concern that COX-2 specific inhibition carries cardiovascular thrombotic risk.",
+    "status": "fixed",
+    "comment": "The link to thrombotic risk appears only in a hedged background sentence ('concerns that the risk ... may be higher') about COX-2 inhibitors as a drug class. It says nothing about the COX-2 protein itself. The annotators do not pass a drug class's possible side effect on to the gene the drug targets, and the Extractor wrongly treated a speculated concern about inhibitors as a gene-disease relation."
+   },
+   {
+    "id": "X28",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Association",
+     "E4"
+    ],
+    "reference": null,
+    "reason": "The study evaluates thrombotic event risk with valdecoxib, with no increased incidence found.",
+    "status": "fixed",
+    "comment": "The study's finding is that valdecoxib was NOT associated with more thrombotic events (incidence similar to placebo and NSAIDs). The annotators did not record a relation for this tested-and-not-found effect. The Extractor annotated the outcome that was measured instead of a relation the text actually asserts. Convention: if a study only reports no effect or no difference, the annotators record no relation."
+   },
+   {
+    "id": "X29",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Comparison",
+     "E10"
+    ],
+    "reference": null,
+    "reason": "Valdecoxib is compared with the NSAID comparator ibuprofen.",
+    "status": "fixed",
+    "comment": "Ibuprofen appears only in a parenthetical list of the doses that made up the pooled 'nonselective NSAID' comparator group. The analysis compares valdecoxib with the NSAID group as a whole, and never with ibuprofen individually. The annotators do not record Comparison relations with the individual drugs listed inside a pooled comparator arm, and the Extractor wrongly spread the group-level comparison to each member."
+   },
+   {
+    "id": "X30",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Comparison",
+     "E11"
+    ],
+    "reference": null,
+    "reason": "Valdecoxib is compared with the NSAID comparator naproxen.",
+    "status": "fixed",
+    "comment": "Naproxen is just one of the listed parts of the pooled NSAID comparator. Valdecoxib is never compared with naproxen alone. The convention is not to create Comparison pairs between the study drug and each drug enumerated inside a pooled control group. The Extractor over-generalized the group comparison."
+   },
+   {
+    "id": "X31",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Comparison",
+     "E9"
+    ],
+    "reference": null,
+    "reason": "Valdecoxib is compared with the NSAID comparator diclofenac.",
+    "status": "fixed",
+    "comment": "Diclofenac is named only as part of the pooled NSAID arm ('diclofenac 75 mg bid, ibuprofen ..., or naproxen ...'), and results are reported for the pooled group only. The annotators do not record valdecoxib-diclofenac Comparison relations from such an enumeration. The Extractor turned group membership into a pairwise comparison."
+   },
+   {
+    "id": "X32",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E3",
+     "Association",
+     "E4"
+    ],
+    "reference": null,
+    "reason": "Thrombotic event incidence is assessed for NSAIDs as a risk concern.",
+    "status": "fixed",
+    "comment": "The text does not say NSAIDs cause or raise thrombotic events. The background concern is about COX-2 inhibitors relative to NSAIDs, and the results only report similar incidence across arms. The annotators record no relation for a drug whose event rate is just measured as a comparator, and the Extractor wrongly treated 'thrombotic incidence was assessed for NSAIDs' as an association."
+   }
+  ]
+ },
+ {
+  "item": "17327131",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "CYP2F1 metabolizes pneumotoxicants with potential carcinogenic effects, a link with no stated direction."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "16904497",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E1",
+     "reason": "Cauda equina syndrome is reported after epidural steroid injection."
+    },
+    {
+     "head": "E4",
+     "relation": "Positive_Correlation",
+     "tail": "E1",
+     "reason": "Cauda equina syndrome possibly caused by epidural injection of triamcinolone."
+    },
+    {
+     "head": "E5",
+     "relation": "Positive_Correlation",
+     "tail": "E1",
+     "reason": "Cauda equina syndrome possibly caused by epidural injection of bupivacaine."
+    },
+    {
+     "head": "E4",
+     "relation": "Cotreatment",
+     "tail": "E5",
+     "reason": "Triamcinolone and bupivacaine were injected together and the combined injection is blamed for the syndrome."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E3",
+     "reason": "Epidural steroid injections are a conventional treatment of lumbosacral radiculopathy."
+    },
+    {
+     "head": "E9",
+     "relation": "Positive_Correlation",
+     "tail": "E1",
+     "reason": "Triamcinolone diacetate injection preceded the cauda equina syndrome."
+    },
+    {
+     "head": "E5",
+     "relation": "Positive_Correlation",
+     "tail": "E10",
+     "reason": "Numbness and loss of sensation followed the bupivacaine injection."
+    },
+    {
+     "head": "E9",
+     "relation": "Positive_Correlation",
+     "tail": "E10",
+     "reason": "Numbness and loss of sensation followed the triamcinolone diacetate injection."
+    },
+    {
+     "head": "E5",
+     "relation": "Positive_Correlation",
+     "tail": "E11",
+     "reason": "Lower extremity weakness followed the bupivacaine injection."
+    },
+    {
+     "head": "E9",
+     "relation": "Positive_Correlation",
+     "tail": "E11",
+     "reason": "Lower extremity weakness followed the triamcinolone diacetate injection."
+    },
+    {
+     "head": "E5",
+     "relation": "Cotreatment",
+     "tail": "E9",
+     "reason": "Bupivacaine and triamcinolone diacetate were injected together."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E12",
+     "reason": "Neurologic deterioration is a complication to watch for after epidural steroid injections."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "9 of your 12 relations are in the reference.\nNot in the reference, in either direction: E1 -[Positive_Correlation]-> E9; E4 -[Cotreatment]-> E5; E5 -[Cotreatment]-> E9.\nThe reference has 2 relation(s) you did not report. Their head entities: E2 \"steroid\" (ChemicalEntity).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E1",
+     "reason": "Cauda equina syndrome is reported after epidural steroid injection."
+    },
+    {
+     "head": "E4",
+     "relation": "Positive_Correlation",
+     "tail": "E1",
+     "reason": "Cauda equina syndrome possibly caused by epidural injection of triamcinolone."
+    },
+    {
+     "head": "E5",
+     "relation": "Positive_Correlation",
+     "tail": "E1",
+     "reason": "Cauda equina syndrome possibly caused by epidural injection of bupivacaine."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E3",
+     "reason": "Epidural steroid injections are a conventional treatment of lumbosacral radiculopathy."
+    },
+    {
+     "head": "E5",
+     "relation": "Positive_Correlation",
+     "tail": "E10",
+     "reason": "Numbness and loss of sensation followed the bupivacaine injection."
+    },
+    {
+     "head": "E9",
+     "relation": "Positive_Correlation",
+     "tail": "E10",
+     "reason": "Numbness and loss of sensation followed the triamcinolone diacetate injection."
+    },
+    {
+     "head": "E5",
+     "relation": "Positive_Correlation",
+     "tail": "E11",
+     "reason": "Lower extremity weakness followed the bupivacaine injection."
+    },
+    {
+     "head": "E9",
+     "relation": "Positive_Correlation",
+     "tail": "E11",
+     "reason": "Lower extremity weakness followed the triamcinolone diacetate injection."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E12",
+     "reason": "Neurologic deterioration is a complication to watch for after epidural steroid injections."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E10",
+     "reason": "Perineal numbness and loss of sensation developed after the epidural steroid injection."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E11",
+     "reason": "Lower extremity weakness developed after the epidural steroid injection."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E7",
+     "reason": "The epidural steroid injection was given to treat low back and right leg pain and reduced radicular symptoms."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 2,
+  "errors": [
+   {
+    "id": "X33",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E9"
+    ],
+    "reference": null,
+    "reason": "Triamcinolone diacetate injection preceded the cauda equina syndrome.",
+    "status": "fixed",
+    "comment": "The text links cauda equina syndrome to the drug only once, in the sentence naming \"triamcinolone\" (E4) and bupivacaine as the possible cause. \"Triamcinolone diacetate\" (E9) appears only in the procedure description. The annotators seem to attach the causal relation to the entity in the sentence that states the causal claim, not to every later mention of the same drug. The Extractor read the event order (injection, then symptoms) as a correlation for E9, but nothing in the sentence about E9 states a link to the syndrome."
+   },
+   {
+    "id": "X34",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E4",
+     "Cotreatment",
+     "E5"
+    ],
+    "reference": null,
+    "reason": "Triamcinolone and bupivacaine were injected together and the combined injection is blamed for the syndrome.",
+    "status": "fixed",
+    "comment": "The text says the syndrome was 'possibly caused by epidural injection of triamcinolone and bupivacaine'. That sentence frames the two drugs as joint suspects for an adverse event, not as a co-therapy the text evaluates. The annotators did not record Cotreatment here. The convention seems to be that drugs given together in one procedure do not get a Cotreatment link unless the text presents the combination as a treatment regimen and discusses it as one. The Extractor treated 'blamed together' as evidence of Cotreatment."
+   },
+   {
+    "id": "X35",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E5",
+     "Cotreatment",
+     "E9"
+    ],
+    "reference": null,
+    "reason": "Bupivacaine and triamcinolone diacetate were injected together.",
+    "status": "fixed",
+    "comment": "Here bupivacaine and triamcinolone diacetate appear only in a procedure description ('were injected'). The text makes no claim about their combined effect, so the annotators recorded no relation. The Extractor should not create Cotreatment from two drugs being given at the same time. Under this annotation convention, a step-by-step account of a procedure does not support a drug-drug relation."
+   },
+   {
+    "id": "X36",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Negative_Correlation",
+     "E7"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The woman with low back and right leg pain was scheduled for an epidural steroid injection. After it, 'there was a reduction in radicular symptoms'. That is a treatment that relieves the presenting complaint, so the annotators recorded steroid Negative_Correlation with the pain. The Extractor focused on the adverse event and missed that the same paragraph reports the steroid's therapeutic effect on E7. The generic class term 'steroid' carries this relation because the text calls the procedure an 'epidural steroid injection'."
+   },
+   {
+    "id": "X37",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Negative_Correlation",
+     "E8"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "E8 has the same mention as E7 ('low back and right leg pain') but is not marked separately in the text. It looks like a duplicate entity ID for the same span. The annotators recorded the steroid Negative_Correlation for both IDs. The inferred convention is that when the entity list gives two IDs with the same mention, each relation found for one also applies to the other. The Extractor should report the relation for E8 as well as E7, even though only E7 is marked inline."
+   }
+  ]
+ },
+ {
+  "item": "19592582",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E5",
+     "reason": "Mutations abrogating matriptase-2 proteolytic activity cause IRIDA."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "Matriptase-2 mutations found in iron deficiency anemia patients and its regulatory role during iron deficiency."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E6",
+     "reason": "Matriptase-2 suppresses hepcidin transcription; loss of activity elevates hepcidin."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "IRIDA is due to elevated hepcidin levels."
+    },
+    {
+     "head": "E7",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "Frameshift mutation found in twins with IRIDA phenotype."
+    },
+    {
+     "head": "E8",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "Insertion mutation found in twins with IRIDA phenotype."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "Insertion mutation found in twins with IRIDA phenotype."
+    },
+    {
+     "head": "E10",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "Substitution found in twins with IRIDA phenotype."
+    },
+    {
+     "head": "E11",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "Substitution found in twins with IRIDA phenotype."
+    },
+    {
+     "head": "E12",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "Missense mutation found in twins with IRIDA phenotype."
+    },
+    {
+     "head": "E7",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "Variant protease leads to ineffective suppression of hepcidin transcription."
+    },
+    {
+     "head": "E12",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "Variant protease leads to ineffective suppression of hepcidin transcription."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "2 of your 12 relations are in the reference.\nNot in the reference, in either direction: E6 -[Positive_Correlation]-> E12; E6 -[Positive_Correlation]-> E7.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Negative_Correlation]-> E5; E5 -[Association]-> E10; E5 -[Association]-> E11; E5 -[Association]-> E12; E5 -[Association]-> E7; E5 -[Association]-> E8; E5 -[Association]-> E9; E5 -[Positive_Correlation]-> E6.\nThe reference has 1 relation(s) you did not report. Their head entities: E2 \"iron\" (ChemicalEntity).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "Matriptase-2 mutations found in iron deficiency anemia patients and its regulatory role during iron deficiency."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E6",
+     "reason": "Matriptase-2 suppresses hepcidin transcription; loss of activity elevates hepcidin."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "TMPRSS6 mutations are associated with IRIDA."
+    },
+    {
+     "head": "E5",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "IRIDA is linked to elevated hepcidin levels."
+    },
+    {
+     "head": "E7",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "Frameshift mutation causing loss of protease function underlies the IRIDA phenotype in the twins."
+    },
+    {
+     "head": "E8",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "Insertion mutation causing loss of protease function underlies the IRIDA phenotype in the twins."
+    },
+    {
+     "head": "E9",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "Insertion mutation causing loss of protease function underlies the IRIDA phenotype in the twins."
+    },
+    {
+     "head": "E10",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "Substitution causing impaired matriptase-2 activation underlies the IRIDA phenotype."
+    },
+    {
+     "head": "E11",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "Substitution causing impaired matriptase-2 activation underlies the IRIDA phenotype."
+    },
+    {
+     "head": "E12",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "Missense mutation impairing matriptase-2 activation underlies the IRIDA phenotype."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E3",
+     "reason": "Iron deficiency anemia is defined by low iron."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X38",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E5"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E5"
+    ],
+    "reason": "Mutations abrogating matriptase-2 proteolytic activity cause IRIDA.",
+    "status": "fixed",
+    "comment": "The text says mutations that abolish matriptase-2 activity are 'associated with' IRIDA. It never states a direction for the amount or activity of the wild-type gene product, so the reference uses Association. The Extractor turned 'loss of function causes disease' into Negative_Correlation. The annotators seem to save directional labels for gene-disease pairs where the text directly states that the gene's level or activity goes up or down with the disease, and to use Association when the link is only stated through mutations of the gene."
+   },
+   {
+    "id": "X39",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E5",
+     "Association",
+     "E10"
+    ],
+    "reference": [
+     "E5",
+     "Positive_Correlation",
+     "E10"
+    ],
+    "reason": "Substitution found in twins with IRIDA phenotype.",
+    "status": "fixed",
+    "comment": "c.467C>A is one of the disease-causing TMPRSS6 mutations found in twins with the IRIDA phenotype. The annotators appear to follow a convention: a pathogenic variant that is reported in patients with a disease, or that causes it, gets Positive_Correlation with that disease (variant present, disease present), not plain Association. The Extractor wrongly treated 'found in patients with' as an undirected co-occurrence."
+   },
+   {
+    "id": "X40",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E5",
+     "Association",
+     "E11"
+    ],
+    "reference": [
+     "E5",
+     "Positive_Correlation",
+     "E11"
+    ],
+    "reason": "Substitution found in twins with IRIDA phenotype.",
+    "status": "fixed",
+    "comment": "This is the same convention as for c.467C>A. c.468C>T is part of the causative di-nucleotide substitution in the IRIDA twins, so the annotators label the variant-disease link Positive_Correlation. The Extractor should not downgrade a causal disease variant to Association."
+   },
+   {
+    "id": "X41",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E5",
+     "Association",
+     "E12"
+    ],
+    "reference": [
+     "E5",
+     "Positive_Correlation",
+     "E12"
+    ],
+    "reason": "Missense mutation found in twins with IRIDA phenotype.",
+    "status": "fixed",
+    "comment": "A118D is the missense mutation that results from the substitution. The text shows it impairs matriptase-2 activation and leads to ineffective hepcidin suppression, i.e., it causes the IRIDA phenotype, so the reference uses Positive_Correlation. Under the annotators' convention, a pathogenic variant and the disease it produces are positively correlated, and the Extractor should have used that label instead of Association."
+   },
+   {
+    "id": "X42",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E5",
+     "Association",
+     "E7"
+    ],
+    "reference": [
+     "E5",
+     "Positive_Correlation",
+     "E7"
+    ],
+    "reason": "Frameshift mutation found in twins with IRIDA phenotype.",
+    "status": "fixed",
+    "comment": "P686fs is a frameshift that truncates the protease before the catalytic serine and is one of the two mutations behind the twins' IRIDA. The annotators record causal variant-disease pairs as Positive_Correlation, so the Extractor's Association was too weak."
+   },
+   {
+    "id": "X43",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E5",
+     "Association",
+     "E8"
+    ],
+    "reference": [
+     "E5",
+     "Positive_Correlation",
+     "E8"
+    ],
+    "reason": "Insertion mutation found in twins with IRIDA phenotype.",
+    "status": "fixed",
+    "comment": "The CCCC insertion is the same frameshift mutation described at the nucleotide level, and it is causative for IRIDA in the twins. As for every mention of a pathogenic variant, the annotators label the link to the disease Positive_Correlation, not Association."
+   },
+   {
+    "id": "X44",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E5",
+     "Association",
+     "E9"
+    ],
+    "reference": [
+     "E5",
+     "Positive_Correlation",
+     "E9"
+    ],
+    "reason": "Insertion mutation found in twins with IRIDA phenotype.",
+    "status": "fixed",
+    "comment": "2172_2173insCCCC is the HGVS name of the same causative insertion. Every surface form of a disease-causing variant gets Positive_Correlation with the disease, so the Extractor should have used the same label it should have chosen for P686fs and the CCCC insertion."
+   },
+   {
+    "id": "X45",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E5",
+     "Positive_Correlation",
+     "E6"
+    ],
+    "reference": [
+     "E5",
+     "Association",
+     "E6"
+    ],
+    "reason": "IRIDA is due to elevated hepcidin levels.",
+    "status": "fixed",
+    "comment": "The text says IRIDA is 'due to elevated hepcidin levels'. That phrasing reads as directional, but the annotators recorded only an Association between the disease and hepcidin. The convention appears to be that disease-gene pairs get Association unless the text frames the pair as a direct quantitative correlation; here hepcidin is a causal mediator in the explanation, not a measured co-varying quantity. The Extractor over-interpreted the causal clause as Positive_Correlation."
+   },
+   {
+    "id": "X46",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E6",
+     "Positive_Correlation",
+     "E12"
+    ],
+    "reference": null,
+    "reason": "Variant protease leads to ineffective suppression of hepcidin transcription.",
+    "status": "fixed",
+    "comment": "The sentence about ineffective hepcidin suppression refers to 'both variant matriptase-2 proteases' as a group and describes their effect on transcription in a functional assay. The annotators did not link the individual variant mentions (A118D) directly to hepcidin. Variants are linked to the disease and the gene, not to downstream genes affected through the variant protein. The Extractor should not create variant-gene relations from such indirect, collective functional statements."
+   },
+   {
+    "id": "X47",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E6",
+     "Positive_Correlation",
+     "E7"
+    ],
+    "reference": null,
+    "reason": "Variant protease leads to ineffective suppression of hepcidin transcription.",
+    "status": "fixed",
+    "comment": "As with A118D, the hepcidin effect is stated for the variant proteases collectively and is mediated by matriptase-2, not directly by the P686fs mention, so the annotators recorded no P686fs-hepcidin relation. The Extractor should not propagate downstream gene effects onto each variant name."
+   },
+   {
+    "id": "X48",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E3"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The title phrase 'iron-refractory iron deficiency anemia' contains the chemical 'iron' annotated as a separate entity next to the disease 'iron deficiency anemia', and the text describes the anemia as not responding to iron. The annotators recorded an Association between iron and the disease it fails to treat (and whose definition it is part of). The Extractor ignored this pair, probably because both mentions sit inside one compound name. The convention appears to be that a chemical annotated within a disease phrase, such as a refractory treatment or a deficient nutrient, gets Association with that disease."
+   }
+  ]
+ },
+ {
+  "item": "24632946",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "Both loss and gain of b-catenin function disrupt cloaca development and cause anorectal malformations."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "Both b-catenin LOF and GOF mutants show hypoplastic URS elongation."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "b-Catenin is a critical component of canonical Wnt signaling."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E8",
+     "reason": "b-catenin GOF mutants show reduced keratin 1 expression."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E9",
+     "reason": "b-catenin GOF mutants show reduced filaggrin expression."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E10",
+     "reason": "Bmp genes including Bmp4 are ectopically induced in b-catenin GOF mutants."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E11",
+     "reason": "Bmp7 expression is ectopically induced in b-catenin GOF mutants."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E12",
+     "reason": "Msx2 expression is increased in b-catenin GOF mutants."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E13",
+     "reason": "Phosphorylated Smad1/5/8 is increased in b-catenin GOF mutants."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E14",
+     "reason": "Phosphorylated Smad1/5/8 is increased in b-catenin GOF mutants."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E15",
+     "reason": "Phosphorylated Smad1/5/8 is increased in b-catenin GOF mutants."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E16",
+     "reason": "Additional BmprIA mutation partially restores URS elongation in b-catenin GOF mutants."
+    },
+    {
+     "head": "E10",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "ARM phenotypes in b-catenin GOF mutants are caused by abnormal, increased Bmp signaling."
+    },
+    {
+     "head": "E16",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "BmprIA mutation partially rescues the ARM-related URS phenotype."
+    },
+    {
+     "head": "E10",
+     "relation": "Association",
+     "tail": "E12",
+     "reason": "Msx2 expression is a readout of Bmp signaling."
+    },
+    {
+     "head": "E10",
+     "relation": "Association",
+     "tail": "E13",
+     "reason": "Phosphorylated Smad1/5/8 is a readout of Bmp signaling."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "2 of your 16 relations are in the reference.\nNot in the reference, in either direction: E1 -[Association]-> E16; E1 -[Association]-> E4; E1 -[Negative_Correlation]-> E8; E1 -[Negative_Correlation]-> E9; E10 -[Association]-> E12; E10 -[Association]-> E13; E2 -[Association]-> E16.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Positive_Correlation]-> E10; E1 -[Positive_Correlation]-> E11; E1 -[Positive_Correlation]-> E12; E1 -[Positive_Correlation]-> E13; E1 -[Positive_Correlation]-> E14; E1 -[Positive_Correlation]-> E15; E2 -[Positive_Correlation]-> E10.\nThe reference has 4 relation(s) you did not report. Their head entities: E1 \"b-catenin\" (GeneOrGeneProduct), E2 \"anorectal malformations\" (DiseaseOrPhenotypicFeature), E5 \"tamoxifen\" (ChemicalEntity).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "Both loss and gain of b-catenin function disrupt cloaca development and cause anorectal malformations."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "Both b-catenin LOF and GOF mutants show hypoplastic URS elongation."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "Bmp genes including Bmp4 are ectopically induced in b-catenin GOF mutants, linking b-catenin to Bmp signaling."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E11",
+     "reason": "Bmp7 expression is ectopically induced in b-catenin GOF mutants."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E12",
+     "reason": "Msx2 expression is altered in b-catenin GOF mutants."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E13",
+     "reason": "Phosphorylated Smad1/5/8 is altered in b-catenin GOF mutants."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E14",
+     "reason": "Phosphorylated Smad1/5/8 is altered in b-catenin GOF mutants."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E15",
+     "reason": "Phosphorylated Smad1/5/8 is altered in b-catenin GOF mutants."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "Some ARM phenotypes are caused by abnormal Bmp signaling."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E11",
+     "reason": "Bmp7 is part of the abnormal Bmp signaling underlying ARM phenotypes."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "b-catenin disruption underlies congenital malformations of the cloaca such as ARMs."
+    },
+    {
+     "head": "E5",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "Tamoxifen-inducible Cre was used to modulate the b-catenin gene."
+    },
+    {
+     "head": "E5",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "The Shh(CreERT2) driver line is tamoxifen-inducible."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 1,
+  "errors": [
+   {
+    "id": "X49",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E16"
+    ],
+    "reference": null,
+    "reason": "Additional BmprIA mutation partially restores URS elongation in b-catenin GOF mutants.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X50",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E4"
+    ],
+    "reference": null,
+    "reason": "b-Catenin is a critical component of canonical Wnt signaling.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X51",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E8"
+    ],
+    "reference": null,
+    "reason": "b-catenin GOF mutants show reduced keratin 1 expression.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X52",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E9"
+    ],
+    "reference": null,
+    "reason": "b-catenin GOF mutants show reduced filaggrin expression.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X53",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E10"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E10"
+    ],
+    "reason": "Bmp genes including Bmp4 are ectopically induced in b-catenin GOF mutants.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X54",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E11"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E11"
+    ],
+    "reason": "Bmp7 expression is ectopically induced in b-catenin GOF mutants.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X55",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E12"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E12"
+    ],
+    "reason": "Msx2 expression is increased in b-catenin GOF mutants.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X56",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E13"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E13"
+    ],
+    "reason": "Phosphorylated Smad1/5/8 is increased in b-catenin GOF mutants.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X57",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E14"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E14"
+    ],
+    "reason": "Phosphorylated Smad1/5/8 is increased in b-catenin GOF mutants.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X58",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E15"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E15"
+    ],
+    "reason": "Phosphorylated Smad1/5/8 is increased in b-catenin GOF mutants.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X59",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E10",
+     "Association",
+     "E12"
+    ],
+    "reference": null,
+    "reason": "Msx2 expression is a readout of Bmp signaling.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X60",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E10",
+     "Association",
+     "E13"
+    ],
+    "reference": null,
+    "reason": "Phosphorylated Smad1/5/8 is a readout of Bmp signaling.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X61",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Association",
+     "E16"
+    ],
+    "reference": null,
+    "reason": "BmprIA mutation partially rescues the ARM-related URS phenotype.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X62",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Positive_Correlation",
+     "E10"
+    ],
+    "reference": [
+     "E2",
+     "Association",
+     "E10"
+    ],
+    "reason": "ARM phenotypes in b-catenin GOF mutants are caused by abnormal, increased Bmp signaling.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X63",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E5"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X64",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E6"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X65",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E11"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X66",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E5",
+     "Association",
+     "E6"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "15807692",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "Truncating (frameshift/premature stop) mutations in the type VII collagen gene lead to HS-RDEB."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "The single cytosine deletion is one of the compound heterozygous mutations stated to lead to RDEB."
+    },
+    {
+     "head": "E4",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "3472delC is a maternal mutation stated to lead to RDEB."
+    },
+    {
+     "head": "E5",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "The G-->A splice-site transition is a paternal mutation stated to lead to RDEB."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "IVS51 + 1G-->A is a paternal mutation stated to lead to RDEB."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "4 of your 5 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Negative_Correlation]-> E2.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "Mutations in the type VII collagen gene are reported to lead to HS-RDEB, linking the gene to the disease without a stated direction of gene level."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "The single cytosine deletion is one of the compound heterozygous mutations stated to lead to RDEB."
+    },
+    {
+     "head": "E4",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "3472delC is a maternal mutation stated to lead to RDEB."
+    },
+    {
+     "head": "E5",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "The G-->A splice-site transition is a paternal mutation stated to lead to RDEB."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "IVS51 + 1G-->A is a paternal mutation stated to lead to RDEB."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X67",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E2"
+    ],
+    "reason": "Truncating (frameshift/premature stop) mutations in the type VII collagen gene lead to HS-RDEB.",
+    "status": "fixed",
+    "comment": "The text says only that mutations 'in the type VII collagen gene' lead to RDEB. It never says how much of the gene product there is or how active it is, so the annotators recorded the gene-disease link as Association. The Extractor read 'frameshift/premature termination codon' as loss of function and turned that into Negative_Correlation. That was its own inference. The convention appears to be: when a disease is caused by unspecified mutations in a gene, label the gene-disease pair Association. Use Negative_Correlation only when the text says outright that the gene's expression or activity goes down (or up) along with the disease."
+   }
+  ]
+ },
+ {
+  "item": "16801510",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E1",
+     "reason": "Methadone prolongs the QT interval in a dose-dependent manner and causes drug-induced long QT syndrome."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "Patients in the methadone group presented torsades de pointes as a drug-induced adverse reaction."
+    },
+    {
+     "head": "E2",
+     "relation": "Drug_Interaction",
+     "tail": "E7",
+     "reason": "Cytochrome P-450 3A4 inhibitor drug-drug interactions with methadone contribute to QT prolongation."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "Cytochrome P-450 3A4 drug-drug interactions involving methadone are considered."
+    },
+    {
+     "head": "E5",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "Cytochrome P-450 3A4 drug-drug interactions account for part of QTc variability."
+    },
+    {
+     "head": "E7",
+     "relation": "Positive_Correlation",
+     "tail": "E1",
+     "reason": "Presence of cytochrome P-450 3A4 inhibitors contributes to QT prolongation."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E1",
+     "reason": "Hypokalemia contributes to QTc prolongation."
+    },
+    {
+     "head": "E8",
+     "relation": "Negative_Correlation",
+     "tail": "E1",
+     "reason": "Low potassium level contributes to QT prolongation."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "1 of your 8 relations are in the reference.\nNot in the reference, in either direction: E1 -[Association]-> E5; E1 -[Positive_Correlation]-> E6; E2 -[Association]-> E5; E2 -[Drug_Interaction]-> E7.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Negative_Correlation]-> E8; E1 -[Positive_Correlation]-> E7; E2 -[Positive_Correlation]-> E4.\nThe reference has 1 relation(s) you did not report. Their head entities: E5 \"cytochrome P-450 3A4\" (GeneOrGeneProduct).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E1",
+     "reason": "Methadone prolongs the QT interval in a dose-dependent manner and induces long QT syndrome."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "Torsades de pointes was observed in patients of the methadone group, reported only as an occurrence without causal wording."
+    },
+    {
+     "head": "E7",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "Presence of cytochrome P-450 3A4 inhibitors is listed as a contributing risk factor for QT prolongation."
+    },
+    {
+     "head": "E8",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "Potassium level is listed as a factor contributing to QT prolongation."
+    },
+    {
+     "head": "E5",
+     "relation": "Negative_Correlation",
+     "tail": "E7",
+     "reason": "Cytochrome P-450 3A4 inhibitors reduce the activity of cytochrome P-450 3A4."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X68",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E5"
+    ],
+    "reference": null,
+    "reason": "Cytochrome P-450 3A4 drug-drug interactions account for part of QTc variability.",
+    "status": "fixed",
+    "comment": "The gene E5 is mentioned only as a modifier in \"cytochrome P-450 3A4 drug-drug interactions\" in a list of variance contributors, and the conclusion restates this factor as the inhibitors (E7). The annotators linked QT prolongation to E7, not to the gene. The Extractor treated a gene name used inside a modifier as a disease association. When a gene appears only to describe an interaction mechanism and a chemical entity (its inhibitors) carries the claim, annotate the chemical, not the gene."
+   },
+   {
+    "id": "X69",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E8"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E8"
+    ],
+    "reason": "Low potassium level contributes to QT prolongation.",
+    "status": "fixed",
+    "comment": "The text says only that \"potassium level\" contributes to QT prolongation. It never states the direction for potassium itself, and 'low potassium' comes from the separate hypokalemia mention. The Extractor inferred a negative direction from background knowledge. When a chemical is described as a 'level' or 'factor' that contributes, with no stated direction, the reference uses Association."
+   },
+   {
+    "id": "X70",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E6"
+    ],
+    "reference": null,
+    "reason": "Hypokalemia contributes to QTc prolongation.",
+    "status": "fixed",
+    "comment": "Hypokalemia is listed among the multivariate contributors to QTc variability, but the annotators did not record a disease-disease link here. They appear to have captured the potassium factor through the chemical E8 (\"potassium level\") instead. By convention, a phenotype that appears only as a covariate in a regression list, alongside the main disease, is not annotated as related to that disease. Prefer the chemical mention when the conclusion restates the factor as a chemical."
+   },
+   {
+    "id": "X71",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E7"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E7"
+    ],
+    "reason": "Presence of cytochrome P-450 3A4 inhibitors contributes to QT prolongation.",
+    "status": "fixed",
+    "comment": "The text says the presence of CYP3A4 inhibitors \"contribute[s] to\" QT prolongation, among several factors in a variance attribution analysis. The annotators treat this kind of multivariate 'contributes to' or 'associated with' wording as Association, not as a directional correlation. The Extractor read 'contributes' as Positive_Correlation. Reserve Positive_Correlation for explicit statements that something increases, induces or causes."
+   },
+   {
+    "id": "X72",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Association",
+     "E5"
+    ],
+    "reference": null,
+    "reason": "Cytochrome P-450 3A4 drug-drug interactions involving methadone are considered.",
+    "status": "fixed",
+    "comment": "The text never states that methadone is metabolized by CYP3A4 or that it interacts with the enzyme. It names \"cytochrome P-450 3A4 drug-drug interactions\" only as a separate risk factor next to methadone dose. The Extractor inferred a methadone-CYP3A4 link from pharmacology knowledge, not from an explicit statement. Do not link co-listed risk factors to each other."
+   },
+   {
+    "id": "X73",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Drug_Interaction",
+     "E7"
+    ],
+    "reference": null,
+    "reason": "Cytochrome P-450 3A4 inhibitor drug-drug interactions with methadone contribute to QT prolongation.",
+    "status": "fixed",
+    "comment": "Methadone and the CYP3A4 inhibitors are co-listed as independent contributors to QT prolongation. The text never says that the inhibitors interact with methadone. Drug_Interaction needs an explicit statement that the two drugs interact with each other. Here the Extractor inferred the interaction from the general phrase 'drug-drug interactions' and from domain knowledge."
+   },
+   {
+    "id": "X74",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Positive_Correlation",
+     "E4"
+    ],
+    "reference": [
+     "E2",
+     "Association",
+     "E4"
+    ],
+    "reason": "Patients in the methadone group presented torsades de pointes as a drug-induced adverse reaction.",
+    "status": "fixed",
+    "comment": "The text reports only that six patients \"in the methadone group presented torsades de pointes\". This is an observed co-occurrence in a group, with no claim of dose dependence and no explicit statement that methadone caused or increased it. The annotators record such observational findings as Association. The Extractor upgraded the finding to Positive_Correlation from the 'drug-induced' framing of a different outcome (E1)."
+   },
+   {
+    "id": "X75",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E5",
+     "Negative_Correlation",
+     "E7"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The mention \"cytochrome P-450 3A4 inhibitors\" (E7) is by definition a set of chemicals that inhibit the enzyme E5. The annotators record this lexical inhibitor-to-target relation as E5 Negative_Correlation E7, even though it is implied by the name rather than stated in a sentence. The Extractor missed it because it looked only for relations stated in sentences. When a chemical entity is named as an inhibitor of a gene product that is also annotated, report Negative_Correlation between them."
+   }
+  ]
+ }
+]

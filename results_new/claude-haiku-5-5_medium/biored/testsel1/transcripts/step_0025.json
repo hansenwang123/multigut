@@ -1,0 +1,4101 @@
+[
+ {
+  "item": "20331935",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "Risperidone is reported to induce hyperprolactinemia in the treated boys."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "Hyperprolactinemia is defined by serum prolactin levels, which the study measured in patients."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "Risperidone-induced hyperprolactinemia implies that risperidone raises serum prolactin, which was measured in the treated patients."
+    },
+    {
+     "head": "E1",
+     "relation": "Cotreatment",
+     "tail": "E2",
+     "reason": "Risperidone and SSRIs were given together to the same patients and their combined effect on bone density was studied."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "1 of your 4 relations are in the reference.\nNot in the reference, in either direction: E1 -[Cotreatment]-> E2; E1 -[Positive_Correlation]-> E6; E3 -[Association]-> E6.\nThe reference has 2 relation(s) you did not report. Their head entities: E1 \"risperidone\" (ChemicalEntity), E2 \"selective serotonin reuptake inhibitors\" (ChemicalEntity).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "Risperidone is reported to induce hyperprolactinemia in the treated boys."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "Three of the documented fractures occurred after risperidone was started, so the drug is linked to fractures in the study's findings."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "Three of the documented fractures occurred after SSRIs were started, so the drug class is linked to fractures in the study's findings."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X1",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Cotreatment",
+     "E2"
+    ],
+    "reference": null,
+    "reason": "Risperidone and SSRIs were given together to the same patients and their combined effect on bone density was studied.",
+    "status": "fixed",
+    "comment": "The text lists risperidone and SSRIs as separate treatments, each studied for its own association with bone density, and never says they were co-administered as a combined regimen. The reference treats two drug entities that merely appear together in a list as unrelated, so the Extractor should not infer a Cotreatment relation from co-mention or from a shared patient group."
+   },
+   {
+    "id": "X2",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E6"
+    ],
+    "reference": null,
+    "reason": "Risperidone-induced hyperprolactinemia implies that risperidone raises serum prolactin, which was measured in the treated patients.",
+    "status": "fixed",
+    "comment": "The text states a risperidone-to-hyperprolactinemia link (E1 to E3), but it never reports risperidone's direct effect on serum prolactin as a finding. The only prolactin finding is that prolactin is negatively associated with trabecular BMD, so the Extractor's Positive_Correlation with prolactin relies on background pharmacology rather than the text, and the annotators did not record it."
+   },
+   {
+    "id": "X3",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E3",
+     "Association",
+     "E6"
+    ],
+    "reference": null,
+    "reason": "Hyperprolactinemia is defined by serum prolactin levels, which the study measured in patients.",
+    "status": "fixed",
+    "comment": "Prolactin is the measurement used to define hyperprolactinemia, so the link between them is definitional and measurement-based rather than a reported association. The annotators did not record definitional or diagnostic-criterion links as relations, and the study's relation of interest is prolactin to BMD, not prolactin to hyperprolactinemia."
+   },
+   {
+    "id": "X4",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Positive_Correlation",
+     "E7"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text reports that 3 of 13 documented fractures occurred after risperidone and SSRIs were started, and that no fractures occurred in patients with hyperprolactinemia. The reference reads this temporal co-occurrence of fractures with treatment onset as a positive correlation, so the Extractor should treat fracture events following drug initiation as a positive association even when causation is not claimed."
+   },
+   {
+    "id": "X5",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Positive_Correlation",
+     "E7"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The same sentence that links fractures to risperidone also ties 3 of the 13 fractures to SSRI onset, and the closing sentence raises whether a higher fracture rate will follow SSRI-associated BMD loss. The reference records this as a positive correlation between SSRIs and fractures, so the Extractor should apply the same temporal-association reading it missed for risperidone."
+   }
+  ]
+ },
+ {
+  "item": "20588063",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "Puromycin aminonucleoside is the agent that induces nephrosis in the rat model."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "The PAN model produces proteinuria, which appears by day 4 after PAN treatment."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E5",
+     "reason": "PAN treatment in rats reduced nephrin expression."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E7",
+     "reason": "PAN treatment in rats reduced dendrin expression."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E8",
+     "reason": "PAN treatment in rats reduced plekhh2 expression."
+    },
+    {
+     "head": "E5",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "Nephrin expression is reduced in PAN nephrosis relative to controls."
+    },
+    {
+     "head": "E7",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "Dendrin is reduced in PAN nephrosis, suggesting a role in the disease."
+    },
+    {
+     "head": "E8",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "Plekhh2 is reduced in PAN nephrosis, suggesting a role in the disease."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "1 of your 8 relations are in the reference.\nNot in the reference, in either direction: E1 -[Negative_Correlation]-> E5; E1 -[Negative_Correlation]-> E7; E1 -[Negative_Correlation]-> E8; E1 -[Positive_Correlation]-> E3.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E2 -[Negative_Correlation]-> E5; E2 -[Negative_Correlation]-> E7; E2 -[Negative_Correlation]-> E8.\nThe reference has 3 relation(s) you did not report. Their head entities: E3 \"proteinuria\" (DiseaseOrPhenotypicFeature).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "Puromycin aminonucleoside induces nephrosis in the rat model."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E5",
+     "reason": "Nephrin expression is reduced in PAN nephrosis relative to controls."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E7",
+     "reason": "Dendrin is reduced in PAN nephrosis, suggesting a role in the disease."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E8",
+     "reason": "Plekhh2 is reduced in PAN nephrosis, suggesting a role in the disease."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "Proteinuria appears alongside the altered nephrin expression during early PAN nephrosis, which the study measures as a marker."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "Proteinuria appears alongside the decreased dendrin expression in the measured PAN time course."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E8",
+     "reason": "Proteinuria appears alongside the decreased plekhh2 expression in the measured PAN time course."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X6",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E5"
+    ],
+    "reference": null,
+    "reason": "PAN treatment in rats reduced nephrin expression.",
+    "status": "fixed",
+    "comment": "The text never states a direct effect of puromycin aminonucleoside on nephrin as a gene product. Nephrin reduction is described as a change in the disease model, which the annotators recorded only as an association between the disease (nephrosis) and nephrin, not as a chemical-to-gene correlation. Do not link the chemical to a gene with a correlation label unless the text reports that specific agent-gene effect."
+   },
+   {
+    "id": "X7",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E7"
+    ],
+    "reference": null,
+    "reason": "PAN treatment in rats reduced dendrin expression.",
+    "status": "fixed",
+    "comment": "The reduction of dendrin is reported as a finding within the PAN nephrosis model, so the annotators tied it to the disease entity, not to the chemical. Do not create a chemical-to-gene Negative_Correlation for dendrin from the model description alone."
+   },
+   {
+    "id": "X8",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E8"
+    ],
+    "reference": null,
+    "reason": "PAN treatment in rats reduced plekhh2 expression.",
+    "status": "fixed",
+    "comment": "Same convention as X7: the plekhh2 decrease is a disease-level observation in the PAN model. The annotators did not record a direct chemical-to-gene correlation for plekhh2, so the chemical should not be linked to it."
+   },
+   {
+    "id": "X9",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E3"
+    ],
+    "reference": null,
+    "reason": "The PAN model produces proteinuria, which appears by day 4 after PAN treatment.",
+    "status": "fixed",
+    "comment": "The text says PAN produces proteinuria, but the annotators did not record a chemical-to-phenotype correlation here. The causal link is expressed through the disease entity nephrosis, so the Extractor should not add a direct Positive_Correlation between the chemical and proteinuria."
+   },
+   {
+    "id": "X10",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Negative_Correlation",
+     "E5"
+    ],
+    "reference": [
+     "E2",
+     "Association",
+     "E5"
+    ],
+    "reason": "Nephrin expression is reduced in PAN nephrosis relative to controls.",
+    "status": "still wrong",
+    "comment": "The text describes nephrin as reduced in PAN nephrosis, but the reference uses the generic Association type for disease-gene pairs in this annotation scheme rather than a directional correlation. The Extractor should label disease-gene links with Association unless the text names an explicit direction-specific relation the scheme requires."
+   },
+   {
+    "id": "X11",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Negative_Correlation",
+     "E7"
+    ],
+    "reference": [
+     "E2",
+     "Association",
+     "E7"
+    ],
+    "reason": "Dendrin is reduced in PAN nephrosis, suggesting a role in the disease.",
+    "status": "still wrong",
+    "comment": "The dendrin reduction is a finding in the disease model, and the reference records only a generic Association between nephrosis and dendrin. Use Association for this disease-gene pair even when the text describes a decrease."
+   },
+   {
+    "id": "X12",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Negative_Correlation",
+     "E8"
+    ],
+    "reference": [
+     "E2",
+     "Association",
+     "E8"
+    ],
+    "reason": "Plekhh2 is reduced in PAN nephrosis, suggesting a role in the disease.",
+    "status": "still wrong",
+    "comment": "Same as X11: the plekhh2 decrease in PAN nephrosis is recorded as Association, not Negative_Correlation. The directional wording is not what the annotators encoded for disease-gene pairs."
+   },
+   {
+    "id": "X13",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Association",
+     "E5"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X14",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Association",
+     "E7"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X15",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Association",
+     "E8"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "18308784",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "Rg1 is reported to restore the learning impairment, so it improves the condition."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "Chronic morphine administration induces the learning impairment."
+    },
+    {
+     "head": "E8",
+     "relation": "Negative_Correlation",
+     "tail": "E7",
+     "reason": "MK801 is an NMDA receptor antagonist that blocks the Rg1-mediated restoration."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "The conclusion states that the Rg1 effect is NMDA receptor dependent."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "4 of your 4 relations are in the reference.\nThe reference has 2 relation(s) you did not report. Their head entities: E1 \"Ginsenoside Rg1\" (ChemicalEntity).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "Rg1 is reported to restore the learning impairment, so it improves the condition."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "Chronic morphine administration induces the learning impairment."
+    },
+    {
+     "head": "E8",
+     "relation": "Negative_Correlation",
+     "tail": "E7",
+     "reason": "MK801 is an NMDA receptor antagonist that blocks the Rg1-mediated restoration."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "The conclusion states that the Rg1 effect is NMDA receptor dependent."
+    },
+    {
+     "head": "E1",
+     "relation": "Cotreatment",
+     "tail": "E3",
+     "reason": "Rg1 and morphine are administered together in the same treatment regimen (morphine/Rg1-treated rats)."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "Rg1 is named as a ginsenoside, a class of compounds it belongs to, and the text links the two as the same agent."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 1,
+  "errors": [
+   {
+    "id": "X16",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Negative_Correlation",
+     "E3"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X17",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Negative_Correlation",
+     "E8"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "19914299",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "Fluoxetine is reported to improve the memory deficits caused by 5-FU, so it reduces that condition."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "5-fluorouracil is stated to cause the memory deficits in treated animals."
+    },
+    {
+     "head": "E1",
+     "relation": "Cotreatment",
+     "tail": "E3",
+     "reason": "Fluoxetine and 5-FU were tested as chronic co-administered treatments, alone and in combination."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "2 of your 3 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Cotreatment]-> E3.\nThe reference has 1 relation(s) you did not report. Their head entities: E3 \"5-fluorouracil\" (ChemicalEntity).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "Fluoxetine is reported to improve the memory deficits caused by 5-FU, so it reduces that condition."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "5-FU is stated to cause the memory deficits in treated animals."
+    },
+    {
+     "head": "E3",
+     "relation": "Cotreatment",
+     "tail": "E1",
+     "reason": "Fluoxetine and 5-FU were tested as chronic co-administered treatments, alone and in combination."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X18",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Cotreatment",
+     "E3"
+    ],
+    "reference": [
+     "E1",
+     "Negative_Correlation",
+     "E3"
+    ],
+    "reason": "Fluoxetine and 5-FU were tested as chronic co-administered treatments, alone and in combination.",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X19",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Negative_Correlation",
+     "E4"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "20034406",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Bind",
+     "tail": "E2",
+     "reason": "CCL2 is a chemokine whose interaction with its receptor CCR2 is stated, so it is recorded as a ligand-receptor binding."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "Pilocarpine injection is the agent that induces status epilepticus."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "CCR2 is reported as increased in the hippocampus following status epilepticus."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "CCL2 expression is reported as elevated in the hippocampus following status epilepticus."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "The text states that seizures result in changes to CCR2 receptor expression."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "CCR2 is named as a mediator of the neuroinflammatory cascade and of the neuroinflammatory changes that follow seizures."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "CCL2 is named with CCR2 as a mediator of monocyte infiltration in the neuroinflammatory cascade."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "4 of your 7 relations are in the reference.\nNot in the reference, in either direction: E1 -[Association]-> E5.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Association]-> E4; E2 -[Association]-> E4.\nThe reference has 2 relation(s) you did not report. Their head entities: E1 \"CCL2\" (GeneOrGeneProduct), E2 \"CCR2\" (GeneOrGeneProduct).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Bind",
+     "tail": "E2",
+     "reason": "CCL2 is a chemokine that interacts with its receptor CCR2, a stated ligand-receptor binding."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "Pilocarpine injection induces status epilepticus."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "CCL2 expression is reported as elevated in the hippocampus following status epilepticus."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "CCR2 is reported as increased in the hippocampus following status epilepticus."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "The text states that seizures result in changes to CCR2 receptor expression."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "CCR2 is named as a mediator of the neuroinflammatory cascade and of the changes that follow seizures."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X20",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E4"
+    ],
+    "reference": [
+     "E1",
+     "Positive_Correlation",
+     "E4"
+    ],
+    "reason": "CCL2 expression is reported as elevated in the hippocampus following status epilepticus.",
+    "status": "fixed",
+    "comment": "The text states that CCL2 is elevated in the hippocampus following status epilepticus, which is a directional change in expression. The annotators recorded this as Positive_Correlation rather than a generic Association, so the Extractor should map 'increased/elevated/up-regulated following X' to Positive_Correlation. The Extractor's label was too generic even though it identified the right pair."
+   },
+   {
+    "id": "X21",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E5"
+    ],
+    "reference": null,
+    "reason": "CCL2 is named with CCR2 as a mediator of monocyte infiltration in the neuroinflammatory cascade.",
+    "status": "fixed",
+    "comment": "The sentence names CCL2 and neuroinflammation together only as parts of a general description of monocyte infiltration in different brain pathologies, with no stated link between CCL2 and neuroinflammation as a measured or causal relation. The annotators did not record a relation here, so the Extractor should not infer one from co-mention in a background sentence that describes a general mechanism."
+   },
+   {
+    "id": "X22",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Association",
+     "E4"
+    ],
+    "reference": [
+     "E2",
+     "Positive_Correlation",
+     "E4"
+    ],
+    "reason": "CCR2 is reported as increased in the hippocampus following status epilepticus.",
+    "status": "fixed",
+    "comment": "The text says CCR2 is increased in the hippocampus following status epilepticus, the same directional pattern as CCL2. The annotators recorded Positive_Correlation, so the Extractor should use that label for increase-after-condition statements instead of Association."
+   },
+   {
+    "id": "X23",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Positive_Correlation",
+     "E3"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text links pilocarpine to CCL2 through the sentence 'Chemokine CCL2 and its receptor CCR2 are increased in the hippocampus following pilocarpine-induced status epilepticus' and the conclusion that CCL2 is up-regulated after pilocarpine-induced SE. The annotators treated pilocarpine as the inducing agent whose exposure is associated with increased CCL2, so the Extractor should record a Positive_Correlation for CCL2 with pilocarpine when the increase is described as following pilocarpine-induced status epilepticus. The Extractor still missed this after the hint, so it likely needs to treat the 'pilocarpine-induced' phrase as an explicit causal-exposure link to the measured gene."
+   },
+   {
+    "id": "X24",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Positive_Correlation",
+     "E3"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The same reasoning applies to CCR2: the text says CCR2 is increased after pilocarpine-induced status epilepticus and up-regulated after pilocarpine-induced SE, so the annotators recorded a Positive_Correlation between CCR2 and pilocarpine. The Extractor should capture this when the chemical is named as the inducer of the measured increase, rather than stopping at the disease entity."
+   }
+  ]
+ },
+ {
+  "item": "9647766",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "The NDUFS2 subunit contains a conserved protein kinase C phosphorylation site, so the kinase acts on this subunit."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E11",
+     "reason": "The NDUFS3 subunit contains a conserved casein kinase II phosphorylation site, so the kinase acts on this subunit."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E12",
+     "reason": "NDUFS2 is proposed as a strong candidate for mutation detection studies in complex I-deficient patients."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E12",
+     "reason": "NDUFS3 is proposed as a strong candidate for mutation detection studies in complex I-deficient patients."
+    },
+    {
+     "head": "E2",
+     "relation": "Comparison",
+     "tail": "E9",
+     "reason": "The human NDUFS2 translation product is compared with its bovine counterpart and shows 96% homology."
+    },
+    {
+     "head": "E3",
+     "relation": "Comparison",
+     "tail": "E9",
+     "reason": "The human NDUFS3 translation product is compared with its bovine counterpart and shows 90% homology."
+    },
+    {
+     "head": "E4",
+     "relation": "Comparison",
+     "tail": "E9",
+     "reason": "The human NDUFS6 translation product is compared with its bovine counterpart and shows 83% homology."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "Complex I is fragmented into a flavoprotein subfraction, so the flavoprotein is a component of complex I."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "Complex I is fragmented into a hydrophobic protein subfraction, so the hydrophobic protein is a component of complex I."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "4 of your 9 relations are in the reference.\nNot in the reference, in either direction: E2 -[Association]-> E5; E2 -[Association]-> E7; E2 -[Comparison]-> E9; E3 -[Comparison]-> E9; E4 -[Comparison]-> E9.\nThe reference has 5 relation(s) you did not report. Their head entities: E2 \"nuclear encoded iron sulphur protein (IP) subunits of complex I\" (GeneOrGeneProduct), E3 \"nuclear encoded iron sulphur protein (IP) subunits of complex I\" (GeneOrGeneProduct), E10 \"protein kinase C\" (GeneOrGeneProduct), E11 \"casein kinase II\" (GeneOrGeneProduct).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "The NDUFS2 subunit contains a conserved protein kinase C phosphorylation site, linking the kinase to this subunit."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E11",
+     "reason": "The NDUFS3 subunit contains a conserved casein kinase II phosphorylation site, linking the kinase to this subunit."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E12",
+     "reason": "NDUFS2 is proposed as a strong candidate for mutation detection studies in complex I-deficient patients."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E12",
+     "reason": "NDUFS3 is proposed as a strong candidate for mutation detection studies in complex I-deficient patients."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "NDUFS2 and NDUFS3 are both iron-sulphur subunits that act together within the same complex I IP fraction."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "NDUFS2 and NDUFS6 are both iron-sulphur subunits that act together within the same complex I IP fraction."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "NDUFS3 and NDUFS6 are both iron-sulphur subunits that act together within the same complex I IP fraction."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "FP is the abbreviation of the flavoprotein subfraction, which is a component of complex I that the text describes."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 1,
+  "errors": [
+   {
+    "id": "X25",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Association",
+     "E5"
+    ],
+    "reference": null,
+    "reason": "Complex I is fragmented into a flavoprotein subfraction, so the flavoprotein is a component of complex I.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X26",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Association",
+     "E7"
+    ],
+    "reference": null,
+    "reason": "Complex I is fragmented into a hydrophobic protein subfraction, so the hydrophobic protein is a component of complex I.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X27",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Comparison",
+     "E9"
+    ],
+    "reference": null,
+    "reason": "The human NDUFS2 translation product is compared with its bovine counterpart and shows 96% homology.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X28",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E3",
+     "Comparison",
+     "E9"
+    ],
+    "reference": null,
+    "reason": "The human NDUFS3 translation product is compared with its bovine counterpart and shows 90% homology.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X29",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E4",
+     "Comparison",
+     "E9"
+    ],
+    "reference": null,
+    "reason": "The human NDUFS6 translation product is compared with its bovine counterpart and shows 83% homology.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X30",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E10",
+     "Association",
+     "E12"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X31",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E11",
+     "Association",
+     "E12"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X32",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Bind",
+     "E3"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X33",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Bind",
+     "E4"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X34",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Bind",
+     "E4"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "25986755",
+  "first": {
+   "relations": [
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "Prenatal caffeine exposure is reported to induce glomerulosclerosis in adult offspring."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "Prenatal caffeine exposure is reported to induce intrauterine growth retardation in offspring."
+    },
+    {
+     "head": "E3",
+     "relation": "Negative_Correlation",
+     "tail": "E1",
+     "reason": "Prenatal caffeine exposure reduced renal AT2R gene expression in adult offspring."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E7",
+     "reason": "Caffeine exposure group showed elevated serum creatinine levels."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "Prenatal caffeine exposure is reported to produce interstitial fibrosis in adult offspring kidneys."
+    },
+    {
+     "head": "E3",
+     "relation": "Negative_Correlation",
+     "tail": "E9",
+     "reason": "Prenatal caffeine exposure is associated with reduced nephrin expression."
+    },
+    {
+     "head": "E3",
+     "relation": "Negative_Correlation",
+     "tail": "E10",
+     "reason": "Prenatal caffeine exposure is associated with reduced podocin expression."
+    },
+    {
+     "head": "E3",
+     "relation": "Negative_Correlation",
+     "tail": "E11",
+     "reason": "Prenatal caffeine exposure represses GDNF gene expression."
+    },
+    {
+     "head": "E3",
+     "relation": "Negative_Correlation",
+     "tail": "E12",
+     "reason": "Prenatal caffeine exposure represses c-Ret (GDNF/c-Ret pathway) gene expression."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E13",
+     "reason": "Prenatal caffeine exposure is reported to induce dysplasia of fetal kidneys."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "Low functional programming of renal AT2R is proposed to mediate the developmental origin of glomerulosclerosis."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E11",
+     "reason": "AT2R inhibition is associated with repression of the GDNF/c-Ret signaling pathway."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E12",
+     "reason": "AT2R inhibition is associated with repression of the GDNF/c-Ret signaling pathway."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "11 of your 13 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E3 -[Negative_Correlation]-> E11; E3 -[Negative_Correlation]-> E12.\nThe reference has 3 relation(s) you did not report. Their head entities: E2 \"glomerulosclerosis\" (DiseaseOrPhenotypicFeature), E3 \"caffeine\" (ChemicalEntity), E6 \"interstitial fibrosis\" (DiseaseOrPhenotypicFeature).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "Prenatal caffeine exposure is reported to induce glomerulosclerosis in adult offspring."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "Prenatal caffeine exposure is reported to induce intrauterine growth retardation in offspring."
+    },
+    {
+     "head": "E3",
+     "relation": "Negative_Correlation",
+     "tail": "E1",
+     "reason": "Prenatal caffeine exposure reduced renal AT2R gene expression in adult offspring."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E7",
+     "reason": "The caffeine exposure group showed elevated serum creatinine levels."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "Prenatal caffeine exposure is reported to produce interstitial fibrosis in adult offspring kidneys."
+    },
+    {
+     "head": "E3",
+     "relation": "Negative_Correlation",
+     "tail": "E9",
+     "reason": "Prenatal caffeine exposure is associated with reduced nephrin expression."
+    },
+    {
+     "head": "E3",
+     "relation": "Negative_Correlation",
+     "tail": "E10",
+     "reason": "Prenatal caffeine exposure is associated with reduced podocin expression."
+    },
+    {
+     "head": "E11",
+     "relation": "Negative_Correlation",
+     "tail": "E3",
+     "reason": "Prenatal caffeine exposure represses GDNF gene expression in fetal kidneys."
+    },
+    {
+     "head": "E12",
+     "relation": "Negative_Correlation",
+     "tail": "E3",
+     "reason": "Prenatal caffeine exposure represses c-Ret gene expression in the GDNF/c-Ret pathway."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E13",
+     "reason": "Prenatal caffeine exposure is reported to induce dysplasia of fetal kidneys."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E8",
+     "reason": "Prenatal caffeine exposure increased the renal AT1aR/AT2R expression ratio in adult offspring."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "Low functional programming of renal AT2R is proposed to mediate the developmental origin of glomerulosclerosis."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E11",
+     "reason": "AT2R inhibition is associated with repression of the GDNF/c-Ret signaling pathway."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E12",
+     "reason": "AT2R inhibition is associated with repression of the GDNF/c-Ret signaling pathway."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "Glomerulosclerosis in the offspring kidneys is accompanied by elevated serum creatinine, a marker of renal dysfunction."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E9",
+     "reason": "Glomerulosclerosis is accompanied by podocyte structural damage and reduced nephrin expression."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "Glomerulosclerosis is accompanied by podocyte structural damage and reduced podocin expression."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 2,
+  "errors": [
+   {
+    "id": "X35",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E3",
+     "Negative_Correlation",
+     "E11"
+    ],
+    "reference": [
+     "E3",
+     "Association",
+     "E11"
+    ],
+    "reason": "Prenatal caffeine exposure represses GDNF gene expression.",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X36",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E3",
+     "Negative_Correlation",
+     "E12"
+    ],
+    "reference": [
+     "E3",
+     "Association",
+     "E12"
+    ],
+    "reason": "Prenatal caffeine exposure represses c-Ret (GDNF/c-Ret pathway) gene expression.",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X37",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Positive_Correlation",
+     "E7"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X38",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Association",
+     "E8"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X39",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E6",
+     "Positive_Correlation",
+     "E7"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "18182964",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Cotreatment",
+     "tail": "E3",
+     "reason": "Clonidine was given alone or together with methylphenidate in a combined arm and the interaction was assessed."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "More bradycardia occurred in subjects treated with clonidine than in those not treated with it."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "Drowsiness was common in subjects on clonidine, so the drug produces this adverse effect."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "Clonidine was studied as a treatment for ADHD in children."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "Methylphenidate was studied as a treatment for ADHD in the trial arms."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "3 of your 5 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Association]-> E2; E2 -[Association]-> E3.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Cotreatment",
+     "tail": "E3",
+     "reason": "Clonidine was given alone or together with methylphenidate in a combined arm, and the interaction was assessed."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "More bradycardia occurred in subjects treated with clonidine than in those not treated with it."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "Drowsiness was common on clonidine, so the drug's treatment course produces this adverse effect."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "Clonidine is studied as a treatment for ADHD in children, a therapeutic link to the disorder."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "Methylphenidate is studied as a treatment for ADHD in the trial arms, a therapeutic link to the disorder."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X40",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "Negative_Correlation",
+     "E2"
+    ],
+    "reason": "Clonidine was studied as a treatment for ADHD in children.",
+    "status": "still wrong",
+    "comment": "The text describes clonidine as a treatment for ADHD, which the annotators encoded as a negative correlation (clonidine reduces ADHD symptoms, the disease-directed direction), not a generic association. The Extractor's 'Association' label is too vague; it should recognise that a drug being tested or prescribed to treat a disorder is recorded as Negative_Correlation with that disorder."
+   },
+   {
+    "id": "X41",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Association",
+     "E3"
+    ],
+    "reference": [
+     "E2",
+     "Negative_Correlation",
+     "E3"
+    ],
+    "reason": "Methylphenidate was studied as a treatment for ADHD in the trial arms.",
+    "status": "still wrong",
+    "comment": "The same convention applies to methylphenidate: it is studied as an ADHD treatment across the trial arms, so the annotators record Negative_Correlation from the disease to the drug in the direction given by the reference. The Extractor should not default to Association for drug-treats-disease pairs, even when the sentence is phrased as a study of treatment rather than an explicit effect."
+   }
+  ]
+ },
+ {
+  "item": "16720068",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Cotreatment",
+     "tail": "E3",
+     "reason": "Paroxetine and alprazolam were given together as a concomitant treatment regimen."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E1",
+     "reason": "The text states NMS-like symptoms occurred after combined paroxetine and alprazolam treatment, with a probable causal relationship."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E1",
+     "reason": "Alprazolam was part of the combined treatment after which NMS-like symptoms appeared in the patient."
+    },
+    {
+     "head": "E18",
+     "relation": "Negative_Correlation",
+     "tail": "E13",
+     "reason": "Bromocriptine was given to treat the symptoms, and the fever disappeared afterward."
+    },
+    {
+     "head": "E15",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "Creatine phosphokinase was elevated in the patient presenting with NMS and normalized as the condition resolved."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "3 of your 5 relations are in the reference.\nNot in the reference, in either direction: E1 -[Association]-> E15.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E2 -[Cotreatment]-> E3.\nThe reference has 35 relation(s) you did not report. Their head entities: E2 \"paroxetine\" (ChemicalEntity), E3 \"alprazolam\" (ChemicalEntity), E10 \"psychomotor retardation\" (DiseaseOrPhenotypicFeature), E11 \"muscle rigidity\" (DiseaseOrPhenotypicFeature), E12 \"tremors\" (DiseaseOrPhenotypicFeature), E13 \"fever\" (DiseaseOrPhenotypicFeature), E14 \"extrapyramidal symptoms\" (DiseaseOrPhenotypicFeature), E15 \"creatine phosphokinase\" (ChemicalEntity).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Drug_Interaction",
+     "tail": "E3",
+     "reason": "Paroxetine and alprazolam were given together, and the combined treatment was linked to NMS-like reactions."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E1",
+     "reason": "The text states NMS-like symptoms occurred after combined paroxetine and alprazolam treatment, with a probable causal relationship."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E1",
+     "reason": "Alprazolam was part of the combined treatment after which NMS-like symptoms appeared."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E11",
+     "reason": "The combined treatment course produced severe muscle rigidity in the patient."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E11",
+     "reason": "Alprazolam was part of the combined treatment that produced severe muscle rigidity."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E12",
+     "reason": "The combined treatment course produced tremors in the patient."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E12",
+     "reason": "Alprazolam was part of the combined treatment that produced tremors."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E10",
+     "reason": "The combined treatment course produced marked psychomotor retardation."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E10",
+     "reason": "Alprazolam was part of the combined treatment that produced psychomotor retardation."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E14",
+     "reason": "The combined treatment course produced severe extrapyramidal symptoms."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E14",
+     "reason": "Alprazolam was part of the combined treatment that produced extrapyramidal symptoms."
+    },
+    {
+     "head": "E10",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "Psychomotor retardation is among the NMS-like symptoms the patient presented with."
+    },
+    {
+     "head": "E11",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "Muscle rigidity is among the NMS-like symptoms the patient presented with."
+    },
+    {
+     "head": "E12",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "Tremors are among the NMS-like symptoms the patient presented with."
+    },
+    {
+     "head": "E13",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "Fever is a feature of the NMS presentation in this patient."
+    },
+    {
+     "head": "E14",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "Extrapyramidal symptoms are among the NMS-like symptoms the patient presented with."
+    },
+    {
+     "head": "E15",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "Creatine phosphokinase was elevated in the patient with NMS and normalized as the condition resolved."
+    },
+    {
+     "head": "E15",
+     "relation": "Association",
+     "tail": "E11",
+     "reason": "Elevated creatine phosphokinase was reported alongside severe muscle rigidity in the patient."
+    },
+    {
+     "head": "E18",
+     "relation": "Negative_Correlation",
+     "tail": "E13",
+     "reason": "Bromocriptine was given to treat the symptoms, and the fever disappeared afterward."
+    },
+    {
+     "head": "E19",
+     "relation": "Negative_Correlation",
+     "tail": "E9",
+     "reason": "Diazepam was given to treat the patient's symptoms, including agitation."
+    },
+    {
+     "head": "E18",
+     "relation": "Negative_Correlation",
+     "tail": "E14",
+     "reason": "Bromocriptine was given to treat the patient's extrapyramidal symptoms."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E5",
+     "reason": "Paroxetine was started as treatment for the patient's depressive symptoms."
+    },
+    {
+     "head": "E3",
+     "relation": "Negative_Correlation",
+     "tail": "E7",
+     "reason": "Alprazolam was started as treatment for the patient's insomnia."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 7,
+  "errors": [
+   {
+    "id": "X42",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E15"
+    ],
+    "reference": null,
+    "reason": "Creatine phosphokinase was elevated in the patient presenting with NMS and normalized as the condition resolved.",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X43",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Cotreatment",
+     "E3"
+    ],
+    "reference": [
+     "E2",
+     "Drug_Interaction",
+     "E3"
+    ],
+    "reason": "Paroxetine and alprazolam were given together as a concomitant treatment regimen.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X44",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E10",
+     "Negative_Correlation",
+     "E18"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X45",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E10",
+     "Negative_Correlation",
+     "E19"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X46",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E11",
+     "Negative_Correlation",
+     "E18"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X47",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E11",
+     "Negative_Correlation",
+     "E19"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X48",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E12",
+     "Negative_Correlation",
+     "E18"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X49",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E12",
+     "Negative_Correlation",
+     "E19"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X50",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E13",
+     "Negative_Correlation",
+     "E19"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X51",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E13",
+     "Positive_Correlation",
+     "E15"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X52",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E13",
+     "Positive_Correlation",
+     "E16"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X53",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E13",
+     "Positive_Correlation",
+     "E17"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X54",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E14",
+     "Negative_Correlation",
+     "E18"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X55",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E14",
+     "Negative_Correlation",
+     "E19"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X56",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E14",
+     "Positive_Correlation",
+     "E15"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X57",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E14",
+     "Positive_Correlation",
+     "E16"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X58",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E14",
+     "Positive_Correlation",
+     "E17"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X59",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E15",
+     "Negative_Correlation",
+     "E18"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X60",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E15",
+     "Negative_Correlation",
+     "E19"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X61",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Negative_Correlation",
+     "E5"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X62",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Negative_Correlation",
+     "E7"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X63",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Negative_Correlation",
+     "E8"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X64",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Negative_Correlation",
+     "E9"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X65",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Positive_Correlation",
+     "E10"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X66",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Positive_Correlation",
+     "E11"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X67",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Positive_Correlation",
+     "E12"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X68",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Positive_Correlation",
+     "E13"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X69",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Positive_Correlation",
+     "E14"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X70",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Negative_Correlation",
+     "E5"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X71",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Negative_Correlation",
+     "E7"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X72",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Negative_Correlation",
+     "E8"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X73",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Negative_Correlation",
+     "E9"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X74",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Positive_Correlation",
+     "E10"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X75",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Positive_Correlation",
+     "E11"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X76",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Positive_Correlation",
+     "E12"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X77",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Positive_Correlation",
+     "E13"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X78",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Positive_Correlation",
+     "E14"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "14510914",
+  "first": {
+   "relations": [
+    {
+     "head": "E13",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "The text says the mutant del-(439-443) NIS suggests the mutation was the direct cause of the iodide transport defect in the patient."
+    },
+    {
+     "head": "E11",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "The deletion was found in the patient with congenital hypothyroidism, and the conclusion ties the disease to this deletion."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "The conclusion describes congenital hypothyroidism due to a deletion in the NIS gene."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The text states that the iodide transport defect arises from abnormalities of the NIS protein."
+    },
+    {
+     "head": "E5",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "Little iodide uptake by the thyroid was used as the diagnostic indicator suspecting iodide transport defect."
+    },
+    {
+     "head": "E5",
+     "relation": "Negative_Correlation",
+     "tail": "E7",
+     "reason": "Treatment with iodide partially corrected the hypothyroidism."
+    },
+    {
+     "head": "E9",
+     "relation": "Negative_Correlation",
+     "tail": "E7",
+     "reason": "Long-term substitution therapy with L-thyroxine was given to treat the hypothyroidism."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "5 of your 7 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Association]-> E11; E2 -[Association]-> E3.\nThe reference has 5 relation(s) you did not report. Their head entities: E1 \"Congenital hypothyroidism\" (DiseaseOrPhenotypicFeature), E2 \"sodium/iodide symporter\" (GeneOrGeneProduct), E4 \"inability of the thyroid\" (DiseaseOrPhenotypicFeature), E5 \"iodide\" (ChemicalEntity).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E11",
+     "reason": "The deletion was found in the patient with congenital hypothyroidism, and the text links the disease to this deletion."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "The conclusion describes congenital hypothyroidism due to a deletion in the NIS gene."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The text states that the iodide transport defect arises from abnormalities of the NIS protein."
+    },
+    {
+     "head": "E4",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The iodide transport defect is characterised by the thyroid's inability to maintain an iodide gradient."
+    },
+    {
+     "head": "E13",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "The text says the mutant del-(439-443) NIS suggests the mutation was the direct cause of the iodide transport defect in the patient."
+    },
+    {
+     "head": "E5",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "Little iodide uptake by the thyroid was the diagnostic indicator suspecting iodide transport defect."
+    },
+    {
+     "head": "E5",
+     "relation": "Negative_Correlation",
+     "tail": "E7",
+     "reason": "Treatment with iodide partially corrected the hypothyroidism."
+    },
+    {
+     "head": "E9",
+     "relation": "Negative_Correlation",
+     "tail": "E7",
+     "reason": "Long-term substitution therapy with L-thyroxine was given to treat the hypothyroidism."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 1,
+  "errors": [
+   {
+    "id": "X79",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E11"
+    ],
+    "reference": [
+     "E1",
+     "Positive_Correlation",
+     "E11"
+    ],
+    "reason": "The deletion was found in the patient with congenital hypothyroidism, and the conclusion ties the disease to this deletion.",
+    "status": "still wrong",
+    "comment": "The reference labels the link between congenital hypothyroidism and the deletion as Positive_Correlation, not Association. The text says the disease is due to the new deletion and the conclusion attributes the case to it, so a causal, positively correlated relation is the intended reading. Use Positive_Correlation for disease-causing variants."
+   },
+   {
+    "id": "X80",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Association",
+     "E3"
+    ],
+    "reference": [
+     "E2",
+     "Negative_Correlation",
+     "E3"
+    ],
+    "reason": "The text states that the iodide transport defect arises from abnormalities of the NIS protein.",
+    "status": "still wrong",
+    "comment": "The reference uses Negative_Correlation because the NIS abnormality reduces iodide transport, so the gene's dysfunction is linked inversely to the defect's presence in the sense of loss of function. The Extractor's Association label is too generic. Loss-of-function gene links to a transport defect should be marked Negative_Correlation."
+   },
+   {
+    "id": "X81",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Positive_Correlation",
+     "E12"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The insertion of 15 nt duplicating the first 15 nt of the intron is the second half of the homozygous insertion/deletion described in the Results, which the text ties to the patient's hypothyroidism. The annotators therefore recorded a Positive_Correlation with congenital hypothyroidism. The Extractor should not omit a variant that is part of the same genotype the text links to the disease."
+   },
+   {
+    "id": "X82",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Positive_Correlation",
+     "E13"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text says the deletion predicts a protein lacking exon XI residues 439-443, and that the mutant failed to concentrate iodide in transfected cells. This supports a Positive_Correlation between congenital hypothyroidism and this truncated protein variant. The Extractor overlooked the protein-level variant even though the text explicitly ties it to the disease."
+   },
+   {
+    "id": "X83",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E5"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The reference records an Association between the NIS gene product and iodide because the symporter's function is to transport iodide across the membrane, as the text's description of the iodide gradient and NIS-dependent uptake shows. The Extractor missed this functional link between the transporter and its substrate."
+   },
+   {
+    "id": "X84",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "Association",
+     "E5"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text defines the inability of the thyroid as failing to maintain an iodide gradient and reports reduced radioiodide uptake, so the reference links this phenotype to iodide with an Association. The Extractor missed this relation, which the text states directly in the definition of the disorder."
+   },
+   {
+    "id": "X85",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E5",
+     "Negative_Correlation",
+     "E13"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The reference records a Negative_Correlation between iodide and the 439-443 truncation: the mutant protein fails to concentrate iodide, so the variant reduces iodide uptake. The text states this in the COS-7 experiment. The Extractor missed this relation even though the experimental result supports it directly."
+   }
+  ]
+ },
+ {
+  "item": "27630165",
+  "first": {
+   "relations": [
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "The study reports IL-10 production is rapidly accelerated and amplified during secondary malaria infection."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "CD4+ T cells are stated to be the major producers of IL-10 in the accelerated IL-10 response."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "IFN-g-producing CD4+ T cells are described as the source of host-protective IL-10, linking the two cytokines through the same cell population."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "The study tracks CD4+ T cells that produce IFN-g, and the IFN-g reporter is used to define these cells."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "3 of your 4 relations are in the reference.\nNot in the reference, in either direction: E2 -[Association]-> E3.\nThe reference has 11 relation(s) you did not report. Their head entities: E1 \"CD4\" (GeneOrGeneProduct), E2 \"IFN-g\" (GeneOrGeneProduct), E3 \"IL-10\" (GeneOrGeneProduct).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "The study reports that IL-10 production is rapidly accelerated and amplified during secondary malaria infection."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "CD4+ T cells are stated to be the major producers of IL-10 in the accelerated IL-10 response."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "The study tracks CD4+ T cells that produce IFN-g, using the IFN-g reporter to define these cells."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "CD4+ T cells are the cells whose fate and IL-10 production are studied during primary and secondary malaria infection."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "CD4+ T cells producing IFN-g and IL-10 are studied across primary and secondary infection."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "IFN-g-producing CD4+ T cells are the cells that arise and are tracked during primary malaria infection."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "IFN-g-producing CD4+ T cells are described as the source of host-protective IL-10 during primary infection."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "IL-10 is produced during primary and secondary infection and its regulatory effects on responses are examined in both."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "CD4+ YFP+GFP+ T cells are reported to express high levels of PD-1, indicative of exhaustion."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E8",
+     "reason": "CD4+ YFP+GFP+ T cells are reported to express high levels of Lag-3, indicative of exhaustion."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E9",
+     "reason": "CD4+ YFP+GFP+ T cells are reported to express high levels of TIGIT, indicative of exhaustion."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 3,
+  "errors": [
+   {
+    "id": "X86",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Association",
+     "E3"
+    ],
+    "reference": null,
+    "reason": "IFN-g-producing CD4+ T cells are described as the source of host-protective IL-10, linking the two cytokines through the same cell population.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X87",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E4"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X88",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E7"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X89",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E8"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X90",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E9"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X91",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E4"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X92",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E7"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X93",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E8"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X94",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E9"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X95",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Association",
+     "E7"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X96",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Association",
+     "E8"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X97",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Association",
+     "E9"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "22303482",
+  "first": {
+   "relations": [
+    {
+     "head": "E8",
+     "relation": "Negative_Correlation",
+     "tail": "E10",
+     "reason": "Carriers of the TBX21 promoter SNP rs17250932 showed reduced IL-5 secretion after LpA stimulation."
+    },
+    {
+     "head": "E8",
+     "relation": "Negative_Correlation",
+     "tail": "E11",
+     "reason": "Carriers of the TBX21 promoter SNP rs17250932 showed reduced IL-13 secretion after LpA stimulation."
+    },
+    {
+     "head": "E8",
+     "relation": "Negative_Correlation",
+     "tail": "E12",
+     "reason": "Carriers of the TBX21 promoter SNP rs17250932 showed reduced TNF-a secretion after LpA stimulation."
+    },
+    {
+     "head": "E9",
+     "relation": "Negative_Correlation",
+     "tail": "E10",
+     "reason": "Carriers of the HLX1 promoter SNP rs2738751 showed reduced IL-5 secretion after LpA stimulation."
+    },
+    {
+     "head": "E9",
+     "relation": "Negative_Correlation",
+     "tail": "E11",
+     "reason": "Carriers of the HLX1 promoter SNP rs2738751 showed reduced IL-13 secretion, including after Ppg stimulation."
+    },
+    {
+     "head": "E9",
+     "relation": "Negative_Correlation",
+     "tail": "E12",
+     "reason": "Carriers of the HLX1 promoter SNP rs2738751 showed reduced TNF-a secretion after LpA stimulation."
+    },
+    {
+     "head": "E13",
+     "relation": "Positive_Correlation",
+     "tail": "E10",
+     "reason": "Carriers of the HLX1 exon 1 SNP rs12141189 showed increased IL-5 secretion."
+    },
+    {
+     "head": "E13",
+     "relation": "Association",
+     "tail": "E11",
+     "reason": "Carriers of the HLX1 exon 1 SNP rs12141189 showed trendwise increased IL-13 after LpA stimulation."
+    },
+    {
+     "head": "E13",
+     "relation": "Positive_Correlation",
+     "tail": "E14",
+     "reason": "Carriers of the HLX1 exon 1 SNP rs12141189 had higher GM-CSF secretion after LpA/Ppg stimulation."
+    },
+    {
+     "head": "E13",
+     "relation": "Negative_Correlation",
+     "tail": "E15",
+     "reason": "Carriers of the HLX1 exon 1 SNP rs12141189 showed trendwise decreased IFN-g secretion."
+    },
+    {
+     "head": "E16",
+     "relation": "Positive_Correlation",
+     "tail": "E11",
+     "reason": "Homozygous carriers of the HLX1 promoter SNP rs3806325 showed increased IL-13."
+    },
+    {
+     "head": "E16",
+     "relation": "Positive_Correlation",
+     "tail": "E17",
+     "reason": "Homozygous carriers of the HLX1 promoter SNP rs3806325 showed increased IL-6."
+    },
+    {
+     "head": "E18",
+     "relation": "Negative_Correlation",
+     "tail": "E19",
+     "reason": "Carriers of the TBX21 intron 3 SNP rs11079788 developed fewer symptoms of atopic dermatitis at 3 years."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "1 of your 13 relations are in the reference.\nNot in the reference, in either direction: E10 -[Positive_Correlation]-> E13; E11 -[Association]-> E13; E11 -[Positive_Correlation]-> E16; E13 -[Negative_Correlation]-> E15; E13 -[Positive_Correlation]-> E14; E16 -[Positive_Correlation]-> E17; E8 -[Negative_Correlation]-> E10; E8 -[Negative_Correlation]-> E11; E8 -[Negative_Correlation]-> E12; E9 -[Negative_Correlation]-> E10; E9 -[Negative_Correlation]-> E11; E9 -[Negative_Correlation]-> E12.\nThe reference has 29 relation(s) you did not report. Their head entities: E1 \"TBX21\" (GeneOrGeneProduct), E2 \"HLX1\" (GeneOrGeneProduct), E4 \"Lipid A\" (ChemicalEntity), E5 \"Peptidoglycan\" (ChemicalEntity).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E18",
+     "relation": "Negative_Correlation",
+     "tail": "E19",
+     "reason": "Carriers of the TBX21 intron 3 SNP rs11079788 developed fewer symptoms of atopic dermatitis at 3 years."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "TBX21 polymorphisms are reported to influence IL-5 secretion in cord blood cells."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E11",
+     "reason": "TBX21 polymorphisms are reported to influence IL-13 secretion in cord blood cells."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E12",
+     "reason": "TBX21 polymorphisms are reported to influence TNF-a secretion in cord blood cells."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "TBX21 SNPs were previously shown to be associated with asthma, and the study addresses childhood asthma."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E19",
+     "reason": "TBX21 SNP carriers' atopic dermatitis symptoms are reported, linking the gene to atopic disease outcomes."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "HLX1 SNPs are reported to alter IL-5 secretion after stimulation."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E11",
+     "reason": "HLX1 SNPs are reported to alter IL-13 secretion after stimulation."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E12",
+     "reason": "HLX1 SNPs are reported to alter TNF-a secretion after LpA stimulation."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E14",
+     "reason": "HLX1 exon 1 SNP carriers showed higher GM-CSF secretion after stimulation."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E15",
+     "reason": "HLX1 exon 1 SNP carriers showed trendwise decreased IFN-g secretion."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E17",
+     "reason": "HLX1 promoter SNP homozygous carriers showed increased IL-6."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "HLX1 SNPs were previously shown to be associated with asthma, which the study addresses."
+    },
+    {
+     "head": "E4",
+     "relation": "Positive_Correlation",
+     "tail": "E10",
+     "reason": "Lipid A (LpA) stimulation of cord blood cells induced IL-5 secretion, which was measured."
+    },
+    {
+     "head": "E4",
+     "relation": "Positive_Correlation",
+     "tail": "E11",
+     "reason": "Lipid A (LpA) stimulation of cord blood cells induced IL-13 secretion, which was measured."
+    },
+    {
+     "head": "E4",
+     "relation": "Positive_Correlation",
+     "tail": "E12",
+     "reason": "Lipid A (LpA) stimulation of cord blood cells induced TNF-a secretion, which was measured."
+    },
+    {
+     "head": "E4",
+     "relation": "Positive_Correlation",
+     "tail": "E14",
+     "reason": "Lipid A (LpA) stimulation of cord blood cells induced GM-CSF secretion, which was measured."
+    },
+    {
+     "head": "E5",
+     "relation": "Positive_Correlation",
+     "tail": "E10",
+     "reason": "Peptidoglycan (Ppg) stimulation was associated with IL-5 secretion changes in cord blood cells."
+    },
+    {
+     "head": "E5",
+     "relation": "Positive_Correlation",
+     "tail": "E11",
+     "reason": "Peptidoglycan (Ppg) stimulation was associated with IL-13 secretion changes in cord blood cells."
+    },
+    {
+     "head": "E5",
+     "relation": "Positive_Correlation",
+     "tail": "E14",
+     "reason": "Peptidoglycan (Ppg) stimulation raised GM-CSF secretion in cord blood cells."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X98",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E10",
+     "Positive_Correlation",
+     "E13"
+    ],
+    "reference": null,
+    "reason": "Carriers of the HLX1 exon 1 SNP rs12141189 showed increased IL-5 secretion.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X99",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E11",
+     "Association",
+     "E13"
+    ],
+    "reference": null,
+    "reason": "Carriers of the HLX1 exon 1 SNP rs12141189 showed trendwise increased IL-13 after LpA stimulation.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X100",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E11",
+     "Positive_Correlation",
+     "E16"
+    ],
+    "reference": null,
+    "reason": "Homozygous carriers of the HLX1 promoter SNP rs3806325 showed increased IL-13.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X101",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E13",
+     "Negative_Correlation",
+     "E15"
+    ],
+    "reference": null,
+    "reason": "Carriers of the HLX1 exon 1 SNP rs12141189 showed trendwise decreased IFN-g secretion.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X102",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E13",
+     "Positive_Correlation",
+     "E14"
+    ],
+    "reference": null,
+    "reason": "Carriers of the HLX1 exon 1 SNP rs12141189 had higher GM-CSF secretion after LpA/Ppg stimulation.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X103",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E16",
+     "Positive_Correlation",
+     "E17"
+    ],
+    "reference": null,
+    "reason": "Homozygous carriers of the HLX1 promoter SNP rs3806325 showed increased IL-6.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X104",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E8",
+     "Negative_Correlation",
+     "E10"
+    ],
+    "reference": null,
+    "reason": "Carriers of the TBX21 promoter SNP rs17250932 showed reduced IL-5 secretion after LpA stimulation.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X105",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E8",
+     "Negative_Correlation",
+     "E11"
+    ],
+    "reference": null,
+    "reason": "Carriers of the TBX21 promoter SNP rs17250932 showed reduced IL-13 secretion after LpA stimulation.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X106",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E8",
+     "Negative_Correlation",
+     "E12"
+    ],
+    "reference": null,
+    "reason": "Carriers of the TBX21 promoter SNP rs17250932 showed reduced TNF-a secretion after LpA stimulation.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X107",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E9",
+     "Negative_Correlation",
+     "E10"
+    ],
+    "reference": null,
+    "reason": "Carriers of the HLX1 promoter SNP rs2738751 showed reduced IL-5 secretion after LpA stimulation.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X108",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E9",
+     "Negative_Correlation",
+     "E11"
+    ],
+    "reference": null,
+    "reason": "Carriers of the HLX1 promoter SNP rs2738751 showed reduced IL-13 secretion, including after Ppg stimulation.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X109",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E9",
+     "Negative_Correlation",
+     "E12"
+    ],
+    "reference": null,
+    "reason": "Carriers of the HLX1 promoter SNP rs2738751 showed reduced TNF-a secretion after LpA stimulation.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X110",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E10"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X111",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E11"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X112",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E12"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X113",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E19"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X114",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E3"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X115",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E4"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X116",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E10"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X117",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E11"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X118",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E12"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X119",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E14"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X120",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E15"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X121",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E17"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X122",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E3"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X123",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E4"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X124",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E5"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X125",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E6"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X126",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "Association",
+     "E10"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X127",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "Association",
+     "E11"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X128",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "Association",
+     "E12"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X129",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "Association",
+     "E13"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X130",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "Association",
+     "E14"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X131",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "Association",
+     "E15"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X132",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "Association",
+     "E8"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X133",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "Association",
+     "E9"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X134",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E5",
+     "Association",
+     "E10"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X135",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E5",
+     "Association",
+     "E11"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X136",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E5",
+     "Association",
+     "E13"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X137",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E5",
+     "Association",
+     "E14"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X138",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E5",
+     "Association",
+     "E9"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "16611040",
+  "first": {
+   "relations": [],
+   "labels": {}
+  },
+  "hint": "0 of your 0 relations are in the reference.\nThe reference has 1 relation(s) you did not report. Their head entities: E1 \"cystic fibrosis\" (DiseaseOrPhenotypicFeature).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The text links cystic fibrosis with the CFTR gene, whose cloning is central to the discussion of CF gene therapy."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X139",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E3"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The text links the disease to its causal gene: the CFTR gene is named in the same sentence as the disease context ('despite the cloning of the cystic fibrosis transmembrane conductance regulator gene...'), and the paper's whole topic is gene therapy for CF, which presupposes that CFTR is the gene underlying CF. The annotators recorded this as a disease-gene Association, so an extractor should treat a gene named as the target of therapy for a disease, or as the disease's gene, as a valid link even when the sentence does not state the causal relation in so many words. The Extractor missed it because it only looked for explicit relation verbs; it should instead scan for gene mentions near the disease mention and check whether the gene is the disease's genetic basis."
+   }
+  ]
+ },
+ {
+  "item": "27974047",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "FGFR1 is reported as more commonly mutated in the GIST cases lacking canonical alterations, and FGFR1 fusions occur in these tumors."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "NTRK3 fusions (ETV6-NTRK3) are reported in these GIST cases."
+    },
+    {
+     "head": "E13",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "ARID1B is listed among the genes more commonly mutated in GIST lacking canonical alterations."
+    },
+    {
+     "head": "E14",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "ATR is listed among the genes more commonly mutated in GIST lacking canonical alterations."
+    },
+    {
+     "head": "E15",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "LTK is listed among the genes more commonly mutated in GIST lacking canonical alterations."
+    },
+    {
+     "head": "E16",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "SUFU is listed among the genes more commonly mutated in GIST lacking canonical alterations."
+    },
+    {
+     "head": "E17",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "PARK2 is listed among the genes more commonly mutated in GIST lacking canonical alterations."
+    },
+    {
+     "head": "E18",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "ZNF217 is listed among the genes more commonly mutated in GIST lacking canonical alterations."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E19",
+     "reason": "FGFR1-HOOK3 gene fusion is reported in tumors."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E20",
+     "reason": "FGFR1-TACC1 gene fusion is reported in tumors."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E21",
+     "reason": "ETV6-NTRK3 gene fusion is reported in tumors."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "11 of your 11 relations are in the reference.\nThe reference has 13 relation(s) you did not report. Their head entities: E1 \"FGFR1\" (GeneOrGeneProduct), E2 \"NTRK3\" (GeneOrGeneProduct), E3 \"gastrointestinal stromal tumors\" (DiseaseOrPhenotypicFeature), E10 \"tumors\" (DiseaseOrPhenotypicFeature), E21 \"ETV6\" (GeneOrGeneProduct).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "FGFR1 is reported as more commonly mutated in the GIST cases lacking canonical alterations, and FGFR1 fusions occur in these tumors."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "NTRK3 fusions (ETV6-NTRK3) are reported in these GIST cases."
+    },
+    {
+     "head": "E13",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "ARID1B is listed among the genes more commonly mutated in GIST lacking canonical alterations."
+    },
+    {
+     "head": "E14",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "ATR is listed among the genes more commonly mutated in GIST lacking canonical alterations."
+    },
+    {
+     "head": "E15",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "LTK is listed among the genes more commonly mutated in GIST lacking canonical alterations."
+    },
+    {
+     "head": "E16",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "SUFU is listed among the genes more commonly mutated in GIST lacking canonical alterations."
+    },
+    {
+     "head": "E17",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "PARK2 is listed among the genes more commonly mutated in GIST lacking canonical alterations."
+    },
+    {
+     "head": "E18",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "ZNF217 is listed among the genes more commonly mutated in GIST lacking canonical alterations."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E19",
+     "reason": "FGFR1-HOOK3 gene fusion is reported in tumors."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E20",
+     "reason": "FGFR1-TACC1 gene fusion is reported in tumors."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E21",
+     "reason": "ETV6-NTRK3 gene fusion is reported in tumors."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "FGFR1 fusions are reported in these tumors, which are the GIST cases lacking canonical alterations."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "The NTRK3 fusion (ETV6-NTRK3) is found in tumors that responded to TRK inhibition."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E22",
+     "reason": "NTRK3 is a TRK family member, and the ETV6-NTRK3 fusion tumor responded to TRK inhibition."
+    },
+    {
+     "head": "E21",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "ETV6 forms the ETV6-NTRK3 fusion found in these GIST cases."
+    },
+    {
+     "head": "E21",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "ETV6 forms the ETV6-NTRK3 fusion found in these tumors."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "GIST lacking alterations in KIT is the defining subset studied, and KIT mutations are the canonical GIST alterations."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "GIST lacking alterations in PDGFRA is the defining subset studied, and PDGFRA mutations are canonical GIST alterations."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "GIST lacking SDHx alterations is the subset studied, and SDHx mutations are canonical GIST alterations."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "GIST lacking RAS pathway alterations is the subset studied, and RAS pathway mutations are canonical GIST alterations."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E8",
+     "reason": "BRAF is named as a RAS-pathway gene whose mutations are studied in GIST."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E9",
+     "reason": "NF1 is named as a RAS-pathway gene whose mutations are studied in GIST."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 3,
+  "errors": [
+   {
+    "id": "X140",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E10"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X141",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E10",
+     "Association",
+     "E19"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X142",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E10",
+     "Association",
+     "E20"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X143",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E10",
+     "Association",
+     "E21"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X144",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E10",
+     "Association",
+     "E22"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X145",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E10"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X146",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E22"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X147",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E21",
+     "Association",
+     "E22"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X148",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Association",
+     "E20"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X149",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Association",
+     "E21"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X150",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Association",
+     "E7"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X151",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Association",
+     "E8"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X152",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Association",
+     "E9"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "18050247",
+  "first": {
+   "relations": [
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "The N673S polymorphism is reported as significantly associated with childhood-onset SLE in family-based testing."
+    },
+    {
+     "head": "E5",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "The C203S polymorphism is reported as significantly associated with SLE in family-based testing."
+    },
+    {
+     "head": "E4",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "SELP is identified as a novel SLE-associated gene."
+    },
+    {
+     "head": "E6",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "IRAK1 is identified as a novel SLE-associated gene."
+    },
+    {
+     "head": "E7",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "Fas (TNFRSF6) is named among additional SNP-associated genes with SLE pathogenesis."
+    },
+    {
+     "head": "E8",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "IRF5 is named among additional SNP-associated genes, supporting its association with SLE pathogenesis."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "4 of your 6 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Association]-> E3; E1 -[Association]-> E5.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The N673S polymorphism is reported as significantly associated with childhood-onset SLE in family-based testing, so the link is recorded with SLE as the head."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "The C203S polymorphism is reported as significantly associated with SLE in family-based testing, so the link is recorded with SLE as the head."
+    },
+    {
+     "head": "E4",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "SELP is identified as a novel SLE-associated gene."
+    },
+    {
+     "head": "E6",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "IRAK1 is identified as a novel SLE-associated gene."
+    },
+    {
+     "head": "E7",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "Fas (TNFRSF6) is named among additional SNP-associated genes supporting an association with SLE pathogenesis."
+    },
+    {
+     "head": "E8",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "IRF5 is named among additional SNP-associated genes, supporting its association with SLE pathogenesis."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X153",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E3"
+    ],
+    "reference": [
+     "E1",
+     "Positive_Correlation",
+     "E3"
+    ],
+    "reason": "The N673S polymorphism is reported as significantly associated with childhood-onset SLE in family-based testing.",
+    "status": "still wrong",
+    "comment": "The text says SLE was 'significantly associated' with N673S by TDT, and the reference codes this as Positive_Correlation rather than the generic Association. The annotators appear to use Positive_Correlation for case-enriched risk alleles where the study reports a significant association that is positive with disease (here, the minor allele is over-transmitted to affected children). Nothing in the sentence specifies a direction beyond the association itself, so the Extractor should map 'significant association of disease with a variant's risk allele' to Positive_Correlation, reserving Association for neutral or unspecified links. Repeating the hint did not change its label, so the instruction needs this convention spelled out."
+   },
+   {
+    "id": "X154",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E5"
+    ],
+    "reference": [
+     "E1",
+     "Positive_Correlation",
+     "E5"
+    ],
+    "reason": "The C203S polymorphism is reported as significantly associated with SLE in family-based testing.",
+    "status": "still wrong",
+    "comment": "The same convention applies here: the C203S variant shows a significant TDT association with SLE, and the reference records Positive_Correlation. The annotators label significant risk-type disease associations with a variant as Positive_Correlation, while the generic Association label is not used for them. The Extractor should treat the wording 'significantly associated with SLE in family-based testing' as a positive correlation cue and not default to Association."
+   }
+  ]
+ },
+ {
+  "item": "16680561",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E3",
+     "reason": "Cinacalcet is stated to be a strong inhibitor of CYP2D6, so it blocks that target."
+    },
+    {
+     "head": "E1",
+     "relation": "Drug_Interaction",
+     "tail": "E2",
+     "reason": "Desipramine pharmacokinetics were measured when coadministered with cinacalcet, which raised desipramine AUC and Cmax."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "Desipramine is used as a probe substrate for CYP2D6 activity, linking the drug to the enzyme that metabolizes it."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "1 of your 3 relations are in the reference.\nNot in the reference, in either direction: E1 -[Association]-> E3.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Drug_Interaction]-> E2.\nThe reference has 4 relation(s) you did not report. Their head entities: E1 \"desipramine HCl\" (ChemicalEntity), E2 \"cinacalcet HCl\" (ChemicalEntity).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E3",
+     "reason": "Cinacalcet is stated to be a strong inhibitor of CYP2D6, so it blocks that target."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E1",
+     "reason": "Cinacalcet coadministration raised desipramine AUC and Cmax, so it increases the drug level it was tested on."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "Nausea was among the most frequent adverse events reported with desipramine treatment."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "Headache was among the most frequent adverse events reported with desipramine treatment."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "Nausea was among the most frequent adverse events reported with cinacalcet treatment."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "Headache was among the most frequent adverse events reported with cinacalcet treatment."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X155",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E3"
+    ],
+    "reference": null,
+    "reason": "Desipramine is used as a probe substrate for CYP2D6 activity, linking the drug to the enzyme that metabolizes it.",
+    "status": "fixed",
+    "comment": "The text uses desipramine only as a probe substrate to measure CYP2D6 activity. The annotators did not record a drug-enzyme association for this. The only CYP2D6 relation the text supports is cinacalcet inhibiting CYP2D6, so the Extractor should not link a probe substrate to the enzyme it is used to measure."
+   },
+   {
+    "id": "X156",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Drug_Interaction",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "Cotreatment",
+     "E2"
+    ],
+    "reason": "Desipramine pharmacokinetics were measured when coadministered with cinacalcet, which raised desipramine AUC and Cmax.",
+    "status": "still wrong",
+    "comment": "The reference labels this pair Cotreatment, not Drug_Interaction, because the drugs are given together in a study arm (\"when coadministered with\", \"after multiple doses of cinacalcet\"). The annotators appear to use Cotreatment for coadministration of two drugs and reserve interaction labels for the pharmacological effect of one drug on another's enzyme or level, so the Extractor should choose Cotreatment for this pair."
+   },
+   {
+    "id": "X157",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Positive_Correlation",
+     "E4"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The sentence reports that nausea and headache, the most frequent adverse events, were reported for patients treated with desipramine, and that adverse event rates rose from 33% to 86% with cinacalcet. The annotators treat a drug being linked to an adverse event it is reported with as a Positive_Correlation, even without causal wording. The Extractor should look for drug-to-adverse-event statements of this kind and not require explicit \"causes\" language."
+   },
+   {
+    "id": "X158",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Positive_Correlation",
+     "E5"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "Headache is named alongside nausea in the same sentence as the most frequent adverse event for patients treated with desipramine, and the same reasoning applies. The annotators recorded a Positive_Correlation from desipramine to headache, so the Extractor should not skip the second adverse event in a list."
+   },
+   {
+    "id": "X159",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Positive_Correlation",
+     "E4"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The sentence states that nausea was reported for patients treated with cinacalcet, and that adverse events rose when cinacalcet was coadministered. The annotators link cinacalcet to nausea as a Positive_Correlation. The Extractor should cover both drugs of the pair, not only the one that the sentence's grammatical subject names."
+   },
+   {
+    "id": "X160",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Positive_Correlation",
+     "E5"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "Headache is reported for patients treated with cinacalcet in the same clause as nausea, and the annotators recorded a Positive_Correlation from cinacalcet to headache. The Extractor should pair each drug in the \"either X or Y\" construction with every adverse event in the list."
+   }
+  ]
+ }
+]

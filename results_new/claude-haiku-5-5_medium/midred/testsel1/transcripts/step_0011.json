@@ -1,0 +1,523 @@
+[
+ {
+  "item": "tr01325",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "H. pylori is said to be associated with chronic urticaria, which is an association, so it is connecting."
+    },
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E3",
+     "reason": "H. pylori is said to be associated with rosacea, so it is connecting."
+    },
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E4",
+     "reason": "H. pylori is said to be associated with Schönlein-Henoch purpura, so it is connecting."
+    },
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E5",
+     "reason": "H. pylori is said to be associated with Sweet syndrome, so it is connecting."
+    },
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E6",
+     "reason": "H. pylori is said to be associated with systemic sclerosis, so it is connecting."
+    },
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E7",
+     "reason": "H. pylori is said to be associated with atopic dermatitis, so it is connecting."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00783",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The disease is named as an infection by S. aureus (S. aureus catheter infection), so the bacterium is its causative agent."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00576",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The disease is named as C. difficile-associated caecitis, which denotes an infection by C. difficile, so the bacterium is its agent."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "0 of your 1 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[pathogen]-> E2.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "C. difficile-associated caecitis is a disease caused by infection with C. difficile, so the bacterium is its agent."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X1",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "pathogen",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "connecting",
+     "E2"
+    ],
+    "reason": "The disease is named as C. difficile-associated caecitis, which denotes an infection by C. difficile, so the bacterium is its agent.",
+    "status": "still wrong",
+    "comment": "The reference labels this pair 'connecting' because the text presents 'C. difficile-associated' as a compound disease name, with a hyphenated modifier linking the bacterium to the disease without asserting a specific causal-agent role. The Extractor's reasoning reads 'associated' as a causal pathogen claim, but the annotators did not record a pathogen relation here; they used the generic connecting label for this name-style association. The Extractor should default to 'connecting' for X-associated disease names unless the text explicitly states causation or agency. Because the hint did not change the answer, the Extractor should also take from this that the convention is to prefer the generic label over an inferred pathogen label."
+   }
+  ]
+ },
+ {
+  "item": "tr01159",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The sentence states that H. pylori plays a central role in the etiology of chronic gastritis, which describes it as a cause of the disease."
+    },
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E3",
+     "reason": "The sentence states that H. pylori plays a central role in the etiology of peptic ulcer diseases, which describes it as a cause of the disease."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "0 of your 2 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[pathogen]-> E2; E1 -[pathogen]-> E3.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "H. pylori is said to play a central role in the etiology of chronic gastritis, which is a vague role in the disease and so counts as connecting, not an explicit causal pathogen link."
+    },
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E3",
+     "reason": "H. pylori is said to play a central role in the etiology of peptic ulcer diseases, a vague role in the disease, so it is recorded as connecting."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X2",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "pathogen",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "connecting",
+     "E2"
+    ],
+    "reason": "The sentence states that H. pylori plays a central role in the etiology of chronic gastritis, which describes it as a cause of the disease.",
+    "status": "fixed",
+    "comment": "The text says H. pylori 'plays a central role in the etiology' of gastritis, which describes a role in causation but does not assert that the bacterium is a pathogen of the disease in the annotation scheme's sense. The annotators used the generic 'connecting' relation for this kind of etiological or role statement, reserving 'pathogen' for direct infection-causes-disease claims. Treat 'plays a central role in the etiology of' as connecting, not pathogen."
+   },
+   {
+    "id": "X3",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "pathogen",
+     "E3"
+    ],
+    "reference": [
+     "E1",
+     "connecting",
+     "E3"
+    ],
+    "reason": "The sentence states that H. pylori plays a central role in the etiology of peptic ulcer diseases, which describes it as a cause of the disease.",
+    "status": "fixed",
+    "comment": "The same reasoning applies: 'plays a central role in the etiology of peptic ulcer diseases' is an etiological association rather than an explicit infection relation. The annotators labelled it 'connecting' and did not use 'pathogen' even though the sentence names the disease as one the bacterium is involved in causing. Apply the same convention here as for gastritis."
+   }
+  ]
+ },
+ {
+  "item": "tr00244",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The sentence states C. difficile is a predominant etiological agent of healthcare-associated diarrhea, meaning it causes this disease."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00276",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The E. coli strains were isolated from dogs and cats suffering from UTI, which is an isolation/association link rather than an explicit statement of causation."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr01340",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The sentence reports a significant association between M. ulcerans in environmental samples and Buruli ulcer cases, which is only an association, so it is connecting rather than pathogen."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "dv00247",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The text states enterotoxigenic E. coli is the most important cause of diarrhea in U.S. travelers, an explicit causal link."
+    },
+    {
+     "head": "E3",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The text states Campylobacter jejuni causes acute diarrhea in persons in the United States."
+    },
+    {
+     "head": "E4",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The comparison 'about as often as do Salmonella' implies Salmonella causes acute diarrhea, stated by ellipsis."
+    },
+    {
+     "head": "E5",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The comparison 'about as often as do Shigella' implies Shigella causes acute diarrhea, stated by ellipsis."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00540",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The sentence describes severe C. difficile colitis, i.e. a colitis that is an infection by this bacterium."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "dv00237",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "pathogen",
+     "tail": "E1",
+     "reason": "The sentence explicitly states that the mastoiditis cases are caused by S pneumoniae, so the bacterium is the causal agent of the disease."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00530",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "connecting",
+     "tail": "E1",
+     "reason": "Recurrent keratitis is explicitly stated to be associated with S. aureus, which is an association, not a causal claim."
+    },
+    {
+     "head": "E3",
+     "relation": "connecting",
+     "tail": "E1",
+     "reason": "The comparison group 'those with Enterobacteriaceae' refers to patients with keratitis associated with this bacterium, so the sentence links it only by association."
+    },
+    {
+     "head": "E4",
+     "relation": "connecting",
+     "tail": "E1",
+     "reason": "The comparison group 'those with Pseudomonas aeruginosa' refers to keratitis patients associated with this bacterium, an association only."
+    },
+    {
+     "head": "E5",
+     "relation": "connecting",
+     "tail": "E1",
+     "reason": "The comparison group 'those with streptococci' refers to keratitis patients associated with this bacterium, an association only."
+    },
+    {
+     "head": "E6",
+     "relation": "connecting",
+     "tail": "E1",
+     "reason": "The comparison group 'those with coagulase-negative staphylococci' refers to keratitis patients associated with this bacterium, an association only."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr01059",
+  "first": {
+   "relations": [],
+   "labels": {}
+  },
+  "hint": "0 of your 0 relations are in the reference.\nThe reference has 1 relation(s) you did not report. Their head entities: E2 \"H pylori\" (Bacteria).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "connecting",
+     "tail": "E3",
+     "reason": "H pylori is named as a status of the duodenal ulcer patient group, which links it to duodenal ulcer only as an association, not as its established cause."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X4",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "connecting",
+     "E3"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The text describes the duodenal ulcer group as \"H pylori - positive\" patients, so the bacterium is an explicit defining condition of that disease group, which is what the reference's \"connecting\" link records. The Extractor likely treated H pylori as a background patient attribute rather than a relation argument. Annotators appear to link a pathogen to a disease whenever the sentence ties them together through the same patient population, even without a causal claim."
+   }
+  ]
+ },
+ {
+  "item": "dv00301",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "connecting",
+     "tail": "E1",
+     "reason": "S. pneumoniae isolates are described in the context of CAAP cases, which shows only an association, not a causal claim."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00678",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E3",
+     "reason": "Lactobacillus GG treatment is linked to the early disappearance of abdominal cramps, an effect of treatment, which is recorded as connecting."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "0 of your 1 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[connecting]-> E3.\nThe reference has 1 relation(s) you did not report. Their head entities: E1 \"Lactobacillus\" (Bacteria).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E3",
+     "reason": "Lactobacillus GG treatment is linked to the early disappearance of abdominal cramps, an effect of treatment, which is recorded as connecting."
+    },
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E4",
+     "reason": "Lactobacillus GG is linked to the early disappearance of diarrhea in treated patients, an effect of treatment, which is recorded as connecting like the cramps link."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X5",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "connecting",
+     "E3"
+    ],
+    "reference": [
+     "E1",
+     "contrasting",
+     "E3"
+    ],
+    "reason": "Lactobacillus GG treatment is linked to the early disappearance of abdominal cramps, an effect of treatment, which is recorded as connecting.",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X6",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "contrasting",
+     "E4"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "tr00519",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The sentence states that associations have been suggested between H. pylori seropositivity and ischemic heart disease, which is an association, not a causal link."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00222",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "H. pylori infection is said to be associated with the development of atrophic gastritis, which is an association, so it is recorded as connecting."
+    },
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E3",
+     "reason": "H. pylori infection is said to be associated with the development of gastric intestinal metaplasia, an association recorded as connecting."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ }
+]

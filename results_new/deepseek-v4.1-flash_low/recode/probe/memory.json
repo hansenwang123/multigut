@@ -1,0 +1,74 @@
+{
+  "cases": [
+    {
+      "cid": "C0001",
+      "item_id": "RT0037",
+      "group": "PMC4820262",
+      "snippet": "However, some studies have reported no such association in men or the elderly [ 6 , 7 ], in particular the Framingham Study, which thought the [[UA level|metabolites]] was an independent predictor of incident [[hypertension|diseasePhenotype]] and longitudinal BP progression [ 2 ], but did not indicate a causal role of UA in CV risk [ 8 ].",
+      "reference": "\"UA level\" (metabolites) -> \"hypertension\" (diseasePhenotype): NoAssociation",
+      "mistake": "association",
+      "lesson": "When a pair falls under 'reported no such association' or 'did not indicate', record NoAssociation even if a nested phrase calls the entity an independent predictor.",
+      "types": [
+        "diseasePhenotype",
+        "metabolites"
+      ],
+      "step": 1
+    },
+    {
+      "cid": "C0002",
+      "item_id": "RT0216",
+      "group": "PMC7579484",
+      "snippet": "In obese patients, the addition of [[probiotics|foodRelated]] to a PENS intervention under a hypocaloric diet could further improve weight loss and [[glycemic|metabolites]] and lipid profile in parallel to the amelioration of gut dysbiosis.",
+      "reference": "\"probiotics\" (foodRelated) -> \"glycemic\" (metabolites): association",
+      "mistake": "decreaseAssociation",
+      "lesson": "'Improve the glycemic/lipid profile' is a plain association, not decreaseAssociation; reserves directional labels for explicit lowering wording.",
+      "types": [
+        "foodRelated",
+        "metabolites"
+      ],
+      "step": 1
+    },
+    {
+      "cid": "C0003",
+      "item_id": "RT0216",
+      "group": "PMC7579484",
+      "snippet": "In obese patients, the addition of probiotics to a PENS intervention under a [[hypocaloric diet|foodRelated]] could further improve [[weight loss|diseasePhenotype]] and glycemic and lipid profile in parallel to the amelioration of gut dysbiosis.",
+      "reference": "\"hypocaloric diet\" (foodRelated) -> \"weight loss\" (diseasePhenotype): association",
+      "mistake": "increaseAssociation",
+      "lesson": "A diet named only as background ('under a hypocaloric diet') relates to an outcome as association, not increaseAssociation.",
+      "types": [
+        "diseasePhenotype",
+        "foodRelated"
+      ],
+      "step": 1
+    },
+    {
+      "cid": "C0004",
+      "item_id": "RT0216",
+      "group": "PMC7579484",
+      "snippet": "In obese patients, the addition of probiotics to a PENS intervention under a [[hypocaloric diet|foodRelated]] could further improve weight loss and glycemic and lipid profile in parallel to the amelioration of [[gut dysbiosis|diseasePhenotype]].",
+      "reference": "\"hypocaloric diet\" (foodRelated) -> \"gut dysbiosis\" (diseasePhenotype): causalEffect",
+      "mistake": "Unrelated",
+      "lesson": "An intervention regimen and a disease outcome in one causal claim is causalEffect, not Unrelated, even without an explicit causal verb.",
+      "types": [
+        "diseasePhenotype",
+        "foodRelated"
+      ],
+      "step": 1
+    },
+    {
+      "cid": "C0005",
+      "item_id": "RT0166",
+      "group": "PMC7160561",
+      "snippet": "Many studies have shown that exposure to [[PCBs|metabolites]] continues over the world through [[seafood|foodRelated]] consumption and indoor exposure to materials containing PCB, which have been formerly used in construction of concrete buildings [ 4 , 5 , 6 ].",
+      "reference": "\"PCBs\" (metabolites) -> \"seafood\" (foodRelated): consists",
+      "mistake": "association",
+      "lesson": "'Exposure to X occurs through Y consumption' makes Y the constituent route, so label consists rather than association.",
+      "types": [
+        "foodRelated",
+        "metabolites"
+      ],
+      "step": 1
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+# Task
+Single sentences from PubMed abstracts that mention bacteria and diseases. You are given one sentence of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.
+
+# Entity types
+- Bacteria
+- Disease
+
+# Relation types
+- pathogen
+- connecting
+- contrasting
+
+# Permitted combinations (head type -> tail type: relation types)
+- Bacteria -> Disease: pathogen / connecting / contrasting
+No other combination is ever recorded.
+
+# How to decide: general method
+Record a relation only when the sentence states or clearly implies an interaction between the two entities; mere co-occurrence in a study design, population description or list of measured groups is not a relation. The relation type labels the semantic link between the entities, not the rhetorical framing of the sentence. Record only the explicitly stated pair: do not propagate a stated relation to diseases that are merely exemplified in an appositive list. A comparison of risk factors or features between two diseases is not a relation between the bacterium of one and the other disease. Changes in disease lesions or outcomes observed after eradication or treatment (e.g. regression or disappearance of a condition following therapy) are not relations between the bacterium and those conditions unless the sentence itself links the bacterium to that condition.
+
+# How to decide: conventions of this dataset
+Use 'pathogen' only when the sentence explicitly presents the bacterium as the infecting agent of the disease: the bacterium is called a pathogen of/in the disease, patients are described as having or being infected with the bacterium's disease, or a disease or infection model of the bacterium is mentioned. Mere isolation of the bacterium from lesions, pus or tissue of a disease, and a disease described as induced by a bacterial challenge, are 'connecting', not 'pathogen'; no explicit causal verb is required for 'connecting' in these contexts.
+Use 'connecting' for statistical or epidemiological associations and indirect or hedged links where the bacterium is not explicitly presented as causing the disease: risk factors, odds ratios, prevalence comparisons, eradication or treatment studies, 'associated with', 'plays a role in', 'evidence for ... with', hedged phrasings such as 'may contract', and attributive 'X-associated/-related D' phrases.
+Use 'contrasting' when the bacterium's effect on the disease is established by a treatment-versus-control comparison, or when the bacterium is presented as protective or beneficial against the disease (e.g. reducing risk or severity). Otherwise 'contrasting' is rare: use it only for an explicit contrast stated between the two entities themselves, never for a contrast between study groups or between a bacterium's effect and an expectation.

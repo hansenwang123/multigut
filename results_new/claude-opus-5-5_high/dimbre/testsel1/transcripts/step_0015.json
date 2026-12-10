@@ -1,0 +1,2584 @@
+[
+ {
+  "item": "35654220",
+  "first": {
+   "relations": [
+    {
+     "head": "E6",
+     "relation": "INCREASES",
+     "tail": "E7",
+     "reason": "GLPs increased the production of short chain fatty acids in the colon."
+    },
+    {
+     "head": "E6",
+     "relation": "INCREASES",
+     "tail": "E8",
+     "reason": "GLPs especially increased the level of Bacteroides."
+    },
+    {
+     "head": "E11",
+     "relation": "INTERACTS_WITH",
+     "tail": "E12",
+     "reason": "Bacteroides use GLPs in a species-dependent manner."
+    },
+    {
+     "head": "E14",
+     "relation": "INCREASES",
+     "tail": "E13",
+     "reason": "Small GLPs fragments are liberated from growth of Bacteroides species on GLPs."
+    },
+    {
+     "head": "E15",
+     "relation": "INTERACTS_WITH",
+     "tail": "E17",
+     "reason": "Bacteroides species unable to grow on GLPs can live on GLPs-derived fragments."
+    },
+    {
+     "head": "E21",
+     "relation": "AFFECTS",
+     "tail": "E22",
+     "reason": "Microbial degradation affects the activities of GLPs."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "1 of your 6 relations are in the reference.\nNot in the reference, in either direction: E11 -[INTERACTS_WITH]-> E12; E21 -[AFFECTS]-> E22; E6 -[INCREASES]-> E7; E6 -[INCREASES]-> E8.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E14 -[INCREASES]-> E13.\nThe reference has 3 relation(s) you did not report. Their head entities: E4 \"polysaccharides\" (Nutrient), E20 \"polysaccharides\" (Nutrient).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E4",
+     "relation": "INCREASES",
+     "tail": "E7",
+     "reason": "Polysaccharides from Gracilaria lemaneiformis increased the production of short chain fatty acids in the colon."
+    },
+    {
+     "head": "E4",
+     "relation": "INCREASES",
+     "tail": "E8",
+     "reason": "Polysaccharides from Gracilaria lemaneiformis especially increased the level of Bacteroides."
+    },
+    {
+     "head": "E14",
+     "relation": "INTERACTS_WITH",
+     "tail": "E13",
+     "reason": "Small GLPs fragments are liberated through the growth of Bacteroides species on GLPs."
+    },
+    {
+     "head": "E15",
+     "relation": "INTERACTS_WITH",
+     "tail": "E17",
+     "reason": "Bacteroides species unable to grow on GLPs can live on GLPs-derived fragments."
+    },
+    {
+     "head": "E20",
+     "relation": "ASSOCIATED_WITH",
+     "tail": "E21",
+     "reason": "The effect of polysaccharides is said to be associated with the effect of microbial degradation."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X1",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E11",
+     "INTERACTS_WITH",
+     "E12"
+    ],
+    "reference": null,
+    "reason": "Bacteroides use GLPs in a species-dependent manner.",
+    "status": "fixed",
+    "comment": "The reference has no relation for this pair. The annotators did not record the generic statement that Bacteroides species use GLPs as INTERACTS_WITH, apparently because the sentence states no concrete effect. The Extractor treated 'use of Bacteroides on GLPs' as a relation it had to report, but the convention seems to be to annotate only the effects that come out of that use (the fragments and growth), not the utilization itself."
+   },
+   {
+    "id": "X2",
+    "kind": "direction",
+    "pair": "",
+    "said": [
+     "E14",
+     "INCREASES",
+     "E13"
+    ],
+    "reference": [
+     "E13",
+     "INCREASES",
+     "E14"
+    ],
+    "reason": "Small GLPs fragments are liberated from growth of Bacteroides species on GLPs.",
+    "status": "still wrong",
+    "comment": "In the reference, the GLPs fragments are the subject that INCREASES Bacteroides. The annotators read this passage, together with the next sentence ('Bacteroides species ... can live in GLPs-derived fragments'), as the fragments supporting Bacteroides growth. The Extractor followed the surface wording 'liberated from growth of Bacteroides' and made Bacteroides the producer of the fragments. The convention appears to be that a nutrient feeding or sustaining a microbe is written as nutrient -[INCREASES]-> microbe, even when the microbe also releases that nutrient."
+   },
+   {
+    "id": "X3",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E21",
+     "AFFECTS",
+     "E22"
+    ],
+    "reference": null,
+    "reason": "Microbial degradation affects the activities of GLPs.",
+    "status": "fixed",
+    "comment": "The annotators did not link microbial degradation to the trailing GLPs mention (E22). They recorded the degradation only through the sentence subject, polysaccharides (E20) -[ASSOCIATED_WITH]-> microbial degradation (E21). The Extractor attached the relation to the possessive 'GLPs own activities', but the convention is to tie the process to the main subject of the claim, not to a mention inside the modifier."
+   },
+   {
+    "id": "X4",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E6",
+     "INCREASES",
+     "E7"
+    ],
+    "reference": null,
+    "reason": "GLPs increased the production of short chain fatty acids in the colon.",
+    "status": "fixed",
+    "comment": "The reference records the short chain fatty acids increase on the full-name mention 'polysaccharides' (E4), not on the parenthetical abbreviation 'GLPs' (E6). The Extractor's reading of the claim was correct but attached it to the wrong mention. Convention: when a name is followed by its abbreviation in parentheses, attach relations to the full name and leave the abbreviation mention unlinked."
+   },
+   {
+    "id": "X5",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E6",
+     "INCREASES",
+     "E8"
+    ],
+    "reference": null,
+    "reason": "GLPs especially increased the level of Bacteroides.",
+    "status": "fixed",
+    "comment": "Same issue as X4. The increase in Bacteroides is annotated on 'polysaccharides' (E4), the head of 'polysaccharides from Gracilaria lemaneiformis (GLPs)', not on the abbreviation E6. The Extractor should attach the relation to the full-name mention, not the parenthetical abbreviation."
+   },
+   {
+    "id": "X6",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E20",
+     "ASSOCIATED_WITH",
+     "E21"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The final sentence says the effect of polysaccharides is 'associated with the effect of microbial degradation', which directly states an association between polysaccharides (E20) and microbial degradation (E21). The Extractor took the subject from the later 'GLPs own activities' and missed the explicit 'associated with' that links the sentence subject to the process."
+   },
+   {
+    "id": "X7",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "INCREASES",
+     "E7"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "In the sentence, 'polysaccharides from Gracilaria lemaneiformis (GLPs)' is the subject that 'increased the production of short chain fatty acids'. The annotators attach this to the full-name mention E4. The Extractor gave the subject role to the abbreviation E6 and so missed the E4 relation. It should prefer the full-name mention over its parenthetical abbreviation."
+   },
+   {
+    "id": "X8",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "INCREASES",
+     "E8"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The same sentence says the polysaccharides 'especially increased the level of Bacteroides'. The reference records this as E4 -[INCREASES]-> E8 on the full-name mention. The Extractor put it on the abbreviation GLPs (E6), which the annotators leave unlinked."
+   }
+  ]
+ },
+ {
+  "item": "PMC6424929",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "AFFECTS",
+     "tail": "E2",
+     "reason": "Title measures the impact of the biscuits on microbiota metabolic activity."
+    },
+    {
+     "head": "E3",
+     "relation": "HAS_COMPONENT",
+     "tail": "E4",
+     "reason": "Olive pomace is rich in polyphenols."
+    },
+    {
+     "head": "E3",
+     "relation": "HAS_COMPONENT",
+     "tail": "E5",
+     "reason": "Olive pomace is rich in fibres."
+    },
+    {
+     "head": "E6",
+     "relation": "AFFECTS",
+     "tail": "E7",
+     "reason": "Aim tests the biscuit's potential to modulate microbiota composition and metabolic activity."
+    },
+    {
+     "head": "E11",
+     "relation": "AFFECTS",
+     "tail": "E12",
+     "reason": "OEP biscuits did not impact microbiota diversity (unchanged outcome)."
+    },
+    {
+     "head": "E11",
+     "relation": "AFFECTS",
+     "tail": "E13",
+     "reason": "No significant effect of OEP biscuits on CVD markers."
+    },
+    {
+     "head": "E15",
+     "relation": "DECREASES",
+     "tail": "E14",
+     "reason": "Trend towards reduced oxidized LDL following OEP ingestion."
+    },
+    {
+     "head": "E18",
+     "relation": "DECREASES",
+     "tail": "E16",
+     "reason": "Lactobacilli were reduced in OEP compared to control."
+    },
+    {
+     "head": "E18",
+     "relation": "DECREASES",
+     "tail": "E17",
+     "reason": "Ruminococcus was reduced in OEP compared to control."
+    },
+    {
+     "head": "E20",
+     "relation": "INCREASES",
+     "tail": "E19",
+     "reason": "Trend towards increased bifidobacteria after OEP ingestion."
+    },
+    {
+     "head": "E22",
+     "relation": "INCREASES",
+     "tail": "E21",
+     "reason": "Urinary phenolic acid concentrations increased following OEP ingestion."
+    },
+    {
+     "head": "E22",
+     "relation": "INCREASES",
+     "tail": "E23",
+     "reason": "DOPAC was elevated in blood following OEP ingestion."
+    },
+    {
+     "head": "E22",
+     "relation": "INCREASES",
+     "tail": "E25",
+     "reason": "Homovanillic acid was elevated in blood following OEP ingestion."
+    },
+    {
+     "head": "E27",
+     "relation": "AFFECTS",
+     "tail": "E28",
+     "reason": "A sex effect was apparent in urinary phenolic acid concentrations."
+    },
+    {
+     "head": "E30",
+     "relation": "INCREASES",
+     "tail": "E31",
+     "reason": "OEP biscuits significantly increased microbiota metabolic output."
+    },
+    {
+     "head": "E32",
+     "relation": "ASSOCIATED_WITH",
+     "tail": "E33",
+     "reason": "Sex effect possibly linked to differences in microbiota makeup."
+    },
+    {
+     "head": "E37",
+     "relation": "INCREASES",
+     "tail": "E34",
+     "reason": "Increased homovanillic acid observed upon OEP ingestion."
+    },
+    {
+     "head": "E37",
+     "relation": "INCREASES",
+     "tail": "E35",
+     "reason": "Increased DOPAC observed upon OEP ingestion."
+    },
+    {
+     "head": "E34",
+     "relation": "DECREASES",
+     "tail": "E36",
+     "reason": "Homovanillic acid thought to be involved in reducing oxidative LDL."
+    },
+    {
+     "head": "E35",
+     "relation": "DECREASES",
+     "tail": "E36",
+     "reason": "DOPAC thought to be involved in reducing oxidative LDL."
+    },
+    {
+     "head": "E38",
+     "relation": "AFFECTS",
+     "tail": "E39",
+     "reason": "OEP did not significantly change ox-LDL (unchanged outcome)."
+    },
+    {
+     "head": "E38",
+     "relation": "AFFECTS",
+     "tail": "E40",
+     "reason": "OEP did not significantly change urinary isoprostane (unchanged outcome)."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "20 of your 22 relations are in the reference.\nNot in the reference, in either direction: E27 -[AFFECTS]-> E28; E32 -[ASSOCIATED_WITH]-> E33.\nThe reference has 1 relation(s) you did not report. Their head entities: E22 \"OEP\" (Food).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "AFFECTS",
+     "tail": "E2",
+     "reason": "Title measures the impact of the biscuits on microbiota metabolic activity."
+    },
+    {
+     "head": "E3",
+     "relation": "HAS_COMPONENT",
+     "tail": "E4",
+     "reason": "Olive pomace is rich in polyphenols."
+    },
+    {
+     "head": "E3",
+     "relation": "HAS_COMPONENT",
+     "tail": "E5",
+     "reason": "Olive pomace is rich in fibres."
+    },
+    {
+     "head": "E6",
+     "relation": "AFFECTS",
+     "tail": "E7",
+     "reason": "Aim tests the biscuit's potential to modulate microbiota composition and metabolic activity."
+    },
+    {
+     "head": "E11",
+     "relation": "AFFECTS",
+     "tail": "E12",
+     "reason": "OEP biscuits did not impact microbiota diversity (unchanged outcome)."
+    },
+    {
+     "head": "E11",
+     "relation": "AFFECTS",
+     "tail": "E13",
+     "reason": "No significant effect of OEP biscuits on CVD markers."
+    },
+    {
+     "head": "E15",
+     "relation": "DECREASES",
+     "tail": "E14",
+     "reason": "Trend towards reduced oxidized LDL following OEP ingestion."
+    },
+    {
+     "head": "E18",
+     "relation": "DECREASES",
+     "tail": "E16",
+     "reason": "Lactobacilli were reduced in OEP compared to control."
+    },
+    {
+     "head": "E18",
+     "relation": "DECREASES",
+     "tail": "E17",
+     "reason": "Ruminococcus was reduced in OEP compared to control."
+    },
+    {
+     "head": "E20",
+     "relation": "INCREASES",
+     "tail": "E19",
+     "reason": "Trend towards increased bifidobacteria after OEP ingestion."
+    },
+    {
+     "head": "E22",
+     "relation": "INCREASES",
+     "tail": "E21",
+     "reason": "Urinary phenolic acid concentrations increased following OEP ingestion."
+    },
+    {
+     "head": "E22",
+     "relation": "INCREASES",
+     "tail": "E23",
+     "reason": "DOPAC was elevated in blood following OEP ingestion."
+    },
+    {
+     "head": "E22",
+     "relation": "INCREASES",
+     "tail": "E25",
+     "reason": "Homovanillic acid was elevated in blood following OEP ingestion."
+    },
+    {
+     "head": "E22",
+     "relation": "INCREASES",
+     "tail": "E26",
+     "reason": "The hydroxytyrosol derivatives were elevated in blood following OEP ingestion."
+    },
+    {
+     "head": "E30",
+     "relation": "INCREASES",
+     "tail": "E31",
+     "reason": "OEP biscuits significantly increased microbiota metabolic output."
+    },
+    {
+     "head": "E37",
+     "relation": "INCREASES",
+     "tail": "E34",
+     "reason": "Increased homovanillic acid observed upon OEP ingestion."
+    },
+    {
+     "head": "E37",
+     "relation": "INCREASES",
+     "tail": "E35",
+     "reason": "Increased DOPAC observed upon OEP ingestion."
+    },
+    {
+     "head": "E34",
+     "relation": "DECREASES",
+     "tail": "E36",
+     "reason": "Homovanillic acid thought to be involved in reducing oxidative LDL."
+    },
+    {
+     "head": "E35",
+     "relation": "DECREASES",
+     "tail": "E36",
+     "reason": "DOPAC thought to be involved in reducing oxidative LDL."
+    },
+    {
+     "head": "E38",
+     "relation": "AFFECTS",
+     "tail": "E39",
+     "reason": "OEP did not significantly change ox-LDL (unchanged outcome)."
+    },
+    {
+     "head": "E38",
+     "relation": "AFFECTS",
+     "tail": "E40",
+     "reason": "OEP did not significantly change urinary isoprostane (unchanged outcome)."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X9",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E27",
+     "AFFECTS",
+     "E28"
+    ],
+    "reference": null,
+    "reason": "A sex effect was apparent in urinary phenolic acid concentrations.",
+    "status": "fixed",
+    "comment": "The text says only that a sex effect was 'apparent' in urinary phenolic acid levels. That is a difference between subgroups, not a factor acting on the metabolite, and the annotators did not record it. This looks like an annotator convention: sex used as a demographic stratifier is not linked by AFFECTS to measured outcomes. The Extractor turned a subgroup difference into a causal relation."
+   },
+   {
+    "id": "X10",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E32",
+     "ASSOCIATED_WITH",
+     "E33"
+    ],
+    "reference": null,
+    "reason": "Sex effect possibly linked to differences in microbiota makeup.",
+    "status": "fixed",
+    "comment": "The link between the sex effect and microbiota makeup is only suggested ('possibly linked to differences in'), and again sex works only as a grouping variable, so the annotators left it out. The Extractor should not annotate speculative explanations that tie a demographic stratifier to another Physiology concept."
+   },
+   {
+    "id": "X11",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E22",
+     "INCREASES",
+     "E26"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "In sentence 20, 'following OEP ingestion' governs the whole sentence, and 'derivatives of hydroxytyrosol' is an appositive that renames DOPAC and homovanillic acid, which 'were elevated in blood'. The increase therefore also applies to E26, so OEP (E22) INCREASES E26. The Extractor linked the food only to the specifically named metabolites and missed that an appositive descriptor entity inherits the same INCREASES relation."
+   }
+  ]
+ },
+ {
+  "item": "35583811",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "AFFECTS",
+     "tail": "E2",
+     "reason": "Title states the soy protein-based diet differentially affects growth performance."
+    },
+    {
+     "head": "E1",
+     "relation": "AFFECTS",
+     "tail": "E3",
+     "reason": "Title states the soy protein-based diet differentially affects absorptive capacity."
+    },
+    {
+     "head": "E4",
+     "relation": "HAS_COMPONENT",
+     "tail": "E6",
+     "reason": "Plant products are stated to provide protein."
+    },
+    {
+     "head": "E5",
+     "relation": "HAS_COMPONENT",
+     "tail": "E6",
+     "reason": "Animal products are stated to provide protein."
+    },
+    {
+     "head": "E13",
+     "relation": "IMPROVES",
+     "tail": "E15",
+     "reason": "The chicken protein-based diet enhances growth performance."
+    },
+    {
+     "head": "E13",
+     "relation": "IMPROVES",
+     "tail": "E16",
+     "reason": "The chicken protein-based diet enhances absorptive capacity."
+    },
+    {
+     "head": "E19",
+     "relation": "INCREASES",
+     "tail": "E20",
+     "reason": "CHPD maintains higher levels of Lactobacillus species."
+    },
+    {
+     "head": "E20",
+     "relation": "ASSOCIATED_WITH",
+     "tail": "E21",
+     "reason": "Lactobacillus species are associated with glutathione synthesis."
+    },
+    {
+     "head": "E22",
+     "relation": "IMPROVES",
+     "tail": "E23",
+     "reason": "CHPD is favorable for growth performance in young rats."
+    },
+    {
+     "head": "E22",
+     "relation": "IMPROVES",
+     "tail": "E24",
+     "reason": "CHPD is favorable for absorptive capacity in young rats."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "5 of your 10 relations are in the reference.\nNot in the reference, in either direction: E4 -[HAS_COMPONENT]-> E6; E5 -[HAS_COMPONENT]-> E6.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E19 -[INCREASES]-> E20; E22 -[IMPROVES]-> E23; E22 -[IMPROVES]-> E24.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "AFFECTS",
+     "tail": "E2",
+     "reason": "Title states the soy protein-based diet differentially affects growth performance."
+    },
+    {
+     "head": "E1",
+     "relation": "AFFECTS",
+     "tail": "E3",
+     "reason": "Title states the soy protein-based diet differentially affects absorptive capacity."
+    },
+    {
+     "head": "E13",
+     "relation": "IMPROVES",
+     "tail": "E15",
+     "reason": "The chicken protein-based diet enhances growth performance."
+    },
+    {
+     "head": "E13",
+     "relation": "IMPROVES",
+     "tail": "E16",
+     "reason": "The chicken protein-based diet enhances absorptive capacity."
+    },
+    {
+     "head": "E19",
+     "relation": "POS_ASSOCIATED_WITH",
+     "tail": "E20",
+     "reason": "CHPD is linked with maintained higher levels of Lactobacillus species."
+    },
+    {
+     "head": "E20",
+     "relation": "ASSOCIATED_WITH",
+     "tail": "E21",
+     "reason": "Lactobacillus species are associated with glutathione synthesis."
+    },
+    {
+     "head": "E22",
+     "relation": "AFFECTS",
+     "tail": "E23",
+     "reason": "CHPD is stated to be favorable in relation to growth performance, without a precise direction."
+    },
+    {
+     "head": "E22",
+     "relation": "AFFECTS",
+     "tail": "E24",
+     "reason": "CHPD is stated to be favorable in relation to absorptive capacity, without a precise direction."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X12",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E19",
+     "INCREASES",
+     "E20"
+    ],
+    "reference": [
+     "E19",
+     "POS_ASSOCIATED_WITH",
+     "E20"
+    ],
+    "reason": "CHPD maintains higher levels of Lactobacillus species.",
+    "status": "fixed",
+    "comment": "The text only says CHPD 'maintains higher levels of' Lactobacillus compared with SPD. That is a comparison between two diets, not a statement that the diet itself raised the bacterium, so the annotators recorded POS_ASSOCIATED_WITH. The Extractor read 'higher levels' as a causal increase. The apparent convention: when a microbial abundance is described as higher in one group than in another, without a stated before/after change caused by the intervention, the relation is POS_ASSOCIATED_WITH, not INCREASES."
+   },
+   {
+    "id": "X13",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E22",
+     "IMPROVES",
+     "E23"
+    ],
+    "reference": [
+     "E22",
+     "POS_ASSOCIATED_WITH",
+     "E23"
+    ],
+    "reason": "CHPD is favorable for growth performance in young rats.",
+    "status": "still wrong",
+    "comment": "The conclusion sentence is hedged ('seems favorable ... in relation to growth performance') and describes a correlation, not a demonstrated effect. The annotators therefore used POS_ASSOCIATED_WITH between CHPD and growth performance. The Extractor turned 'favorable' into IMPROVES and kept doing so after the hint. Convention: hedged or correlational wording ('seems favorable', 'in relation to', 'correlated with') gives POS_ASSOCIATED_WITH even when the direction is positive. IMPROVES is reserved for plain causal statements, and the earlier 'enhances' sentence attaches to different mentions (E13/E15)."
+   },
+   {
+    "id": "X14",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E22",
+     "IMPROVES",
+     "E24"
+    ],
+    "reference": [
+     "E22",
+     "POS_ASSOCIATED_WITH",
+     "E24"
+    ],
+    "reason": "CHPD is favorable for absorptive capacity in young rats.",
+    "status": "still wrong",
+    "comment": "Same as X13. CHPD is only said to 'seem favorable ... in relation to absorptive capacity', which is tentative and correlational wording, so the reference uses POS_ASSOCIATED_WITH, not IMPROVES. The Extractor needs to check the exact sentence that holds the mentions it links. In a hedged conclusion sentence, a positive-sounding word like 'favorable' should still map to POS_ASSOCIATED_WITH."
+   },
+   {
+    "id": "X15",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E4",
+     "HAS_COMPONENT",
+     "E6"
+    ],
+    "reference": null,
+    "reason": "Plant products are stated to provide protein.",
+    "status": "fixed",
+    "comment": "'Both plant and animal products provide protein for human demands' is a general background statement about dietary protein sources, not a finding about the composition of a specific food. The annotators did not record HAS_COMPONENT for it. The Extractor turned 'provide' in an introductory sentence into a composition relation. Convention: generic background statements in the SCOPE/introduction about what broad food categories supply are not annotated."
+   },
+   {
+    "id": "X16",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E5",
+     "HAS_COMPONENT",
+     "E6"
+    ],
+    "reference": null,
+    "reason": "Animal products are stated to provide protein.",
+    "status": "fixed",
+    "comment": "As in X15, 'animal products provide protein' is generic introductory background, not a study finding or a specific compositional claim, so the annotators left this pair unannotated. The Extractor should not extract HAS_COMPONENT from broad 'X provides nutrient Y' statements about whole food categories in the background section."
+   }
+  ]
+ },
+ {
+  "item": "35714163",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "IMPROVES",
+     "tail": "E2",
+     "reason": "Title states the strain improves eating behaviors."
+    },
+    {
+     "head": "E1",
+     "relation": "IMPROVES",
+     "tail": "E3",
+     "reason": "Title states the strain improves mood-related factors."
+    },
+    {
+     "head": "E9",
+     "relation": "IMPROVES",
+     "tail": "E10",
+     "reason": "Aim asks whether supplementation accentuates beneficial impact on cognitive health."
+    },
+    {
+     "head": "E15",
+     "relation": "AFFECTS",
+     "tail": "E11",
+     "reason": "Trial assessed markers of energy metabolism in response to the supplement."
+    },
+    {
+     "head": "E15",
+     "relation": "AFFECTS",
+     "tail": "E12",
+     "reason": "Trial assessed eating behaviors in response to the supplement."
+    },
+    {
+     "head": "E15",
+     "relation": "AFFECTS",
+     "tail": "E13",
+     "reason": "Trial assessed mood-related factors in response to the supplement."
+    },
+    {
+     "head": "E17",
+     "relation": "AFFECTS",
+     "tail": "E18",
+     "reason": "Probiotic did not significantly potentiate body weight reduction."
+    },
+    {
+     "head": "E17",
+     "relation": "AFFECTS",
+     "tail": "E19",
+     "reason": "Probiotic did not significantly potentiate fat mass reduction."
+    },
+    {
+     "head": "E24",
+     "relation": "DECREASES",
+     "tail": "E20",
+     "reason": "Plasma insulin decreased in the probiotic group only."
+    },
+    {
+     "head": "E24",
+     "relation": "DECREASES",
+     "tail": "E21",
+     "reason": "HOMA-IR decreased in the probiotic group only."
+    },
+    {
+     "head": "E24",
+     "relation": "DECREASES",
+     "tail": "E22",
+     "reason": "LDL-cholesterol decreased in the probiotic group only."
+    },
+    {
+     "head": "E24",
+     "relation": "DECREASES",
+     "tail": "E23",
+     "reason": "Triglycerides decreased in the probiotic group only."
+    },
+    {
+     "head": "E27",
+     "relation": "IMPROVES",
+     "tail": "E25",
+     "reason": "Beneficial effects on eating behaviors with probiotic."
+    },
+    {
+     "head": "E27",
+     "relation": "IMPROVES",
+     "tail": "E26",
+     "reason": "Beneficial effects on mood-related factors with probiotic."
+    },
+    {
+     "head": "E27",
+     "relation": "DECREASES",
+     "tail": "E28",
+     "reason": "Probiotic decreased binge eating tendencies."
+    },
+    {
+     "head": "E27",
+     "relation": "DECREASES",
+     "tail": "E29",
+     "reason": "Probiotic decreased disinhibition."
+    },
+    {
+     "head": "E27",
+     "relation": "DECREASES",
+     "tail": "E30",
+     "reason": "Probiotic decreased food cravings."
+    },
+    {
+     "head": "E31",
+     "relation": "IMPROVES",
+     "tail": "E32",
+     "reason": "Probiotic induces beneficial psychological outcomes."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "5 of your 18 relations are in the reference.\nNot in the reference, in either direction: E15 -[AFFECTS]-> E11; E15 -[AFFECTS]-> E12; E15 -[AFFECTS]-> E13; E24 -[DECREASES]-> E20; E24 -[DECREASES]-> E21; E24 -[DECREASES]-> E22; E24 -[DECREASES]-> E23.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E17 -[AFFECTS]-> E18; E17 -[AFFECTS]-> E19; E27 -[IMPROVES]-> E25; E27 -[IMPROVES]-> E26; E31 -[IMPROVES]-> E32; E9 -[IMPROVES]-> E10.\nThe reference has 4 relation(s) you did not report. Their head entities: E17 \"probiotic\" (Nutrient).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "IMPROVES",
+     "tail": "E2",
+     "reason": "Title states the strain improves eating behaviors."
+    },
+    {
+     "head": "E1",
+     "relation": "IMPROVES",
+     "tail": "E3",
+     "reason": "Title states the strain improves mood-related factors."
+    },
+    {
+     "head": "E9",
+     "relation": "AFFECTS",
+     "tail": "E10",
+     "reason": "Aim asks about the impact of supplementation on cognitive health."
+    },
+    {
+     "head": "E17",
+     "relation": "DECREASES",
+     "tail": "E18",
+     "reason": "Probiotic supplementation is discussed in terms of reduction in body weight."
+    },
+    {
+     "head": "E17",
+     "relation": "DECREASES",
+     "tail": "E19",
+     "reason": "Probiotic supplementation is discussed in terms of reduction in fat mass."
+    },
+    {
+     "head": "E17",
+     "relation": "DECREASES",
+     "tail": "E20",
+     "reason": "Plasma insulin decreased with probiotic supplementation."
+    },
+    {
+     "head": "E17",
+     "relation": "DECREASES",
+     "tail": "E21",
+     "reason": "HOMA-IR decreased with probiotic supplementation."
+    },
+    {
+     "head": "E17",
+     "relation": "DECREASES",
+     "tail": "E22",
+     "reason": "LDL-cholesterol decreased with probiotic supplementation."
+    },
+    {
+     "head": "E17",
+     "relation": "DECREASES",
+     "tail": "E23",
+     "reason": "Triglycerides decreased with probiotic supplementation."
+    },
+    {
+     "head": "E27",
+     "relation": "AFFECTS",
+     "tail": "E25",
+     "reason": "Probiotic supplementation had effects on eating behaviors."
+    },
+    {
+     "head": "E27",
+     "relation": "AFFECTS",
+     "tail": "E26",
+     "reason": "Probiotic supplementation had effects on mood-related factors."
+    },
+    {
+     "head": "E27",
+     "relation": "DECREASES",
+     "tail": "E28",
+     "reason": "Probiotic decreased binge eating tendencies."
+    },
+    {
+     "head": "E27",
+     "relation": "DECREASES",
+     "tail": "E29",
+     "reason": "Probiotic decreased disinhibition."
+    },
+    {
+     "head": "E27",
+     "relation": "DECREASES",
+     "tail": "E30",
+     "reason": "Probiotic decreased food cravings."
+    },
+    {
+     "head": "E31",
+     "relation": "CAUSES",
+     "tail": "E32",
+     "reason": "Probiotic supplementation induces beneficial psychological outcomes."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X17",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E15",
+     "AFFECTS",
+     "E11"
+    ],
+    "reference": null,
+    "reason": "Trial assessed markers of energy metabolism in response to the supplement.",
+    "status": "fixed",
+    "comment": "The Methods sentence only lists what the trial measured (markers of energy metabolism) in people taking L. rhamnosus HA-114 or placebo. It reports no effect, so the annotators recorded no relation. The Extractor read a study design statement ('assessed X') as a finding; a Methods description of outcomes should not produce a relation."
+   },
+   {
+    "id": "X18",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E15",
+     "AFFECTS",
+     "E12"
+    ],
+    "reference": null,
+    "reason": "Trial assessed eating behaviors in response to the supplement.",
+    "status": "fixed",
+    "comment": "The Methods sentence names eating behaviors only as an outcome that was assessed. It says nothing about what the supplement did to it, so the reference has no relation here. The Extractor turned 'the trial assessed X' into AFFECTS, but measured outcomes in a design description are not findings."
+   },
+   {
+    "id": "X19",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E15",
+     "AFFECTS",
+     "E13"
+    ],
+    "reference": null,
+    "reason": "Trial assessed mood-related factors in response to the supplement.",
+    "status": "fixed",
+    "comment": "Mood-related factors appear in the Methods only as an assessed outcome, with no result attached, so the annotators recorded no relation between E15 and E13. The Extractor should not create relations from lists of measured variables in study design sentences."
+   },
+   {
+    "id": "X20",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E17",
+     "AFFECTS",
+     "E18"
+    ],
+    "reference": [
+     "E17",
+     "DECREASES",
+     "E18"
+    ],
+    "reason": "Probiotic did not significantly potentiate body weight reduction.",
+    "status": "fixed",
+    "comment": "The annotators recorded probiotic DECREASES body weight even though the text says supplementation 'did not potentiate the reduction'. Their convention seems to be that when the sentence talks about a reduction in a measurement in the probiotic context, they label the direction (DECREASES) and ignore whether it was significant or added to the diet effect. The Extractor fell back to vague AFFECTS because of the negation; it should keep the direction word 'reduction' and use DECREASES."
+   },
+   {
+    "id": "X21",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E17",
+     "AFFECTS",
+     "E19"
+    ],
+    "reference": [
+     "E17",
+     "DECREASES",
+     "E19"
+    ],
+    "reason": "Probiotic did not significantly potentiate fat mass reduction.",
+    "status": "fixed",
+    "comment": "As with body weight, the reference labels probiotic DECREASES fat mass because the sentence is about 'reduction in fat mass' in the probiotic context. The annotators appear to keep the direction of change and set aside the 'did not potentiate' negation. The Extractor should use DECREASES, not AFFECTS."
+   },
+   {
+    "id": "X22",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E24",
+     "DECREASES",
+     "E20"
+    ],
+    "reference": null,
+    "reason": "Plasma insulin decreased in the probiotic group only.",
+    "status": "fixed",
+    "comment": "The decrease in plasma insulin is right, but the annotators linked it to the first 'probiotic' mention in the sentence (E17, the subject of 'probiotic supplementation'), not to E24 in 'probiotic-supplemented group'. Their convention seems to be to attach all the sentence's findings to the probiotic mention that acts as the intervention subject. The Extractor chose the mention closest to the outcome instead (see X30)."
+   },
+   {
+    "id": "X23",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E24",
+     "DECREASES",
+     "E21"
+    ],
+    "reference": null,
+    "reason": "HOMA-IR decreased in the probiotic group only.",
+    "status": "fixed",
+    "comment": "Same anchoring issue: the reference puts probiotic DECREASES HOMA-IR on E17, the mention that is the grammatical subject of the supplementation clause, and not on E24 in the group label. The Extractor should attach the relation to the probiotic mention that introduces the intervention in the sentence."
+   },
+   {
+    "id": "X24",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E24",
+     "DECREASES",
+     "E22"
+    ],
+    "reference": null,
+    "reason": "LDL-cholesterol decreased in the probiotic group only.",
+    "status": "fixed",
+    "comment": "The reference records DECREASES LDL-cholesterol from E17, not E24. The annotators seem to anchor every outcome in this sentence to the first probiotic mention, which acts as the intervention. The Extractor picked the nearer 'probiotic-supplemented group' mention."
+   },
+   {
+    "id": "X25",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E24",
+     "DECREASES",
+     "E23"
+    ],
+    "reference": null,
+    "reason": "Triglycerides decreased in the probiotic group only.",
+    "status": "fixed",
+    "comment": "As with the other lipid and insulin markers, the annotated relation is E17 probiotic DECREASES triglycerides. E24, which only appears inside the group label, is not used as the head. The Extractor should use the first, intervention-subject mention of probiotic in the sentence."
+   },
+   {
+    "id": "X26",
+    "kind": "direction",
+    "pair": "",
+    "said": [
+     "E27",
+     "IMPROVES",
+     "E25"
+    ],
+    "reference": [
+     "E25",
+     "POS_ASSOCIATED_WITH",
+     "E27"
+    ],
+    "reason": "Beneficial effects on eating behaviors with probiotic.",
+    "status": "still wrong",
+    "comment": "The sentence only says beneficial effects on eating behaviors were seen in, or were greater in, the probiotic group. That is a group-level association, not a direct statement that the probiotic improves the behavior. The annotators coded it as eating behaviors POS_ASSOCIATED_WITH probiotic, with the Physiology entity as head. The Extractor overstated it as causal IMPROVES and used the reverse direction. For this kind of 'effects observed in the supplemented group' wording, use POS_ASSOCIATED_WITH with the physiology term first."
+   },
+   {
+    "id": "X27",
+    "kind": "direction",
+    "pair": "",
+    "said": [
+     "E27",
+     "IMPROVES",
+     "E26"
+    ],
+    "reference": [
+     "E26",
+     "POS_ASSOCIATED_WITH",
+     "E27"
+    ],
+    "reason": "Beneficial effects on mood-related factors with probiotic.",
+    "status": "still wrong",
+    "comment": "Same pattern as X26: mood-related factors are reported as better in the probiotic group, which the annotators coded as mood-related factors POS_ASSOCIATED_WITH probiotic, with the Physiology entity as head and the Nutrient as tail. The Extractor used IMPROVES from the probiotic. It should use the associative label in the Physiology-to-Nutrient direction."
+   },
+   {
+    "id": "X28",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E31",
+     "IMPROVES",
+     "E32"
+    ],
+    "reference": [
+     "E31",
+     "POS_ASSOCIATED_WITH",
+     "E32"
+    ],
+    "reason": "Probiotic induces beneficial psychological outcomes.",
+    "status": "still wrong",
+    "comment": "In the Conclusion, 'clinical relevance of probiotic supplementation to induce beneficial ... psychological outcomes' is a broad, summarizing claim, and the annotators coded it as POS_ASSOCIATED_WITH rather than IMPROVES. Their convention appears to be that 'beneficial outcomes' wording about a vague physiological construct gets the association label. IMPROVES is kept for specific, directly stated effects. The Extractor read the word 'beneficial' as IMPROVES."
+   },
+   {
+    "id": "X29",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E9",
+     "IMPROVES",
+     "E10"
+    ],
+    "reference": [
+     "E9",
+     "POS_ASSOCIATED_WITH",
+     "E10"
+    ],
+    "reason": "Aim asks whether supplementation accentuates beneficial impact on cognitive health.",
+    "status": "still wrong",
+    "comment": "The Objective sentence only asks whether the supplement accentuated benefits for cognitive health. It is a hypothesis, not a result, and the annotators recorded only a positive association (POS_ASSOCIATED_WITH). The Extractor stated an unconfirmed aim as a causal IMPROVES. Aims and research questions should at most give POS_ASSOCIATED_WITH."
+   },
+   {
+    "id": "X30",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E17",
+     "DECREASES",
+     "E20"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The Results sentence reports a significant decrease in plasma insulin with probiotic supplementation. The annotators attached it to E17, the 'probiotic supplementation' subject at the start of the sentence. The Extractor found the right relation but anchored it on E24 (see X22). It should use the intervention-subject mention E17."
+   },
+   {
+    "id": "X31",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E17",
+     "DECREASES",
+     "E21"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The decrease in HOMA-IR is credited to E17 probiotic, the intervention subject of the sentence. The Extractor anchored it on the 'probiotic-supplemented group' mention (E24) and so missed the annotated pair."
+   },
+   {
+    "id": "X32",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E17",
+     "DECREASES",
+     "E22"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The reference has E17 probiotic DECREASES LDL-cholesterol, because the sentence reports a significant decrease in the supplemented group. The Extractor attached it to E24 rather than to the first probiotic mention, which the annotators use as head for all findings in this sentence."
+   },
+   {
+    "id": "X33",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E17",
+     "DECREASES",
+     "E23"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The reference has E17 probiotic DECREASES triglycerides. The annotators anchor the findings of this sentence to the first probiotic mention. The Extractor used E24 instead and so missed this pair."
+   }
+  ]
+ },
+ {
+  "item": "PMC7306983",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "DECREASES",
+     "tail": "E4",
+     "reason": "Title states the Mediterranean diet intervention lowers plasma cholesterol."
+    },
+    {
+     "head": "E5",
+     "relation": "AFFECTS",
+     "tail": "E7",
+     "reason": "Study aim explores the effects of the MD intervention on metabolic health."
+    },
+    {
+     "head": "E17",
+     "relation": "INCREASES",
+     "tail": "E18",
+     "reason": "MD adherence in the MedD group reprogrammed (increased) fibre intake."
+    },
+    {
+     "head": "E17",
+     "relation": "DECREASES",
+     "tail": "E19",
+     "reason": "Compliance in the MedD group confirmed by lowered plasma carnitine."
+    },
+    {
+     "head": "E22",
+     "relation": "DECREASES",
+     "tail": "E20",
+     "reason": "Significant reductions in plasma cholesterol occurred in the MedD group."
+    },
+    {
+     "head": "E22",
+     "relation": "DECREASES",
+     "tail": "E21",
+     "reason": "Significant reductions in faecal bile acids occurred in the MedD group."
+    },
+    {
+     "head": "E25",
+     "relation": "INCREASES",
+     "tail": "E26",
+     "reason": "MD intervention led to increased Faecalibacterium prausnitzii."
+    },
+    {
+     "head": "E25",
+     "relation": "INCREASES",
+     "tail": "E27",
+     "reason": "MD intervention increased genes for microbial carbohydrate degradation."
+    },
+    {
+     "head": "E27",
+     "relation": "ASSOCIATED_WITH",
+     "tail": "E28",
+     "reason": "Carbohydrate degradation genes are linked to butyrate metabolism."
+    },
+    {
+     "head": "E29",
+     "relation": "INCREASES",
+     "tail": "E30",
+     "reason": "Dietary changes in the MedD group increased urinary urolithins."
+    },
+    {
+     "head": "E29",
+     "relation": "INCREASES",
+     "tail": "E31",
+     "reason": "Dietary changes in the MedD group increased faecal bile acid degradation."
+    },
+    {
+     "head": "E29",
+     "relation": "INCREASES",
+     "tail": "E33",
+     "reason": "Dietary changes in the MedD group increased insulin sensitivity."
+    },
+    {
+     "head": "E34",
+     "relation": "DECREASES",
+     "tail": "E35",
+     "reason": "Switching to an MD reduced blood cholesterol."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "10 of your 13 relations are in the reference.\nNot in the reference, in either direction: E17 -[DECREASES]-> E19; E17 -[INCREASES]-> E18; E25 -[INCREASES]-> E27.\nThe reference has 3 relation(s) you did not report. Their head entities: E16 \"MD\" (DietPattern), E23 \"MD\" (DietPattern), E34 \"MD\" (DietPattern).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "DECREASES",
+     "tail": "E4",
+     "reason": "Title states the Mediterranean diet intervention lowers plasma cholesterol."
+    },
+    {
+     "head": "E5",
+     "relation": "AFFECTS",
+     "tail": "E7",
+     "reason": "Study aim explores the effects of the MD intervention on metabolic health."
+    },
+    {
+     "head": "E16",
+     "relation": "AFFECTS",
+     "tail": "E18",
+     "reason": "Increased MD adherence reprogrammed subjects' intake of fibre."
+    },
+    {
+     "head": "E22",
+     "relation": "DECREASES",
+     "tail": "E20",
+     "reason": "Significant reductions in plasma cholesterol occurred in the MedD group."
+    },
+    {
+     "head": "E22",
+     "relation": "DECREASES",
+     "tail": "E21",
+     "reason": "Significant reductions in faecal bile acids occurred in the MedD group."
+    },
+    {
+     "head": "E23",
+     "relation": "DECREASES",
+     "tail": "E24",
+     "reason": "MD adherence was reflected in participants who reduced systemic inflammation."
+    },
+    {
+     "head": "E25",
+     "relation": "INCREASES",
+     "tail": "E26",
+     "reason": "MD intervention led to increased Faecalibacterium prausnitzii."
+    },
+    {
+     "head": "E27",
+     "relation": "ASSOCIATED_WITH",
+     "tail": "E28",
+     "reason": "Carbohydrate degradation genes are linked to butyrate metabolism."
+    },
+    {
+     "head": "E29",
+     "relation": "INCREASES",
+     "tail": "E30",
+     "reason": "Dietary changes in the MedD group increased urinary urolithins."
+    },
+    {
+     "head": "E29",
+     "relation": "INCREASES",
+     "tail": "E31",
+     "reason": "Dietary changes in the MedD group increased faecal bile acid degradation."
+    },
+    {
+     "head": "E29",
+     "relation": "INCREASES",
+     "tail": "E33",
+     "reason": "Dietary changes in the MedD group increased insulin sensitivity."
+    },
+    {
+     "head": "E34",
+     "relation": "DECREASES",
+     "tail": "E35",
+     "reason": "Switching to an MD reduced blood cholesterol."
+    },
+    {
+     "head": "E34",
+     "relation": "IMPROVES",
+     "tail": "E36",
+     "reason": "Switching to an MD caused changes relevant to improvement of metabolic health."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X34",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E17",
+     "DECREASES",
+     "E19"
+    ],
+    "reference": null,
+    "reason": "Compliance in the MedD group confirmed by lowered plasma carnitine.",
+    "status": "fixed",
+    "comment": "The sentence uses lower plasma carnitine only as evidence that participants followed the diet (\"Compliance was confirmed by\"). It does not present it as a health effect of the diet, so the annotators recorded no relation. The Extractor treated a compliance marker as a diet effect. It should not link a diet to a biomarker that the text cites only to verify adherence."
+   },
+   {
+    "id": "X35",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E17",
+     "INCREASES",
+     "E18"
+    ],
+    "reference": null,
+    "reason": "MD adherence in the MedD group reprogrammed (increased) fibre intake.",
+    "status": "fixed",
+    "comment": "The annotators attached the fibre-intake relation to the diet mention E16 \"MD\" (\"Increased MD adherence ... reprogrammed ... intake of fibre\"), not to the group label E17 \"MedD\" (see X37). The convention appears to be that the diet mention driving the change is the head entity, and a 'MedD group' label is not. The Extractor picked the wrong mention for the head."
+   },
+   {
+    "id": "X36",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E25",
+     "INCREASES",
+     "E27"
+    ],
+    "reference": null,
+    "reason": "MD intervention increased genes for microbial carbohydrate degradation.",
+    "status": "fixed",
+    "comment": "The text says the MD increased 'genes for microbial carbohydrate degradation', which is a change in gene abundance, not a direct increase in the process itself. The annotators did not record a diet-to-process relation here. The convention appears to be that gene-content findings are not turned into DietPattern -> Physiology relations. The Extractor read 'more genes for X' as 'more X'."
+   },
+   {
+    "id": "X37",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E16",
+     "IMPROVES",
+     "E18"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "In 'Increased MD adherence in the MedD group successfully reprogrammed subjects' intake of fibre', the MD mention E16 is the cause, and the annotators labelled the result as IMPROVES because the change is a favourable shift in diet quality. The label is IMPROVES, not INCREASES. The Extractor either skipped E16 in favour of the group label E17 or chose a direction label. The convention appears to be that a favourable 'reprogramming' of a Physiology entity by a diet is IMPROVES, with the diet-name mention as the head."
+   },
+   {
+    "id": "X38",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E23",
+     "DECREASES",
+     "E24"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The same sentence ties MD adherence to microbiome changes and gene richness in 'participants who reduced systemic inflammation over the intervention'. The annotators read the reduction in inflammation as an effect of the MD intervention, so they recorded MD DECREASES systemic inflammation. The Extractor did not credit the diet with the reduction because the sentence states it about a subgroup of participants. The convention appears to be that an outcome reduced 'over the intervention' is attributed to the diet mentioned in the same sentence."
+   },
+   {
+    "id": "X39",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E34",
+     "IMPROVES",
+     "E36"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The conclusion says switching to an MD caused changes 'relevant in future strategies for the improvement of metabolic health'. The annotators recorded MD IMPROVES metabolic health from this concluding claim of benefit. The Extractor probably dismissed the claim as too indirect. The convention appears to be that a conclusion linking a diet to the improvement of a Physiology entity is annotated as IMPROVES, even when the wording is hedged."
+   }
+  ]
+ },
+ {
+  "item": "26162791",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "AFFECTS",
+     "tail": "E2",
+     "reason": "Title states effects of B. pumilus on feed intake."
+    },
+    {
+     "head": "E1",
+     "relation": "AFFECTS",
+     "tail": "E4",
+     "reason": "Title states effects of B. pumilus on milk yield."
+    },
+    {
+     "head": "E1",
+     "relation": "AFFECTS",
+     "tail": "E5",
+     "reason": "Title states effects of B. pumilus on milk composition."
+    },
+    {
+     "head": "E1",
+     "relation": "AFFECTS",
+     "tail": "E6",
+     "reason": "Title states effects of B. pumilus on feed conversion."
+    },
+    {
+     "head": "E10",
+     "relation": "AFFECTS",
+     "tail": "E11",
+     "reason": "Study aim evaluates effects of the DFM on pre- and postpartum performance."
+    },
+    {
+     "head": "E10",
+     "relation": "AFFECTS",
+     "tail": "E12",
+     "reason": "Study aim evaluates effects of the DFM on subclinical ketosis incidence."
+    },
+    {
+     "head": "E18",
+     "relation": "DECREASES",
+     "tail": "E19",
+     "reason": "DFMt cows tended to have lower serum haptoglobin."
+    },
+    {
+     "head": "E20",
+     "relation": "INCREASES",
+     "tail": "E21",
+     "reason": "DFMt cows had higher milk IgA concentrations."
+    },
+    {
+     "head": "E22",
+     "relation": "INCREASES",
+     "tail": "E23",
+     "reason": "DFMt cows had higher yields of milk in week 2."
+    },
+    {
+     "head": "E22",
+     "relation": "INCREASES",
+     "tail": "E25",
+     "reason": "DFMt cows had higher fat-corrected milk yield."
+    },
+    {
+     "head": "E22",
+     "relation": "INCREASES",
+     "tail": "E27",
+     "reason": "DFMt cows had higher energy-corrected milk yield."
+    },
+    {
+     "head": "E22",
+     "relation": "INCREASES",
+     "tail": "E29",
+     "reason": "DFMt cows had higher milk fat yield."
+    },
+    {
+     "head": "E22",
+     "relation": "INCREASES",
+     "tail": "E30",
+     "reason": "DFMt cows had higher milk protein yield."
+    },
+    {
+     "head": "E22",
+     "relation": "AFFECTS",
+     "tail": "E32",
+     "reason": "No difference in overall milk yield with DFMt."
+    },
+    {
+     "head": "E22",
+     "relation": "AFFECTS",
+     "tail": "E33",
+     "reason": "No difference in overall milk components with DFMt."
+    },
+    {
+     "head": "E34",
+     "relation": "INCREASES",
+     "tail": "E35",
+     "reason": "DFMt cows tended to have higher feed conversion."
+    },
+    {
+     "head": "E34",
+     "relation": "DECREASES",
+     "tail": "E36",
+     "reason": "DFMt cows had lower prevalence of subclinical ketosis."
+    },
+    {
+     "head": "E40",
+     "relation": "AFFECTS",
+     "tail": "E37",
+     "reason": "Dry matter intake not affected by DFMt supplementation."
+    },
+    {
+     "head": "E40",
+     "relation": "AFFECTS",
+     "tail": "E38",
+     "reason": "Body weight not affected by DFMt supplementation."
+    },
+    {
+     "head": "E40",
+     "relation": "AFFECTS",
+     "tail": "E39",
+     "reason": "Body condition score not affected by DFMt supplementation."
+    },
+    {
+     "head": "E47",
+     "relation": "INCREASES",
+     "tail": "E41",
+     "reason": "Milk production efficiencies were higher in DFMt cows."
+    },
+    {
+     "head": "E48",
+     "relation": "DECREASES",
+     "tail": "E49",
+     "reason": "DFMt cows tended to have lower incidence of subclinical ketosis."
+    },
+    {
+     "head": "E50",
+     "relation": "INCREASES",
+     "tail": "E51",
+     "reason": "DFMt cows tended to have higher feed conversion."
+    },
+    {
+     "head": "E50",
+     "relation": "INCREASES",
+     "tail": "E52",
+     "reason": "DFMt cows showed evidence of greater immunity."
+    },
+    {
+     "head": "E53",
+     "relation": "IMPROVES",
+     "tail": "E54",
+     "reason": "B. pumilus supplementation may benefit transition cow health."
+    },
+    {
+     "head": "E53",
+     "relation": "IMPROVES",
+     "tail": "E55",
+     "reason": "B. pumilus supplementation may benefit milk production efficiency."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "21 of your 26 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E22 -[AFFECTS]-> E32; E22 -[AFFECTS]-> E33; E50 -[INCREASES]-> E52; E53 -[IMPROVES]-> E54; E53 -[IMPROVES]-> E55.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "AFFECTS",
+     "tail": "E2",
+     "reason": "Title states effects of B. pumilus on feed intake."
+    },
+    {
+     "head": "E1",
+     "relation": "AFFECTS",
+     "tail": "E4",
+     "reason": "Title states effects of B. pumilus on milk yield."
+    },
+    {
+     "head": "E1",
+     "relation": "AFFECTS",
+     "tail": "E5",
+     "reason": "Title states effects of B. pumilus on milk composition."
+    },
+    {
+     "head": "E1",
+     "relation": "AFFECTS",
+     "tail": "E6",
+     "reason": "Title states effects of B. pumilus on feed conversion."
+    },
+    {
+     "head": "E10",
+     "relation": "AFFECTS",
+     "tail": "E11",
+     "reason": "Study aim evaluates effects of the DFM on pre- and postpartum performance."
+    },
+    {
+     "head": "E10",
+     "relation": "AFFECTS",
+     "tail": "E12",
+     "reason": "Study aim evaluates effects of the DFM on subclinical ketosis incidence."
+    },
+    {
+     "head": "E18",
+     "relation": "DECREASES",
+     "tail": "E19",
+     "reason": "DFMt cows tended to have lower serum haptoglobin."
+    },
+    {
+     "head": "E20",
+     "relation": "INCREASES",
+     "tail": "E21",
+     "reason": "DFMt cows had higher milk IgA concentrations."
+    },
+    {
+     "head": "E22",
+     "relation": "INCREASES",
+     "tail": "E23",
+     "reason": "DFMt cows had higher yields of milk in week 2."
+    },
+    {
+     "head": "E22",
+     "relation": "INCREASES",
+     "tail": "E25",
+     "reason": "DFMt cows had higher fat-corrected milk yield."
+    },
+    {
+     "head": "E22",
+     "relation": "INCREASES",
+     "tail": "E27",
+     "reason": "DFMt cows had higher energy-corrected milk yield."
+    },
+    {
+     "head": "E22",
+     "relation": "INCREASES",
+     "tail": "E29",
+     "reason": "DFMt cows had higher milk fat yield."
+    },
+    {
+     "head": "E22",
+     "relation": "INCREASES",
+     "tail": "E30",
+     "reason": "DFMt cows had higher milk protein yield."
+    },
+    {
+     "head": "E22",
+     "relation": "INCREASES",
+     "tail": "E32",
+     "reason": "The sentence reports higher milk yield with DFMt in week 2."
+    },
+    {
+     "head": "E22",
+     "relation": "INCREASES",
+     "tail": "E33",
+     "reason": "The sentence reports higher milk components with DFMt in week 2."
+    },
+    {
+     "head": "E34",
+     "relation": "INCREASES",
+     "tail": "E35",
+     "reason": "DFMt cows tended to have higher feed conversion."
+    },
+    {
+     "head": "E34",
+     "relation": "DECREASES",
+     "tail": "E36",
+     "reason": "DFMt cows had lower prevalence of subclinical ketosis."
+    },
+    {
+     "head": "E40",
+     "relation": "AFFECTS",
+     "tail": "E37",
+     "reason": "Dry matter intake not affected by DFMt supplementation."
+    },
+    {
+     "head": "E40",
+     "relation": "AFFECTS",
+     "tail": "E38",
+     "reason": "Body weight not affected by DFMt supplementation."
+    },
+    {
+     "head": "E40",
+     "relation": "AFFECTS",
+     "tail": "E39",
+     "reason": "Body condition score not affected by DFMt supplementation."
+    },
+    {
+     "head": "E47",
+     "relation": "INCREASES",
+     "tail": "E41",
+     "reason": "Milk production efficiencies were higher in DFMt cows."
+    },
+    {
+     "head": "E48",
+     "relation": "DECREASES",
+     "tail": "E49",
+     "reason": "DFMt cows tended to have lower incidence of subclinical ketosis."
+    },
+    {
+     "head": "E50",
+     "relation": "INCREASES",
+     "tail": "E51",
+     "reason": "DFMt cows tended to have higher feed conversion."
+    },
+    {
+     "head": "E50",
+     "relation": "IMPROVES",
+     "tail": "E52",
+     "reason": "DFMt cows showed evidence of greater immunity, an enhanced physiological process."
+    },
+    {
+     "head": "E53",
+     "relation": "AFFECTS",
+     "tail": "E54",
+     "reason": "B. pumilus supplementation may provide benefits for transition cow health."
+    },
+    {
+     "head": "E53",
+     "relation": "INCREASES",
+     "tail": "E55",
+     "reason": "B. pumilus supplementation may raise milk production efficiency."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X40",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E22",
+     "AFFECTS",
+     "E32"
+    ],
+    "reference": [
+     "E22",
+     "ASSOCIATED_WITH",
+     "E32"
+    ],
+    "reason": "No difference in overall milk yield with DFMt.",
+    "status": "still wrong",
+    "comment": "The text says there were 'no differences between treatments on milk yield ... overall', so DFMt had no demonstrated effect on overall milk yield. The annotators record this kind of null or no-difference finding as plain ASSOCIATED_WITH, not as a causal AFFECTS. The Extractor treated a reported null effect as a causal effect; a tested link without a significant or directional result should be ASSOCIATED_WITH."
+   },
+   {
+    "id": "X41",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E22",
+     "AFFECTS",
+     "E33"
+    ],
+    "reference": [
+     "E22",
+     "ASSOCIATED_WITH",
+     "E33"
+    ],
+    "reason": "No difference in overall milk components with DFMt.",
+    "status": "still wrong",
+    "comment": "Same sentence and same convention as X40. 'No differences ... on milk components overall' is a null result, so the reference links DFMt to milk components with ASSOCIATED_WITH. The Extractor used AFFECTS, which asserts a causal effect that the text explicitly denies."
+   },
+   {
+    "id": "X42",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E50",
+     "INCREASES",
+     "E52"
+    ],
+    "reference": [
+     "E50",
+     "POS_ASSOCIATED_WITH",
+     "E52"
+    ],
+    "reason": "DFMt cows showed evidence of greater immunity.",
+    "status": "still wrong",
+    "comment": "The text gives only hedged, indirect support ('evidence for greater immunity', inferred from IgA and haptoglobin trends). The annotators encode such hedged positive findings as POS_ASSOCIATED_WITH. The Extractor upgraded this weak, inferential evidence to the causal INCREASES. Positive direction plus hedging ('evidence for', 'tended to') should map to POS_ASSOCIATED_WITH."
+   },
+   {
+    "id": "X43",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E53",
+     "IMPROVES",
+     "E54"
+    ],
+    "reference": [
+     "E53",
+     "POS_ASSOCIATED_WITH",
+     "E54"
+    ],
+    "reason": "B. pumilus supplementation may benefit transition cow health.",
+    "status": "still wrong",
+    "comment": "The conclusion is speculative: supplementation 'may provide benefits' for transition cow health. The annotators label such tentative positive claims POS_ASSOCIATED_WITH rather than IMPROVES. The Extractor read the modal 'may provide benefits' as an established improvement. Reserve IMPROVES/INCREASES for definite causal findings and use POS_ASSOCIATED_WITH when the claim is hedged."
+   },
+   {
+    "id": "X44",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E53",
+     "IMPROVES",
+     "E55"
+    ],
+    "reference": [
+     "E53",
+     "POS_ASSOCIATED_WITH",
+     "E55"
+    ],
+    "reason": "B. pumilus supplementation may benefit milk production efficiency.",
+    "status": "still wrong",
+    "comment": "Same hedged sentence as X43 ('may provide benefits ... milk production efficiency'), so the reference uses POS_ASSOCIATED_WITH. The Extractor again turned a speculative benefit into the causal IMPROVES. Hedged positive statements, even ones about benefit, should be POS_ASSOCIATED_WITH."
+   }
+  ]
+ },
+ {
+  "item": "29665619",
+  "first": {
+   "relations": [
+    {
+     "head": "E5",
+     "relation": "DECREASES",
+     "tail": "E2",
+     "reason": "Title states LBP is reduced in subjects consuming pomegranate extract."
+    },
+    {
+     "head": "E5",
+     "relation": "DECREASES",
+     "tail": "E1",
+     "reason": "Title states the endotoxemia marker is reduced by pomegranate extract consumption."
+    },
+    {
+     "head": "E1",
+     "relation": "POS_ASSOCIATED_WITH",
+     "tail": "E2",
+     "reason": "LBP is named as a marker of endotoxemia."
+    },
+    {
+     "head": "E6",
+     "relation": "INCREASES",
+     "tail": "E11",
+     "reason": "Dysbiosis promotes cardiovascular risk."
+    },
+    {
+     "head": "E7",
+     "relation": "INCREASES",
+     "tail": "E11",
+     "reason": "Intestinal barrier failure promotes cardiovascular risk."
+    },
+    {
+     "head": "E8",
+     "relation": "INCREASES",
+     "tail": "E11",
+     "reason": "Obesity promotes cardiovascular risk."
+    },
+    {
+     "head": "E9",
+     "relation": "INCREASES",
+     "tail": "E11",
+     "reason": "Metabolic endotoxemia promotes cardiovascular risk."
+    },
+    {
+     "head": "E10",
+     "relation": "INCREASES",
+     "tail": "E11",
+     "reason": "Pro-inflammatory status promotes cardiovascular risk."
+    },
+    {
+     "head": "E16",
+     "relation": "POS_ASSOCIATED_WITH",
+     "tail": "E14",
+     "reason": "LBP is a surrogate marker of endotoxemia."
+    },
+    {
+     "head": "E27",
+     "relation": "DECREASES",
+     "tail": "E25",
+     "reason": "Plasma LBP decreased significantly after PE-D2 administration."
+    },
+    {
+     "head": "E27",
+     "relation": "DECREASES",
+     "tail": "E26",
+     "reason": "hs-CRP decreased marginally after PE-D2 administration."
+    },
+    {
+     "head": "E27",
+     "relation": "INCREASES",
+     "tail": "E28",
+     "reason": "Bacteroides increased after PE-D2."
+    },
+    {
+     "head": "E27",
+     "relation": "INCREASES",
+     "tail": "E29",
+     "reason": "Faecalibacterium increased after PE-D2."
+    },
+    {
+     "head": "E27",
+     "relation": "INCREASES",
+     "tail": "E30",
+     "reason": "Butyricicoccus increased after PE-D2."
+    },
+    {
+     "head": "E27",
+     "relation": "INCREASES",
+     "tail": "E31",
+     "reason": "Odoribacter increased after PE-D2."
+    },
+    {
+     "head": "E27",
+     "relation": "INCREASES",
+     "tail": "E32",
+     "reason": "Butyricimonas increased after PE-D2."
+    },
+    {
+     "head": "E33",
+     "relation": "DECREASES",
+     "tail": "E34",
+     "reason": "PE-D2 decreased Parvimonas."
+    },
+    {
+     "head": "E33",
+     "relation": "DECREASES",
+     "tail": "E35",
+     "reason": "PE-D2 decreased Methanobrevibacter."
+    },
+    {
+     "head": "E33",
+     "relation": "DECREASES",
+     "tail": "E36",
+     "reason": "PE-D2 decreased Methanosphaera."
+    },
+    {
+     "head": "E37",
+     "relation": "NEG_ASSOCIATED_WITH",
+     "tail": "E38",
+     "reason": "LBP reduction was associated with Faecalibacterium increase."
+    },
+    {
+     "head": "E37",
+     "relation": "NEG_ASSOCIATED_WITH",
+     "tail": "E39",
+     "reason": "LBP reduction was associated with Odoribacter increase."
+    },
+    {
+     "head": "E37",
+     "relation": "POS_ASSOCIATED_WITH",
+     "tail": "E40",
+     "reason": "LBP reduction was associated with Parvimonas decrease."
+    },
+    {
+     "head": "E41",
+     "relation": "DECREASES",
+     "tail": "E42",
+     "reason": "Consumption of PE decreased endotoxemia."
+    },
+    {
+     "head": "E41",
+     "relation": "AFFECTS",
+     "tail": "E45",
+     "reason": "PE acted through modulation of Faecalibacterium."
+    },
+    {
+     "head": "E41",
+     "relation": "AFFECTS",
+     "tail": "E46",
+     "reason": "PE acted through modulation of Odoribacter."
+    },
+    {
+     "head": "E41",
+     "relation": "AFFECTS",
+     "tail": "E47",
+     "reason": "PE acted through modulation of Parvimonas."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "12 of your 26 relations are in the reference.\nNot in the reference, in either direction: E10 -[INCREASES]-> E11; E27 -[INCREASES]-> E28; E27 -[INCREASES]-> E29; E27 -[INCREASES]-> E30; E27 -[INCREASES]-> E31; E27 -[INCREASES]-> E32; E5 -[DECREASES]-> E1; E6 -[INCREASES]-> E11; E7 -[INCREASES]-> E11; E8 -[INCREASES]-> E11; E9 -[INCREASES]-> E11.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[POS_ASSOCIATED_WITH]-> E2; E14 -[POS_ASSOCIATED_WITH]-> E16; E41 -[DECREASES]-> E42.\nThe reference has 5 relation(s) you did not report. Their head entities: E23 \"pomegranate extract\" (Food).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E5",
+     "relation": "DECREASES",
+     "tail": "E2",
+     "reason": "Title states LBP is reduced in subjects consuming pomegranate extract."
+    },
+    {
+     "head": "E1",
+     "relation": "ASSOCIATED_WITH",
+     "tail": "E2",
+     "reason": "LBP is named as a marker of endotoxemia."
+    },
+    {
+     "head": "E14",
+     "relation": "ASSOCIATED_WITH",
+     "tail": "E16",
+     "reason": "LBP is described as a surrogate marker of endotoxemia."
+    },
+    {
+     "head": "E27",
+     "relation": "DECREASES",
+     "tail": "E25",
+     "reason": "Plasma LBP decreased significantly after PE-D2 administration."
+    },
+    {
+     "head": "E27",
+     "relation": "DECREASES",
+     "tail": "E26",
+     "reason": "hs-CRP decreased marginally after PE-D2 administration."
+    },
+    {
+     "head": "E23",
+     "relation": "INCREASES",
+     "tail": "E28",
+     "reason": "Sequencing revealed an increase of Bacteroides with pomegranate extract consumption."
+    },
+    {
+     "head": "E23",
+     "relation": "INCREASES",
+     "tail": "E29",
+     "reason": "Sequencing revealed an increase of Faecalibacterium with pomegranate extract consumption."
+    },
+    {
+     "head": "E23",
+     "relation": "INCREASES",
+     "tail": "E30",
+     "reason": "Sequencing revealed an increase of Butyricicoccus with pomegranate extract consumption."
+    },
+    {
+     "head": "E23",
+     "relation": "INCREASES",
+     "tail": "E31",
+     "reason": "Sequencing revealed an increase of Odoribacter with pomegranate extract consumption."
+    },
+    {
+     "head": "E23",
+     "relation": "INCREASES",
+     "tail": "E32",
+     "reason": "Sequencing revealed an increase of Butyricimonas with pomegranate extract consumption."
+    },
+    {
+     "head": "E33",
+     "relation": "DECREASES",
+     "tail": "E34",
+     "reason": "PE-D2 decreased Parvimonas."
+    },
+    {
+     "head": "E33",
+     "relation": "DECREASES",
+     "tail": "E35",
+     "reason": "PE-D2 decreased Methanobrevibacter."
+    },
+    {
+     "head": "E33",
+     "relation": "DECREASES",
+     "tail": "E36",
+     "reason": "PE-D2 decreased Methanosphaera."
+    },
+    {
+     "head": "E37",
+     "relation": "NEG_ASSOCIATED_WITH",
+     "tail": "E38",
+     "reason": "LBP reduction was associated with Faecalibacterium increase."
+    },
+    {
+     "head": "E37",
+     "relation": "NEG_ASSOCIATED_WITH",
+     "tail": "E39",
+     "reason": "LBP reduction was associated with Odoribacter increase."
+    },
+    {
+     "head": "E37",
+     "relation": "POS_ASSOCIATED_WITH",
+     "tail": "E40",
+     "reason": "LBP reduction was associated with Parvimonas decrease."
+    },
+    {
+     "head": "E41",
+     "relation": "IMPROVES",
+     "tail": "E42",
+     "reason": "Consumption of PE reduced endotoxemia in overweight-obese individuals."
+    },
+    {
+     "head": "E41",
+     "relation": "AFFECTS",
+     "tail": "E45",
+     "reason": "PE acted through modulation of Faecalibacterium."
+    },
+    {
+     "head": "E41",
+     "relation": "AFFECTS",
+     "tail": "E46",
+     "reason": "PE acted through modulation of Odoribacter."
+    },
+    {
+     "head": "E41",
+     "relation": "AFFECTS",
+     "tail": "E47",
+     "reason": "PE acted through modulation of Parvimonas."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X45",
+    "kind": "direction",
+    "pair": "",
+    "said": [
+     "E1",
+     "POS_ASSOCIATED_WITH",
+     "E2"
+    ],
+    "reference": [
+     "E2",
+     "PREDISPOSES",
+     "E1"
+    ],
+    "reason": "LBP is named as a marker of endotoxemia.",
+    "status": "still wrong",
+    "comment": "The title calls LBP an 'Endotoxemia Marker'. The annotators record a biomarker-to-disease link as Chemical -[PREDISPOSES]-> Disease, with the chemical as head. The Extractor put the disease first and used POS_ASSOCIATED_WITH. It should have made the marker chemical the head and labeled the link PREDISPOSES."
+   },
+   {
+    "id": "X46",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E10",
+     "INCREASES",
+     "E11"
+    ],
+    "reference": null,
+    "reason": "Pro-inflammatory status promotes cardiovascular risk.",
+    "status": "fixed",
+    "comment": "The background SCOPE sentence lists five factors that 'promote cardiovascular risk'. The annotators recorded no relation to the Physiology entity 'cardiovascular risk' from any item in that list. This looks like a convention of skipping generic background claims about risk, and the Extractor should not turn a list of risk factors into INCREASES links."
+   },
+   {
+    "id": "X47",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E14",
+     "POS_ASSOCIATED_WITH",
+     "E16"
+    ],
+    "reference": [
+     "E14",
+     "PREDISPOSES",
+     "E16"
+    ],
+    "reason": "LBP is a surrogate marker of endotoxemia.",
+    "status": "still wrong",
+    "comment": "The text calls LBP 'a surrogate marker of endotoxemia'. Under the annotators' convention, a chemical that marks a disease is labeled Chemical -[PREDISPOSES]-> Disease, not POS_ASSOCIATED_WITH. The Extractor had the right direction but defaulted to the generic association label."
+   },
+   {
+    "id": "X48",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E27",
+     "INCREASES",
+     "E28"
+    ],
+    "reference": null,
+    "reason": "Bacteroides increased after PE-D2.",
+    "status": "fixed",
+    "comment": "The reference attaches the microbial increases to the food entity 'pomegranate extract' (E23), not to the dose label 'PE - D2' (E27). The Extractor linked them to the dose mention. The convention seems to be that intervention effects belong to the main named food entity, not its dose-specific abbreviation."
+   },
+   {
+    "id": "X49",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E27",
+     "INCREASES",
+     "E29"
+    ],
+    "reference": null,
+    "reason": "Faecalibacterium increased after PE-D2.",
+    "status": "fixed",
+    "comment": "Same as X48: the Faecalibacterium increase is credited to 'pomegranate extract' (E23, Food), not to 'PE - D2' (E27). The Extractor should attach intervention effects to the named food entity, not the dose label."
+   },
+   {
+    "id": "X50",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E27",
+     "INCREASES",
+     "E30"
+    ],
+    "reference": null,
+    "reason": "Butyricicoccus increased after PE-D2.",
+    "status": "fixed",
+    "comment": "Same as X48: the annotators link Butyricicoccus to 'pomegranate extract' (E23), not to the dose-specific 'PE - D2' mention. The Extractor picked the wrong head entity for the intervention."
+   },
+   {
+    "id": "X51",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E27",
+     "INCREASES",
+     "E31"
+    ],
+    "reference": null,
+    "reason": "Odoribacter increased after PE-D2.",
+    "status": "fixed",
+    "comment": "Same as X48: the Odoribacter increase is recorded as E23 'pomegranate extract' -[INCREASES]-> Odoribacter. The Extractor should not have used the 'PE - D2' dose mention as the head."
+   },
+   {
+    "id": "X52",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E27",
+     "INCREASES",
+     "E32"
+    ],
+    "reference": null,
+    "reason": "Butyricimonas increased after PE-D2.",
+    "status": "fixed",
+    "comment": "Same as X48: the reference credits the Butyricimonas increase to the food entity E23, not to 'PE - D2' (E27). The Extractor should use the full named food entity as the head for microbiota changes."
+   },
+   {
+    "id": "X53",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E41",
+     "DECREASES",
+     "E42"
+    ],
+    "reference": [
+     "E41",
+     "IMPROVES",
+     "E42"
+    ],
+    "reason": "Consumption of PE decreased endotoxemia.",
+    "status": "fixed",
+    "comment": "The conclusion says PE consumption 'decreased endotoxemia'. When an intervention lowers a disease, the annotators label it IMPROVES. They keep DECREASES for lowering a quantity such as a chemical or a microbe. The Extractor copied the verb 'decreased' literally instead of mapping 'reducing a disease' to IMPROVES."
+   },
+   {
+    "id": "X54",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E5",
+     "DECREASES",
+     "E1"
+    ],
+    "reference": null,
+    "reason": "Title states the endotoxemia marker is reduced by pomegranate extract consumption.",
+    "status": "fixed",
+    "comment": "The title says the endotoxemia marker (LBP) is reduced, not endotoxemia itself. The annotators record the PE-endotoxemia effect only once, from the conclusion (E41 -[IMPROVES]-> E42). The Extractor wrongly read 'marker reduced' as a direct effect on the disease, and it also used DECREASES for a disease."
+   },
+   {
+    "id": "X55",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E6",
+     "INCREASES",
+     "E11"
+    ],
+    "reference": null,
+    "reason": "Dysbiosis promotes cardiovascular risk.",
+    "status": "fixed",
+    "comment": "Dysbiosis appears only as one item in the generic background list that 'promote cardiovascular risk'. The annotators recorded no relations from that list to 'cardiovascular risk' (apparently a convention of not annotating background risk-factor statements), so the Extractor should leave this pair out."
+   },
+   {
+    "id": "X56",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E7",
+     "INCREASES",
+     "E11"
+    ],
+    "reference": null,
+    "reason": "Intestinal barrier failure promotes cardiovascular risk.",
+    "status": "fixed",
+    "comment": "As in X55, 'intestinal barrier failure' is only listed in the background sentence about cardiovascular risk. The annotators left these pairs unannotated, so the Extractor should not turn the list into INCREASES links."
+   },
+   {
+    "id": "X57",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E8",
+     "INCREASES",
+     "E11"
+    ],
+    "reference": null,
+    "reason": "Obesity promotes cardiovascular risk.",
+    "status": "fixed",
+    "comment": "As in X55, 'obesity' in the SCOPE list of factors that promote cardiovascular risk was not annotated with any link to 'cardiovascular risk'. The Extractor should skip relations from generic background risk-factor lists."
+   },
+   {
+    "id": "X58",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E9",
+     "INCREASES",
+     "E11"
+    ],
+    "reference": null,
+    "reason": "Metabolic endotoxemia promotes cardiovascular risk.",
+    "status": "fixed",
+    "comment": "As in X55, the annotators recorded no relation between 'metabolic endotoxemia' and 'cardiovascular risk' in the background list. The Extractor over-extracted from a generic list of risk factors."
+   },
+   {
+    "id": "X59",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E23",
+     "INCREASES",
+     "E28"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The text says sequencing revealed an increase of Bacteroides after the pomegranate extract intervention. The annotators credit this to the Food entity 'pomegranate extract' (E23) with INCREASES. The Extractor either missed it or attached it to 'PE - D2' and should have used E23 as the head."
+   },
+   {
+    "id": "X60",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E23",
+     "INCREASES",
+     "E29"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "Faecalibacterium increased with the pomegranate extract intervention. The reference records E23 'pomegranate extract' -[INCREASES]-> Faecalibacterium, and the Extractor should link the microbe to this named food entity."
+   },
+   {
+    "id": "X61",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E23",
+     "INCREASES",
+     "E30"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "Butyricicoccus is one of the microbes the intervention increased. The annotators link it to the food entity E23 with INCREASES, which the Extractor failed to report."
+   },
+   {
+    "id": "X62",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E23",
+     "INCREASES",
+     "E31"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "Odoribacter increased after the pomegranate extract intervention. The reference records E23 -[INCREASES]-> Odoribacter, and the Extractor should attach the intervention's microbial effects to the named food entity E23."
+   },
+   {
+    "id": "X63",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E23",
+     "INCREASES",
+     "E32"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "Butyricimonas is listed among the microbes the intervention increased. The annotators record E23 'pomegranate extract' -[INCREASES]-> Butyricimonas, and the Extractor missed it by not using E23 as the intervention head."
+   }
+  ]
+ },
+ {
+  "item": "34256014",
+  "first": {
+   "relations": [
+    {
+     "head": "E3",
+     "relation": "AFFECTS",
+     "tail": "E5",
+     "reason": "The study aim asks how the plant-based fiber intervention influences the immune system."
+    },
+    {
+     "head": "E4",
+     "relation": "AFFECTS",
+     "tail": "E5",
+     "reason": "The study aim asks how the fermented foods intervention influences the immune system."
+    },
+    {
+     "head": "E6",
+     "relation": "INCREASES",
+     "tail": "E8",
+     "reason": "The high-fiber diet increased glycan-degrading carbohydrate active enzymes."
+    },
+    {
+     "head": "E6",
+     "relation": "INCREASES",
+     "tail": "E9",
+     "reason": "The high-fiber diet increased CAZymes."
+    },
+    {
+     "head": "E12",
+     "relation": "AFFECTS",
+     "tail": "E11",
+     "reason": "The cytokine response score, the primary outcome, was unchanged in high-fiber consumers."
+    },
+    {
+     "head": "E13",
+     "relation": "DECREASES",
+     "tail": "E14",
+     "reason": "The high-fermented-food diet decreased inflammatory markers."
+    },
+    {
+     "head": "E15",
+     "relation": "DECREASES",
+     "tail": "E16",
+     "reason": "Fermented foods may counter the increased inflammation."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "4 of your 7 relations are in the reference.\nNot in the reference, in either direction: E12 -[AFFECTS]-> E11; E6 -[INCREASES]-> E9.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E15 -[DECREASES]-> E16.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E3",
+     "relation": "AFFECTS",
+     "tail": "E5",
+     "reason": "The study aim asks how the plant-based fiber intervention influences the immune system."
+    },
+    {
+     "head": "E4",
+     "relation": "AFFECTS",
+     "tail": "E5",
+     "reason": "The study aim asks how the fermented foods intervention influences the immune system."
+    },
+    {
+     "head": "E6",
+     "relation": "INCREASES",
+     "tail": "E8",
+     "reason": "The high-fiber diet increased glycan-degrading carbohydrate active enzymes."
+    },
+    {
+     "head": "E13",
+     "relation": "DECREASES",
+     "tail": "E14",
+     "reason": "The high-fermented-food diet decreased inflammatory markers."
+    },
+    {
+     "head": "E15",
+     "relation": "IMPROVES",
+     "tail": "E16",
+     "reason": "Fermented foods may counter the increased inflammation of industrialized society, reversing an induced change."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X64",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E12",
+     "AFFECTS",
+     "E11"
+    ],
+    "reference": null,
+    "reason": "The cytokine response score, the primary outcome, was unchanged in high-fiber consumers.",
+    "status": "fixed",
+    "comment": "The text says the cytokine response score 'was unchanged', and it says so as a general result, not something tied to high-fiber consumers; the clause about high-fiber consumers is about separate immunological trajectories. The annotators do not record null findings (no effect, unchanged, no difference) as relations, so the Extractor was wrong to turn a reported lack of effect into AFFECTS and to link the score to E12 just because both appear in one sentence."
+   },
+   {
+    "id": "X65",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E15",
+     "DECREASES",
+     "E16"
+    ],
+    "reference": [
+     "E15",
+     "IMPROVES",
+     "E16"
+    ],
+    "reason": "Fermented foods may counter the increased inflammation.",
+    "status": "fixed",
+    "comment": "The sentence says fermented foods 'may be valuable in countering' increased inflammation, framed as a harmful state of industrialized society. The annotators read 'countering' a harmful condition as a beneficial effect and label it IMPROVES, not DECREASES. The Extractor read it literally as lowering a quantity; when the target is a pathological physiological state and the wording is protective (counter, alleviate, be valuable against), it should use IMPROVES."
+   },
+   {
+    "id": "X66",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E6",
+     "INCREASES",
+     "E9"
+    ],
+    "reference": null,
+    "reason": "The high-fiber diet increased CAZymes.",
+    "status": "fixed",
+    "comment": "Although the high-fiber diet did increase the enzymes, the text names them twice: the full name 'carbohydrate active enzymes' (E8) and the abbreviation in parentheses '(CAZymes)' (E9). The annotators appear to record the relation only once, on the full-name mention, and not to repeat it on the abbreviation. The Extractor should not add a duplicate relation to a parenthetical abbreviation when the same relation already holds for the full form it abbreviates."
+   }
+  ]
+ }
+]

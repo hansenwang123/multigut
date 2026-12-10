@@ -1,0 +1,36 @@
+# Task
+Titles and abstracts of PubMed articles, annotated with relations between genes, diseases, chemicals, variants, species and cell lines. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.
+
+# Entity types
+- GeneOrGeneProduct
+- DiseaseOrPhenotypicFeature
+- ChemicalEntity
+- OrganismTaxon
+- SequenceVariant
+- CellLine
+
+# Relation types
+- Association (holds in both directions; report it once)
+- Positive_Correlation (holds in both directions; report it once)
+- Negative_Correlation (holds in both directions; report it once)
+- Bind (holds in both directions; report it once)
+- Cotreatment (holds in both directions; report it once)
+- Comparison (holds in both directions; report it once)
+- Drug_Interaction (holds in both directions; report it once)
+- Conversion (holds in both directions; report it once)
+
+# Permitted combinations
+Any relation type may hold between entities of any two types.
+
+# How to decide: general method
+Record a relation only when the text explicitly asserts a link between the two entities as a finding, claim or result of the study; do not record relations from background knowledge, descriptive characterisation, hypotheses ('may', 'candidates'), or mere co-occurrence in the same study.
+When a relation is stated for a list or panel (e.g. 'X, Y and Z as markers of W', 'a panel of proinflammatory chemokines'), record it for every member of the list, and propagate list-level modifiers to each member.
+
+# How to decide: conventions of this dataset
+When a marker's or gene's levels are measured or reported in a patient cohort defined by a disease mention, record an Association between each measured entity and that disease mention.
+When a variant is reported in patients with a disease (mutation found in the disease cohort), record Positive_Correlation between the disease and the variant.
+When a drug is active against, treats, or ameliorates a disease, record Negative_Correlation between the chemical and the disease; likewise, loss-of-function or inactivating mutations of a gene stated to cause a disease are Negative_Correlation between gene and disease.
+Statements that an entity is a marker of a condition, or that treated subjects 'presented' a finding, are generic Association, not a correlation: use Positive/Negative_Correlation only for explicit statements of co-variation or change in the same/opposite direction.
+Do not record a relation between a variant and the gene it belongs to, between a cDNA variant and its protein equivalent, or between a disease and a symptom/feature that merely characterises it.
+'No significant difference' or a stated absence of association gets no relation, not Negative_Correlation.
+When the abstract's headline claim ties a class of entities to a disease, individual members inherit that claim's relation type and direction even if their sentence-level direction differs or is unstated.

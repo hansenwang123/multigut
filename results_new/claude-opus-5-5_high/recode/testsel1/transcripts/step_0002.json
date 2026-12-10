@@ -1,0 +1,971 @@
+[
+ {
+  "item": "RT0186",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "causalEffect",
+     "reason": "Acetate supplies (is a source of) lipogenic acetyl-CoA."
+    },
+    "P2": {
+     "relation": "association",
+     "reason": "The gut microbiome metabolizes dietary fructose, linking the two."
+    },
+    "P3": {
+     "relation": "causalEffect",
+     "reason": "Dietary fructose is converted into acetate, so it gives rise to acetate."
+    },
+    "P4": {
+     "relation": "NoAssociation",
+     "reason": "Acetate supplies acetyl-CoA independently of ACLY, stating no dependence."
+    }
+   }
+  },
+  "hint": "2 of 4 pairs are labelled as in the reference. Labelled differently in the reference: P1, P2. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "increaseAssociation",
+     "reason": "Acetate supplies acetyl-CoA, so more acetate goes with more lipogenic acetyl-CoA."
+    },
+    "P2": {
+     "relation": "causalEffect",
+     "reason": "Dietary fructose is acted on by the gut microbiome, a directional diet-microbiome effect."
+    },
+    "P3": {
+     "relation": "causalEffect",
+     "reason": "Dietary fructose is converted into acetate, so it gives rise to acetate."
+    },
+    "P4": {
+     "relation": "NoAssociation",
+     "reason": "Acetate supplies acetyl-CoA independently of ACLY, stating no dependence."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X1",
+    "kind": "wrong_label",
+    "pair": "P1",
+    "said": [
+     "E3",
+     "causalEffect",
+     "E4"
+    ],
+    "reference": [
+     "E3",
+     "increaseAssociation",
+     "E4"
+    ],
+    "reason": "Acetate supplies (is a source of) lipogenic acetyl-CoA.",
+    "status": "fixed",
+    "comment": "The text says acetate 'supplies' acetyl-CoA, meaning acetate adds to the acetyl-CoA pool, and the annotators record that as increaseAssociation. The Extractor read 'supplies / is a source of' as a mechanistic cause. The convention appears to be that when one metabolite feeds into or raises the amount of another, the label is the directional quantitative one (increaseAssociation), not causalEffect."
+   },
+   {
+    "id": "X2",
+    "kind": "wrong_label",
+    "pair": "P2",
+    "said": [
+     "E1",
+     "association",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "causalEffect",
+     "E2"
+    ],
+    "reason": "The gut microbiome metabolizes dietary fructose, linking the two.",
+    "status": "fixed",
+    "comment": "The sentence says dietary fructose is acted on by the gut microbiome and so drives acetate production, and the annotators record this food-to-microbiome link as causalEffect: the food input has a directional effect on what the microbiome does. The Extractor fell back to the generic 'association' label even though the text states an explicit directional process ('is converted by'). When the text describes a food being processed by or acting on the microbiome in a stated mechanism, use causalEffect rather than plain association."
+   }
+  ]
+ },
+ {
+  "item": "RT0318",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "Unrelated",
+     "reason": "MAB is only the compartment in which diversity was measured; no relation between them is stated."
+    },
+    "P2": {
+     "relation": "increaseAssociation",
+     "reason": "SIs increased intestinal bacterial diversity."
+    },
+    "P3": {
+     "relation": "Unrelated",
+     "reason": "LAB is only the compartment in which diversity was measured; no relation between them is stated."
+    }
+   }
+  },
+  "hint": "1 of 3 pairs are labelled as in the reference. Labelled differently in the reference: P1, P3. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "association",
+     "reason": "Intestinal bacterial diversity is described as a property measured within MAB, linking the two microbiome entities."
+    },
+    "P2": {
+     "relation": "increaseAssociation",
+     "reason": "SIs increased intestinal bacterial diversity."
+    },
+    "P3": {
+     "relation": "association",
+     "reason": "Intestinal bacterial diversity is described as a property measured within LAB, linking the two microbiome entities."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X3",
+    "kind": "wrong_label",
+    "pair": "P1",
+    "said": [
+     "E2",
+     "Unrelated",
+     "E4"
+    ],
+    "reference": [
+     "E2",
+     "increaseAssociation",
+     "E4"
+    ],
+    "reason": "MAB is only the compartment in which diversity was measured; no relation between them is stated.",
+    "status": "still wrong",
+    "comment": "The sentence says SIs increased intestinal bacterial diversity 'in both LAB and MAB', so the increase is explicitly attributed to the MAB community. The annotators appear to follow a convention: when a diversity or abundance change is reported within a named microbial group, the diversity mention is linked to that group with the direction of the change (here increaseAssociation). The Extractor treated MAB as only a measurement compartment and labeled the pair Unrelated, missing that the increase is reported for MAB itself."
+   },
+   {
+    "id": "X4",
+    "kind": "wrong_label",
+    "pair": "P3",
+    "said": [
+     "E2",
+     "Unrelated",
+     "E3"
+    ],
+    "reference": [
+     "E2",
+     "increaseAssociation",
+     "E3"
+    ],
+    "reason": "LAB is only the compartment in which diversity was measured; no relation between them is stated.",
+    "status": "still wrong",
+    "comment": "Same as X3: 'increased the intestinal bacterial diversity in both LAB and MAB' reports increased diversity within LAB, and the annotators link the diversity mention to each microbial group it is measured in, using the direction of the change (increaseAssociation). The Extractor wrongly ruled out the link because LAB looked like only a measurement location. Microbial groups named as where a directional change happened should get that direction, not Unrelated."
+   }
+  ]
+ },
+ {
+  "item": "RT0240",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "association",
+     "reason": "Fatty liver is defined on the basis of liver TAG, linking the two without a stated direction."
+    },
+    "P2": {
+     "relation": "association",
+     "reason": "Fatty liver is defined on the basis of total liver lipids, linking the two without a stated direction."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "RT0141",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "NoAssociation",
+     "reason": "The sentence states obesity is not an inevitable consequence of a fat-rich diet, negating a necessary link."
+    },
+    "P2": {
+     "relation": "consists",
+     "reason": "Fat is a component of the fat-rich diet."
+    },
+    "P3": {
+     "relation": "association",
+     "reason": "Consuming a high-fat diet is linked to a metabolic outcome without a stated direction."
+    },
+    "P4": {
+     "relation": "association",
+     "reason": "The opposite metabolic outcome is suggested to reflect metabolic adaptations."
+    }
+   }
+  },
+  "hint": "3 of 4 pairs are labelled as in the reference. Labelled differently in the reference: P3. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "NoAssociation",
+     "reason": "The sentence states obesity is not an inevitable consequence of a fat-rich diet, negating a necessary link."
+    },
+    "P2": {
+     "relation": "consists",
+     "reason": "Fat is a component of the fat-rich diet."
+    },
+    "P3": {
+     "relation": "causalEffect",
+     "reason": "Consuming a high-fat diet is presented as producing the (opposite) metabolic outcome in some individuals."
+    },
+    "P4": {
+     "relation": "association",
+     "reason": "The opposite metabolic outcome is suggested to reflect metabolic adaptations."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X5",
+    "kind": "wrong_label",
+    "pair": "P3",
+    "said": [
+     "E5",
+     "association",
+     "E6"
+    ],
+    "reference": [
+     "E5",
+     "NoAssociation",
+     "E6"
+    ],
+    "reason": "Consuming a high-fat diet is linked to a metabolic outcome without a stated direction.",
+    "status": "still wrong",
+    "comment": "The text does not tie the high-fat diet to a specific metabolic outcome. It says that people and mice on an HFD can show 'the opposite metabolic outcome', meaning they can fail to become obese, and it uses this to argue that the diet does not reliably produce any one result. Annotators seem to follow a convention of not recording a relation when the sentence presents an outcome as variable or not inevitable, or describes it only in vague contrastive terms. The Extractor wrongly read the co-occurrence of 'consuming a high-fat diet' and 'metabolic outcome' as a link, when the sentence actually argues against a consistent association; it should label such hedged or 'not inevitable' phrasings NoAssociation."
+   }
+  ]
+ },
+ {
+  "item": "RT0158",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "causalEffect",
+     "reason": "Fructose ingestion is stated to contribute to metabolic syndrome development, a causal claim."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "RT0046",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "positiveCorrelation",
+     "reason": "Higher sodium intake was associated with greater increases in UA, a positive direction-to-direction relation."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "RT0194",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "consists",
+     "reason": "The dietary supplementation consists of prebiotics."
+    },
+    "P2": {
+     "relation": "increaseAssociation",
+     "reason": "Prebiotics stimulate the growth of beneficial GIT bacteria."
+    }
+   }
+  },
+  "hint": "1 of 2 pairs are labelled as in the reference. Labelled differently in the reference: P2. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "consists",
+     "reason": "The dietary supplementation consists of prebiotics."
+    },
+    "P2": {
+     "relation": "causalEffect",
+     "reason": "Prebiotics are stated to stimulate (cause) the growth of beneficial GIT bacteria, a direct causal claim."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X6",
+    "kind": "wrong_label",
+    "pair": "P2",
+    "said": [
+     "E2",
+     "increaseAssociation",
+     "E3"
+    ],
+    "reference": [
+     "E2",
+     "causalEffect",
+     "E3"
+    ],
+    "reason": "Prebiotics stimulate the growth of beneficial GIT bacteria.",
+    "status": "fixed",
+    "comment": "The text says prebiotics 'stimulate the growth of beneficial GIT bacteria'. That is a causal, mechanistic claim: the food ingredient acts on and brings about a microbiome change. So the reference labels it causalEffect, not a mere co-variation. The Extractor took 'stimulate growth' as an increase and picked increaseAssociation. It should have seen that an active causal verb (stimulate, induce, promote) linking a food to a microbiome entity, where the 'increase' is already part of the target mention ('growth of...'), marks causalEffect. The annotators appear to reserve increaseAssociation for reported correlations or measured level changes."
+   }
+  ]
+ },
+ {
+  "item": "RT0291",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "decreaseAssociation",
+     "reason": "LF diets are stated to effectively reduce central obesity."
+    },
+    "P2": {
+     "relation": "association",
+     "reason": "LF diets are said to affect insulin levels, with no direction given."
+    },
+    "P3": {
+     "relation": "Unrelated",
+     "reason": "No direct relation between central obesity and insulin is stated; insulin is a mediator of the diet effect."
+    }
+   }
+  },
+  "hint": "1 of 3 pairs are labelled as in the reference. Labelled differently in the reference: P2, P3. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "decreaseAssociation",
+     "reason": "LF diets are stated to effectively reduce central obesity."
+    },
+    "P2": {
+     "relation": "causalEffect",
+     "reason": "LF diets are said to act by affecting insulin levels, a causal effect without a stated direction."
+    },
+    "P3": {
+     "relation": "association",
+     "reason": "Insulin levels are presented as linked to central obesity through the mechanism of reduction, an undirected association."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X7",
+    "kind": "wrong_label",
+    "pair": "P2",
+    "said": [
+     "E1",
+     "association",
+     "E3"
+    ],
+    "reference": [
+     "E1",
+     "causalEffect",
+     "E3"
+    ],
+    "reason": "LF diets are said to affect insulin levels, with no direction given.",
+    "status": "fixed",
+    "comment": "The text says LF diets work 'by affecting their insulin levels'. The annotators treat 'affect' as a causal verb, so they label it causalEffect even when it gives no direction of change. The Extractor wrongly took 'no direction given' to mean the weaker association label, but a stated causal action such as 'affecting' or 'influencing' is enough for causalEffect."
+   },
+   {
+    "id": "X8",
+    "kind": "wrong_label",
+    "pair": "P3",
+    "said": [
+     "E2",
+     "Unrelated",
+     "E3"
+    ],
+    "reference": [
+     "E2",
+     "causalEffect",
+     "E3"
+    ],
+    "reason": "No direct relation between central obesity and insulin is stated; insulin is a mediator of the diet effect.",
+    "status": "still wrong",
+    "comment": "The sentence presents insulin levels as the mechanism by which the diet reduces central obesity. That ties the disease and the metabolite together in one causal chain, so the annotators record a causalEffect between them. Here the diseasePhenotype is the head and the metabolite is the tail, even though the text implies insulin drives obesity. This looks like an annotator convention: when a metabolite is named as the mechanism behind a change in a disease, label the disease-metabolite pair causalEffect with the disease as head. The Extractor was wrong to call a mediator 'Unrelated', because a mechanism link stated in the text counts as a causal relation."
+   }
+  ]
+ },
+ {
+  "item": "RT0042",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "association",
+     "reason": "The sentence states increased salt intake was associated with increased UA levels."
+    },
+    "P2": {
+     "relation": "Unrelated",
+     "reason": "Nested mention 'salt intake' is not the annotated argument; the relation is carried by the full span 'increased salt intake'."
+    },
+    "P3": {
+     "relation": "Unrelated",
+     "reason": "Nested mention 'UA' is not the annotated argument; the relation is carried by the full span 'increased UA'."
+    },
+    "P4": {
+     "relation": "association",
+     "reason": "The sentence refers to the association of a high-salt diet with hypertension."
+    }
+   }
+  },
+  "hint": "1 of 4 pairs are labelled as in the reference. Labelled differently in the reference: P1, P2, P3. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "positiveCorrelation",
+     "reason": "Increased salt intake goes together with increased UA levels, so the two move in the same direction."
+    },
+    "P2": {
+     "relation": "positiveCorrelation",
+     "reason": "Higher salt intake is linked to increased UA levels, a same-direction relationship."
+    },
+    "P3": {
+     "relation": "positiveCorrelation",
+     "reason": "Increased salt intake is linked to higher UA levels, a same-direction relationship."
+    },
+    "P4": {
+     "relation": "association",
+     "reason": "The sentence refers to the association of a high-salt diet with hypertension."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X9",
+    "kind": "wrong_label",
+    "pair": "P1",
+    "said": [
+     "E1",
+     "association",
+     "E3"
+    ],
+    "reference": [
+     "E1",
+     "increaseAssociation",
+     "E3"
+    ],
+    "reason": "The sentence states increased salt intake was associated with increased UA levels.",
+    "status": "still wrong",
+    "comment": "The text links an 'increased' salt intake to 'increased' UA levels, so the two quantities rise together. That is a directional positive association, and the annotators label it increaseAssociation. The Extractor fell back to the generic 'association' label because the verb is 'was associated with' and did not notice the direction both mentions carry. The rule it needs: when both sides are marked as increasing (increased/high/elevated), use increaseAssociation even if the verb is only 'associated'."
+   },
+   {
+    "id": "X10",
+    "kind": "wrong_label",
+    "pair": "P2",
+    "said": [
+     "E2",
+     "Unrelated",
+     "E3"
+    ],
+    "reference": [
+     "E2",
+     "increaseAssociation",
+     "E3"
+    ],
+    "reason": "Nested mention 'salt intake' is not the annotated argument; the relation is carried by the full span 'increased salt intake'.",
+    "status": "still wrong",
+    "comment": "The annotators seem to label every nested mention pair the same way as the full-span pair. 'salt intake', nested inside 'increased salt intake', gets the same increaseAssociation with 'increased UA'. The Extractor was wrong to treat the nested mention as Unrelated. When a shorter mention sits inside a longer one that takes part in a relation, it should get the same relation label as the full span."
+   },
+   {
+    "id": "X11",
+    "kind": "wrong_label",
+    "pair": "P3",
+    "said": [
+     "E1",
+     "Unrelated",
+     "E4"
+    ],
+    "reference": [
+     "E1",
+     "increaseAssociation",
+     "E4"
+    ],
+    "reason": "Nested mention 'UA' is not the annotated argument; the relation is carried by the full span 'increased UA'.",
+    "status": "still wrong",
+    "comment": "Same nested-mention convention as X10. 'UA', nested inside 'increased UA', gets the same increaseAssociation with 'increased salt intake' because the text says the higher salt intake goes with higher UA levels. The Extractor wrongly judged that only the full span carries the relation. Nested mentions inherit the relation of their enclosing span, with the direction taken from the modifiers 'increased'."
+   }
+  ]
+ },
+ {
+  "item": "RT0208",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "Unrelated",
+     "reason": "PBMC is only the experimental system in which ATRA was tested; no relation between them is stated."
+    },
+    "P2": {
+     "relation": "association",
+     "reason": "The sentence says ATRA response could be influenced by metabolic syndrome features, which is a link with no direction given."
+    }
+   }
+  },
+  "hint": "0 of 2 pairs are labelled as in the reference. Labelled differently in the reference: P1, P2. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "association",
+     "reason": "The ATRA response is measured in the PBMC system, which the annotators likely mark as a general link between the two."
+    },
+    "P2": {
+     "relation": "causalEffect",
+     "reason": "Metabolic syndrome features are said to influence the ATRA response, which is an effect from one entity on the other."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X12",
+    "kind": "wrong_label",
+    "pair": "P1",
+    "said": [
+     "E1",
+     "Unrelated",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "association",
+     "E2"
+    ],
+    "reason": "PBMC is only the experimental system in which ATRA was tested; no relation between them is stated.",
+    "status": "fixed",
+    "comment": "The annotators record an association between two entities when one appears as the experimental system or setting in which the other's effect is measured; here the ATRA response is measured in PBMC, and 'PBMC' is even typed as metabolites. Calling the pair Unrelated because PBMC is 'only the experimental system' goes against this convention: co-occurrence in a stated experimental link (ATRA tested in/on PBMC) is enough for association."
+   },
+   {
+    "id": "X13",
+    "kind": "wrong_label",
+    "pair": "P2",
+    "said": [
+     "E2",
+     "association",
+     "E3"
+    ],
+    "reference": [
+     "E2",
+     "causalEffect",
+     "E3"
+    ],
+    "reason": "The sentence says ATRA response could be influenced by metabolic syndrome features, which is a link with no direction given.",
+    "status": "fixed",
+    "comment": "The text says the ATRA response 'could be influenced by' metabolic syndrome features, which is a hedged statement that one entity affects how the other works, and the annotators label that as causalEffect even though it is hedged and points from the phenotype to the drug response. The Extractor wrongly read 'influenced by' as having no direction; verbs like influence, affect or modulate mean causalEffect, whatever the hedging or the order of the arguments."
+   }
+  ]
+ },
+ {
+  "item": "RT0060",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "consists",
+     "reason": "Eggs are stated to contain high quality proteins."
+    },
+    "P2": {
+     "relation": "consists",
+     "reason": "Eggs are stated to contain minerals."
+    },
+    "P3": {
+     "relation": "consists",
+     "reason": "Eggs are stated to contain antioxidant carotenoids."
+    },
+    "P4": {
+     "relation": "consists",
+     "reason": "Eggs are stated to contain lutein."
+    },
+    "P5": {
+     "relation": "consists",
+     "reason": "Eggs are stated to contain zeaxanthin."
+    },
+    "P6": {
+     "relation": "consists",
+     "reason": "Eggs are stated to contain lecithin."
+    },
+    "P7": {
+     "relation": "consists",
+     "reason": "Eggs are stated to contain choline."
+    },
+    "P8": {
+     "relation": "consists",
+     "reason": "Eggs are stated to contain cholesterol."
+    },
+    "P9": {
+     "relation": "consists",
+     "reason": "Eggs are stated to contain essential vitamins."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "RT0019",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "NoAssociation",
+     "reason": "The sentence states phthalate metabolites did not appear to be strongly related to diet."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "RT0081",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "negativeCorrelation",
+     "reason": "MD values had significant negative correlations with age."
+    },
+    "P2": {
+     "relation": "negativeCorrelation",
+     "reason": "MD values had significant negative correlations with last year median Phe."
+    },
+    "P3": {
+     "relation": "negativeCorrelation",
+     "reason": "MD values had significant negative correlations with mean Phe."
+    },
+    "P4": {
+     "relation": "negativeCorrelation",
+     "reason": "MD values had significant negative correlations with concurrent Phe."
+    },
+    "P5": {
+     "relation": "negativeCorrelation",
+     "reason": "RD values had significant negative correlations with age."
+    },
+    "P6": {
+     "relation": "negativeCorrelation",
+     "reason": "RD values had significant negative correlations with last year median Phe."
+    },
+    "P7": {
+     "relation": "negativeCorrelation",
+     "reason": "RD values had significant negative correlations with mean Phe."
+    },
+    "P8": {
+     "relation": "negativeCorrelation",
+     "reason": "RD values had significant negative correlations with concurrent Phe."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "RT0085",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "decreaseAssociation",
+     "reason": "ETPKU patients showed significantly decreased MD values compared with healthy controls."
+    },
+    "P2": {
+     "relation": "decreaseAssociation",
+     "reason": "ETPKU patients showed significantly decreased RD values compared with healthy controls."
+    },
+    "P3": {
+     "relation": "positiveCorrelation",
+     "reason": "The damage was associated with high Phe values, implying more damage with higher Phe."
+    },
+    "P4": {
+     "relation": "association",
+     "reason": "The damage was associated with patient age without a stated direction."
+    }
+   }
+  },
+  "hint": "3 of 4 pairs are labelled as in the reference. Labelled differently in the reference: P3. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "decreaseAssociation",
+     "reason": "ETPKU patients showed significantly decreased MD values compared with healthy controls."
+    },
+    "P2": {
+     "relation": "decreaseAssociation",
+     "reason": "ETPKU patients showed significantly decreased RD values compared with healthy controls."
+    },
+    "P3": {
+     "relation": "increaseAssociation",
+     "reason": "The damage was associated with high Phe values, an association with increased Phe levels rather than a measured correlation."
+    },
+    "P4": {
+     "relation": "association",
+     "reason": "The damage was associated with patient age without a stated direction."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X14",
+    "kind": "wrong_label",
+    "pair": "P3",
+    "said": [
+     "E4",
+     "positiveCorrelation",
+     "E5"
+    ],
+    "reference": [
+     "E4",
+     "association",
+     "E5"
+    ],
+    "reason": "The damage was associated with high Phe values, implying more damage with higher Phe.",
+    "status": "still wrong",
+    "comment": "The text only says the damage 'was associated with' high Phe values. That is a generic association verb and it states no direction such as increase together or correlate positively, so the reference labels it association. The Extractor read a positive direction into the word 'high' and the idea of 'more damage'. The annotators seem to follow a convention: 'associated with' maps to association even when one side is described as high or elevated, and positiveCorrelation is kept for explicit directional wording (e.g., 'positively correlated', 'increased with')."
+   }
+  ]
+ },
+ {
+  "item": "RT0005",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "association",
+     "reason": "Obesogen exposure is reported to alter serum levels of metabolic hormones, with no direction given."
+    },
+    "P2": {
+     "relation": "increaseAssociation",
+     "reason": "Obesogen exposure is linked to an increase in weight gain."
+    },
+    "P3": {
+     "relation": "association",
+     "reason": "Obesogen exposure has an effect on pro-inflammatory cytokines, with no direction given."
+    },
+    "P4": {
+     "relation": "causalEffect",
+     "reason": "Obesogen exposure is described as leading to metabolic syndrome."
+    },
+    "P5": {
+     "relation": "causalEffect",
+     "reason": "Obesogen exposure is described as leading to diabetes."
+    },
+    "P6": {
+     "relation": "causalEffect",
+     "reason": "Altered metabolic hormones are described as leading to an increase in weight gain."
+    },
+    "P7": {
+     "relation": "Unrelated",
+     "reason": "The two are parallel effects of obesogens and the sentence links them only through the obesogen."
+    },
+    "P8": {
+     "relation": "association",
+     "reason": "Altered metabolic hormones are only indirectly linked to metabolic syndrome in the causal chain."
+    },
+    "P9": {
+     "relation": "association",
+     "reason": "Altered metabolic hormones are only indirectly linked to diabetes in the causal chain."
+    }
+   }
+  },
+  "hint": "3 of 9 pairs are labelled as in the reference. Labelled differently in the reference: P1, P3, P6, P7, P8, P9. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "causalEffect",
+     "reason": "Obesogen exposure is reported to alter (cause changes in) serum levels of metabolic hormones."
+    },
+    "P2": {
+     "relation": "increaseAssociation",
+     "reason": "Obesogen exposure is linked to an increase in weight gain."
+    },
+    "P3": {
+     "relation": "causalEffect",
+     "reason": "Obesogen exposure is stated to have an effect on pro-inflammatory cytokines."
+    },
+    "P4": {
+     "relation": "causalEffect",
+     "reason": "Obesogen exposure is described as leading to metabolic syndrome."
+    },
+    "P5": {
+     "relation": "causalEffect",
+     "reason": "Obesogen exposure is described as leading to diabetes."
+    },
+    "P6": {
+     "relation": "increaseAssociation",
+     "reason": "Altered metabolic hormone levels are linked to an increase in weight gain."
+    },
+    "P7": {
+     "relation": "association",
+     "reason": "Both are altered together in the same obesogen-driven pathway, so they are linked without a stated direction."
+    },
+    "P8": {
+     "relation": "causalEffect",
+     "reason": "The altered metabolic hormones are part of the chain described as leading to metabolic syndrome."
+    },
+    "P9": {
+     "relation": "causalEffect",
+     "reason": "The altered metabolic hormones are part of the chain described as leading to diabetes."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X15",
+    "kind": "wrong_label",
+    "pair": "P1",
+    "said": [
+     "E1",
+     "association",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "causalEffect",
+     "E2"
+    ],
+    "reason": "Obesogen exposure is reported to alter serum levels of metabolic hormones, with no direction given.",
+    "status": "fixed",
+    "comment": "The text says exposure to obesogen has been reported to 'alter' serum levels of metabolic hormones. A verb like 'alter' says that the exposure causes the change, so it counts as causalEffect even though no direction is given. The Extractor treated 'no direction' as 'no causation' and picked association. The missing up/down direction only rules out increase/decrease labels, not causalEffect."
+   },
+   {
+    "id": "X16",
+    "kind": "wrong_label",
+    "pair": "P3",
+    "said": [
+     "E1",
+     "association",
+     "E4"
+    ],
+    "reference": [
+     "E1",
+     "causalEffect",
+     "E4"
+    ],
+    "reason": "Obesogen exposure has an effect on pro-inflammatory cytokines, with no direction given.",
+    "status": "fixed",
+    "comment": "'Exposure to obesogen ... and an effect on pro-inflammatory cytokines' says the obesogen has an effect on the cytokines, which is a causal claim. The Extractor wrongly fell back to association because no direction was stated. Wording like 'effect on', 'alter' or 'affect' maps to causalEffect when the direction is unspecified."
+   },
+   {
+    "id": "X17",
+    "kind": "wrong_label",
+    "pair": "P6",
+    "said": [
+     "E2",
+     "causalEffect",
+     "E3"
+    ],
+    "reference": [
+     "E2",
+     "increaseAssociation",
+     "E3"
+    ],
+    "reason": "Altered metabolic hormones are described as leading to an increase in weight gain.",
+    "status": "fixed",
+    "comment": "The reference uses increaseAssociation because the text explicitly says 'an increase in weight gain'. When the target is described with an explicit 'increase', the annotators record the directional label rather than the general causalEffect, even when 'leading to' is present. The Extractor saw 'leading to' and chose causalEffect, ignoring the explicit increase wording. An explicit direction word takes priority over a plain causal label."
+   },
+   {
+    "id": "X18",
+    "kind": "wrong_label",
+    "pair": "P7",
+    "said": [
+     "E2",
+     "Unrelated",
+     "E4"
+    ],
+    "reference": [
+     "E2",
+     "causalEffect",
+     "E4"
+    ],
+    "reason": "The two are parallel effects of obesogens and the sentence links them only through the obesogen.",
+    "status": "still wrong",
+    "comment": "The annotators read the whole sentence as one causal chain: obesogen alters metabolic hormones, which leads to weight gain and an effect on pro-inflammatory cytokines, which leads to metabolic syndrome and diabetes. So the hormones are taken as a cause of the cytokine effect. The Extractor treated the two as parallel, independent effects of the obesogen. The convention appears to be that in a 'X alters A, leading to B and C' structure, the 'leading to' clause makes A causal for every downstream item, B and C included."
+   },
+   {
+    "id": "X19",
+    "kind": "wrong_label",
+    "pair": "P8",
+    "said": [
+     "E2",
+     "association",
+     "E5"
+    ],
+    "reference": [
+     "E2",
+     "causalEffect",
+     "E5"
+    ],
+    "reason": "Altered metabolic hormones are only indirectly linked to metabolic syndrome in the causal chain.",
+    "status": "fixed",
+    "comment": "The final 'leading to metabolic syndrome and diabetes' ends the chain that starts from the altered metabolic hormones. The annotators credit each upstream element of a 'leading to' chain as causing the downstream outcomes. The Extractor demoted the link to association because it was indirect. In this annotation, an indirect but explicitly causal chain still gives causalEffect, not association."
+   },
+   {
+    "id": "X20",
+    "kind": "wrong_label",
+    "pair": "P9",
+    "said": [
+     "E2",
+     "association",
+     "E6"
+    ],
+    "reference": [
+     "E2",
+     "causalEffect",
+     "E6"
+    ],
+    "reason": "Altered metabolic hormones are only indirectly linked to diabetes in the causal chain.",
+    "status": "fixed",
+    "comment": "This is the same case as X19. Diabetes is one of the end outcomes of the 'leading to' chain that starts with altered metabolic hormones, so the annotators label the hormones -> diabetes pair causalEffect. The Extractor should not downgrade a link to association just because it passes through intermediate steps of an explicitly causal chain."
+   }
+  ]
+ },
+ {
+  "item": "RT0256",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "NoAssociation",
+     "reason": "The sentence states that higenamine intake would not result in weight loss, an explicit finding of no effect."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ }
+]

@@ -1,0 +1,69 @@
+# Task
+Paragraphs from articles on the human microbiome. You are given a paragraph of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.
+
+# Entity types
+- Disease
+- Species
+- Chemical
+- Cellline
+- Gene
+- Mutation
+
+# Relation types
+- None
+- affects
+- Associated_with
+- part_of
+- increase
+- Location_of
+- causes
+- decrease
+- start
+- experiences
+- improve
+- Interacts_with
+- possible
+- worsen
+- prevents
+- Marker/Mechanism
+- Physically_related_to
+- Negative_correlation
+- treats
+- complicates
+- presence
+- stop
+- reveals
+
+# How to decide: general method
+Record a relation only when the sentence states it directly or reports a clear finding; choose the direction in which the text states it, with the acting entity first. Default to None when the link rests only on topic, on a question or hypothesis in a title, or on generic relatedness.
+
+# How to decide: conventions of this dataset
+- A disease linked to a microbe or chemical that the text reports as increased or decreased is recorded as increase or decrease from the disease; affects from a disease is used only for an altered state not stated as a quantity change.
+- A microbe that biosynthesizes or produces a chemical is start (microbe to chemical); a cell type that ingests or takes up a chemical is Interacts_with.
+- Question-form or hypothesis titles, and generic statements that a chemical is related to an organism or disease, are None, not Associated_with or a causal type.
+- A cell stage that leads to a disease is possible, not part_of; reserve part_of for explicit components.
+- A population named together with a disease in a title is experiences.
+- A protective role of a chemical toward a process, or its effect on another chemical, is improve; avoid causes or increase unless the text gives a quantity change.
+- A treatment or drug said to have or lack an effect on a population is affects to that population, including each item of a list sharing that clause.
+- Hedged causal wording ('might', 'can lead to') linking a microbe to a disease or structure is causes or worsen by direction; possible is reserved for a cell stage that leads to a disease.
+
+## This batch
+8 texts. Score of the first answers: accuracy 0.566 (47 of 83 pairs), macro-F1 0.487. 36 errors (36 wrong_label); of the 36 that are not spurious relations, 23 were fixed after the hint.
+
+## Relation types in this batch (type | reported | right | in the reference)
+affects | 17 | 3 | 7
+None | 19 | 10 | 12
+possible | 6 | 0 | 1
+Associated_with | 8 | 6 | 9
+prevents | 2 | 0 | 0
+start | 3 | 1 | 2
+causes | 3 | 2 | 4
+Interacts_with | 5 | 5 | 5
+Negative_correlation | 0 | 0 | 2
+decrease | 0 | 0 | 8
+experiences | 6 | 6 | 6
+improve | 4 | 4 | 6
+increase | 0 | 0 | 9
+part_of | 7 | 7 | 8
+treats | 3 | 3 | 3
+worsen | 0 | 0 | 1

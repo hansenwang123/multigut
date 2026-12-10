@@ -1,0 +1,498 @@
+[
+ {
+  "item": "dv00257",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "P. aeruginosa colonization is associated with chronic lung disease, which is an association rather than a stated causal pathogen link."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "1 of your 1 relations are in the reference.\nThe reference has 1 relation(s) you did not report. Their head entities: E1 \"Pseudomonas aeruginosa\" (Bacteria).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "P. aeruginosa colonization is associated with chronic lung disease, an association rather than a stated causal pathogen link."
+    },
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E3",
+     "reason": "P. aeruginosa colonization is linked to chronic lung disease, which includes chronic obstructive pulmonary disease, so the association extends to E3 as a named instance."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X1",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "connecting",
+     "E3"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The sentence lists Pseudomonas aeruginosa colonization as occurring in chronic lung disease, with cystic fibrosis and chronic obstructive pulmonary disease given as examples of that category. The reference links E1 to E3 with a 'connecting' relation, so the annotators treated COPD as one of the chronic lung diseases where the bacterial colonization is described, and the link is supported by the enumeration 'including ... chronic obstructive pulmonary disease' following 'chronic lung disease'. The Extractor should recognize that a list of examples under a shared colonization context licenses a relation to each listed disease, even when the disease is not the head noun of the colonization phrase. The Extractor missed this because it read the colonization relation as attaching only to the generic E2 mention; the fix is to treat the 'including' list as a second target for the same connecting relation."
+   }
+  ]
+ },
+ {
+  "item": "tr01187",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "pathogen",
+     "tail": "E1",
+     "reason": "The sentence states that the lung abscess is due to Streptococcus pneumoniae, so the bacterium is the causal agent of the disease."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr01701",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The sentence states that E. coli infusion induced hyperdynamic sepsis, an explicit causal link."
+    },
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E3",
+     "reason": "Septic AKI is a disease in the coordinated clause after 'induced', so it shares the same causal relation to E. coli."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "0 of your 2 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[pathogen]-> E2; E1 -[pathogen]-> E3.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "E. coli infusion induces sepsis in an experimental infusion model, and the grader indicates the annotators recorded this as connecting rather than pathogen."
+    },
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E3",
+     "reason": "Septic AKI is in the coordinated clause after 'induced', so it takes the same relation as sepsis, which the grader indicates is connecting."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X2",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "pathogen",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "connecting",
+     "E2"
+    ],
+    "reason": "The sentence states that E. coli infusion induced hyperdynamic sepsis, an explicit causal link.",
+    "status": "fixed",
+    "comment": "The text says E. coli infusion induced hyperdynamic sepsis, which is a causal link, but the annotators' scheme labels this pair as 'connecting' rather than 'pathogen'. The 'pathogen' label is reserved for a bacterium named as the causative agent of an infectious disease in the sense of a standing etiology; here the sentence describes an experimental induction model, so the relation is annotated as a generic connection between the agent and the condition it produced. Treat 'induced' in an experimental-infusion context as 'connecting' unless the text states the organism causes the disease as its established etiology."
+   },
+   {
+    "id": "X3",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "pathogen",
+     "E3"
+    ],
+    "reference": [
+     "E1",
+     "connecting",
+     "E3"
+    ],
+    "reason": "Septic AKI is a disease in the coordinated clause after 'induced', so it shares the same causal relation to E. coli.",
+    "status": "fixed",
+    "comment": "The Extractor reasoned that the coordinated clause shares the causal relation, but the annotators did not record 'pathogen' for AKI. AKI is a complication or downstream outcome of the induced state rather than a disease the bacterium is named as the cause of, so the link to E. coli is 'connecting'. The coordination with 'induced' does not by itself transfer the pathogen label to every disease in the clause; the relation type should be decided per pair by whether the bacterium is the etiological agent of that specific disease."
+   }
+  ]
+ },
+ {
+  "item": "tr00494",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "pathogen",
+     "tail": "E1",
+     "reason": "The text states that sepsis stems from the P. aeruginosa wound infection, so the bacterium is the agent of the disease."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "0 of your 1 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E2 -[pathogen]-> E1.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "pathogen",
+     "tail": "E1",
+     "reason": "The text says sepsis stems from the P. aeruginosa wound infection, so the bacterium is the agent of this disease. This matches the grader's stated reference, so the answer is unchanged."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X4",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "pathogen",
+     "E1"
+    ],
+    "reference": [
+     "E2",
+     "connecting",
+     "E1"
+    ],
+    "reason": "The text states that sepsis stems from the P. aeruginosa wound infection, so the bacterium is the agent of the disease.",
+    "status": "still wrong",
+    "comment": "The reference uses a generic 'connecting' relation here, not a causal agent relation, because the sentence only says sepsis 'stemming from' the P. aeruginosa wound infection, i.e., the two entities are linked but the text does not establish a pathogen-to-disease causal assertion as a standard typed relation in this annotation scheme. The Extractor's reasoning is plausible in plain language but it reads 'stems from' as a definitive pathogen role; the annotators apparently reserve the 'pathogen' label for explicit causation statements and default to 'connecting' for this kind of phrasing. Infer the convention: when the link is expressed as an origin phrase ('stemming from', 'due to') in a sentence whose main claim is about treatment, label it 'connecting' rather than the more specific causal type."
+   }
+  ]
+ },
+ {
+  "item": "dv00019",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The sentence names the disease as Clostridium difficile colitis, so the colitis is an infection by this bacterium."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr01397",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The text names the disease as 'H pylori gastritis' and discusses its pathogenesis, so the gastritis is an infection caused by H pylori."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00799",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The sentence states only an association between C. pneumoniae and atherosclerosis, which is recorded as connecting rather than pathogen."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00622",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The disease is named as H. pylori gastritis, so it is an infection caused by H. pylori."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "dv00277",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The gastritis is named as H. pylori gastritis, so it is an infection by this bacterium."
+    },
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E3",
+     "reason": "Ulcer is mentioned only as a possible risk outcome of H. pylori infection."
+    },
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E4",
+     "reason": "Gastric cancer is mentioned only as a possible risk outcome of H. pylori infection."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00021",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The sentence states that S. anginosus is associated with pharyngeal cancer tissues, which is an association and so is recorded as connecting, not pathogen."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00454",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The text states that long-term H. pylori infection induces adenocarcinoma, a causal link to the disease."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr01276",
+  "first": {
+   "relations": [],
+   "labels": {}
+  },
+  "hint": "0 of your 0 relations are in the reference.\nThe reference has 1 relation(s) you did not report. Their head entities: E1 \"H. pylori\" (Bacteria).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "\"H. pylori gastritis\" names gastritis as the disease caused by this bacterium, so the bacterium is its agent."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X5",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "pathogen",
+     "E2"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The text states that the H. pylori infection has clinical and endoscopical features, so H. pylori is the causative agent of the gastritis under discussion; the annotators record this as a pathogen relation from the bacterium (E1) to the disease (E2). The Extractor missed it because it did not treat the 'Clinical and endoscopical aspects of X gastritis' phrasing as establishing a link between the two entities. When an organism is named as the cause or agent of a disease in the same noun phrase, emit the pathogen relation even if the sentence says nothing explicit about causation."
+   }
+  ]
+ },
+ {
+  "item": "tr01229",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "H. pylori infection is described as associated with an increased risk of gastric cancer, which is risk-factor wording and so is recorded as connecting, not pathogen."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00664",
+  "first": {
+   "relations": [
+    {
+     "head": "E3",
+     "relation": "pathogen",
+     "tail": "E1",
+     "reason": "The study examines induction of duodenitis after H. pylori infection, which the sentence presents as a causal outcome of the bacterium."
+    },
+    {
+     "head": "E3",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The study examines induction of duodenal ulcer after H. pylori infection, a coordinated disease with the same causal link."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "0 of your 2 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E3 -[pathogen]-> E1; E3 -[pathogen]-> E2.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E3",
+     "relation": "connecting",
+     "tail": "E1",
+     "reason": "Duodenitis is an outcome observed after H. pylori infection in the experimental induction study, linked but not named as a direct infection by the bacterium."
+    },
+    {
+     "head": "E3",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "Duodenal ulcer is an outcome observed after H. pylori infection in the gerbil induction study, a coordinated disease sharing the same link as duodenitis."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X6",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E3",
+     "pathogen",
+     "E1"
+    ],
+    "reference": [
+     "E3",
+     "connecting",
+     "E1"
+    ],
+    "reason": "The study examines induction of duodenitis after H. pylori infection, which the sentence presents as a causal outcome of the bacterium.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X7",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E3",
+     "pathogen",
+     "E2"
+    ],
+    "reference": [
+     "E3",
+     "connecting",
+     "E2"
+    ],
+    "reason": "The study examines induction of duodenal ulcer after H. pylori infection, a coordinated disease with the same causal link.",
+    "status": "fixed",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "tr01289",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "Severe destructive arthritis is a pathological outcome observed after challenge with B. burgdorferi, and the text does not explicitly state that the bacterium causes it."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "dv00323",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The disease is explicitly a bloodstream infection caused by Stenotrophomonas maltophilia, so the bacterium is its agent."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ }
+]

@@ -1,0 +1,1083 @@
+[
+ {
+  "item": "RT0075",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "decreaseAssociation",
+     "reason": "Adherence to the Mediterranean diet is associated with a significantly lower risk of overall mortality."
+    },
+    "P2": {
+     "relation": "decreaseAssociation",
+     "reason": "Adherence to the Mediterranean diet is associated with a significantly lower risk of cardiovascular mortality."
+    },
+    "P3": {
+     "relation": "decreaseAssociation",
+     "reason": "Adherence to the Mediterranean diet is associated with a significantly lower incidence of dementia."
+    },
+    "P4": {
+     "relation": "decreaseAssociation",
+     "reason": "Adherence to the Mediterranean diet is associated with a significantly lower risk of cancer mortality."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "RT0337",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "association",
+     "reason": "Vitamin D is described as important for maintaining bone health, a health effect without explicit causal or directed-action wording."
+    },
+    "P2": {
+     "relation": "Unrelated",
+     "reason": "Bone health and calcium are only linked indirectly through Vitamin D's regulatory role, with no stated relation between them."
+    },
+    "P3": {
+     "relation": "Unrelated",
+     "reason": "Bone health and phosphate are only linked indirectly through Vitamin D's regulatory role, with no stated relation between them."
+    }
+   }
+  },
+  "hint": "1 of 3 pairs are labelled as in the reference. Labelled differently in the reference: P2, P3. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "association",
+     "reason": "Vitamin D is described as important for maintaining bone health, a health effect without explicit causal or directed-action wording."
+    },
+    "P2": {
+     "relation": "association",
+     "reason": "Bone health is linked to calcium through calcium metabolism, a health-related relation rather than containment or no relation."
+    },
+    "P3": {
+     "relation": "association",
+     "reason": "Bone health is linked to phosphate through phosphate metabolism, a health-related relation rather than containment or no relation."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X1",
+    "kind": "wrong_label",
+    "pair": "P2",
+    "said": [
+     "E2",
+     "Unrelated",
+     "E3"
+    ],
+    "reference": [
+     "E2",
+     "association",
+     "E3"
+    ],
+    "reason": "Bone health and calcium are only linked indirectly through Vitamin D's regulatory role, with no stated relation between them.",
+    "status": "fixed",
+    "comment": "The sentence states that Vitamin D is important for children's bone health 'because of its regulatory role in calcium' metabolism, so the text itself links bone health to calcium through a causal/supportive relation. The Extractor was wrong to say there is no stated relation; the reference's 'association' label reflects that bone health is described as dependent on calcium metabolism, even though the link runs through Vitamin D. Treat indirect but explicitly stated dependence as a valid relation, not as unrelated."
+   },
+   {
+    "id": "X2",
+    "kind": "wrong_label",
+    "pair": "P3",
+    "said": [
+     "E2",
+     "Unrelated",
+     "E4"
+    ],
+    "reference": [
+     "E2",
+     "association",
+     "E4"
+    ],
+    "reason": "Bone health and phosphate are only linked indirectly through Vitamin D's regulatory role, with no stated relation between them.",
+    "status": "fixed",
+    "comment": "The same clause ties bone health to phosphate metabolism via the 'regulatory role in ... phosphate metabolism' phrase, so the text explicitly connects the two entities rather than leaving them unrelated. The Extractor's view that the link is only indirect and therefore unstated misreads the sentence; the annotators recorded the association because the causal framing covers both minerals equally. Entities joined by a shared explanatory clause should be labeled as associated."
+   }
+  ]
+ },
+ {
+  "item": "RT0280",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "association",
+     "reason": "The sentence says the gut microbiome may mediate between obesity and health outcomes, which links it to health outcomes without an explicit causal verb or quantified effect."
+    },
+    "P2": {
+     "relation": "association",
+     "reason": "Describing the gut microbiome as a possible mediator of obesity implies a link to obesity, with no explicit causal verb or quantified effect."
+    }
+   }
+  },
+  "hint": "0 of 2 pairs are labelled as in the reference. Labelled differently in the reference: P1, P2. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "causalEffect",
+     "reason": "Describing the gut microbiome as a mediator between obesity and health outcomes implies a directed causal pathway from the microbiome to health outcomes."
+    },
+    "P2": {
+     "relation": "causalEffect",
+     "reason": "Calling the gut microbiome a mediator of obesity implies it acts causally on obesity, not merely that the two are linked."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X3",
+    "kind": "wrong_label",
+    "pair": "P1",
+    "said": [
+     "E1",
+     "association",
+     "E3"
+    ],
+    "reference": [
+     "E1",
+     "causalEffect",
+     "E3"
+    ],
+    "reason": "The sentence says the gut microbiome may mediate between obesity and health outcomes, which links it to health outcomes without an explicit causal verb or quantified effect.",
+    "status": "fixed",
+    "comment": "The sentence describes the gut microbiome as a mediator between obesity and health outcomes, which means it sits on a causal pathway toward health outcomes. The mediation framing implies that the microbiome influences the outcome, so the annotators recorded causalEffect. The Extractor treated the lack of an explicit causal verb as disqualifying, but mediation language is itself the causal cue here, and the annotators appear to count 'mediator of X' as causal even without verbs like 'causes' or 'affects'."
+   },
+   {
+    "id": "X4",
+    "kind": "wrong_label",
+    "pair": "P2",
+    "said": [
+     "E1",
+     "association",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "causalEffect",
+     "E2"
+    ],
+    "reason": "Describing the gut microbiome as a possible mediator of obesity implies a link to obesity, with no explicit causal verb or quantified effect.",
+    "status": "fixed",
+    "comment": "Calling the gut microbiome a possible mediator of obesity is again a causal-pathway claim, not a mere correlation. The reference reads 'mediator' as asserting that the microbiome acts on obesity, so causalEffect is correct. The Extractor's demand for an explicit causal verb or a quantified effect is stricter than the annotation convention, which accepts mediation/mediator wording as sufficient evidence of a causal relation."
+   }
+  ]
+ },
+ {
+  "item": "RT0288",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "causalEffect",
+     "reason": "KD is the subject of the directed verb 'simulate' acting on the state of starvation."
+    },
+    "P2": {
+     "relation": "consists",
+     "reason": "The diet KD is described as having low carbohydrate content, so the component is included in the diet."
+    },
+    "P3": {
+     "relation": "Unrelated",
+     "reason": "Carbohydrate is mentioned only as the base of the low-carbohydrate component, with no stated relation to KD itself."
+    },
+    "P4": {
+     "relation": "causalEffect",
+     "reason": "KD is the subject of the action verb 'forming', producing ketosis."
+    },
+    "P5": {
+     "relation": "association",
+     "reason": "Starvation and ketosis are linked only through the sentence's sequence, with no explicit causal wording."
+    }
+   }
+  },
+  "hint": "3 of 5 pairs are labelled as in the reference. Labelled differently in the reference: P3, P5. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "causalEffect",
+     "reason": "KD is the subject of the directed verb 'simulate', acting on the state of starvation."
+    },
+    "P2": {
+     "relation": "consists",
+     "reason": "The diet KD is described as having low carbohydrate content, so the component is included in the diet."
+    },
+    "P3": {
+     "relation": "consists",
+     "reason": "Carbohydrate is the base component of the low-carbohydrate content that the KD diet includes, so it is contained within KD as the whole."
+    },
+    "P4": {
+     "relation": "causalEffect",
+     "reason": "KD is the subject of the action verb 'forming', producing ketosis."
+    },
+    "P5": {
+     "relation": "causalEffect",
+     "reason": "The sentence presents the simulated starvation state as the source from which ketosis forms, a directed causal link from starvation to ketosis."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X5",
+    "kind": "wrong_label",
+    "pair": "P3",
+    "said": [
+     "E1",
+     "Unrelated",
+     "E3"
+    ],
+    "reference": [
+     "E1",
+     "decreaseAssociation",
+     "E3"
+    ],
+    "reason": "Carbohydrate is mentioned only as the base of the low-carbohydrate component, with no stated relation to KD itself.",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X6",
+    "kind": "wrong_label",
+    "pair": "P5",
+    "said": [
+     "E4",
+     "association",
+     "E5"
+    ],
+    "reference": [
+     "E4",
+     "causalEffect",
+     "E5"
+    ],
+    "reason": "Starvation and ketosis are linked only through the sentence's sequence, with no explicit causal wording.",
+    "status": "fixed",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "RT0332",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "causalEffect",
+     "reason": "The verb 'protects against' has sunscreen as subject acting directly on melanoma, which follows the directed-action convention."
+    },
+    "P2": {
+     "relation": "causalEffect",
+     "reason": "The sentence presents sunscreen use as a reason why vitamin D synthesis is reduced, which asserts a causal link."
+    }
+   }
+  },
+  "hint": "0 of 2 pairs are labelled as in the reference. Labelled differently in the reference: P1, P2. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "decreaseAssociation",
+     "reason": "Sunscreen use is described as protecting against melanoma, which indicates a lower occurrence of melanoma rather than a directed causal mechanism."
+    },
+    "P2": {
+     "relation": "decreaseAssociation",
+     "reason": "The sentence links sunscreen use to reduced vitamin D synthesis, and the hedged 'may be another reason' wording reads as an observed decrease rather than an asserted causal effect."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X7",
+    "kind": "wrong_label",
+    "pair": "P1",
+    "said": [
+     "E1",
+     "causalEffect",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "decreaseAssociation",
+     "E2"
+    ],
+    "reason": "The verb 'protects against' has sunscreen as subject acting directly on melanoma, which follows the directed-action convention.",
+    "status": "fixed",
+    "comment": "The text says sunscreen 'protects against' melanoma, which describes a protective association (reduced risk) rather than a directed action with a stated mechanism, so the annotators recorded decreaseAssociation. The Extractor should not default to causalEffect just because a verb has an agent-like subject; when the wording expresses reduction of a disease or risk without asserting a causal mechanism, use decreaseAssociation."
+   },
+   {
+    "id": "X8",
+    "kind": "wrong_label",
+    "pair": "P2",
+    "said": [
+     "E1",
+     "causalEffect",
+     "E3"
+    ],
+    "reference": [
+     "E1",
+     "decreaseAssociation",
+     "E3"
+    ],
+    "reason": "The sentence presents sunscreen use as a reason why vitamin D synthesis is reduced, which asserts a causal link.",
+    "status": "fixed",
+    "comment": "The reference treats the link as decreaseAssociation because the sentence says vitamin D synthesis is reduced, and the 'may be another reason' hedge marks a correlational or proposed relation rather than a confirmed causal act. The Extractor read 'reason why' as asserting causation, but the annotators record the direction of change (decrease) as the relation, not causation. Hedged, association-style phrasing should map to an association label with the direction indicated."
+   }
+  ]
+ },
+ {
+  "item": "RT0124",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "causalEffect",
+     "reason": "FMP consumption is the subject of the directed action verb 'reduced' acting on the ratio, so causalEffect is recorded from the food to the microbiome measure."
+    }
+   }
+  },
+  "hint": "0 of 1 pairs are labelled as in the reference. Labelled differently in the reference: P1. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "decreaseAssociation",
+     "reason": "FMP consumption is linked to a reduced microbiome ratio, a directional decrease that is not framed as a causal mechanism, and 'reduced' is not among the listed directed-action verbs."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X9",
+    "kind": "wrong_label",
+    "pair": "P1",
+    "said": [
+     "E1",
+     "causalEffect",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "decreaseAssociation",
+     "E2"
+    ],
+    "reason": "FMP consumption is the subject of the directed action verb 'reduced' acting on the ratio, so causalEffect is recorded from the food to the microbiome measure.",
+    "status": "fixed",
+    "comment": "The text describes a decrease in a measured microbiome ratio (reduced ... p<0.05) as an observed association in a comparison of groups, not a mechanism asserting that FMP consumption causes the ratio change. The reference label decreaseAssociation captures a directional statistical change between a food-related factor and a microbiome measure. The Extractor treated the verb 'reduced' as evidence of a causal mechanism, but the sentence reports a result of a comparison with a significance value, so the causal reading is not supported by the text. Reading the verb's grammatical subject as a causal agent is the wrong cue here; the cue should be the statistical reporting context (p-value, 'vs.') indicating association."
+   }
+  ]
+ },
+ {
+  "item": "RT0278",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "causalEffect",
+     "reason": "The verb 'causes' makes Overweight the subject acting on premature morbidity, which is explicit causal wording."
+    },
+    "P2": {
+     "relation": "causalEffect",
+     "reason": "The verb 'causes' makes Overweight the subject acting on mortality, which is explicit causal wording."
+    },
+    "P3": {
+     "relation": "causalEffect",
+     "reason": "The verb 'causes' makes obesity the subject acting on premature morbidity, which is explicit causal wording."
+    },
+    "P4": {
+     "relation": "causalEffect",
+     "reason": "The verb 'causes' makes obesity the subject acting on mortality, which is explicit causal wording."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "RT0049",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "consists",
+     "reason": "Salt is described as added to the cooked wheaten food, so salt is a component of that food."
+    },
+    "P2": {
+     "relation": "consists",
+     "reason": "Salt is described as added to the dried meat, so salt is a component of that food."
+    },
+    "P3": {
+     "relation": "consists",
+     "reason": "Salt is described as added to the milk tea, so salt is a component of that food."
+    }
+   }
+  },
+  "hint": "0 of 3 pairs are labelled as in the reference. Labelled differently in the reference: P1, P2, P3. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "association",
+     "reason": "The sentence says the cooked wheaten food is eaten with much salt added, which links the two foods without describing salt as a component of the food or a health effect."
+    },
+    "P2": {
+     "relation": "association",
+     "reason": "The sentence says the dried meat is eaten with much salt added, a general link between the two foods rather than a component relation or a health effect."
+    },
+    "P3": {
+     "relation": "association",
+     "reason": "The sentence says the milk tea is consumed with much salt added, a general link between the two items rather than a component relation or a health effect."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X10",
+    "kind": "wrong_label",
+    "pair": "P1",
+    "said": [
+     "E3",
+     "consists",
+     "E4"
+    ],
+    "reference": [
+     "E3",
+     "increaseAssociation",
+     "E4"
+    ],
+    "reason": "Salt is described as added to the cooked wheaten food, so salt is a component of that food.",
+    "status": "still wrong",
+    "comment": "The text says the foods are 'added much salt', which describes salt being added to the food as a seasoning or intensifier of consumption, not salt as a constituent part of the wheaten food. The annotators took this as increasing the association (salt is used to boost/season the food), so 'consists' is the wrong relation; the Extractor should map 'added to X' with an emphasis on quantity to increaseAssociation rather than a part-whole relation."
+   },
+   {
+    "id": "X11",
+    "kind": "wrong_label",
+    "pair": "P2",
+    "said": [
+     "E2",
+     "consists",
+     "E4"
+    ],
+    "reference": [
+     "E2",
+     "increaseAssociation",
+     "E4"
+    ],
+    "reason": "Salt is described as added to the dried meat, so salt is a component of that food.",
+    "status": "still wrong",
+    "comment": "The phrase 'all of which are added much salt' applies to the dried meat as well as the other foods, and it describes salt being heavily added (a seasoning/intake pattern) rather than being an ingredient. The reference uses increaseAssociation, so the Extractor should not infer compositional 'consists' from the word 'added'."
+   },
+   {
+    "id": "X12",
+    "kind": "wrong_label",
+    "pair": "P3",
+    "said": [
+     "E1",
+     "consists",
+     "E4"
+    ],
+    "reference": [
+     "E1",
+     "increaseAssociation",
+     "E4"
+    ],
+    "reason": "Salt is described as added to the milk tea, so salt is a component of that food.",
+    "status": "still wrong",
+    "comment": "Same pattern: the sentence is about a large amount of salt being added to each food item in the traditional diet, which the annotators treated as an increased association between the food and salt. 'Added to' alone does not establish that salt is a component of milk tea, so 'consists' is not supported."
+   }
+  ]
+ },
+ {
+  "item": "RT0079",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "NoAssociation",
+     "reason": "The phrase 'regardless of the MeDiet status' indicates that MeDiet status does not change the cardiovascular risk pattern, so no association is asserted."
+    },
+    "P2": {
+     "relation": "association",
+     "reason": "Low MF is reported together with low CRF as a combination linked to the highest cardiovascular risk, with no explicit causal wording or mechanism."
+    },
+    "P3": {
+     "relation": "association",
+     "reason": "Low CRF is reported together with low MF as a combination linked to the highest cardiovascular risk, with no explicit causal wording or mechanism."
+    }
+   }
+  },
+  "hint": "1 of 3 pairs are labelled as in the reference. Labelled differently in the reference: P2, P3. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "NoAssociation",
+     "reason": "The phrase 'regardless of the MeDiet status' indicates that MeDiet status does not change the cardiovascular risk pattern, so no association is asserted."
+    },
+    "P2": {
+     "relation": "increaseAssociation",
+     "reason": "Low MF combined with low CRF is reported as presenting the highest cardiovascular disease risk, so the exposure is linked to increased risk rather than a neutral association."
+    },
+    "P3": {
+     "relation": "increaseAssociation",
+     "reason": "Low CRF combined with low MF is reported as presenting the highest cardiovascular disease risk, so the exposure is linked to increased risk rather than a neutral association."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X13",
+    "kind": "wrong_label",
+    "pair": "P2",
+    "said": [
+     "E1",
+     "association",
+     "E3"
+    ],
+    "reference": [
+     "E1",
+     "increaseAssociation",
+     "E3"
+    ],
+    "reason": "Low MF is reported together with low CRF as a combination linked to the highest cardiovascular risk, with no explicit causal wording or mechanism.",
+    "status": "fixed",
+    "comment": "The text says the combination of low MF and low CRF 'presented the highest cardiovascular disease risk', so the pair is linked to a higher disease risk, which the annotators encoded as increaseAssociation. The Extractor read the absence of explicit causal wording as grounds for a generic association label, but 'highest ... risk' is itself a directional increase statement. Treat phrases describing elevated risk or highest risk as increase relations even without causal language."
+   },
+   {
+    "id": "X14",
+    "kind": "wrong_label",
+    "pair": "P3",
+    "said": [
+     "E2",
+     "association",
+     "E3"
+    ],
+    "reference": [
+     "E2",
+     "increaseAssociation",
+     "E3"
+    ],
+    "reason": "Low CRF is reported together with low MF as a combination linked to the highest cardiovascular risk, with no explicit causal wording or mechanism.",
+    "status": "fixed",
+    "comment": "The same sentence gives the same direction for low CRF with cardiovascular disease: the combination with low MF carries the highest risk, so the relation is an increase, not a neutral association. The Extractor's reasoning that there is no mechanism is not a basis for the generic label; the annotators mark directional risk statements as increaseAssociation whether or not a mechanism is named."
+   }
+  ]
+ },
+ {
+  "item": "RT0168",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "positiveCorrelation",
+     "reason": "The sentence explicitly reports a significant positive relation between plasma PCB concentrations and serum TG levels."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "RT0216",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "causalEffect",
+     "reason": "Probiotics is the subject of the directed verb 'improve', which takes glycemic profile as its object."
+    },
+    "P2": {
+     "relation": "causalEffect",
+     "reason": "Probiotics is the subject of 'improve', and the lipid profile is among its objects."
+    },
+    "P3": {
+     "relation": "causalEffect",
+     "reason": "Probiotics is the subject of 'improve', and weight loss is its direct object."
+    },
+    "P4": {
+     "relation": "Unrelated",
+     "reason": "'Weight' appears only as part of the object 'weight loss' and is not a separate target of the action."
+    },
+    "P5": {
+     "relation": "Unrelated",
+     "reason": "Gut dysbiosis amelioration is described 'in parallel' rather than as an effect of probiotics."
+    },
+    "P6": {
+     "relation": "association",
+     "reason": "The diet is the intervention context and weight loss is a health outcome, with no explicit causal verb linking them."
+    },
+    "P7": {
+     "relation": "association",
+     "reason": "The hypocaloric diet is the intervention context for weight, a health-related outcome, with no explicit causal verb."
+    },
+    "P8": {
+     "relation": "Unrelated",
+     "reason": "The diet and gut dysbiosis are not linked by any relational wording in the sentence."
+    }
+   }
+  },
+  "hint": "1 of 8 pairs are labelled as in the reference. Labelled differently in the reference: P1, P2, P3, P4, P5, P7, P8. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "decreaseAssociation",
+     "reason": "Probiotics, as subject of 'improve', are linked to an improved glycemic profile, read as a decrease in glycemic markers."
+    },
+    "P2": {
+     "relation": "decreaseAssociation",
+     "reason": "Probiotics are linked to an improved lipid profile, read as a decrease in lipid markers."
+    },
+    "P3": {
+     "relation": "increaseAssociation",
+     "reason": "Probiotics are linked to improved weight loss, read as an increase in weight loss."
+    },
+    "P4": {
+     "relation": "association",
+     "reason": "'Weight' is named alongside weight loss as an outcome of the probiotic intervention, without a separate causal verb."
+    },
+    "P5": {
+     "relation": "decreaseAssociation",
+     "reason": "Probiotics are described as ameliorating gut dysbiosis, read as a reduction in dysbiosis."
+    },
+    "P6": {
+     "relation": "association",
+     "reason": "The hypocaloric diet is the intervention context and weight loss is a health outcome, with no explicit causal verb."
+    },
+    "P7": {
+     "relation": "decreaseAssociation",
+     "reason": "A hypocaloric diet is the intervention context for weight, and its expected effect is a weight reduction."
+    },
+    "P8": {
+     "relation": "association",
+     "reason": "The diet and the amelioration of gut dysbiosis are described as occurring in parallel, so they are associated rather than unrelated."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X15",
+    "kind": "wrong_label",
+    "pair": "P1",
+    "said": [
+     "E1",
+     "causalEffect",
+     "E5"
+    ],
+    "reference": [
+     "E1",
+     "association",
+     "E5"
+    ],
+    "reason": "Probiotics is the subject of the directed verb 'improve', which takes glycemic profile as its object.",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X16",
+    "kind": "wrong_label",
+    "pair": "P2",
+    "said": [
+     "E1",
+     "causalEffect",
+     "E6"
+    ],
+    "reference": [
+     "E1",
+     "association",
+     "E6"
+    ],
+    "reason": "Probiotics is the subject of 'improve', and the lipid profile is among its objects.",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X17",
+    "kind": "wrong_label",
+    "pair": "P3",
+    "said": [
+     "E1",
+     "causalEffect",
+     "E4"
+    ],
+    "reference": [
+     "E1",
+     "association",
+     "E4"
+    ],
+    "reason": "Probiotics is the subject of 'improve', and weight loss is its direct object.",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X18",
+    "kind": "wrong_label",
+    "pair": "P4",
+    "said": [
+     "E1",
+     "Unrelated",
+     "E3"
+    ],
+    "reference": [
+     "E1",
+     "decreaseAssociation",
+     "E3"
+    ],
+    "reason": "'Weight' appears only as part of the object 'weight loss' and is not a separate target of the action.",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X19",
+    "kind": "wrong_label",
+    "pair": "P5",
+    "said": [
+     "E1",
+     "Unrelated",
+     "E7"
+    ],
+    "reference": [
+     "E1",
+     "association",
+     "E7"
+    ],
+    "reason": "Gut dysbiosis amelioration is described 'in parallel' rather than as an effect of probiotics.",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X20",
+    "kind": "wrong_label",
+    "pair": "P7",
+    "said": [
+     "E2",
+     "association",
+     "E3"
+    ],
+    "reference": [
+     "E2",
+     "decreaseAssociation",
+     "E3"
+    ],
+    "reason": "The hypocaloric diet is the intervention context for weight, a health-related outcome, with no explicit causal verb.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X21",
+    "kind": "wrong_label",
+    "pair": "P8",
+    "said": [
+     "E2",
+     "Unrelated",
+     "E7"
+    ],
+    "reference": [
+     "E2",
+     "causalEffect",
+     "E7"
+    ],
+    "reason": "The diet and gut dysbiosis are not linked by any relational wording in the sentence.",
+    "status": "still wrong",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "RT0154",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "causalEffect",
+     "reason": "The verb 'cause' has fructose as subject and glucose intolerance as the outcome, so it is a directed causal relation."
+    },
+    "P2": {
+     "relation": "causalEffect",
+     "reason": "The verb 'cause' has fructose as subject and dyslipidemia as the outcome, so it is a directed causal relation."
+    },
+    "P3": {
+     "relation": "causalEffect",
+     "reason": "The verb 'cause' has fructose as subject and insulin resistance as the outcome, so it is a directed causal relation."
+    },
+    "P4": {
+     "relation": "causalEffect",
+     "reason": "The verb 'cause' has fructose as subject and hypertension as the outcome, so it is a directed causal relation."
+    },
+    "P5": {
+     "relation": "causalEffect",
+     "reason": "The verb 'cause' has fructose as subject and fatty liver as the outcome, so it is a directed causal relation."
+    },
+    "P6": {
+     "relation": "causalEffect",
+     "reason": "Fructose is said to cause the features of MeS, so the causal wording extends to the syndrome as a whole."
+    },
+    "P7": {
+     "relation": "consists",
+     "reason": "The 'including' list shows insulin resistance as one component of the features of MeS."
+    },
+    "P8": {
+     "relation": "consists",
+     "reason": "The 'including' list shows dyslipidemia as one component of the features of MeS."
+    },
+    "P9": {
+     "relation": "consists",
+     "reason": "The 'including' list shows glucose intolerance as one component of the features of MeS."
+    },
+    "P10": {
+     "relation": "consists",
+     "reason": "The 'including' list shows hypertension as one component of the features of MeS."
+    },
+    "P11": {
+     "relation": "consists",
+     "reason": "The 'including' list shows fatty liver as one component of the features of MeS."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "RT0012",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "causalEffect",
+     "reason": "The 'influence of chemical exposure on' wording gives a directed action from the exposure to intrauterine growth retardation."
+    },
+    "P2": {
+     "relation": "causalEffect",
+     "reason": "The same 'influence of' wording applies to chemical exposure and low birth weight."
+    },
+    "P3": {
+     "relation": "causalEffect",
+     "reason": "The same 'influence of' wording applies to chemical exposure and prematurity."
+    },
+    "P4": {
+     "relation": "association",
+     "reason": "Intrauterine growth retardation is described only as a documented risk factor for obesity, with no explicit causal wording."
+    },
+    "P5": {
+     "relation": "association",
+     "reason": "Low birth weight is described only as a documented risk factor for obesity, with no explicit causal wording."
+    },
+    "P6": {
+     "relation": "association",
+     "reason": "Prematurity is described only as a documented risk factor for obesity, with no explicit causal wording."
+    }
+   }
+  },
+  "hint": "3 of 6 pairs are labelled as in the reference. Labelled differently in the reference: P1, P2, P3. Choose again for those pairs and keep the others.",
+  "second": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "association",
+     "reason": "The influence is only stated as a documented finding in a nominal phrase, with no directed causal verb or asserted mechanism, so it is recorded as association."
+    },
+    "P2": {
+     "relation": "association",
+     "reason": "The same nominal 'influence of ... on' wording documents a link between chemical exposure and low birth weight without asserting causation."
+    },
+    "P3": {
+     "relation": "association",
+     "reason": "The same nominal 'influence of ... on' wording documents a link between chemical exposure and prematurity without asserting causation."
+    },
+    "P4": {
+     "relation": "association",
+     "reason": "Intrauterine growth retardation is described only as a documented risk factor for obesity, with no explicit causal wording."
+    },
+    "P5": {
+     "relation": "association",
+     "reason": "Low birth weight is described only as a documented risk factor for obesity, with no explicit causal wording."
+    },
+    "P6": {
+     "relation": "association",
+     "reason": "Prematurity is described only as a documented risk factor for obesity, with no explicit causal wording."
+    }
+   }
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X22",
+    "kind": "wrong_label",
+    "pair": "P1",
+    "said": [
+     "E1",
+     "causalEffect",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "association",
+     "E2"
+    ],
+    "reason": "The 'influence of chemical exposure on' wording gives a directed action from the exposure to intrauterine growth retardation.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X23",
+    "kind": "wrong_label",
+    "pair": "P2",
+    "said": [
+     "E1",
+     "causalEffect",
+     "E3"
+    ],
+    "reference": [
+     "E1",
+     "association",
+     "E3"
+    ],
+    "reason": "The same 'influence of' wording applies to chemical exposure and low birth weight.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X24",
+    "kind": "wrong_label",
+    "pair": "P3",
+    "said": [
+     "E1",
+     "causalEffect",
+     "E4"
+    ],
+    "reference": [
+     "E1",
+     "association",
+     "E4"
+    ],
+    "reason": "The same 'influence of' wording applies to chemical exposure and prematurity.",
+    "status": "fixed",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "RT0247",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "association",
+     "reason": "The sentence says phosphatidylcholines were identified as biological indicators of postpartum metabolic disease, which is an association without a causal verb or directional result."
+    },
+    "P2": {
+     "relation": "association",
+     "reason": "PC is the abbreviation of the same metabolite class, described as a biological indicator of postpartum metabolic disease, so the relation is association."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "RT0279",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "consists",
+     "reason": "Insulin resistance is described as included within host metabolism, so host metabolism is the whole and insulin resistance the part."
+    },
+    "P2": {
+     "relation": "causalEffect",
+     "reason": "The sentence explicitly states a causal link between the gut microbiome and obesity."
+    },
+    "P3": {
+     "relation": "causalEffect",
+     "reason": "The explicit causal link between the gut microbiome and the metabolic system extends to insulin resistance, which is included in host metabolism."
+    },
+    "P4": {
+     "relation": "causalEffect",
+     "reason": "The sentence explicitly states a causal link between the gut microbiome and host metabolism."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "RT0118",
+  "first": {
+   "relations": [],
+   "labels": {
+    "P1": {
+     "relation": "consists",
+     "reason": "Bloating is listed as an example of gas-related symptoms, so the symptom category contains it."
+    },
+    "P2": {
+     "relation": "consists",
+     "reason": "Abdominal distension is listed as one of the gas-related symptoms, so the category contains it."
+    },
+    "P3": {
+     "relation": "consists",
+     "reason": "Excessive flatulence is listed as one of the gas-related symptoms, so the category contains it."
+    },
+    "P4": {
+     "relation": "causalEffect",
+     "reason": "The subject symptoms are said to be able to significantly affect well-being, a directed action verb."
+    },
+    "P5": {
+     "relation": "causalEffect",
+     "reason": "The subject symptoms are said to be able to significantly affect quality of life, a directed action verb."
+    },
+    "P6": {
+     "relation": "causalEffect",
+     "reason": "Bloating is one of the listed symptoms in the subject phrase, which is said to affect well-being."
+    },
+    "P7": {
+     "relation": "causalEffect",
+     "reason": "Bloating is one of the listed symptoms in the subject phrase, which is said to affect quality of life."
+    },
+    "P8": {
+     "relation": "causalEffect",
+     "reason": "Abdominal distension is one of the listed symptoms in the subject phrase, which is said to affect well-being."
+    },
+    "P9": {
+     "relation": "causalEffect",
+     "reason": "Abdominal distension is one of the listed symptoms in the subject phrase, which is said to affect quality of life."
+    },
+    "P10": {
+     "relation": "causalEffect",
+     "reason": "Excessive flatulence is one of the listed symptoms in the subject phrase, which is said to affect well-being."
+    },
+    "P11": {
+     "relation": "causalEffect",
+     "reason": "Excessive flatulence is one of the listed symptoms in the subject phrase, which is said to affect quality of life."
+    }
+   }
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ }
+]

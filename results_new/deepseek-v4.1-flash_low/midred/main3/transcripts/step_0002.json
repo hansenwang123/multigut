@@ -1,0 +1,444 @@
+[
+ {
+  "item": "tr01005",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "connecting",
+     "tail": "E1",
+     "reason": "The sentence reports a lower frequency of gallstones in H. pylori-eradicated versus H. pylori-positive subjects, a neutral association rather than explicit causation."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00822",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "connecting",
+     "tail": "E1",
+     "reason": "The sentence states only a correlation between H. pylori and ulcer recurrences, not direct causation of ulcer."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr01535",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "pathogen",
+     "tail": "E1",
+     "reason": "The sentence explicitly states that the renal abscess is caused by Klebsiella pneumoniae."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr01279",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The sentence states a close relationship/association between the infection and atherosclerosis, not explicit causation."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr01411",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "connecting",
+     "tail": "E1",
+     "reason": "C difficile is neutrally described as associated with leukemoid reaction, not as its pathogen."
+    },
+    {
+     "head": "E2",
+     "relation": "connecting",
+     "tail": "E3",
+     "reason": "C difficile infection is mentioned only in the context of AIDS patients, a neutral association."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "1 of your 2 relations are in the reference.\nNot in the reference, in either direction: E2 -[connecting]-> E3.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "connecting",
+     "tail": "E1",
+     "reason": "C difficile is described as associated with leukemoid reaction, a neutral association rather than direct causation."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X1",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "connecting",
+     "E3"
+    ],
+    "reference": null,
+    "reason": "C difficile infection is mentioned only in the context of AIDS patients, a neutral association.",
+    "status": "fixed",
+    "comment": "The phrase \"in AIDS patients\" modifies the whole clause about the described cases of leukemoid reaction, not a link between C difficile and AIDS; \"associated with\" attaches C difficile infection to leukemoid reaction, and AIDS only supplies the patient population. The Extractor treated mere co-occurrence in one sentence as evidence of a relation, but the annotators follow the convention that a disease mentioned only as the background population/context of a finding is not related to the other entities in the sentence."
+   }
+  ]
+ },
+ {
+  "item": "tr00422",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "H. pylori is used as a direct modifier of peptic ulcer disease, licensing pathogen."
+    },
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E3",
+     "reason": "Dyspepsia is linked to H. pylori only indirectly through H. pylori-related peptic ulcer disease."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "0 of your 2 relations are in the reference.\nNot in the reference, in either direction: E1 -[connecting]-> E3.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[pathogen]-> E2.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "H. pylori is linked to peptic ulcer disease only as an associated/related condition, not explicit causation."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X2",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "connecting",
+     "E3"
+    ],
+    "reference": null,
+    "reason": "Dyspepsia is linked to H. pylori only indirectly through H. pylori-related peptic ulcer disease.",
+    "status": "fixed",
+    "comment": "In the text, dyspepsia is only a presenting feature of the H. pylori-related peptic ulcer disease group, not something directly related to H. pylori; the Extractor inferred a link through the intermediate disease E2 instead of requiring an explicit relation between E1 and E3. The reference therefore records no relation between H. pylori and dyspepsia, reflecting the convention that only relations stated or directly expressed in the sentence are annotated."
+   },
+   {
+    "id": "X3",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "pathogen",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "connecting",
+     "E2"
+    ],
+    "reason": "H. pylori is used as a direct modifier of peptic ulcer disease, licensing pathogen.",
+    "status": "fixed",
+    "comment": "The phrase 'H. pylori-related peptic ulcer diseases' directly connects H. pylori to peptic ulcer, but the relation is expressed only as a modifier/association ('-related'), not as an explicit pathogenicity claim. The reference uses the generic connecting relation here; the Extractor's 'pathogen' label imports domain knowledge rather than following the surface form of the text."
+   }
+  ]
+ },
+ {
+  "item": "dv00079",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "C. difficile is said to affect virtually all cases of pseudomembranous colitis, a neutral association rather than explicit causation of the disease."
+    },
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E3",
+     "reason": "C. difficile is linked to antibiotic-associated diarrhea only through affecting a proportion of cases, indicating association/frequency."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "1 of your 2 relations are in the reference.\nNot in the reference, in either direction: E1 -[connecting]-> E3.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "C. difficile is linked to pseudomembranous colitis through causing intestinal infection and affecting nearly all cases, which the dataset treats as a neutral association rather than explicit pathogen attribution."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X4",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "connecting",
+     "E3"
+    ],
+    "reference": null,
+    "reason": "C. difficile is linked to antibiotic-associated diarrhea only through affecting a proportion of cases, indicating association/frequency.",
+    "status": "fixed",
+    "comment": "The sentence does mention that C. difficile affects up to 20% of cases of antibiotic-associated diarrhea, so the Extractor was not inventing the co-occurrence; however, the reference records no relation between E1 and E3, which looks like an annotator convention that a disease mentioned only inside a quantified proportion/“cases of” phrase is not linked to the bacterium in this annotation. The Extractor over-inferred a direct relation from frequency/association wording rather than treating the explicit “affecting virtually all cases of pseudomembranous colitis” as the only relation to record."
+   }
+  ]
+ },
+ {
+  "item": "tr00500",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The sentence reports increased antibody levels to H. pylori in people who more often report abdominal pain, a neutral association rather than explicit causation."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "dv00109",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The sentence explicitly calls Helicobacter pylori the most important cause of gastritis."
+    },
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E3",
+     "reason": "The sentence explicitly calls Helicobacter pylori the most important cause of peptic ulcer."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr01015",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The sentence states an association between H. pylori infection and cerebral ischemia, not direct causation."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr01281",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The sentence reports H. pylori infection as present in duodenal ulcers, a neutral presence/association link rather than explicitly causing the disease."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00211",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "connecting",
+     "tail": "E1",
+     "reason": "The sentence reports higher H. pylori prevalence in relatives of gastric adenocarcinoma patients, a neutral association rather than explicit causation."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00966",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The sentence states that C pneumoniae induces trophoblast dysfunction, explicitly attributing the disease to the bacterium."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00900",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "connecting",
+     "tail": "E1",
+     "reason": "The sentence says nephrotic syndrome developed following MRSA infection, a temporal/association link rather than explicit causation of the disease itself."
+    },
+    {
+     "head": "E2",
+     "relation": "connecting",
+     "tail": "E3",
+     "reason": "MRSA infection is described in a patient with A amyloidosis, a neutral co-occurrence context without explicit causation."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "1 of your 2 relations are in the reference.\nNot in the reference, in either direction: E2 -[connecting]-> E3.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "connecting",
+     "tail": "E1",
+     "reason": "Nephrotic syndrome is described as following MRSA infection, indicating an association rather than explicit causation of the disease itself."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X5",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "connecting",
+     "E3"
+    ],
+    "reference": null,
+    "reason": "MRSA infection is described in a patient with A amyloidosis, a neutral co-occurrence context without explicit causation.",
+    "status": "fixed",
+    "comment": "The text mentions MRSA infection and A amyloidosis only as separate background facts in the same sentence; the amyloidosis is the patient's underlying condition, not something explicitly connected to MRSA. The Extractor wrongly treated co-occurrence as a relation, whereas the reference records no relation without an explicit linking cue."
+   }
+  ]
+ },
+ {
+  "item": "tr00159",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "Serological response indicates increased risk, a neutral risk association."
+    },
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E3",
+     "reason": "Serological response indicates increased risk, a neutral risk association."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00305",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "Bartonella directly modifies osteomyelitis as the diagnosed infection, explicitly naming the bacterium as the cause."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ }
+]

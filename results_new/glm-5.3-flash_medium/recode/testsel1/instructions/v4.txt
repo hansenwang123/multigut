@@ -1,0 +1,42 @@
+# Task
+Single sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.
+
+# Entity types
+- diseasePhenotype
+- foodRelated
+- metabolites
+- microbiome
+- dietMethod
+- proteinEnzyme
+- geneSNP
+- unsureCoDiet
+
+# Relation types
+- association
+- consists
+- causalEffect
+- decreaseAssociation
+- increaseAssociation
+- Unrelated
+- NoAssociation
+- positiveCorrelation
+- negativeCorrelation
+- substitution
+
+# How to decide: general method
+- First decide whether the sentence asserts a relation between the pair at all; only then pick the type.
+- Encode the direction of change stated in the text: if one entity is described as increasing, rising, or being higher, use increaseAssociation; if it is described as decreasing, falling, suppressed, reduced, disrupted, impaired, or lost, use decreaseAssociation — never plain association or causalEffect when the effect on the target is a lowering or impairment.
+- A merely correlational trigger ('is related to', 'is associated with') stays association even when the correlated quantity is described as higher or lower; use increaseAssociation/decreaseAssociation only when the text asserts that one entity raises or lowers the other, or when the paired entity itself is explicitly described as increased or decreased ('increased satiety'). Reserve positiveCorrelation and negativeCorrelation for text that explicitly frames the relation as a positive or negative correlation between two variables. The stated direction applies even when the modifier ('lower', 'higher') is part of a longer mention and the pair is given with the bare entity inside it.
+- causalEffect for an explicitly asserted cause that produces or raises a distinct outcome, and for causal or influence verbs (affect, influence, alter, stimulate, 'effect on', converts) even when no direction is stated or the statement is hedged ('could be influenced by'); hedging does not downgrade the type. Wording like 'results in dysfunction/disruption/impairment' is decreaseAssociation, not causalEffect. increaseAssociation/decreaseAssociation are only for a stated rise or fall of the entity's own level, not for verbs acting on a process.
+- Hypothetical, conditional, or hedged statements ('may be not enough to prevent', 'if X is not reduced') assert no effect: use NoAssociation, not causalEffect.
+- Do not invent causal readings from your own inference ('indicating a causal interaction'); the label follows the words in the sentence.
+- A 'leading to' construction links every upstream entity in the chain to the downstream outcomes; do not read each clause in isolation.
+
+# How to decide: conventions of this dataset
+- A statement that one entity is essential for, or merely related/partly related to, another is plain association, not causalEffect. Mechanistic verbs embedded inside an 'is associated with' framing belong to the associated role, not to a direct effect of the entity: label association.
+- A negated or insufficient explanation ('cannot be completely explained by') and a statement that a relation holds 'independently of' an entity assert no relationship with that entity: use NoAssociation, not association and not Unrelated. Unrelated is only for pairs that are not meaningfully discussed at all.
+- consists covers constitutive and component relations: a diet or nutrient richness 'based on the consumption of' a list of foods makes every listed food a consists partner of the richness entity; 'X is the organ in which Y occurs' is also consists. 'X is found in Y' and a substance 'contained as an excipient/ingredient' in a product are also consists (the container consists of the contained). Distribute list relations to every conjunct without demanding a separate clause per item. An 'including' or 'e.g.' enumeration makes every listed item a consists partner of the enumerated entity. Definitional or diagnostic criteria ('defined on the basis of') are association, not consists.
+- A food listed as consumed in low amounts within a diet description is a decreaseAssociation with that diet, not consists.
+- Population-level statements that a factor is a force 'spreading' a disease are increaseAssociation, not causalEffect. For a diet intervention: a broad efficacy claim ('is a good treatment for' a condition) is association, while explicit outcome-change verbs tied to the intervention (restore, improve, correct) are causalEffect regardless of direction; a head-to-head comparison of two diets as alternatives is substitution.
+- When a sentence mentions both a decreasing entity and an increasing entity, match each pair to the trend stated for that entity (decreasing levels → decreaseAssociation, increasing rates → increaseAssociation), even when the sentence says they are only 'partly related' to shared factors.
+- A substring contained inside a longer marked mention counts as a mention in its own right; annotate its pairs independently with the same relation as the full mention.

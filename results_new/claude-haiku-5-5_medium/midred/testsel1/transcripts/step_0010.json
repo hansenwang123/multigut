@@ -1,0 +1,405 @@
+[
+ {
+  "item": "tr01060",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The sentence states a causal relationship between H. pylori infection and gastric cancer, so H. pylori is recorded as causing this disease."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "0 of your 1 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[pathogen]-> E2.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The sentence states a strong causal relationship between H. pylori infection and gastric cancer, so H. pylori is recorded as causing this disease."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X1",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "pathogen",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "connecting",
+     "E2"
+    ],
+    "reason": "The sentence states a causal relationship between H. pylori infection and gastric cancer, so H. pylori is recorded as causing this disease.",
+    "status": "still wrong",
+    "comment": "The sentence describes a causal association established by epidemiological studies, but the annotators record it under the generic 'connecting' relation rather than a specific causal-agent label like 'pathogen'. The text itself does not name the bacterium as the pathogen of the cancer; it only states a 'causal relationship' between infection and cancer. The Extractor should map a stated causal link between an agent and a disease to 'connecting' when no more specific relation (such as pathogen-of-disease) is explicitly asserted in the wording. Since the hint did not change the answer, the Extractor should also treat the generic 'causal relationship' phrasing as a cue for 'connecting' rather than inferring a finer-grained relation."
+   }
+  ]
+ },
+ {
+  "item": "tr01443",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The bacterium is said to be 'implicated in' colorectal cancer, a vague role that the conventions record as connecting rather than pathogen."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr01572",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "connecting",
+     "tail": "E1",
+     "reason": "H. pylori is named as present in patients with antral gastritis, an association only; the etiology claim concerns duodenal ulcer, which is not a marked entity."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr01004",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "connecting",
+     "tail": "E3",
+     "reason": "Persistent H. pylori infection is named as a significant risk factor for developing gastric cancer, which is a risk-factor link, not a direct causal 'pathogen' link."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "1 of your 1 relations are in the reference.\nThe reference has 1 relation(s) you did not report. Their head entities: E2 \"H. pylori\" (Bacteria).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "connecting",
+     "tail": "E3",
+     "reason": "Persistent H. pylori infection is named as a significant risk factor for developing gastric cancer, which is a risk-factor link rather than a direct causal pathogen link."
+    },
+    {
+     "head": "E2",
+     "relation": "connecting",
+     "tail": "E1",
+     "reason": "H. pylori infection is reported as a finding in patients with peptic ulcer disease, which links the bacterium to that disease without stating it causes it."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X2",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "connecting",
+     "E1"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The reference relation is a connecting link, not a causal claim. The sentence opens with 'In patients with peptic ulcer diseases', which defines the study population, and H. pylori is the infection examined within that population. The annotators appear to link a bacterium to the disease that frames its sentence, even though the text never says H. pylori causes peptic ulcers. The Extractor should look for a disease that defines the population in which a listed entity is studied, and record a connecting relation for it, rather than requiring an explicit causal statement."
+   }
+  ]
+ },
+ {
+  "item": "tr00862",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The text explicitly says H. pylori induces gastric inflammation (\"H. pylori-induced gastric inflammation\")."
+    },
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E3",
+     "reason": "Gastric cancer is named as a studied outcome in the mechanisms of H. pylori-induced disease, but the sentence does not state outright that H. pylori causes it."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "1 of your 2 relations are in the reference.\nNot in the reference, in either direction: E1 -[connecting]-> E3.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The text says H. pylori induces gastric inflammation (\"H. pylori-induced gastric inflammation\"), so the bacterium is the causal agent of that disease."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X3",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "connecting",
+     "E3"
+    ],
+    "reference": null,
+    "reason": "Gastric cancer is named as a studied outcome in the mechanisms of H. pylori-induced disease, but the sentence does not state outright that H. pylori causes it.",
+    "status": "fixed",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "tr00343",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "connecting",
+     "tail": "E1",
+     "reason": "The sentence reports an association between higher carriage of S. aureus and allergic rhinitis, which is recorded as connecting rather than pathogen."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr01196",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The sentence describes reinforcing the connection between P. gingivalis and atherosclerosis, an association rather than a stated causal agent role."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00632",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "pathogen",
+     "tail": "E1",
+     "reason": "The text states that the ulceration is induced by H. pylori, which explicitly links the bacterium as causing the disease."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr01294",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "connecting",
+     "tail": "E1",
+     "reason": "The sentence studies severe blunt trauma patients who have C. difficile infection, an association without any stated causal link, so it is connecting rather than pathogen."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00436",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "pathogen",
+     "tail": "E1",
+     "reason": "The sentence states that S. aureus has been reported as the most common pathogen in non-tropical pyomyositis, so it is the causal agent of that disease."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00387",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "H. pylori colonization is reported as significantly associated with DU, which is an association rather than a causal pathogen link."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr01333",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The text names the disease as C. difficile diarrhea, an infection caused by this bacterium, so the bacterium is its agent."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00490",
+  "first": {
+   "relations": [],
+   "labels": {}
+  },
+  "hint": "0 of your 0 relations are in the reference.\nThe reference has 1 relation(s) you did not report. Their head entities: E1 \"E. cloacae\" (Bacteria).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The sentence links E. cloacae to VAP through a mortality figure for E. cloacae VAP, which shows association only, not an explicit causal or agent statement."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X4",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "pathogen",
+     "E2"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text states that E. cloacae (Bacteria) is the organism associated with VAP (Disease) in the phrase 'E. cloacae VAP mortality', so the pathogen relation holds: the bacterium causes the disease. The Extractor failed to report it, and even after a hint it still did not produce the relation. Its reasoning likely treated the adjacency as an unrelated modifier, but in this clinical-outcome phrasing the bacterium-to-disease link is the intended pathogen relation. The annotators appear to record a pathogen link whenever a bacterium is directly named as the cause of a disease in a noun phrase, even when the disease is being used as the context for a mortality statistic."
+   }
+  ]
+ },
+ {
+  "item": "tr00695",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The sentence describes an association between H. pylori infection and ITP, which is recorded as connecting rather than pathogen."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr01524",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The text states H. pylori is accepted as a pathogenetic agent in chronic active gastritis."
+    },
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E3",
+     "reason": "H. pylori is described as strongly associated with ulcer disease, which is an association, not a stated causal agent."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00347",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The sentence says Pseudomonas aeruginosa is a common organism associated with bacterial keratitis, which is an association, so it is recorded as connecting rather than pathogen."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ }
+]

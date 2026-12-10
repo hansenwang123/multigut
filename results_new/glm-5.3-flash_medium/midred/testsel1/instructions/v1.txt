@@ -1,0 +1,23 @@
+# Task
+Single sentences from PubMed abstracts that mention bacteria and diseases. You are given one sentence of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.
+
+# Entity types
+- Bacteria
+- Disease
+
+# Relation types
+- pathogen
+- connecting
+- contrasting
+
+# Permitted combinations (head type -> tail type: relation types)
+- Bacteria -> Disease: pathogen / connecting / contrasting
+No other combination is ever recorded.
+
+# How to decide: general method
+Record a relation only when the sentence states or clearly implies an interaction between the two entities; mere co-occurrence in a study design, population description or list of measured groups is not a relation. The relation type labels the semantic link between the entities, not the rhetorical framing of the sentence.
+
+# How to decide: conventions of this dataset
+Default to 'connecting' for any stated association between a bacterium and a disease: isolation from lesions or patients, risk factors, statistical associations (odds ratios, prevalence comparisons), eradication or treatment effects, 'plays a role in', 'associated with', 'evidence for ... with'.
+Use 'pathogen' only when the sentence explicitly asserts that the bacterium causes the disease with direct causal language (e.g. causes, induces, is the pathogen of).
+'Contrasting' is rare: use it only for an explicit contrast stated between the two entities themselves, never for a contrast between study groups or between a bacterium's effect and an expectation.

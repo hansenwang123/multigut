@@ -1,0 +1,360 @@
+{
+  "versions": [
+    {
+      "version": 0,
+      "text": "# Task\nParagraphs from articles on the human microbiome. You are given a paragraph of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- Disease\n- Species\n- Chemical\n- Cellline\n- Gene\n- Mutation\n\n# Relation types\n- None\n- affects\n- Associated_with\n- part_of\n- increase\n- Location_of\n- causes\n- decrease\n- start\n- experiences\n- improve\n- Interacts_with\n- possible\n- worsen\n- prevents\n- Marker/Mechanism\n- Physically_related_to\n- Negative_correlation\n- treats\n- complicates\n- presence\n- stop\n- reveals\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n(Nothing has been learned yet.)",
+      "step": 0,
+      "analysis": "generated from the dataset spec",
+      "changes": [],
+      "valid": {
+        "task": "classify",
+        "items": 48,
+        "score": 0.6233,
+        "macro_f1": 0.5286,
+        "metric": "accuracy",
+        "accuracy": 0.6233,
+        "correct": 316,
+        "pairs": 507,
+        "summary": "accuracy 0.623 (316 of 507 pairs), macro-F1 0.529",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "version": 1,
+      "text": "# Task\nParagraphs from articles on the human microbiome. You are given a paragraph of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- Disease\n- Species\n- Chemical\n- Cellline\n- Gene\n- Mutation\n\n# Relation types\n- None\n- affects\n- Associated_with\n- part_of\n- increase\n- Location_of\n- causes\n- decrease\n- start\n- experiences\n- improve\n- Interacts_with\n- possible\n- worsen\n- prevents\n- Marker/Mechanism\n- Physically_related_to\n- Negative_correlation\n- treats\n- complicates\n- presence\n- stop\n- reveals\n\n# How to decide: general method\nJudge each pair only from the clause in which both mentions occur: do not transfer a relation to a co-referent mention elsewhere, and do not infer relations from titles, compound noun phrases that modify a mention, or outside knowledge; if the clause does not assert the relation, record None. Follow the stated direction: the entity that modulates, causes or degrades is the source; 'X caused by Y' with an elevation of X is increase Y→X, and a disease impairing degradation of a chemical is decrease.\n\n# How to decide: conventions of this dataset\nStatements of a species or chemical producing, forming or releasing another chemical (including fermentation releasing SCFAs) are start, not increase. Hedged or indirect statements take weaker labels: 'plays an important role in', 'involved in' or 'promote the occurrence of' → possible, 'driver of' → Associated_with, 'act as' or 'function in' → Associated_with, and 'deleterious effects in ... progression' → complicates.",
+      "step": 1,
+      "analysis": "The dominant error is mislabelling production or release of a chemical as increase instead of start (11 errors). Second, the Extractor propagates relations across co-referent mentions, titles, noun-phrase modifiers, and outside knowledge, producing spurious edges (about 11 errors). Third, hedged or indirect role statements are upgraded to stronger labels (about 7 errors). Directional errors and condition-name modifiers (e.g. 'insulin resistance') are less frequent but still systematic. The three statements below target these top patterns.",
+      "changes": [
+        {
+          "change": "Added a general-method statement requiring each pair to be judged from its own clause, forbidding transfer to co-referents elsewhere and inference from titles, compound modifiers, or outside knowledge; otherwise None.",
+          "why": "Addresses X2, X4, X6, X8, X9, X10, X11, X12, X14, X16, X42, where relations were over-propagated or inferred from titles/modifiers/background."
+        },
+        {
+          "change": "Added a general-method statement on following the stated direction, including the special cases of 'X caused by Y' with elevation and disease-impaired degradation.",
+          "why": "Addresses X1, X5, X18, X40, X41, where the source or the direction of increase/decrease was taken from surface order or downstream accumulation rather than the clause's stated subject."
+        },
+        {
+          "change": "Added a dataset-convention statement that production/formation/release of a chemical is start not increase, and that hedged or indirect role statements take weaker labels (possible, Associated_with, complicates).",
+          "why": "Addresses X7, X13, X15, X19, X20, X22, X23, X24, X25, X27, X28, X29, X30, X32, X33, X34, X36, X37, where production was called increase and hedged roles were upgraded to stronger relations."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 48,
+        "score": 0.6607,
+        "macro_f1": 0.5602,
+        "metric": "accuracy",
+        "accuracy": 0.6607,
+        "correct": 335,
+        "pairs": 507,
+        "summary": "accuracy 0.661 (335 of 507 pairs), macro-F1 0.560",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "version": 2,
+      "text": "# Task\nParagraphs from articles on the human microbiome. You are given a paragraph of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- Disease\n- Species\n- Chemical\n- Cellline\n- Gene\n- Mutation\n\n# Relation types\n- None\n- affects\n- Associated_with\n- part_of\n- increase\n- Location_of\n- causes\n- decrease\n- start\n- experiences\n- improve\n- Interacts_with\n- possible\n- worsen\n- prevents\n- Marker/Mechanism\n- Physically_related_to\n- Negative_correlation\n- treats\n- complicates\n- presence\n- stop\n- reveals\n\n# How to decide: general method\nJudge each pair from the sentence or connected passage that asserts the relation: resolve plural or collective anaphors to every member of the list they refer to, let an exemplar introduced as an instance inherit its class predicate, and treat a marked entity inside a condition or process phrase as the target when the predicate affects that condition. Do not import relations from unrelated sentences or outside knowledge; if the passage does not assert the relation, record None. Follow the stated direction: the entity that modulates, causes or degrades is the source; 'X caused by Y' with an elevation of X is increase Y→X, and a disease impairing degradation of a chemical is decrease.\n\n# How to decide: conventions of this dataset\nStatements of a species or chemical producing, forming or releasing another chemical, and activation of a receptor or signaling pathway, are start, not increase. Reserve possible for links the text explicitly marks uncertain; asserted involvement or a role in a condition is affects, promoting a disease's occurrence is increase, a disease-linked change in a chemical's level is affects rather than Marker/Mechanism, regulation of homeostasis or improvement of a resistance or physiological measure or therapeutic value is improve, and translocation to a body site or pathogenic action is worsen; keep Associated_with for a driver or functional role and complicates for deleterious effects on progression. For a precursor-product pair joined by conversion, hydrolysis or oxidation, record Physically_related_to in either direction, not None or part_of; a species converting or consuming a substrate is Interacts_with, and the site where a product is formed is Location_of for that product.",
+      "step": 4,
+      "analysis": "Most errors are missed relations caused by an overly strict same-clause rule: predicates carried by plural anaphors over enumerated lists, by exemplars, and by condition or process phrases were dropped. A second large group comes from the old hedge convention: asserted involvement, roles, disease-level changes and therapeutic/homeostatic benefits were downgraded to possible, Marker/Mechanism or affects instead of affects or improve. A third group is chemical conversion pairs and production sites, where precursor-product, microbe-substrate and product-location relations were recorded as None, part_of or decrease.",
+      "changes": [
+        {
+          "change": "Rewrote the general-method locality statement to allow relations from a connected passage, resolve plural/collective anaphors to all listed members, let exemplars inherit the class predicate, and treat an entity inside a condition or process phrase as the target when the predicate affects that condition.",
+          "why": "Addresses the many pathobiont-list, cross-clause chain, exemplar and condition-phrase misses that the old same-clause rule blocked."
+        },
+        {
+          "change": "Replaced the hedge/weak-label convention with a narrower statement: possible only for explicitly uncertain links; asserted involvement or role is affects, disease-linked level change is affects, regulation of homeostasis or improvement of a resistance/physiological measure or therapeutic value is improve, and translocation/pathogenic action is worsen; added activation of a receptor or pathway as start.",
+          "why": "Fixes overuse of possible and Marker/Mechanism and misses of affects, improve and worsen; also fixes start for receptor/pathway activation."
+        },
+        {
+          "change": "Added a convention for precursor-product pairs joined by conversion, hydrolysis or oxidation to take Physically_related_to in either direction, a species converting or consuming a substrate to take Interacts_with, and the site where a product is formed to take Location_of for that product.",
+          "why": "Addresses the missed Physically_related_to, Interacts_with and Location_of relations in chemical conversion and production statements."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 48,
+        "score": 0.6982,
+        "macro_f1": 0.6092,
+        "metric": "accuracy",
+        "accuracy": 0.6982,
+        "correct": 354,
+        "pairs": 507,
+        "summary": "accuracy 0.698 (354 of 507 pairs), macro-F1 0.609",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "step": 2,
+      "based_on": 1,
+      "text": "# Task\nParagraphs from articles on the human microbiome. You are given a paragraph of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- Disease\n- Species\n- Chemical\n- Cellline\n- Gene\n- Mutation\n\n# Relation types\n- None\n- affects\n- Associated_with\n- part_of\n- increase\n- Location_of\n- causes\n- decrease\n- start\n- experiences\n- improve\n- Interacts_with\n- possible\n- worsen\n- prevents\n- Marker/Mechanism\n- Physically_related_to\n- Negative_correlation\n- treats\n- complicates\n- presence\n- stop\n- reveals\n\n# How to decide: general method\nJudge each pair from the clause that asserts the relation, and treat a marked entity that modifies another mention (a disease with/of patients or animals, a chemical-stimulated cell) as asserting its relation; when a subject is said to act through enumerated routes or mechanisms, relate it also to the entities those routes describe it interacting with and to the outcomes those routes are said to influence. Do not transfer a relation to a co-referent mention elsewhere, do not infer relations from unmarked modifiers, titles or outside knowledge, and do not extend a relation through a distinct intermediate entity to a further target; if no clause asserts the relation, record None. Follow the stated direction: the entity that modulates, causes or degrades is the source; 'X caused by Y' with an elevation of X is increase Y→X, and a disease impairing degradation of a chemical is decrease.\n\n# How to decide: conventions of this dataset\nStatements of a species or chemical producing, forming or releasing another chemical (including fermentation releasing SCFAs) are start, not increase. Prefer the specific label over a generic or weakened one: neutral verbs such as regulate, reshape or affect become improve when the outcome is beneficial or therapeutic, and worsen when they describe damage, perturbation, resistance or pathological leakage; a disease or symptom that is promoted or rises takes increase. Hedged wording ('involved in', 'influence on', 'plays a role in') stays Associated_with, 'mechanistically linked', 'predictor' or 'marker' becomes Marker/Mechanism, and possible is reserved for statements that leave the existence of a relation open. Two chemicals linked as precursor and product, by conversion, or as subtype and class take Physically_related_to in either direction, not part_of and not None.",
+      "analysis": "Three patterns dominate. First, most errors come from one discourse shape: a subject (microbe/metabolite) is said to act through enumerated routes/mechanisms, and downstream symptoms or interaction partners are then named — the annotators link the initial subject to them, while the instruction's clause-local rule blocks this; yet X35 shows the limit, since a chain through a distinct intermediate entity (TMAO → inflammation → CAD) is not extended. Second, the Extractor falls back on neutral affects/maybe-possible where the annotators want polarity: improve for beneficial/therapeutic regulation, worsen for damage/perturbation/resistance/leakage, increase for promotion of disease or rise of a symptom, and hedges are not downgraded to possible. Third, chemical–chemical pairs (precursor/product, conversion, subtype) are annotated Physically_related_to in either direction, not part_of or None. Smaller leftovers: marked modifiers such as 'PD patients' or 'TMAO-stimulated hepatocytes' do assert a relation, contradicting the blanket compound-modifier ban.",
+      "changes": [
+        {
+          "change": "Rewrote the first sentence of the general method: judge from the clause that asserts the relation, treat a marked entity modifying another mention as asserting its relation, and, when a subject acts through enumerated routes or mechanisms, relate it also to the entities those routes describe it interacting with and to the outcomes they influence; keep the bans on co-referent transfer, unmarked modifiers, titles, outside knowledge, and add a ban on extending a relation through a distinct intermediate entity.",
+          "why": "X2–X22 (18 errors) were all missed because of strict clause-locality in an enumerated-routes passage; X25/X27/X34 show marked modifiers assert relations; X35 fixes the boundary that mediated chains must not be extended."
+        },
+        {
+          "change": "Replaced the hedge/weak-label statement: neutral verbs such as regulate, reshape or affect become improve when the outcome is beneficial or therapeutic and worsen when they describe damage, perturbation, resistance or pathological leakage, and increase when a disease or symptom is promoted or rises; 'involved in'/'influence on'/'plays a role in' stay Associated_with, 'mechanistically linked'/'predictor'/'marker' become Marker/Mechanism, and possible is reserved for statements leaving the relation's existence open; dropped the complicates guidance.",
+          "why": "improve (0 right, 7 in reference) and worsen (0 right, 6 in reference) were entirely missed, affects was over-used, possible was heavily over-recorded (8 reported, 1 right), and complicates produced a false positive in X38 (contributes to progression = increase)."
+        },
+        {
+          "change": "Added that two chemicals linked as precursor and product, by conversion, or as subtype and class take Physically_related_to in either direction, not part_of and not None.",
+          "why": "X42, X46, X49, X51: chemical–chemical links were labelled part_of or None where the reference uses Physically_related_to (4 in the reference, 0 right)."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 48,
+        "score": 0.6272,
+        "macro_f1": 0.5575,
+        "metric": "accuracy",
+        "accuracy": 0.6272,
+        "correct": 318,
+        "pairs": 507,
+        "summary": "accuracy 0.627 (318 of 507 pairs), macro-F1 0.557",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "validation 0.6607 -> 0.6272, not above the threshold 0.003"
+    },
+    {
+      "step": 3,
+      "based_on": 1,
+      "text": "# Task\nParagraphs from articles on the human microbiome. You are given a paragraph of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- Disease\n- Species\n- Chemical\n- Cellline\n- Gene\n- Mutation\n\n# Relation types\n- None\n- affects\n- Associated_with\n- part_of\n- increase\n- Location_of\n- causes\n- decrease\n- start\n- experiences\n- improve\n- Interacts_with\n- possible\n- worsen\n- prevents\n- Marker/Mechanism\n- Physically_related_to\n- Negative_correlation\n- treats\n- complicates\n- presence\n- stop\n- reveals\n\n# How to decide: general method\nJudge each pair only from the clause in which both mentions occur: do not transfer a relation to a co-referent mention elsewhere, and do not infer relations from titles, compound noun phrases that modify a mention, or outside knowledge; if the clause does not assert the relation, record None. Follow the stated direction: the entity that modulates, causes or degrades is the source; 'X caused by Y' with an elevation of X is increase Y→X, and a disease impairing degradation of a chemical is decrease.\n\n# How to decide: conventions of this dataset\nStatements of a species or chemical producing, forming or releasing another chemical (including fermentation releasing SCFAs) are start, but a stated production of large amounts of a chemical is increase, and activating or initiating a signaling pathway or its named members is start, not increase. A species or microbiome exerting a protective effect against pathogens is improve, not prevents. A condition 'implicated in' other disorders, or listing the disorders it underlies, is causes, not possible; hedges whose effect is not a disorder take weaker labels: 'plays an important role in' or 'involved in' → possible, 'driver of' → Associated_with, 'act as' or 'function in' → Associated_with, and 'deleterious effects in ... progression' → complicates.",
+      "analysis": "The dominant still-wrong patterns are: (1) 'implicated in' / disorder-list statements about a disease are annotated causes, not possible — the hedge→possible rule is too eager and possible is never right in this batch; (2) activating/initiating a signaling pathway or its named members is start, not increase, while producing large amounts of a chemical is increase, not start — the existing start rule is stated too broadly; (3) a species/microbiome having a protective effect against pathogens is improve, not prevents, and generic beneficial influence on cells to prevent damage is improve — prevents is over-recorded. These three cost the most. Marker/Mechanism for indicator ratios, worsen for disease processes harming cells, and affects for disease→patient/feature links recur but fall below the top three and go to memory.",
+      "changes": [
+        {
+          "change": "Reworded the hedge statement so 'implicated in' other disorders and disorder-listings are causes, reserving possible for hedges whose effect is not a disorder.",
+          "why": "X3,X5,X6,X7,X10,X11 — 'implicated in' disease lists were labeled possible but reference causes; possible is over-recorded (9 reported, 0 right, 0 in reference)."
+        },
+        {
+          "change": "Narrowed the start statement: added that producing large amounts of a chemical is increase, and that activating/initiating a signaling pathway or its named members is start, not increase.",
+          "why": "X34,X35,X36,X39,X41 (increase should be start) and X24,X29 (start should be increase for large-amount production); start is under-recorded (5 in reference, 0 right)."
+        },
+        {
+          "change": "Added that a species or microbiome exerting a protective effect against pathogens is improve, not prevents.",
+          "why": "X2,X9,X12 (prevents should be improve) and X38 (affects should be improve); prevents is over-recorded and improve under-recorded (7 in reference, 2 right)."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 48,
+        "score": 0.6469,
+        "macro_f1": 0.5655,
+        "metric": "accuracy",
+        "accuracy": 0.6469,
+        "correct": 328,
+        "pairs": 507,
+        "summary": "accuracy 0.647 (328 of 507 pairs), macro-F1 0.566",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "validation 0.6607 -> 0.6469, not above the threshold 0.003"
+    },
+    {
+      "step": 5,
+      "based_on": 2,
+      "text": "# Task\nParagraphs from articles on the human microbiome. You are given a paragraph of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- Disease\n- Species\n- Chemical\n- Cellline\n- Gene\n- Mutation\n\n# Relation types\n- None\n- affects\n- Associated_with\n- part_of\n- increase\n- Location_of\n- causes\n- decrease\n- start\n- experiences\n- improve\n- Interacts_with\n- possible\n- worsen\n- prevents\n- Marker/Mechanism\n- Physically_related_to\n- Negative_correlation\n- treats\n- complicates\n- presence\n- stop\n- reveals\n\n# How to decide: general method\nJudge each pair from the sentence or connected passage that asserts the relation: resolve plural or collective anaphors to every member of the list they refer to, let an exemplar introduced as an instance inherit its class predicate, and treat a marked entity inside a condition or process phrase as the target when the predicate affects that condition. Do not import relations from unrelated sentences or outside knowledge; if the passage does not assert the relation, record None. Follow the stated direction: the entity that modulates, causes or degrades is the source; 'X caused by Y' with an elevation of X is increase Y→X, and a disease impairing degradation of a chemical is decrease.\n\n# How to decide: conventions of this dataset\nStatements of a species or chemical producing, forming or releasing another chemical, and activation of a receptor or signaling pathway, are start, not increase; a gene that mediates an inflammatory response or pathway that leads to a disease is start, not causes, and a gene's deficiency or knockout reported alongside a disease or pathological feature is Negative_correlation. Reserve possible for links the text explicitly marks uncertain; asserted involvement or a role in a condition is affects, promoting a disease's occurrence is increase, a disease-linked change in a chemical's level is affects rather than Marker/Mechanism, regulation of homeostasis or improvement of a resistance or physiological measure or therapeutic value is improve, and translocation to a body site or pathogenic action is worsen; keep Associated_with for a driver or functional role and complicates for deleterious effects on progression. For a precursor-product pair joined by conversion, hydrolysis or oxidation, record Physically_related_to in either direction, not None or part_of; a species converting or consuming a substrate is Interacts_with, and the site where a product is formed is Location_of for that product. A microbiota or chemical pool whose changes are described at different stages of a disease progression takes affects from each named disease stage.",
+      "analysis": "The biggest clean pattern is 'causes': reported 7 times, never right, never in the reference, while start and Negative_correlation are under-recorded. Those causes errors split into (a) a gene mediating an inflammatory response/pathway that leads to disease, which the annotators call start (X9, X10, X14), and (b) a gene deficiency/knockout reported alongside a disease or pathological feature, which they call Negative_correlation (X12, X13, X17, X18). Second, a sentence that describes changes in gut microbiota/BAs pools at different stages of a disease progression (from IFG to IGT to T2D) yields affects from each disease stage to those pools, which the Extractor missed entirely (X22–X26, X28). Third, several remaining errors come from turning title/prepositional juxtaposition or an anatomical 'of' into a relation (X1, X6, X30, X31), from 'potential biomarker' being read as possible rather than Marker/Mechanism (X33/X34), and from enumeration of a chemical alongside a broader category becoming part_of instead of possible (X2/X3); these are better held as boundary cases than as new rules that risk over-restricting.",
+      "changes": [
+        {
+          "change": "Reworded the start sentence to add that a gene mediating an inflammatory response or pathway that leads to a disease is start, not causes, and that a gene's deficiency or knockout reported alongside a disease or pathological feature is Negative_correlation.",
+          "why": "Fixes the whole 'causes' over-labeling (X9, X10, X12, X13, X14, X17, X18) and supplies the missing Negative_correlation type (4 in reference, 0 reported)."
+        },
+        {
+          "change": "Added a statement that a microbiota or chemical pool whose changes are described at different stages of a disease progression takes affects from each named disease stage.",
+          "why": "Covers X22–X26 and X28, where the stage-progression construction was read as no relation."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 48,
+        "score": 0.6667,
+        "macro_f1": 0.5664,
+        "metric": "accuracy",
+        "accuracy": 0.6667,
+        "correct": 338,
+        "pairs": 507,
+        "summary": "accuracy 0.667 (338 of 507 pairs), macro-F1 0.566",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "validation 0.6982 -> 0.6667, not above the threshold 0.003"
+    },
+    {
+      "step": 6,
+      "based_on": 2,
+      "text": "# Task\nParagraphs from articles on the human microbiome. You are given a paragraph of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- Disease\n- Species\n- Chemical\n- Cellline\n- Gene\n- Mutation\n\n# Relation types\n- None\n- affects\n- Associated_with\n- part_of\n- increase\n- Location_of\n- causes\n- decrease\n- start\n- experiences\n- improve\n- Interacts_with\n- possible\n- worsen\n- prevents\n- Marker/Mechanism\n- Physically_related_to\n- Negative_correlation\n- treats\n- complicates\n- presence\n- stop\n- reveals\n\n# How to decide: general method\nJudge each pair from the sentence or connected passage that asserts the relation: resolve plural or collective anaphors to every member of the list they refer to, let an exemplar introduced as an instance inherit its class predicate, and treat a marked entity inside a condition or process phrase as the target when the predicate affects that condition. Do not import relations from unrelated sentences or outside knowledge; if the passage does not assert the relation, record None. Follow the stated direction: the entity that modulates, causes or degrades is the source; 'X caused by Y' with an elevation of X is increase Y→X, and a disease impairing degradation of a chemical is decrease.\n\n# How to decide: conventions of this dataset\nStatements of a species or chemical producing, forming or releasing another chemical, and activation of a receptor or signaling pathway, are start, not increase; a disease or agent that induces or triggers a process or elevated levels of a chemical is also start, not increase. Reserve possible for links the text explicitly marks uncertain; asserted involvement or a role in a condition is affects, promoting a disease's occurrence is increase, a disease-linked change in a chemical's level is affects rather than Marker/Mechanism, regulation of homeostasis or improvement of a resistance or physiological measure or therapeutic value is improve, and translocation to a body site or pathogenic action is worsen; keep Associated_with for a driver or functional role and complicates for deleterious effects on progression. For a precursor-product pair joined by conversion, hydrolysis or oxidation, record Physically_related_to in either direction, not None or part_of. A species or enzyme that metabolizes, decomposes, is induced by or otherwise acts on a substrate affects that substrate, and the product of such a conversion takes affects from the acting species, not Interacts_with or start; Interacts_with is for reciprocal or symbiotic interaction wording only. A microbe explicitly said to reside in, inhabit or be located in an anatomical site is Location_of toward that site, not presence. Protective or preventive phrasing toward a disease is not a relation to the disease or to the protected organism, and a chemical lowered as part of a mechanism carries no relation to that disease; a disease state qualifying donor material or the studied cohort does relate that disease to the recipients' pathology or to the measured entity.",
+      "analysis": "The dominant pattern is location: whenever the text says a microbe resides in or inhabits an anatomical site the reference uses Location_of with the site as target, while the Extractor kept emitting presence (10 reports, 0 right; Location_of 0 reported, 10 in the reference) — the instruction says nothing about this pair. Second, the conventions sentence 'a species converting or consuming a substrate is Interacts_with' actively caused three errors: an enzyme acting on its substrate, a microbe metabolizing tryptophan and the resulting product all take affects, not Interacts_with or start, while a disease that induces or triggers a process or elevated levels is start, not increase. Third, disease qualifiers are handled inconsistently: a disease naming donor material or the studied cohort grounds a relation to the recipients' pathology or to the measured entity (missed), yet a protective/preventive construction and a mechanism that lowers a chemical create no relation (over-recorded), and the cohort's disease modifier alone gives None. Single odd cases (explicit 'Reveals' verb, an association read into an experimental method, class membership as part_of) go to memory.",
+      "changes": [
+        {
+          "change": "Rewrote the substrate/interaction sentence: a species or enzyme that metabolizes, decomposes, is induced by or acts on a substrate affects it, the product likewise takes affects, Interacts_with only for reciprocal or symbiotic wording; and added that a disease or agent inducing or triggering a process or elevated chemical levels is start, not increase.",
+          "why": "X10, X11, X12 (Interacts_with/start on enzyme-substrate and microbe-substrate-product pairs) and X4, X5 (dysbiosis inducing elevated ROS labeled increase); the old sentence prescribed Interacts_with for a species converting a substrate."
+        },
+        {
+          "change": "Added that a microbe explicitly said to reside in, inhabit or be located in an anatomical site takes Location_of toward that site, not presence.",
+          "why": "X19-X28: presence over-recorded with 0 right and Location_of 0 reported against 10 in the reference."
+        },
+        {
+          "change": "Added that protective or preventive phrasing toward a disease creates no relation to the disease or the protected organism, that a chemical lowered as part of a mechanism is unrelated to that disease, and that a disease state qualifying donor material or the studied cohort does relate that disease to the recipients' pathology or to the measured entity.",
+          "why": "X1, X2, X3 (protective/lowering-mechanism wording turned into affects or treats) and X13, X15, X16, X17 (donor disease and cohort disease giving affects/increase that were answered None)."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 48,
+        "score": 0.6272,
+        "macro_f1": 0.5376,
+        "metric": "accuracy",
+        "accuracy": 0.6272,
+        "correct": 318,
+        "pairs": 507,
+        "summary": "accuracy 0.627 (318 of 507 pairs), macro-F1 0.538",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "validation 0.6982 -> 0.6272, not above the threshold 0.003"
+    },
+    {
+      "step": 7,
+      "based_on": 2,
+      "text": "# Task\nParagraphs from articles on the human microbiome. You are given a paragraph of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- Disease\n- Species\n- Chemical\n- Cellline\n- Gene\n- Mutation\n\n# Relation types\n- None\n- affects\n- Associated_with\n- part_of\n- increase\n- Location_of\n- causes\n- decrease\n- start\n- experiences\n- improve\n- Interacts_with\n- possible\n- worsen\n- prevents\n- Marker/Mechanism\n- Physically_related_to\n- Negative_correlation\n- treats\n- complicates\n- presence\n- stop\n- reveals\n\n# How to decide: general method\nJudge each pair from the sentence or connected passage that asserts the relation: resolve plural or collective anaphors to every member of the list they refer to, let an exemplar introduced as an instance inherit its class predicate, and treat a marked entity inside a condition or process phrase as the target when the predicate affects that condition. Do not import relations from unrelated sentences or outside knowledge; if the passage does not assert the relation, record None. Follow the stated direction: the entity that modulates, causes or degrades is the source; 'X caused by Y' with an elevation of X is increase Y→X, and a disease impairing degradation of a chemical is decrease.\n\n# How to decide: conventions of this dataset\nStatements of a species or chemical producing, forming or releasing another chemical, and activation of a receptor or signaling pathway, are start, not increase. Reserve possible for a link the text leaves open, such as a correlation a cited study only investigated or reports as uncertain; a hedged statement that something might increase a disease is still increase. An asserted involvement in or contribution to a disease's development, or a raised probability of its occurrence, is increase, not affects; a role in a disease's susceptibility is Marker/Mechanism and a role in its prevention or treatment alone is Associated_with, while a disease-associated species or chemical is affects. A disease-linked change in a chemical's level is affects rather than Marker/Mechanism, regulation of homeostasis or improvement of a resistance or physiological measure or therapeutic value is improve, and translocation to a body site or pathogenic action is worsen; keep Associated_with for a driver or functional role and complicates for deleterious effects on progression. For a precursor-product pair joined by conversion, hydrolysis or oxidation, record Physically_related_to in either direction, not None or part_of; a species or organ converting or consuming a substrate is Interacts_with with that substrate, and the organ whose conversion yields a product starts that product rather than being Location_of for it.",
+      "analysis": "The batch has three dominant error patterns. (1) Missed increase: when a species or chemical alteration is said to be 'involved in' or contribute to a disease's development, or to raise the probability of its occurrence, the annotators use increase, but the Extractor falls back on the weaker affects or on Associated_with; affects is accordingly over-reported (8 reported, 2 right) while increase has 7 in the reference. (2) Missed possible: a correlation that a cited study only 'investigated' is possible, not Associated_with (three texts), yet a modal hedged statement that something 'might increase the risk' of a disease is still increase, not possible. (3) Location_of is emitted for a body site whose conversion produces a chemical (two cases); the reference uses start toward the product and Interacts_with toward the converted substrate, and the current rule that says the site of product formation is Location_of directly causes this. Rarer oddities (attenuate mapped to treats, 'role in susceptibility', collective 'all of these factors') go to memory rather than to new rules.",
+      "changes": [
+        {
+          "change": "Rewrote the possible statement: reserve possible for a link the text leaves open, such as a correlation a cited study only investigated or reports as uncertain, and kept a hedged 'might increase a disease' statement as increase.",
+          "why": "X13, X19, X20 (investigated correlation labelled Associated_with) and X1, X7 (the two sides of the hedge boundary)."
+        },
+        {
+          "change": "Replaced 'asserted involvement or a role in a condition is affects' with: involvement in or contribution to a disease's development, or a raised probability of its occurrence, is increase; a role in susceptibility is Marker/Mechanism and a role in prevention or treatment alone is Associated_with; a disease-associated species or chemical is affects.",
+          "why": "X12, X16, X17, X18 (increase missed), X6 (Marker/Mechanism missed), X15 (Associated_with missed), X5 (affects missed for 'obesity-associated')."
+        },
+        {
+          "change": "Replaced 'the site where a product is formed is Location_of for that product' with: a species or organ converting or consuming a substrate is Interacts_with with it, and an organ whose conversion yields a product starts that product rather than being Location_of for it.",
+          "why": "X22 and X23, and X11/X14-type mediation, where the old wording licensed the spurious Location_of labels."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 48,
+        "score": 0.645,
+        "macro_f1": 0.5613,
+        "metric": "accuracy",
+        "accuracy": 0.645,
+        "correct": 327,
+        "pairs": 507,
+        "summary": "accuracy 0.645 (327 of 507 pairs), macro-F1 0.561",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "validation 0.6982 -> 0.6450, not above the threshold 0.003"
+    },
+    {
+      "step": 8,
+      "based_on": 2,
+      "text": "# Task\nParagraphs from articles on the human microbiome. You are given a paragraph of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- Disease\n- Species\n- Chemical\n- Cellline\n- Gene\n- Mutation\n\n# Relation types\n- None\n- affects\n- Associated_with\n- part_of\n- increase\n- Location_of\n- causes\n- decrease\n- start\n- experiences\n- improve\n- Interacts_with\n- possible\n- worsen\n- prevents\n- Marker/Mechanism\n- Physically_related_to\n- Negative_correlation\n- treats\n- complicates\n- presence\n- stop\n- reveals\n\n# How to decide: general method\nJudge each pair from the sentence or connected passage that asserts the relation: resolve plural or collective anaphors to every member of the list they refer to, let an exemplar introduced as an instance inherit its class predicate, and treat a marked entity inside a condition or process phrase as the target when the predicate affects that condition. Do not import relations from unrelated sentences or outside knowledge; if the passage does not assert the relation, record None. Follow the stated direction: the entity that modulates, causes or degrades is the source; 'X caused by Y' with an elevation of X is increase Y→X, and a disease impairing degradation of a chemical is decrease.\n\n# How to decide: conventions of this dataset\nStatements of a species or chemical producing, forming or releasing another chemical, and activation of a receptor or signaling pathway, are start, not increase. Reserve possible for links the text explicitly marks uncertain; asserted involvement or a role in a condition is affects, promoting a disease's occurrence is increase, a change in a chemical's level is affects rather than Marker/Mechanism only when the disease is said to act on the chemical itself, while a disease merely said to be associated or linked with such a change, or with chemicals listed as its components, takes Associated_with; regulation of homeostasis or improvement of a resistance or physiological measure or therapeutic value is improve, and translocation to a body site or pathogenic action is worsen; keep Associated_with for a driver or functional role and complicates for deleterious effects on progression. A species or gene said to control, drive or regulate a disease or inflammatory process is causes, not affects. For a precursor-product pair joined by conversion, hydrolysis or oxidation, record Physically_related_to in either direction, not None or part_of; a species converting or consuming a substrate is Interacts_with, and the site where a product is formed is Location_of for that product. Conditions enumerated under one review heading in a title are Associated_with each other, not part_of, and a microbe co-listed with a disease under a risk review takes possible; two entities merely juxtaposed in a title in different syntactic roles take None.",
+      "analysis": "Three patterns dominate. (1) Four pairs where the text says a disease 'is associated with' a change in a chemical level or with chemicals listed as its components were labelled affects; the reference keeps the text's association wording, so affects is heavily over-recorded (9 reported, 0 right) while Associated_with is missed (9 in reference, 1 right). (2) Four pairs where cytokines 'further control inflammation' were labelled affects; the annotators use causes for a species/gene said to control or drive a disease process. (3) Four pairs from a review title that enumerates conditions under one heading were labelled part_of (8 reported, 3 right); title co-listing is Association, not containment, while title risk-reviews give possible and mere juxtaposition of differently-roled entities in a title gives None. The remaining errors are single odd cases (an abbreviation gloss, world-knowledge part_of, a 'X-Mediated Y' title modifier, and one very idiosyncratic three-way labelling in a 'stimulate ... via receptor' title), better kept as memory cases than as rules.",
+      "changes": [
+        {
+          "change": "Reworded the affects clause: a change in a chemical's level is affects rather than Marker/Mechanism only when the disease is said to act on the chemical itself, while a disease merely said to be associated or linked with such a change, or with chemicals listed as its components, takes Associated_with.",
+          "why": "X1, X2, X3, X5: explicit 'associated with' wording was strengthened into affects; the old clause actually pushed toward affects for any disease-linked chemical-level change."
+        },
+        {
+          "change": "Added that a species or gene said to control, drive or regulate a disease or inflammatory process is causes, not affects.",
+          "why": "X6-X9: cytokines that 'control inflammation' were labelled affects; the reference uses causes for a causal agent of a disease process."
+        },
+        {
+          "change": "Added that conditions enumerated under one review heading in a title are Associated_with each other rather than part_of, that a microbe co-listed with a disease under a risk review takes possible, and that two entities merely juxtaposed in a title in different syntactic roles take None.",
+          "why": "X13-X18 (part_of/None instead of Associated_with and possible) and X20 (Associated_with where None is right); part_of is over-recorded (8 reported, 3 right)."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 48,
+        "score": 0.6568,
+        "macro_f1": 0.5749,
+        "metric": "accuracy",
+        "accuracy": 0.6568,
+        "correct": 333,
+        "pairs": 507,
+        "summary": "accuracy 0.657 (333 of 507 pairs), macro-F1 0.575",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "validation 0.6982 -> 0.6568, not above the threshold 0.003"
+    },
+    {
+      "step": 9,
+      "based_on": 2,
+      "text": "# Task\nParagraphs from articles on the human microbiome. You are given a paragraph of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- Disease\n- Species\n- Chemical\n- Cellline\n- Gene\n- Mutation\n\n# Relation types\n- None\n- affects\n- Associated_with\n- part_of\n- increase\n- Location_of\n- causes\n- decrease\n- start\n- experiences\n- improve\n- Interacts_with\n- possible\n- worsen\n- prevents\n- Marker/Mechanism\n- Physically_related_to\n- Negative_correlation\n- treats\n- complicates\n- presence\n- stop\n- reveals\n\n# How to decide: general method\nJudge each pair from the sentence or connected passage that asserts the relation: resolve plural or collective anaphors to every member of the list they refer to, let an exemplar introduced as an instance inherit its class predicate, and treat a marked entity inside a condition or process phrase as the target when the predicate affects that condition. Do not import relations from unrelated sentences or outside knowledge; if the passage does not assert the relation, record None. Follow the stated direction: the entity that modulates, causes or degrades is the source; 'X caused by Y' with an elevation of X is increase Y→X, and a disease impairing degradation of a chemical is decrease.\n\n# How to decide: conventions of this dataset\nStatements of a species or chemical producing, forming or releasing another chemical, and activation of a receptor or signaling pathway, are start, not increase. Reserve possible for links the text explicitly marks uncertain; asserted involvement or a role in a condition is affects, promoting a disease's occurrence is increase, a disease-linked change in a chemical's level is affects rather than Marker/Mechanism, and regulation of homeostasis or improvement of a resistance or physiological measure is improve, while translocation to a body site is worsen; keep Associated_with for a driver or functional role, complicates for a species that aggravates a disease or its symptoms, and treats for a species that alleviates them. A species named among the bacteria whose abundance or alteration the text links to a disease takes worsen from that disease to the species, while a condition or factor said to correlate with a disease's origins or to accompany it takes Marker/Mechanism toward that disease. A mention that only identifies the cells, material or topic under study, or that modifies another entity inside a compound name, is context and takes None toward the other member of the pair. For a precursor-product pair joined by conversion, hydrolysis or oxidation, record Physically_related_to in either direction, not None or part_of; a species converting or consuming a substrate is Interacts_with, and the site where a product is formed is Location_of for that product.",
+      "analysis": "The dominant mistake is the affects/worsen confusion: a species named in a list of bacteria whose alteration is linked to a disease is annotated worsen from disease to species, and the extractor paraphrased the list wording as affects (5 errors), which also explains why worsen is in the reference 5 times and hit 0. A second pattern is the near-synonym normalisation around diseases: a species aggravating a disease is complicates (not worsen) and one alleviating symptoms is treats (not improve). A third is that correlated or co-listed factors of a disease's origins take Marker/Mechanism rather than None or affects. Over-recording also comes from treating experimental context as a target (chemical inducing a cell line's apoptosis) and from compound-modifier/title juxtapositions, which the reference leaves as None.",
+      "changes": [
+        {
+          "change": "Reworded the improve/worsen clause to: regulation of homeostasis or improvement of a resistance or physiological measure is improve, translocation to a body site is worsen, and keep Associated_with for a driver or functional role, complicates for a species that aggravates a disease or its symptoms, and treats for a species that alleviates them.",
+          "why": "X1, X6, X11: species aggravating a disease is complicates and alleviating its symptoms is treats; the old text sent pathogenic action to worsen and therapeutic value to improve."
+        },
+        {
+          "change": "Added: a species named among bacteria whose abundance or alteration the text links to a disease takes worsen from that disease to the species, while a condition or factor said to correlate with a disease's origins or accompany it takes Marker/Mechanism toward that disease.",
+          "why": "X2, X3, X8, X9, X12 (missed worsen in altered-bacteria lists) and X4, X5 (None instead of Marker/Mechanism for correlated factors)."
+        },
+        {
+          "change": "Added: a mention that only identifies the cells, material or topic under study, or that modifies another entity inside a compound name, is context and takes None toward the other member of the pair.",
+          "why": "X15, X16 (cell line whose apoptosis is measured), X22 (donor source phrase), X17, X18 (compound modifier and topic framing in titles) were over-recorded as affects or Associated_with/Location_of."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 48,
+        "score": 0.6252,
+        "macro_f1": 0.5432,
+        "metric": "accuracy",
+        "accuracy": 0.6252,
+        "correct": 317,
+        "pairs": 507,
+        "summary": "accuracy 0.625 (317 of 507 pairs), macro-F1 0.543",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "validation 0.6982 -> 0.6252, not above the threshold 0.003"
+    },
+    {
+      "step": 10,
+      "based_on": 2,
+      "text": "# Task\nParagraphs from articles on the human microbiome. You are given a paragraph of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- Disease\n- Species\n- Chemical\n- Cellline\n- Gene\n- Mutation\n\n# Relation types\n- None\n- affects\n- Associated_with\n- part_of\n- increase\n- Location_of\n- causes\n- decrease\n- start\n- experiences\n- improve\n- Interacts_with\n- possible\n- worsen\n- prevents\n- Marker/Mechanism\n- Physically_related_to\n- Negative_correlation\n- treats\n- complicates\n- presence\n- stop\n- reveals\n\n# How to decide: general method\nJudge each pair from the sentence or connected passage that asserts the relation: resolve plural or collective anaphors to every member of the list they refer to, let an exemplar introduced as an instance inherit its class predicate, and treat a marked entity inside a condition or process phrase as the target when the predicate affects that condition. Do not import relations from unrelated sentences or outside knowledge; if the passage does not assert the relation, record None. Follow the stated direction: the entity that modulates, causes or degrades is the source; 'X caused by Y' with an elevation of X is increase Y→X, and a disease impairing degradation of a chemical is decrease.\n\n# How to decide: conventions of this dataset\nStatements of a species or chemical producing, forming or releasing another chemical, and activation of a receptor or signaling pathway, are start, not increase. Reserve possible for links the text explicitly marks uncertain; a hedge such as 'thought to' or 'may' does not change the relation the verb expresses. Asserted involvement or a role in a condition is affects, promoting a disease's occurrence is increase, a disease-linked change in a chemical's level is affects rather than Marker/Mechanism, regulation of homeostasis or improvement of a resistance or physiological measure or therapeutic value is improve, and translocation to a body site or pathogenic action is worsen; keep Associated_with for a driver or functional role and complicates for deleterious effects on progression. A beneficial agent said to regulate a disease or inflammation, a hormone's secretion or another physiological measure, or a disease's risk takes decrease, improve or prevents respectively rather than affects. An entity said to aggravate, exacerbate or worsen the progression or course of a disease takes complicates toward that disease, not worsen. For a precursor-product pair joined by conversion, hydrolysis or oxidation, record Physically_related_to in either direction, not None or part_of; a species converting or consuming a substrate is Interacts_with, and the site where a product is formed is Location_of for that product.",
+      "analysis": "Three patterns dominate. (1) The Extractor labels a beneficial agent's action with the surface verb 'affect'/'regulate' (affects) instead of the annotators' directional normalisation: regulating a disease process → decrease, regulating a hormone's secretion or supporting protective function → improve, affecting a disease's risk beneficially → prevents (X4, X5, X6, X16, X17; improve is in the reference 8 times but only 4 right). (2) 'Aggravate/exacerbate the progression of' a disease is annotated complicates, not worsen (X11, X12, X14; complicates 3 in reference, 0 right). (3) Hedges ('thought to', 'may', 'could') are being used to justify possible, which is over-recorded (2 reported, 0 right) while the asserted relation is missed (X7, X8). Remaining errors (compound-name modifier, title fragment, 'dysbiosis of X', indirect causal chain, 'replacement') are single instances best kept as memory cases; several were covered by earlier revisions that lost accuracy, so they are not re-proposed as rules.",
+      "changes": [
+        {
+          "change": "Added: a beneficial agent said to regulate a disease or inflammation, a hormone's secretion or other physiological measure, or a disease's risk takes decrease, improve or prevents respectively rather than affects.",
+          "why": "X4, X5, X6, X16, X17 — surface 'affect/regulate/support' left as generic affects while the reference uses the directional beneficial label; improve is much under-recorded."
+        },
+        {
+          "change": "Added: an entity said to aggravate, exacerbate or worsen the progression or course of a disease takes complicates toward that disease, not worsen.",
+          "why": "X11, X12, X14 — 'aggravate (the progression of)' mapped to worsen; complicates appears 3 times in the reference and was never recorded."
+        },
+        {
+          "change": "Reworded the possible clause: a hedge such as 'thought to' or 'may' does not change the relation the verb expresses; possible is only for links the text explicitly marks uncertain.",
+          "why": "X7 and X8 — epistemic hedging was converted into possible, which is over-recorded (0 of 2 right) and hides the asserted improve/affects."
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 48,
+        "score": 0.6943,
+        "macro_f1": 0.5871,
+        "metric": "accuracy",
+        "accuracy": 0.6943,
+        "correct": 352,
+        "pairs": 507,
+        "summary": "accuracy 0.694 (352 of 507 pairs), macro-F1 0.587",
+        "failed_calls": 0,
+        "fallback_calls": 0
+      },
+      "why": "validation 0.6982 -> 0.6943, not above the threshold 0.003"
+    }
+  ]
+}

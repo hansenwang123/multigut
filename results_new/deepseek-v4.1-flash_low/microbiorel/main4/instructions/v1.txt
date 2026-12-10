@@ -1,0 +1,41 @@
+# Task
+Paragraphs from articles on the human microbiome. You are given a paragraph of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.
+
+# Entity types
+- Disease
+- Species
+- Chemical
+- Cellline
+- Gene
+- Mutation
+
+# Relation types
+- None
+- affects
+- Associated_with
+- part_of
+- increase
+- Location_of
+- causes
+- decrease
+- start
+- experiences
+- improve
+- Interacts_with
+- possible
+- worsen
+- prevents
+- Marker/Mechanism
+- Physically_related_to
+- Negative_correlation
+- treats
+- complicates
+- presence
+- stop
+- reveals
+
+# How to decide: general method
+Judge each pair only from the clause in which both mentions occur: do not transfer a relation to a co-referent mention elsewhere, and do not infer relations from titles, compound noun phrases that modify a mention, or outside knowledge; if the clause does not assert the relation, record None. Follow the stated direction: the entity that modulates, causes or degrades is the source; 'X caused by Y' with an elevation of X is increase Y→X, and a disease impairing degradation of a chemical is decrease.
+
+# How to decide: conventions of this dataset
+Statements of a species or chemical producing, forming or releasing another chemical (including fermentation releasing SCFAs) are start, not increase. Hedged or indirect statements take weaker labels: 'plays an important role in', 'involved in' or 'promote the occurrence of' → possible, 'driver of' → Associated_with, 'act as' or 'function in' → Associated_with, and 'deleterious effects in ... progression' → complicates.

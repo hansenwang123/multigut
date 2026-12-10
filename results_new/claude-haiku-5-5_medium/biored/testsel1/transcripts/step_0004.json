@@ -1,0 +1,3401 @@
+[
+ {
+  "item": "17297207",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "Quinine is stated to induce arrhythmia (pro-arrhythmic effect)."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "Quinine is stated to cause multiple premature ventricular contractions."
+    },
+    {
+     "head": "E1",
+     "relation": "Cotreatment",
+     "tail": "E13",
+     "reason": "Quinine was given as an infusion in dextrose 5%."
+    },
+    {
+     "head": "E1",
+     "relation": "Comparison",
+     "tail": "E21",
+     "reason": "The text compares quinine with quinidine, noting both are antiarrhythmic alkaloids with pro-arrhythmic effects."
+    },
+    {
+     "head": "E11",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "Elevated bilirubin levels are measured in the patient presenting with jaundice."
+    },
+    {
+     "head": "E10",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "Plasmodium falciparum is the infecting organism in the severe malaria case."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "2 of your 6 relations are in the reference.\nNot in the reference, in either direction: E1 -[Comparison]-> E21; E1 -[Cotreatment]-> E13; E4 -[Association]-> E10; E5 -[Positive_Correlation]-> E11.\nThe reference has 6 relation(s) you did not report. Their head entities: E1 \"Quinine\" (ChemicalEntity), E6 \"premature ventricular contraction\" (DiseaseOrPhenotypicFeature).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "Quinine is stated to induce arrhythmia through its pro-arrhythmic effect."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "Quinine is stated to cause multiple premature ventricular contractions."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E15",
+     "reason": "Tinnitus appeared during quinine treatment and is a recognised quinine-induced effect in this case."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E16",
+     "reason": "Loss of hearing appeared during quinine infusion, as a quinine-associated phenotype."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E17",
+     "reason": "Palpitation was felt after 30 hours of quinine infusion, with the text linking the pro-arrhythmic effect to it."
+    },
+    {
+     "head": "E6",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "Premature ventricular contraction is a type of arrhythmia, so the two are directly linked."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 3,
+  "errors": [
+   {
+    "id": "X1",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Comparison",
+     "E21"
+    ],
+    "reference": null,
+    "reason": "The text compares quinine with quinidine, noting both are antiarrhythmic alkaloids with pro-arrhythmic effects.",
+    "status": "fixed",
+    "comment": "The text mentions quinidine only as a drug in the same class ('Quinine, like quinidine, is a chincona alkaloid'), which is a descriptive analogy rather than a relation between the two compounds' effects. The annotators did not record a Comparison relation, so the Extractor should reserve such relations for explicit associations between a chemical and a phenotype or another chemical tied by a stated effect, not for mere parallel mention in a class description."
+   },
+   {
+    "id": "X2",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Cotreatment",
+     "E13"
+    ],
+    "reference": null,
+    "reason": "Quinine was given as an infusion in dextrose 5%.",
+    "status": "fixed",
+    "comment": "The phrase 'infusion in dextrose 5%' describes the vehicle or diluent for the drug, not a pharmacological cotreatment relation. The annotators treat vehicle/solvent co-occurrence as non-relational, so the Extractor should not infer Cotreatment from an IV solution context."
+   },
+   {
+    "id": "X3",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E4",
+     "Association",
+     "E10"
+    ],
+    "reference": null,
+    "reason": "Plasmodium falciparum is the infecting organism in the severe malaria case.",
+    "status": "fixed",
+    "comment": "The text names Plasmodium falciparum as a parasitological finding (++++) in the blood smear, but the annotators did not link the organism to the disease as an association. The Extractor should not create an organism-to-disease link from a diagnostic lab result alone."
+   },
+   {
+    "id": "X4",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E5",
+     "Positive_Correlation",
+     "E11"
+    ],
+    "reference": null,
+    "reason": "Elevated bilirubin levels are measured in the patient presenting with jaundice.",
+    "status": "fixed",
+    "comment": "The bilirubin values are reported as laboratory measurements taken alongside the jaundice diagnosis, not as a stated correlation of rising bilirubin with jaundice. The annotators did not record a Positive_Correlation here, so the Extractor should only report correlation when the text states a directional link, not when a measured value is listed beside a symptom."
+   },
+   {
+    "id": "X5",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Negative_Correlation",
+     "E4"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text states quinine was given to a patient with severe malaria and the patient was treated, implying quinine is the antimalarial therapy for that condition. The annotators recorded this as Negative_Correlation (quinine reduces severe malaria), so the Extractor should map therapeutic intent or treatment of a disease by a drug to a negative correlation even when the outcome is not explicitly stated as improved."
+   },
+   {
+    "id": "X6",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Negative_Correlation",
+     "E5"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "Jaundice is treated as a manifestation of the severe malaria that quinine is given for, and the patient improved after treatment ('felt better', discharged in good condition). The annotators inferred a Negative_Correlation between quinine and jaundice, so the Extractor should link a drug to a co-presenting symptom when the text describes that symptom resolving or the drug treating its cause."
+   },
+   {
+    "id": "X7",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Positive_Correlation",
+     "E17"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The text says that after 30 hours of quinine infusion the patient felt palpitation, a temporal sequence that the annotators read as quinine causing palpitation. The Extractor should treat an adverse effect reported to follow drug administration as a Positive_Correlation, and it missed this because it did not reason about the temporal link."
+   },
+   {
+    "id": "X8",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Positive_Correlation",
+     "E18"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The sinoatrial block is reported in the ECG during quinine infusion as one of the arrhythmic findings, and the text emphasises quinine's pro-arrhythmic effect. The annotators record quinine as positively correlated with sinoatrial block, so the Extractor should link the drug to conduction abnormalities described in its treatment course."
+   },
+   {
+    "id": "X9",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E6",
+     "Negative_Correlation",
+     "E19"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text says lidocaine was given to treat the PVCs and that the frequency of PVCs fell afterward, so the annotators record PVC as negatively correlated with lidocaine. The Extractor should recognise that a drug administered to treat a condition, followed by its reduction, is a Negative_Correlation even though the text does not use the word 'suppressed'."
+   },
+   {
+    "id": "X10",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E6",
+     "Negative_Correlation",
+     "E20"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "Potassium aspartate was given as part of the antiarrhythmic regimen, and the PVCs decreased after treatment. The annotators record a Negative_Correlation, so the Extractor should link a treatment given for an arrhythmia to that arrhythmia when the text reports improvement."
+   }
+  ]
+ },
+ {
+  "item": "15099351",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "The text states that mutations in PCSK9 cause autosomal dominant hypercholesterolemia."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "Mutations within PCSK9 have been found to segregate with hypercholesterolemia."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "The D374Y variant segregated with hypercholesterolemia in two families."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The text says the PCSK9 gene is involved in cholesterol biosynthesis."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "4 of your 4 relations are in the reference.\nThe reference has 2 relation(s) you did not report. Their head entities: E2 \"autosomal dominant hypercholesterolemia\" (DiseaseOrPhenotypicFeature).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "The text states that mutations in PCSK9 cause autosomal dominant hypercholesterolemia."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "Mutations within PCSK9 have been found to segregate with hypercholesterolemia."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "The D374Y variant segregated with hypercholesterolemia in two families."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The text says the PCSK9 gene is involved in cholesterol biosynthesis."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E9",
+     "reason": "The D374Y variant is reported in patients with autosomal dominant hypercholesterolemia, linking the variant to the disease."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "The N157K variant is found in a double heterozygote patient with the autosomal dominant hypercholesterolemia study population."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X11",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Positive_Correlation",
+     "E10"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text says one patient was a double heterozygote for D374Y and N157K, and the study's conclusion is that PCSK9 mutations cause autosomal dominant hypercholesterolemia (E2). The annotators linked N157K to E2 as a positive correlation, so the Extractor should connect a variant to the disease named in the study's findings when a patient carrying it is described. This looks like an annotator convention of tying variants to the study's named disease (E2) rather than to the generic term hypercholesterolemia (E4). Note that N157K has no explicit segregation statement, so the link rests on the carrier-patient finding."
+   },
+   {
+    "id": "X12",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Positive_Correlation",
+     "E9"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text states that D374Y segregated with hypercholesterolemia in two families, which is a direct positive association, and D374Y carriers are the patients in the study on autosomal dominant hypercholesterolemia. The reference records this as a Positive_Correlation with E2, the named disease, not only with E4. The Extractor should report a correlation whenever the text says a variant segregates with or is found in patients with a disease, and should use the disease entity that the study's conclusion names."
+   }
+  ]
+ },
+ {
+  "item": "22048266",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "ETS2 is studied as a gene involved in Down syndrome, with genotyping in affected probands."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "SIM2 is studied as a gene involved in Down syndrome, with genotyping in affected probands."
+    },
+    {
+     "head": "E4",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "rs461155 shows high heterozygosity in individuals with Down syndrome."
+    },
+    {
+     "head": "E5",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The rs2073601 haplotype frequency differs in Down syndrome, and the 'A' allele may play a role in the disease."
+    },
+    {
+     "head": "E6",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The rs2073416 part of the C-G haplotype is significantly less frequent in individuals with Down syndrome."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "19728177",
+  "first": {
+   "relations": [
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "Acetaminophen is stated to cause the fulminant hepatic failure (FHF from acetaminophen)."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "Acetaminophen is stated to cause the cerebral edema."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E7",
+     "reason": "The presumed toxicity is attributed to acetaminophen ingestion."
+    },
+    {
+     "head": "E4",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "Cerebral edema is stated to complicate and result from fulminant hepatic failure."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "Cerebral edema is the cause of the intracranial hypertension it produces."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "Therapeutic hypothermia is used to treat cerebral edema, and edema resolved with it."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "2 of your 6 relations are in the reference.\nNot in the reference, in either direction: E1 -[Negative_Correlation]-> E2; E2 -[Positive_Correlation]-> E3; E2 -[Positive_Correlation]-> E4; E6 -[Positive_Correlation]-> E7.\nThe reference has 1 relation(s) you did not report. Their head entities: E6 \"acetaminophen\" (ChemicalEntity).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "Acetaminophen is stated to cause the fulminant hepatic failure (FHF from acetaminophen)."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "Acetaminophen is stated to cause the cerebral edema."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "Acetaminophen-induced cerebral edema is the source of the intracranial hypertension, which is described as part of the same acetaminophen-driven complication."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 1,
+  "errors": [
+   {
+    "id": "X13",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E2"
+    ],
+    "reference": null,
+    "reason": "Therapeutic hypothermia is used to treat cerebral edema, and edema resolved with it.",
+    "status": "fixed",
+    "comment": "The text states that hypothermia was used as treatment and that edema resolved at re-warming, but it never directly links hypothermia to edema as a causal or correlational relation that the annotators encoded. The reference treats these as unrelated, so the Extractor should only record a relation when the sentence asserts a specific relation between the two entities, not infer one from a treatment-outcome narrative."
+   },
+   {
+    "id": "X14",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Positive_Correlation",
+     "E3"
+    ],
+    "reference": null,
+    "reason": "Cerebral edema is the cause of the intracranial hypertension it produces.",
+    "status": "fixed",
+    "comment": "The sentence says cerebral edema is the cause of intracranial hypertension, but the annotators did not record a relation between these two entities. The convention appears to be that a causal statement about a pathophysiological mechanism does not by itself yield a Correlation edge between two phenotypes; the Extractor should follow this convention rather than encode causal wording as a positive correlation."
+   },
+   {
+    "id": "X15",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Positive_Correlation",
+     "E4"
+    ],
+    "reference": null,
+    "reason": "Cerebral edema is stated to complicate and result from fulminant hepatic failure.",
+    "status": "fixed",
+    "comment": "The text says cerebral edema complicates and results from fulminant hepatic failure, which is a description of disease course. The annotators did not encode this as a correlation between the two phenotype entities, so the Extractor should not turn complication or causation wording between two conditions into a Positive_Correlation edge."
+   },
+   {
+    "id": "X16",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E6",
+     "Positive_Correlation",
+     "E7"
+    ],
+    "reference": null,
+    "reason": "The presumed toxicity is attributed to acetaminophen ingestion.",
+    "status": "fixed",
+    "comment": "The text says the presumed toxicity is attributed to acetaminophen, but the reference records no relation. The annotators appear to treat 'toxicity' here as a hedged presumed cause that is not a stated correlation of the chemical with the phenotype, so the Extractor should avoid inferring a positive correlation from attribution language that is presumptive or from chemical-to-toxicity wording."
+   },
+   {
+    "id": "X17",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E6",
+     "Positive_Correlation",
+     "E8"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text says the patient had depressed mental status lasting 24 h after acetaminophen ingestion, but the sentence about depressed status does not link it to acetaminophen. The reference records a Positive_Correlation between acetaminophen and 'depressed' even though the relation is implicit in the clinical narrative (acetaminophen overdose producing unresponsiveness and altered mental status). The Extractor should look across the sentence sequence for the causal chain of overdose to presenting symptoms, not only sentences that name both entities together."
+   }
+  ]
+ },
+ {
+  "item": "25622904",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "Sag co-operates with Kras to promote lung tumorigenesis, so Sag rises with the disease."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "Kras co-operates with Sag to promote lung tumorigenesis."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "Sag is described as a Kras-cooperating oncogene required for Kras-induced immortalization."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "Sag activates the NFkappaB pathway."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E7",
+     "reason": "Sag activates the mTOR pathway."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E3",
+     "reason": "Sag promotes degradation of NOXA."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E4",
+     "reason": "Sag promotes degradation of NF1."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E9",
+     "reason": "Sag targets DEPTOR for degradation."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E10",
+     "reason": "Sag targets p21 for degradation."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E11",
+     "reason": "Sag targets p27 for degradation."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E14",
+     "reason": "Sag deletion causes accumulation of p16, so Sag loss raises p16 levels."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E16",
+     "reason": "Jun-B is a Sag substrate that accumulates when Sag is deleted."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E17",
+     "reason": "Sag forms a SCF E3 ligase complex with Fbxw7."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E18",
+     "reason": "Sag deletion blocks the MAPK signaling pathway."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "2 of your 14 relations are in the reference.\nNot in the reference, in either direction: E1 -[Association]-> E17; E1 -[Positive_Correlation]-> E7.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Association]-> E2; E1 -[Negative_Correlation]-> E10; E1 -[Negative_Correlation]-> E11; E1 -[Negative_Correlation]-> E18; E1 -[Negative_Correlation]-> E3; E1 -[Negative_Correlation]-> E4; E1 -[Negative_Correlation]-> E9; E1 -[Positive_Correlation]-> E5; E1 -[Positive_Correlation]-> E6; E2 -[Positive_Correlation]-> E5.\nThe reference has 14 relation(s) you did not report. Their head entities: E1 \"Sag\" (GeneOrGeneProduct), E2 \"kras\" (GeneOrGeneProduct), E6 \"NFkappaB\" (GeneOrGeneProduct), E8 \"tumor\" (DiseaseOrPhenotypicFeature), E14 \"p16\" (GeneOrGeneProduct), E16 \"Jun-B\" (GeneOrGeneProduct).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E14",
+     "reason": "Sag deletion causes accumulation of p16, so Sag loss raises p16 levels, an inverse relationship."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E16",
+     "reason": "Jun-B is a Sag substrate that accumulates when Sag is deleted, an inverse relationship."
+    },
+    {
+     "head": "E16",
+     "relation": "Positive_Correlation",
+     "tail": "E14",
+     "reason": "Jun-B is a transcription factor that drives p16 transcription, so higher Jun-B means higher p16."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E1",
+     "reason": "Kras(G12D)-induced immortalization is abrogated by Sag deletion, so Kras-driven immortalization depends on Sag levels."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "Kras co-operates with Sag to promote lung tumorigenesis."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "Sag co-operates with Kras to promote lung tumorigenesis."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "Activation of NFkappaB by Sag promotes lung tumorigenesis."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E10",
+     "reason": "Sag targets p21 for degradation, so Sag activity lowers p21 levels."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E11",
+     "reason": "Sag targets p27 for degradation, so Sag activity lowers p27 levels."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E9",
+     "reason": "Sag targets DEPTOR for degradation, so Sag activity lowers DEPTOR levels."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E3",
+     "reason": "Sag promotes degradation of NOXA, so Sag activity lowers NOXA levels."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E4",
+     "reason": "Sag promotes degradation of NF1, so Sag activity lowers NF1 levels."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E18",
+     "reason": "Sag deletion blocks the MAPK signaling pathway."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "Sag activates the NFkappaB pathway."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "Sag is a Kras-cooperating oncogene required for Kras-induced immortalization."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 1,
+  "errors": [
+   {
+    "id": "X18",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E17"
+    ],
+    "reference": null,
+    "reason": "Sag forms a SCF E3 ligase complex with Fbxw7.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X19",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "Positive_Correlation",
+     "E2"
+    ],
+    "reason": "Sag is described as a Kras-cooperating oncogene required for Kras-induced immortalization.",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X20",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E10"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E10"
+    ],
+    "reason": "Sag targets p21 for degradation.",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X21",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E11"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E11"
+    ],
+    "reason": "Sag targets p27 for degradation.",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X22",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E18"
+    ],
+    "reference": [
+     "E1",
+     "Positive_Correlation",
+     "E18"
+    ],
+    "reason": "Sag deletion blocks the MAPK signaling pathway.",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X23",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E3"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E3"
+    ],
+    "reason": "Sag promotes degradation of NOXA.",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X24",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E4"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E4"
+    ],
+    "reason": "Sag promotes degradation of NF1.",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X25",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E9"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E9"
+    ],
+    "reason": "Sag targets DEPTOR for degradation.",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X26",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E5"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E5"
+    ],
+    "reason": "Sag co-operates with Kras to promote lung tumorigenesis, so Sag rises with the disease.",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X27",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E6"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E6"
+    ],
+    "reason": "Sag activates the NFkappaB pathway.",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X28",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E7"
+    ],
+    "reference": null,
+    "reason": "Sag activates the mTOR pathway.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X29",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Positive_Correlation",
+     "E5"
+    ],
+    "reference": [
+     "E2",
+     "Association",
+     "E5"
+    ],
+    "reason": "Kras co-operates with Sag to promote lung tumorigenesis.",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X30",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E8"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X31",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E14",
+     "Association",
+     "E16"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X32",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E16",
+     "Association",
+     "E17"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X33",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E10"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X34",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E11"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X35",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E6"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X36",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E8"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X37",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E9"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X38",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E6",
+     "Negative_Correlation",
+     "E8"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X39",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E8",
+     "Association",
+     "E13"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X40",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E8",
+     "Association",
+     "E17"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X41",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E8",
+     "Negative_Correlation",
+     "E10"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X42",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E8",
+     "Negative_Correlation",
+     "E11"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X43",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E8",
+     "Negative_Correlation",
+     "E9"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "28747658",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "The text links the presence of p17 variants (vp17s) in HIV-1-seropositive patients with lymphoma to a suggested role in lymphomagenesis."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "0 of your 1 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E2 -[Positive_Correlation]-> E5.\nThe reference has 28 relation(s) you did not report. Their head entities: E2 \"p17\" (GeneOrGeneProduct), E6 \"S75X\" (SequenceVariant), E7 \"Arginine (R) to Glycine (G) mutation at position 76\" (SequenceVariant), E14 \"NPM\" (GeneOrGeneProduct), E19 \"cancer\" (DiseaseOrPhenotypicFeature).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "The text links p17 variants with B-cell clonogenicity in HIV-1-seropositive patients with lymphoma to a suggested role in lymphomagenesis."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "The S75X p17 variant is linked to B-cell clonogenicity in HIV-1-seropositive patients with lymphoma and a suggested role in lymphomagenesis."
+    },
+    {
+     "head": "E7",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "The R76G substitution in the p17 backbone is a sequence variant of the p17 protein and confers B-cell clonogenic potential."
+    },
+    {
+     "head": "E7",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "The R76G mutation confers B-cell clonogenic potential to p17, which is linked to lymphomagenesis."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E8",
+     "reason": "p17 activates the PTEN/PI3K/Akt signaling pathway."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E9",
+     "reason": "p17 activates the PTEN/PI3K/Akt signaling pathway."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "p17 activates the PTEN/PI3K/Akt signaling pathway."
+    },
+    {
+     "head": "E8",
+     "relation": "Association",
+     "tail": "E9",
+     "reason": "PTEN and PI3K are components of the same signaling pathway activated by p17."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "PI3K and Akt are components of the same signaling pathway activated by p17."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E11",
+     "reason": "p17 modulates CASP-9, a molecule involved in apoptosis inhibition."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E12",
+     "reason": "p17 modulates CASP-7, a molecule involved in apoptosis inhibition."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E13",
+     "reason": "p17 modulates DFF-45, a molecule involved in apoptosis inhibition."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E14",
+     "reason": "p17 modulates NPM, a molecule involved in apoptosis inhibition."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E19",
+     "reason": "p17 modulates molecules promoting cell cycle and cancer progression."
+    },
+    {
+     "head": "E14",
+     "relation": "Association",
+     "tail": "E19",
+     "reason": "NPM is among the molecules modulated by p17 to promote cancer progression."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 8,
+  "errors": [
+   {
+    "id": "X44",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Positive_Correlation",
+     "E5"
+    ],
+    "reference": [
+     "E2",
+     "Association",
+     "E5"
+    ],
+    "reason": "The text links the presence of p17 variants (vp17s) in HIV-1-seropositive patients with lymphoma to a suggested role in lymphomagenesis.",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X45",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E14",
+     "Association",
+     "E19"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X46",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E19",
+     "Association",
+     "E20"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X47",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E19",
+     "Association",
+     "E21"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X48",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E19",
+     "Association",
+     "E22"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X49",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E19",
+     "Association",
+     "E23"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X50",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E19",
+     "Association",
+     "E24"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X51",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E19",
+     "Association",
+     "E25"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X52",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E19",
+     "Association",
+     "E26"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X53",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E19",
+     "Association",
+     "E27"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X54",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E11"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X55",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E12"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X56",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E13"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X57",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E14"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X58",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E15"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X59",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E16"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X60",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E17"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X61",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E18"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X62",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E19"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X63",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E20"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X64",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E21"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X65",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E22"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X66",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E23"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X67",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E24"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X68",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E25"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X69",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E26"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X70",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E27"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X71",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E6",
+     "Association",
+     "E19"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X72",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E7",
+     "Association",
+     "E19"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "18544179",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "Fentanyl use is linked to higher nausea, since omitting it reduces nausea."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "Fentanyl use is linked to higher vomiting, since omitting it reduces vomiting."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "The conclusion states that fentanyl exacerbated postoperative nausea and vomiting."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E10",
+     "reason": "Fentanyl increased respiratory depression."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E11",
+     "reason": "Fentanyl increased hypotension."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E12",
+     "reason": "Fentanyl increased bradycardia."
+    },
+    {
+     "head": "E1",
+     "relation": "Cotreatment",
+     "tail": "E9",
+     "reason": "Dexamethasone was given in addition to fentanyl in a third study group."
+    },
+    {
+     "head": "E1",
+     "relation": "Cotreatment",
+     "tail": "E5",
+     "reason": "Fentanyl was used as a supplement together with sevoflurane anaesthesia."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "8 of your 8 relations are in the reference.\nThe reference has 2 relation(s) you did not report. Their head entities: E5 \"sevoflurane\" (ChemicalEntity).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "Omitting fentanyl reduced moderate to severe nausea, so fentanyl use is linked to higher nausea."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "Omitting fentanyl reduced vomiting, so fentanyl use is linked to higher vomiting."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "The conclusion states that fentanyl exacerbated postoperative nausea and vomiting."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E10",
+     "reason": "The text states that fentanyl increased respiratory depression."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E11",
+     "reason": "The text states that fentanyl increased hypotension."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E12",
+     "reason": "The text states that fentanyl increased bradycardia."
+    },
+    {
+     "head": "E1",
+     "relation": "Cotreatment",
+     "tail": "E9",
+     "reason": "Dexamethasone was given in addition to fentanyl in a third study group."
+    },
+    {
+     "head": "E1",
+     "relation": "Cotreatment",
+     "tail": "E5",
+     "reason": "Fentanyl was used as a supplement together with sevoflurane anaesthesia."
+    },
+    {
+     "head": "E5",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "Postoperative nausea and vomiting occurs frequently after sevoflurane anaesthesia, so sevoflurane is linked to a higher incidence of it."
+    },
+    {
+     "head": "E5",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "The study measures nausea in the first 24 h after sevoflurane anaesthesia, linking sevoflurane to nausea."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 1,
+  "errors": [
+   {
+    "id": "X73",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E5",
+     "Positive_Correlation",
+     "E6"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X74",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E5",
+     "Positive_Correlation",
+     "E7"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "20801104",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "The study tests whether DRD4 promoter polymorphisms are associated with schizophrenia."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The study examines the association of DRD4 promoter polymorphisms with depression."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "The study examines the association of DRD4 promoter polymorphisms with heroin addiction."
+    },
+    {
+     "head": "E6",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "The -120 bp duplication allele frequencies are reported as strongly associated with schizophrenia."
+    },
+    {
+     "head": "E8",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "The -521 C/T allele frequencies are reported as associated with heroin addiction."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "2 of your 5 relations are in the reference.\nNot in the reference, in either direction: E1 -[Association]-> E3.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E2 -[Association]-> E6; E4 -[Association]-> E8.\nThe reference has 2 relation(s) you did not report. Their head entities: E1 \"DRD4\" (GeneOrGeneProduct), E9 \"-1240 L/S\" (SequenceVariant).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "The study tests and reports an association between DRD4 promoter polymorphisms and schizophrenia."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "The study reports an association between DRD4 promoter polymorphisms and heroin addiction."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "The -120 bp duplication allele frequencies are reported as strongly associated with schizophrenia."
+    },
+    {
+     "head": "E4",
+     "relation": "Association",
+     "tail": "E8",
+     "reason": "The -521 C/T allele frequencies are reported as associated with heroin addiction."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E9",
+     "reason": "The text reports a weak finding linking the -1240 L/S polymorphism to DRD4 promoter variation in the study population."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "The text reports a weak finding of the -1240 L/S polymorphism with paranoid schizophrenia."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 1,
+  "errors": [
+   {
+    "id": "X75",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E3"
+    ],
+    "reference": null,
+    "reason": "The study examines the association of DRD4 promoter polymorphisms with depression.",
+    "status": "fixed",
+    "comment": "The text never links DRD4 to depression in a finding: the depression cohort is only listed as a patient group, and the sentence about the -120 bp and -521 C/T results names schizophrenia and heroin addiction only. The Extractor's sentence reads the study's aim as a finding, but the reference annotators recorded no DRD4-depression relation, so the Extractor should not infer a relation from co-occurrence in the study's scope."
+   },
+   {
+    "id": "X76",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Association",
+     "E6"
+    ],
+    "reference": [
+     "E2",
+     "Positive_Correlation",
+     "E6"
+    ],
+    "reason": "The -120 bp duplication allele frequencies are reported as strongly associated with schizophrenia.",
+    "status": "still wrong",
+    "comment": "The text states that the -120 bp duplication allele frequencies show a 'strong finding' with schizophrenia, and the reference annotates this as a positive correlation. The Extractor used the generic label Association, but the annotation scheme here uses Positive_Correlation for a directional frequency increase reported in a patient group. Use the specific correlation type when the text reports that a variant allele is more frequent in patients."
+   },
+   {
+    "id": "X77",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E4",
+     "Association",
+     "E8"
+    ],
+    "reference": [
+     "E4",
+     "Positive_Correlation",
+     "E8"
+    ],
+    "reason": "The -521 C/T allele frequencies are reported as associated with heroin addiction.",
+    "status": "still wrong",
+    "comment": "The text reports that -521 C/T allele frequencies are more strongly found with heroin dependence (p=0.0002), which is a directional enrichment in patients. The reference therefore uses Positive_Correlation, not the generic Association. The Extractor should map such 'allele frequencies with disease' statements to Positive_Correlation."
+   },
+   {
+    "id": "X78",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E10"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text says the weak finding with paranoid schizophrenia (p=0.022) concerns the -1240 L/S allele frequencies and sits in the same sentence as the DRD4 gene. The DRD4-paranoid schizophrenia link is annotated as Association because the gene is the parent of the studied promoter polymorphisms and is named in the study aim, so it is not the variant-level Positive_Correlation. The Extractor should report gene-to-disease associations when the gene is the studied locus, even if the finding is attributed to a sub-variant."
+   },
+   {
+    "id": "X79",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E9",
+     "Positive_Correlation",
+     "E10"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The sentence 'weak finding with [-1240 L/S] and for paranoid schizophrenia (p=0.022)' reports an allele-frequency finding between -1240 L/S and paranoid schizophrenia, which the reference annotates as Positive_Correlation. The Extractor missed it, possibly because the text's wording is elliptical and the second 'for' clause is easy to skip. The Extractor should treat a conjunctive 'X with A and for B' construction as linking X to B when B is the only disease named after the variant."
+   }
+  ]
+ },
+ {
+  "item": "24126708",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "The text says chronic levodopa use could lead to dyskinesia, so the drug induces the phenotype."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "The text says chronic levodopa use could lead to visual hallucinations, so the drug induces the phenotype."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "The title and abstract link HOMER1 gene variants to levodopa adverse effects."
+    },
+    {
+     "head": "E8",
+     "relation": "Negative_Correlation",
+     "tail": "E5",
+     "reason": "The rs4704559 G allele is associated with a lower prevalence of dyskinesia."
+    },
+    {
+     "head": "E8",
+     "relation": "Negative_Correlation",
+     "tail": "E6",
+     "reason": "The rs4704559 G allele is associated with a lower prevalence of visual hallucinations."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "5 of your 5 relations are in the reference.\nThe reference has 5 relation(s) you did not report. Their head entities: E1 \"HOMER1\" (GeneOrGeneProduct), E2 \"levodopa\" (ChemicalEntity).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "The text says chronic levodopa use could lead to dyskinesia, so the drug induces the phenotype."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "The text says chronic levodopa use could lead to visual hallucinations, so the drug induces the phenotype."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "The title and abstract link HOMER1 gene variants to levodopa adverse effects."
+    },
+    {
+     "head": "E8",
+     "relation": "Negative_Correlation",
+     "tail": "E5",
+     "reason": "The rs4704559 G allele is associated with a lower prevalence of dyskinesia."
+    },
+    {
+     "head": "E8",
+     "relation": "Negative_Correlation",
+     "tail": "E6",
+     "reason": "The rs4704559 G allele is associated with a lower prevalence of visual hallucinations."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The title links HOMER1 gene variants to adverse effects in Parkinson's disease patients."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "HOMER1 promoter polymorphisms are tested for association with the occurrence of dyskinesia."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "HOMER1 promoter polymorphisms are tested for association with the occurrence of visual hallucinations."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "The text describes HOMER1 as a protein with a pivotal function in glutamate transmission."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "Levodopa is described as the most effective symptomatic therapy for Parkinson's disease."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 1,
+  "errors": [
+   {
+    "id": "X80",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E5"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X81",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E6"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X82",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E7"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X83",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Negative_Correlation",
+     "E3"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X84",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Negative_Correlation",
+     "E8"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "28487437",
+  "first": {
+   "relations": [
+    {
+     "head": "E15",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "Streptozotocin induced hyperglycemia in wild-type mice, so the chemical produces the phenotype."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E6",
+     "reason": "Hyperglycemia was averted in Gcgr(-/-) mice, so loss of the glucagon receptor lowers hyperglycemia."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E8",
+     "reason": "Glucagon receptor knockout or antibody blockade lowered blood glucose levels."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E1",
+     "reason": "Glucagon receptor blockade was accompanied by elevated plasma ghrelin levels."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E12",
+     "reason": "The text proposes that the rise in plasma ghrelin prevents hypoglycemia."
+    },
+    {
+     "head": "E15",
+     "relation": "Positive_Correlation",
+     "tail": "E1",
+     "reason": "Streptozotocin treatment raised plasma ghrelin levels in wild-type mice."
+    },
+    {
+     "head": "E3",
+     "relation": "Comparison",
+     "tail": "E4",
+     "reason": "Glucagon receptor blockade is proposed as an alternative to insulin monotherapy."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E11",
+     "reason": "Ghrelin release is controlled by glucose."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "4 of your 8 relations are in the reference.\nNot in the reference, in either direction: E1 -[Association]-> E11; E1 -[Positive_Correlation]-> E2; E2 -[Negative_Correlation]-> E6; E3 -[Comparison]-> E4.\nThe reference has 9 relation(s) you did not report. Their head entities: E1 \"Ghrelin\" (GeneOrGeneProduct), E3 \"Glucagon receptor\" (GeneOrGeneProduct), E4 \"insulin\" (GeneOrGeneProduct), E8 \"glycemia\" (ChemicalEntity), E10 \"ghrelin\" (GeneOrGeneProduct), E12 \"hypoglycemia\" (DiseaseOrPhenotypicFeature).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E15",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "Streptozotocin induced hyperglycemia in wild-type mice, so the chemical produces the phenotype."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E8",
+     "reason": "Glucagon receptor knockout or antibody blockade lowered blood glucose levels."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E1",
+     "reason": "Glucagon receptor blockade was accompanied by elevated plasma ghrelin levels."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E12",
+     "reason": "The text proposes that the rise in plasma ghrelin prevents hypoglycemia."
+    },
+    {
+     "head": "E15",
+     "relation": "Positive_Correlation",
+     "tail": "E1",
+     "reason": "Streptozotocin treatment raised plasma ghrelin levels in wild-type mice."
+    },
+    {
+     "head": "E10",
+     "relation": "Association",
+     "tail": "E8",
+     "reason": "Ghrelin has actions that raise or reduce blood glucose levels, so it is linked to glycemia."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "Glucagon receptor blockade is proposed as a treatment approach for type 1 diabetes."
+    },
+    {
+     "head": "E4",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "Insulin is the standard monotherapy used for treating type 1 diabetes, which the glucagon receptor blockade is proposed to replace."
+    },
+    {
+     "head": "E8",
+     "relation": "Association",
+     "tail": "E12",
+     "reason": "Blood glucose (glycemia) levels falling into the hypoglycemic range is the phenotype under study."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 1,
+  "errors": [
+   {
+    "id": "X85",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E11"
+    ],
+    "reference": null,
+    "reason": "Ghrelin release is controlled by glucose.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X86",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E2"
+    ],
+    "reference": null,
+    "reason": "Glucagon receptor blockade was accompanied by elevated plasma ghrelin levels.",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X87",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Negative_Correlation",
+     "E6"
+    ],
+    "reference": null,
+    "reason": "Hyperglycemia was averted in Gcgr(-/-) mice, so loss of the glucagon receptor lowers hyperglycemia.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X88",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E3",
+     "Comparison",
+     "E4"
+    ],
+    "reference": null,
+    "reason": "Glucagon receptor blockade is proposed as an alternative to insulin monotherapy.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X89",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Negative_Correlation",
+     "E13"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X90",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E10",
+     "Association",
+     "E11"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X91",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E12",
+     "Association",
+     "E13"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X92",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Association",
+     "E5"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X93",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Association",
+     "E6"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X94",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "Negative_Correlation",
+     "E5"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X95",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E8",
+     "Association",
+     "E10"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X96",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E8",
+     "Association",
+     "E16"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X97",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E8",
+     "Negative_Correlation",
+     "E15"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "17273972",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The text states that haploinsufficiency of TBX1 is thought to cause the 22q11.2 deletion phenotype, and that TBX1 gain-of-function mutations can produce the same phenotypic spectrum."
+    },
+    {
+     "head": "E4",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The novel H194Q missense mutation is reported in a familial case of Shprintzen syndrome, linking the variant to the disease."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "1 of your 2 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E2 -[Association]-> E3.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "TBX1 gain-of-function mutations are stated to produce the same phenotypic spectrum as the 22q11.2 deletion syndrome, so the gene induces the phenotype."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 1,
+  "errors": [
+   {
+    "id": "X98",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Association",
+     "E3"
+    ],
+    "reference": [
+     "E2",
+     "Negative_Correlation",
+     "E3"
+    ],
+    "reason": "The text states that haploinsufficiency of TBX1 is thought to cause the 22q11.2 deletion phenotype, and that TBX1 gain-of-function mutations can produce the same phenotypic spectrum.",
+    "status": "still wrong",
+    "comment": "The reference labels the TBX1–22q11.2 deletion link as Negative_Correlation, not Association, because the text's central claim is that the disease phenotype arises from loss of TBX1 function (haploinsufficiency) while the reported missense mutations act through gain of function, which is an opposing direction rather than a simple association. The Extractor saw 'haploinsufficiency causes the phenotype' and 'gain-of-function produces the same phenotype' but treated them as a neutral link; it needed to recognize that the paper frames the deletion phenotype and TBX1 dosage as being in an inverse/opposing relationship with the mutation mechanisms. Even after the hint, the Extractor did not reconsider the relation type, so its reasoning should be revised to map 'loss of function/haploinsufficiency leads to disease' onto a negative-correlation type rather than a generic association."
+   }
+  ]
+ },
+ {
+  "item": "25218136",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "Intracellular leucine concentration was increased in septic muscle compared with control."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E7",
+     "reason": "Sepsis decreased mTOR activation in gastrocnemius."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E11",
+     "reason": "Sepsis decreased 4E-BP1 phosphorylation."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E12",
+     "reason": "Sepsis decreased S6K1 phosphorylation."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E3",
+     "reason": "Sepsis decreased CAT1 protein content by 20%."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "Sepsis decreased PAT2 mRNA by 60%."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "Sepsis increased SNAT2 mRNA two- to fourfold."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "Sepsis increased LAT2 mRNA two- to fourfold."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E7",
+     "reason": "Oral leucine increased mTOR kinase activity in control muscle."
+    },
+    {
+     "head": "E7",
+     "relation": "Bind",
+     "tail": "E17",
+     "reason": "mTOR binding to raptor is stated in the text."
+    },
+    {
+     "head": "E19",
+     "relation": "Bind",
+     "tail": "E17",
+     "reason": "PRAS40 binding to raptor is stated in the text."
+    },
+    {
+     "head": "E16",
+     "relation": "Bind",
+     "tail": "E17",
+     "reason": "RagC binding to raptor is stated in the text."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "5 of your 12 relations are in the reference.\nNot in the reference, in either direction: E1 -[Negative_Correlation]-> E11; E1 -[Negative_Correlation]-> E12; E1 -[Negative_Correlation]-> E2.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Negative_Correlation]-> E3; E1 -[Positive_Correlation]-> E4; E1 -[Positive_Correlation]-> E5; E1 -[Positive_Correlation]-> E6.\nThe reference has 9 relation(s) you did not report. Their head entities: E6 \"leucine\" (ChemicalEntity), E7 \"mTOR\" (GeneOrGeneProduct).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E7",
+     "reason": "Sepsis decreased mTOR activation in gastrocnemius muscle."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "Sepsis-induced leucine resistance is linked to changes in intracellular leucine concentration, a non-directional association."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "Sepsis changed CAT1 protein content, a general link without a stated direction for the gene itself."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "Sepsis changed SNAT2 mRNA levels, a general link."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "Sepsis changed LAT2 mRNA levels, a general link."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E7",
+     "reason": "Oral leucine increased mTOR kinase activation in control muscle."
+    },
+    {
+     "head": "E6",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "Leucine flux is regulated by the amino acid transporters, a general link."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E16",
+     "reason": "Leucine increased the RagC-raptor binding in control muscle."
+    },
+    {
+     "head": "E6",
+     "relation": "Negative_Correlation",
+     "tail": "E19",
+     "reason": "Leucine decreased PRAS40-raptor binding in control muscle."
+    },
+    {
+     "head": "E6",
+     "relation": "Association",
+     "tail": "E17",
+     "reason": "Leucine acts on the raptor-containing complexes that mediate mTOR activation."
+    },
+    {
+     "head": "E7",
+     "relation": "Bind",
+     "tail": "E17",
+     "reason": "mTOR binding to raptor is stated in the text."
+    },
+    {
+     "head": "E19",
+     "relation": "Bind",
+     "tail": "E17",
+     "reason": "PRAS40 binding to raptor is stated in the text."
+    },
+    {
+     "head": "E16",
+     "relation": "Bind",
+     "tail": "E17",
+     "reason": "RagC binding to raptor is stated in the text."
+    },
+    {
+     "head": "E7",
+     "relation": "Bind",
+     "tail": "E8",
+     "reason": "mTOR forms a complex with the Ragulator, which the text describes as a physical interaction."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 1,
+  "errors": [
+   {
+    "id": "X99",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E11"
+    ],
+    "reference": null,
+    "reason": "Sepsis decreased 4E-BP1 phosphorylation.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X100",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E12"
+    ],
+    "reference": null,
+    "reason": "Sepsis decreased S6K1 phosphorylation.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X101",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E2"
+    ],
+    "reference": null,
+    "reason": "Sepsis decreased PAT2 mRNA by 60%.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X102",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E3"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E3"
+    ],
+    "reason": "Sepsis decreased CAT1 protein content by 20%.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X103",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E4"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E4"
+    ],
+    "reason": "Sepsis increased SNAT2 mRNA two- to fourfold.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X104",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E5"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E5"
+    ],
+    "reason": "Sepsis increased LAT2 mRNA two- to fourfold.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X105",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E6"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E6"
+    ],
+    "reason": "Intracellular leucine concentration was increased in septic muscle compared with control.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X106",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E6",
+     "Association",
+     "E17"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X107",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E6",
+     "Association",
+     "E8"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X108",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E6",
+     "Association",
+     "E9"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X109",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E6",
+     "Negative_Correlation",
+     "E19"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X110",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E6",
+     "Positive_Correlation",
+     "E16"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X111",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E7",
+     "Association",
+     "E11"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X112",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E7",
+     "Association",
+     "E12"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X113",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E7",
+     "Association",
+     "E8"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X114",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E7",
+     "Association",
+     "E9"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "26731607",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "The text says GADD45A-induced differentiation was transmitted by activating p38 MAPK signaling, so E1 raises E3 activity."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "0 of your 1 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Positive_Correlation]-> E3.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "GADD45A is linked to p38 MAPK signaling in the differentiation program, a general pathway link between the two genes rather than a stated directional correlation."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X115",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E3"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E3"
+    ],
+    "reason": "The text says GADD45A-induced differentiation was transmitted by activating p38 MAPK signaling, so E1 raises E3 activity.",
+    "status": "fixed",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "11773892",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E7",
+     "reason": "Increases in serum creatinine are reported as independent risk factors for developing CRF or ESRD."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E8",
+     "reason": "Patients who developed ESRD were more likely to have hepatorenal syndrome."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "Cyclosporine is stated to be nephrotoxic, so it induces the renal dysfunction phenotype."
+    },
+    {
+     "head": "E4",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "Tacrolimus is stated to be nephrotoxic, so it induces the renal dysfunction phenotype."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "Cyclosporine is a calcineurin inhibitor, a drug linked to its target without a stated physical binding."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "Tacrolimus is a calcineurin inhibitor, a drug linked to its target without a stated physical binding."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "3 of your 6 relations are in the reference.\nNot in the reference, in either direction: E1 -[Association]-> E8.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E2 -[Association]-> E3; E2 -[Association]-> E4.\nThe reference has 1 relation(s) you did not report. Their head entities: E7 \"creatinine\" (ChemicalEntity).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E7",
+     "reason": "Increases in serum creatinine after OLTX are reported as independent risk factors for developing CRF or ESRD."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "Cyclosporine is stated to be nephrotoxic, so it induces the renal dysfunction phenotype."
+    },
+    {
+     "head": "E4",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "Tacrolimus is stated to be nephrotoxic, so it induces the renal dysfunction phenotype."
+    },
+    {
+     "head": "E3",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "Cyclosporine is a calcineurin inhibitor, so it lowers calcineurin activity; the text states an inhibitory effect rather than a physical binding."
+    },
+    {
+     "head": "E4",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "Tacrolimus is a calcineurin inhibitor, so it lowers calcineurin activity; the text states an inhibitory effect rather than a physical binding."
+    },
+    {
+     "head": "E7",
+     "relation": "Association",
+     "tail": "E8",
+     "reason": "Patients with higher serum creatinine at 1 year are more likely to have hepatorenal syndrome, so creatinine is linked to this diagnosis."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X116",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E8"
+    ],
+    "reference": null,
+    "reason": "Patients who developed ESRD were more likely to have hepatorenal syndrome.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X117",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Association",
+     "E3"
+    ],
+    "reference": [
+     "E2",
+     "Negative_Correlation",
+     "E3"
+    ],
+    "reason": "Cyclosporine is a calcineurin inhibitor, a drug linked to its target without a stated physical binding.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X118",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Association",
+     "E4"
+    ],
+    "reference": [
+     "E2",
+     "Negative_Correlation",
+     "E4"
+    ],
+    "reason": "Tacrolimus is a calcineurin inhibitor, a drug linked to its target without a stated physical binding.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X119",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E7",
+     "Positive_Correlation",
+     "E8"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "23949582",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Cotreatment",
+     "tail": "E2",
+     "reason": "Ifosfamide and mesna are administered together in combination, as the text describes their co-administration and combined action."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "Ifosfamide is stated to cause hemorrhagic cystitis through its urotoxic action."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E7",
+     "reason": "Mesna is stated to significantly reduce the genotoxicity of ifosfamide."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E7",
+     "reason": "Ifosfamide is the agent whose genotoxicity is reduced by mesna, so it induces the genotoxic effect."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "3 of your 4 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Cotreatment]-> E2.\nThe reference has 1 relation(s) you did not report. Their head entities: E1 \"ifosfamide\" (ChemicalEntity).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Drug_Interaction",
+     "tail": "E2",
+     "reason": "Mesna modifies ifosfamide's cytogenetic and cytostatic effects when the two are given together, which is a drug-drug interaction."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "Ifosfamide is stated to cause hemorrhagic cystitis through its urotoxic action."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E7",
+     "reason": "Mesna is stated to significantly reduce the genotoxicity of ifosfamide."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "Ifosfamide's urotoxic action is stated to lead to hemorrhagic effects."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 1,
+  "errors": [
+   {
+    "id": "X120",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Cotreatment",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "Negative_Correlation",
+     "E2"
+    ],
+    "reason": "Ifosfamide and mesna are administered together in combination, as the text describes their co-administration and combined action.",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X121",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Positive_Correlation",
+     "E5"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   }
+  ]
+ },
+ {
+  "item": "16565833",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Cotreatment",
+     "tail": "E2",
+     "reason": "monoHER is administered before doxorubicin in the same study design, with the timing between the two drugs being varied."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "Doxorubicin induces cardiotoxicity, so the drug increases the phenotype."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "Doxorubicin-induced cardiac damage is stated to result from doxorubicin's formation of free radicals."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E6",
+     "reason": "Pretreatment with monoHER reduced the number of abnormal cardiomyocytes, i.e. cardiac damage."
+    },
+    {
+     "head": "E1",
+     "relation": "Bind",
+     "tail": "E9",
+     "reason": "monoHER has iron chelating properties, a stated physical binding of iron."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "2 of your 5 relations are in the reference.\nNot in the reference, in either direction: E1 -[Negative_Correlation]-> E6.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Bind]-> E9; E1 -[Cotreatment]-> E2.\nThe reference has 5 relation(s) you did not report. Their head entities: E1 \"monoHER\" (ChemicalEntity), E2 \"doxorubicin\" (ChemicalEntity), E3 \"cardiotoxicity\" (DiseaseOrPhenotypicFeature).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E3",
+     "reason": "monoHER is stated to show cardioprotection against doxorubicin-induced cardiotoxicity, so it lowers the phenotype."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "Doxorubicin induces cardiotoxicity, so the drug increases the phenotype."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "Doxorubicin-induced cardiac damage is stated to result from doxorubicin's formation of free radicals."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E10",
+     "reason": "Doxorubicin treatment increased the cardiomyocyte damage that was scored in the mice."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E7",
+     "reason": "Doxorubicin forms free radicals, which generate reactive oxygen species that damage cardiac myocytes."
+    },
+    {
+     "head": "E1",
+     "relation": "Drug_Interaction",
+     "tail": "E2",
+     "reason": "monoHER is given before doxorubicin and its protective effect against doxorubicin's toxicity is studied, a combined-drug interaction."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E9",
+     "reason": "monoHER is described as having iron-chelating properties, a general link rather than a stated physical binding."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 2,
+  "errors": [
+   {
+    "id": "X122",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Bind",
+     "E9"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E9"
+    ],
+    "reason": "monoHER has iron chelating properties, a stated physical binding of iron.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X123",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Cotreatment",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "Negative_Correlation",
+     "E2"
+    ],
+    "reason": "monoHER is administered before doxorubicin in the same study design, with the timing between the two drugs being varied.",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X124",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E6"
+    ],
+    "reference": null,
+    "reason": "Pretreatment with monoHER reduced the number of abnormal cardiomyocytes, i.e. cardiac damage.",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X125",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Negative_Correlation",
+     "E3"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": ""
+   },
+   {
+    "id": "X126",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E9"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X127",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Negative_Correlation",
+     "E8"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X128",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Association",
+     "E9"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   },
+   {
+    "id": "X129",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Negative_Correlation",
+     "E8"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": ""
+   }
+  ]
+ }
+]

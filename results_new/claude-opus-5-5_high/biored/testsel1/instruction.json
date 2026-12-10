@@ -1,0 +1,1808 @@
+{
+  "versions": [
+    {
+      "version": 0,
+      "text": "# Task\nTitles and abstracts of PubMed articles, annotated with relations between genes, diseases, chemicals, variants, species and cell lines. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- GeneOrGeneProduct\n- DiseaseOrPhenotypicFeature\n- ChemicalEntity\n- OrganismTaxon\n- SequenceVariant\n- CellLine\n\n# Relation types\n- Association (holds in both directions; report it once)\n- Positive_Correlation (holds in both directions; report it once)\n- Negative_Correlation (holds in both directions; report it once)\n- Bind (holds in both directions; report it once)\n- Cotreatment (holds in both directions; report it once)\n- Comparison (holds in both directions; report it once)\n- Drug_Interaction (holds in both directions; report it once)\n- Conversion (holds in both directions; report it once)\n\n# Permitted combinations\nAny relation type may hold between entities of any two types.\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n(Nothing has been learned yet.)",
+      "step": 0,
+      "analysis": "generated from the dataset spec",
+      "changes": [],
+      "valid": {
+        "task": "extract",
+        "items": 100,
+        "score": 0.5286,
+        "per_relation": {
+          "Association": {
+            "tp": 176,
+            "predicted": 225,
+            "gold": 635
+          },
+          "Bind": {
+            "tp": 7,
+            "predicted": 18,
+            "gold": 9
+          },
+          "Comparison": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "Conversion": {
+            "tp": 0,
+            "predicted": 3,
+            "gold": 1
+          },
+          "Cotreatment": {
+            "tp": 7,
+            "predicted": 12,
+            "gold": 14
+          },
+          "Drug_Interaction": {
+            "tp": 1,
+            "predicted": 2,
+            "gold": 2
+          },
+          "Negative_Correlation": {
+            "tp": 109,
+            "predicted": 175,
+            "gold": 171
+          },
+          "Positive_Correlation": {
+            "tp": 214,
+            "predicted": 358,
+            "gold": 325
+          }
+        },
+        "macro_f1": 0.5029,
+        "metric": "micro_f1",
+        "precision": 0.6499,
+        "recall": 0.4454,
+        "f1": 0.5286,
+        "tp": 518,
+        "predicted": 797,
+        "gold": 1163,
+        "summary": "micro-F1 0.529 (precision 0.650, recall 0.445; 518 right of 797 reported, 1163 in the reference); 5 calls failed, 0 answered by the fast setting",
+        "failed_calls": 5,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "version": 1,
+      "text": "# Task\nTitles and abstracts of PubMed articles, annotated with relations between genes, diseases, chemicals, variants, species and cell lines. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- GeneOrGeneProduct\n- DiseaseOrPhenotypicFeature\n- ChemicalEntity\n- OrganismTaxon\n- SequenceVariant\n- CellLine\n\n# Relation types\n- Association (holds in both directions; report it once)\n- Positive_Correlation (holds in both directions; report it once)\n- Negative_Correlation (holds in both directions; report it once)\n- Bind (holds in both directions; report it once)\n- Cotreatment (holds in both directions; report it once)\n- Comparison (holds in both directions; report it once)\n- Drug_Interaction (holds in both directions; report it once)\n- Conversion (holds in both directions; report it once)\n\n# Permitted combinations\nAny relation type may hold between entities of any two types.\n\n# How to decide: general method\n- Record links stated anywhere in the text, including background, methods, and marker or descriptor phrasings (X as a marker of Y, a Y-related X); when a statement is made about a group such as a gene family, panel or drug class, record it for the group mention and for each named member, with Association when no direction is stated.\n\n# How to decide: conventions of this dataset\n- Every sequence variant reported in patients with a studied disease is linked to that disease: Positive_Correlation when the mutations are presented as causing it, Association otherwise, even for variants with no stated effect.\n- When the only evidence is that knocking out or lacking a gene changes a disease outcome, record Association, not an inferred direction; but when inactivating or loss-of-function mutations of a gene are said to cause a disease, record Negative_Correlation.",
+      "step": 1,
+      "analysis": "Most errors are misses (55 of 76) and held-out recall (0.445) is the weaker side; Association is missed most (48 right of 95). Three patterns dominate. (1) Statements made about a group (a gene family, a panel, a drug class) or in descriptor/marker form ('X as markers of Y', 'proinflammatory X', 'tumour markers X') are not recorded, and a group finding is not given to each named member. (2) Variants found in patients of a studied disease are not linked to that disease. (3) Direction is invented where the annotators keep Association: knockout or deficiency effects are inverted into Positive_Correlation, while a stated loss-of-function cause (inactivating mutations cause the disease) is left as Association instead of Negative_Correlation. Spurious relations are few and come from null findings, hedged background claims and mechanism-only gene-gene links; these are left to memory cases.",
+      "changes": [
+        {
+          "change": "Added a general-method statement: record links stated in background, methods, marker or descriptor form, and give a statement about a group to each named member, with Association as the default type when no direction is stated.",
+          "why": "Misses X6-X22 (marker-of and proinflammatory descriptors, panel findings not spread to members) and X41 (drug class with glucose); Association is the most under-recorded type."
+        },
+        {
+          "change": "Added a convention: every variant reported in patients with a disease is linked to that disease, Positive_Correlation when the mutations are presented as causing it, Association otherwise.",
+          "why": "Misses X25-X27 and X76, where listed variants from a patient screen were not linked to the disease."
+        },
+        {
+          "change": "Added a convention on direction: knockout or deficiency effects with no reported level change go to Association; a gene whose inactivating or loss-of-function mutations cause a disease gets Negative_Correlation.",
+          "why": "Type errors X51, X52 (still wrong after the hint) and X23."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 100,
+        "score": 0.5331,
+        "per_relation": {
+          "Association": {
+            "tp": 199,
+            "predicted": 285,
+            "gold": 635
+          },
+          "Bind": {
+            "tp": 6,
+            "predicted": 20,
+            "gold": 9
+          },
+          "Comparison": {
+            "tp": 3,
+            "predicted": 3,
+            "gold": 6
+          },
+          "Conversion": {
+            "tp": 0,
+            "predicted": 4,
+            "gold": 1
+          },
+          "Cotreatment": {
+            "tp": 7,
+            "predicted": 12,
+            "gold": 14
+          },
+          "Drug_Interaction": {
+            "tp": 1,
+            "predicted": 2,
+            "gold": 2
+          },
+          "Negative_Correlation": {
+            "tp": 113,
+            "predicted": 185,
+            "gold": 171
+          },
+          "Positive_Correlation": {
+            "tp": 214,
+            "predicted": 363,
+            "gold": 325
+          }
+        },
+        "macro_f1": 0.4761,
+        "metric": "micro_f1",
+        "precision": 0.6213,
+        "recall": 0.4669,
+        "f1": 0.5331,
+        "tp": 543,
+        "predicted": 874,
+        "gold": 1163,
+        "summary": "micro-F1 0.533 (precision 0.621, recall 0.467; 543 right of 874 reported, 1163 in the reference); 7 calls failed, 0 answered by the fast setting",
+        "failed_calls": 7,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "version": 2,
+      "text": "# Task\nTitles and abstracts of PubMed articles, annotated with relations between genes, diseases, chemicals, variants, species and cell lines. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- GeneOrGeneProduct\n- DiseaseOrPhenotypicFeature\n- ChemicalEntity\n- OrganismTaxon\n- SequenceVariant\n- CellLine\n\n# Relation types\n- Association (holds in both directions; report it once)\n- Positive_Correlation (holds in both directions; report it once)\n- Negative_Correlation (holds in both directions; report it once)\n- Bind (holds in both directions; report it once)\n- Cotreatment (holds in both directions; report it once)\n- Comparison (holds in both directions; report it once)\n- Drug_Interaction (holds in both directions; report it once)\n- Conversion (holds in both directions; report it once)\n\n# Permitted combinations\nAny relation type may hold between entities of any two types.\n\n# How to decide: general method\n- Record links stated anywhere in the text, including background, methods, and marker or descriptor phrasings (X as a marker of Y, a Y-related X); when a statement is made about a group such as a gene family, panel or drug class, record it for the group mention and for each named member, with Association when no direction is stated.\n- Whenever the text states a direction, even in hedged wording, use Positive_Correlation or Negative_Correlation, with the sign worked out from the amount or activity of each entity: a gene that lowers resistance to a drug is positive, a variant that confers resistance is negative, a gain of one gene co-occurring with loss of another is negative, and two losses are positive. Keep Association for links with no stated direction, such as importance, target or marker statements, or one agent rescuing another's effect.\n- Record Bind only when physical binding of the two named molecules is stated; a drug and its target, or a binding description of a protein family, get Association.\n\n# How to decide: conventions of this dataset\n- Every sequence variant reported in patients with a studied disease is linked to that disease: Positive_Correlation when the mutations are presented as causing it, Association otherwise, even for variants with no stated effect.\n- When the only evidence is that knocking out or lacking a gene changes a disease outcome, record Association, not an inferred direction; but when inactivating or loss-of-function mutations of a gene are said to cause a disease, record Negative_Correlation.\n- When a test compound is given together with a chemical that induces the disease model and the effects of the combined treatment are reported, record Cotreatment between the two and give each measured change to both chemicals; a treatment arm listing two agents with no reported joint effect is not Cotreatment.",
+      "step": 3,
+      "analysis": "The costliest pattern is choosing the wrong type: Association is over-reported (47 reported, 29 right) while Positive_Correlation and especially Negative_Correlation are missed. The Extractor falls back to Association even when the text gives a direction, such as expression lowering drug resistance, a variant conferring resistance, hedged risk wording, or co-occurring gains and losses of two genes. It does not work out the sign from the amount of each entity. Bind is over-used (3 reported, 0 right) for drug-target and family-level binding descriptions. A third cluster is combined treatments: changes measured after an 'X plus Y' treatment that includes a model-inducing agent were not credited to that agent, and the Cotreatment link itself was missed. Meanwhile a plain treatment arm listing two drugs was wrongly called Cotreatment. Held-out recall (0.467) is weaker than precision, so the changes mainly correct types and add narrowly scoped relations.",
+      "changes": [
+        {
+          "change": "Added a general-method statement: use Positive_/Negative_Correlation whenever a direction is stated, even when hedged, and derive the sign from the amount or activity of each entity (lower drug resistance is positive, conferred resistance is negative, gain plus loss is negative, two losses positive); keep Association for undirected importance, target or marker statements.",
+          "why": "Addresses X7-X10, X12, X34, X43, X44 (directed links downgraded to Association) and X20, X18 (a direction inferred where none was stated)."
+        },
+        {
+          "change": "Added a general-method statement restricting Bind to stated physical binding of the two named molecules; drug-target and family-level binding descriptions get Association.",
+          "why": "Bind had 3 reported and 0 right (X3, X13, X2)."
+        },
+        {
+          "change": "Added a convention: when a test compound is given together with a disease-inducing chemical and the combined treatment's effects are reported, record Cotreatment between them and give each measured change to both; a treatment arm with no reported joint effect is not Cotreatment.",
+          "why": "Addresses X24 and X28-X31 (still wrong after the hint) and the spurious Cotreatment in X60."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 100,
+        "score": 0.5365,
+        "per_relation": {
+          "Association": {
+            "tp": 237,
+            "predicted": 358,
+            "gold": 635
+          },
+          "Bind": {
+            "tp": 4,
+            "predicted": 10,
+            "gold": 9
+          },
+          "Comparison": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "Conversion": {
+            "tp": 0,
+            "predicted": 3,
+            "gold": 1
+          },
+          "Cotreatment": {
+            "tp": 6,
+            "predicted": 22,
+            "gold": 14
+          },
+          "Drug_Interaction": {
+            "tp": 1,
+            "predicted": 2,
+            "gold": 2
+          },
+          "Negative_Correlation": {
+            "tp": 106,
+            "predicted": 186,
+            "gold": 171
+          },
+          "Positive_Correlation": {
+            "tp": 211,
+            "predicted": 373,
+            "gold": 325
+          }
+        },
+        "macro_f1": 0.4663,
+        "metric": "micro_f1",
+        "precision": 0.5939,
+        "recall": 0.4893,
+        "f1": 0.5365,
+        "tp": 569,
+        "predicted": 958,
+        "gold": 1163,
+        "summary": "micro-F1 0.536 (precision 0.594, recall 0.489; 569 right of 958 reported, 1163 in the reference); 6 calls failed, 0 answered by the fast setting",
+        "failed_calls": 6,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "version": 3,
+      "text": "# Task\nTitles and abstracts of PubMed articles, annotated with relations between genes, diseases, chemicals, variants, species and cell lines. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- GeneOrGeneProduct\n- DiseaseOrPhenotypicFeature\n- ChemicalEntity\n- OrganismTaxon\n- SequenceVariant\n- CellLine\n\n# Relation types\n- Association (holds in both directions; report it once)\n- Positive_Correlation (holds in both directions; report it once)\n- Negative_Correlation (holds in both directions; report it once)\n- Bind (holds in both directions; report it once)\n- Cotreatment (holds in both directions; report it once)\n- Comparison (holds in both directions; report it once)\n- Drug_Interaction (holds in both directions; report it once)\n- Conversion (holds in both directions; report it once)\n\n# Permitted combinations\nAny relation type may hold between entities of any two types.\n\n# How to decide: general method\n- Record links stated anywhere in the text, including background, methods, and marker or descriptor phrasings (X as a marker of Y, a Y-related X); when a statement is made about a group such as a gene family, panel or drug class, record it for the group mention and for each named member, with Association when no direction is stated.\n- Whenever the text states a direction, even in hedged wording, use Positive_Correlation or Negative_Correlation, with the sign worked out from the amount or activity of each entity: a gene that lowers resistance to a drug is positive, a variant that confers resistance is negative, a gain of one gene co-occurring with loss of another is negative, and two losses are positive. Keep Association for links with no stated direction, such as importance, target or marker statements, correlational findings (association, predictor, risk factor) without causal wording, a treatment's stated aim, or one agent rescuing another's effect.\n- Record Bind only when physical binding of the two named molecules is stated; a drug and its target, or a binding description of a protein family, get Association.\n\n# How to decide: conventions of this dataset\n- Every sequence variant reported in patients with a studied disease is linked to that disease with Association, also when it is found in excess, cosegregates or is associated with it; use Positive_Correlation only when the text says the variant causes the disease or is a risk allele with a stated increase in risk.\n- When the only evidence is that knocking out or lacking a gene changes a disease outcome, record Association, not an inferred direction; but when inactivating or loss-of-function mutations of a gene are said to cause a disease, record Negative_Correlation.\n- When a test compound is given together with a chemical that induces the disease model and the effects of the combined treatment are reported, record Cotreatment between the two and give each measured change to both chemicals; a treatment arm listing two agents with no reported joint effect is not Cotreatment.",
+      "step": 8,
+      "analysis": "The costliest pattern is Positive_Correlation recorded where the annotators used Association (88 reported, 32 right; Association 99 in reference, 26 right). Most cases were fixed after the hint. The Extractor treats statistical or observational links as directional: variants found in excess in patients, cosegregating with disease, or with higher carrier frequency; chemicals called predictors or risk factors; and treatments described by their aim. The variant convention's 'presented as causing it' is read too loosely, and the direction statement's 'even in hedged wording' pushes enrichment findings into Positive_Correlation. Smaller patterns are gene-level links to carrier phenotypes being missed (a related change was rejected earlier, so it is not repeated), variants spread to every symptom in a phenotype list, and single cases such as antisense reagents targeting a gene, deficiency phenotypes named after a gene product, and a variant carrier's raised hormone levels. These go to memory.",
+      "changes": [
+        {
+          "change": "Reworded the sequence-variant convention: variant-disease links are Association by default, including enrichment, carrier-frequency excess, cosegregation and plain 'associated with' findings. Positive_Correlation only when the text says the variant causes the disease or is a risk allele with a stated increased risk.",
+          "why": "X14, X15, X18, X22-X27: enrichment and cosegregation findings were labelled Positive_Correlation, while the reference uses Association."
+        },
+        {
+          "change": "Extended the Association clause of the direction statement: correlational findings (association, predictor, risk factor) without causal wording, and a treatment's stated aim, get Association.",
+          "why": "X42 and X58, plus the general Positive_Correlation over-recording (88 reported, 32 right) against Association under-recording."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 100,
+        "score": 0.5487,
+        "per_relation": {
+          "Association": {
+            "tp": 259,
+            "predicted": 401,
+            "gold": 635
+          },
+          "Bind": {
+            "tp": 4,
+            "predicted": 9,
+            "gold": 9
+          },
+          "Comparison": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "Conversion": {
+            "tp": 0,
+            "predicted": 3,
+            "gold": 1
+          },
+          "Cotreatment": {
+            "tp": 7,
+            "predicted": 24,
+            "gold": 14
+          },
+          "Drug_Interaction": {
+            "tp": 1,
+            "predicted": 2,
+            "gold": 2
+          },
+          "Negative_Correlation": {
+            "tp": 105,
+            "predicted": 181,
+            "gold": 171
+          },
+          "Positive_Correlation": {
+            "tp": 197,
+            "predicted": 316,
+            "gold": 325
+          }
+        },
+        "macro_f1": 0.478,
+        "metric": "micro_f1",
+        "precision": 0.6138,
+        "recall": 0.4961,
+        "f1": 0.5487,
+        "tp": 577,
+        "predicted": 940,
+        "gold": 1163,
+        "summary": "micro-F1 0.549 (precision 0.614, recall 0.496; 577 right of 940 reported, 1163 in the reference); 6 calls failed, 0 answered by the fast setting",
+        "failed_calls": 6,
+        "fallback_calls": 0
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "step": 2,
+      "based_on": 1,
+      "text": "# Task\nTitles and abstracts of PubMed articles, annotated with relations between genes, diseases, chemicals, variants, species and cell lines. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- GeneOrGeneProduct\n- DiseaseOrPhenotypicFeature\n- ChemicalEntity\n- OrganismTaxon\n- SequenceVariant\n- CellLine\n\n# Relation types\n- Association (holds in both directions; report it once)\n- Positive_Correlation (holds in both directions; report it once)\n- Negative_Correlation (holds in both directions; report it once)\n- Bind (holds in both directions; report it once)\n- Cotreatment (holds in both directions; report it once)\n- Comparison (holds in both directions; report it once)\n- Drug_Interaction (holds in both directions; report it once)\n- Conversion (holds in both directions; report it once)\n\n# Permitted combinations\nAny relation type may hold between entities of any two types.\n\n# How to decide: general method\n- Record links stated anywhere in the text, including background, methods, and marker or descriptor phrasings (X as a marker of Y, a Y-related X); when a statement is made about a group such as a gene family, panel or drug class, record it for the group mention and for each named member, with Association when no direction is stated.\n- Do not relate a gene or treatment to a metabolite or lab value that appears only as a measured assay readout or lab finding.\n\n# How to decide: conventions of this dataset\n- Every sequence variant reported in patients with a studied disease is linked to that disease: Positive_Correlation when the mutations are presented as causing it, Association otherwise, even for variants with no stated effect.\n- When phenotypes are attributed to a variant, give the same relations to every alternative notation of that variant, and also link the gene carrying it to each phenotype with Association.\n- When the only evidence is that knocking out or lacking a gene changes a disease outcome, record Association, not an inferred direction; but when inactivating or loss-of-function mutations of a gene are said to cause a disease, record Negative_Correlation.\n- When a compound attenuates or enhances a phenotype induced by another drug, relate it to the inducing drug (Negative_Correlation if it attenuates, Positive_Correlation if it enhances, Association if no direction is given), not to the phenotype.",
+      "analysis": "Recall is the weaker side on held-out data. Three patterns cost the most in this batch. First, when a text attributes phenotypes to a variant or to a gene's mutation or loss, the Extractor linked only the one variant mention in the causal sentence. It missed both the equivalent notation of the same variant and the gene-level Association with each phenotype (9 misses, several still wrong after the hint). Second, when a compound attenuates or modulates a phenotype induced by another drug, the annotators record a chemical-chemical relation with the inducing drug. The Extractor instead linked the modulator to the phenotype or recorded nothing (3 misses still wrong, plus 1 spurious). Third, the Extractor turned metabolites and lab values that appear only as measured readouts (glucose consumption, lactate secretion, creatine kinase) into relations (4 spurious). Smaller, one-off issues are class-level drug mentions in advisory sentences, findings tied to the generic disease when they belong to a specific one, and loosely stated links typed as Positive_Correlation; these go to memory as cases.",
+      "changes": [
+        {
+          "change": "Added a convention: phenotypes attributed to a variant are also given to each alternative notation of that variant, and the gene carrying it is linked to each phenotype with Association.",
+          "why": "X13-X21: gene-phenotype and synonym-notation relations were missed, the gene-level ones still wrong after the hint."
+        },
+        {
+          "change": "Added a convention: a compound that attenuates or enhances a phenotype induced by another drug is related to the inducing drug (Negative_Correlation if it attenuates, Positive_Correlation if it enhances, Association if no direction is given), not to the phenotype.",
+          "why": "X33-X35 missed chemical-chemical relations (still wrong); X32 spurious modulator-phenotype link."
+        },
+        {
+          "change": "Added to the general method: do not relate genes or treatments to metabolites or lab values that appear only as measured assay readouts.",
+          "why": "X38, X41, X42, X43 spurious readout relations."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 100,
+        "score": 0.5303,
+        "per_relation": {
+          "Association": {
+            "tp": 223,
+            "predicted": 318,
+            "gold": 635
+          },
+          "Bind": {
+            "tp": 7,
+            "predicted": 20,
+            "gold": 9
+          },
+          "Comparison": {
+            "tp": 3,
+            "predicted": 3,
+            "gold": 6
+          },
+          "Conversion": {
+            "tp": 0,
+            "predicted": 3,
+            "gold": 1
+          },
+          "Cotreatment": {
+            "tp": 7,
+            "predicted": 10,
+            "gold": 14
+          },
+          "Drug_Interaction": {
+            "tp": 1,
+            "predicted": 1,
+            "gold": 2
+          },
+          "Negative_Correlation": {
+            "tp": 99,
+            "predicted": 169,
+            "gold": 171
+          },
+          "Positive_Correlation": {
+            "tp": 211,
+            "predicted": 391,
+            "gold": 325
+          }
+        },
+        "macro_f1": 0.5049,
+        "metric": "micro_f1",
+        "precision": 0.6022,
+        "recall": 0.4738,
+        "f1": 0.5303,
+        "tp": 551,
+        "predicted": 915,
+        "gold": 1163,
+        "summary": "micro-F1 0.530 (precision 0.602, recall 0.474; 551 right of 915 reported, 1163 in the reference); 5 calls failed, 0 answered by the fast setting",
+        "failed_calls": 5,
+        "fallback_calls": 0
+      },
+      "why": "test 0.5331 -> 0.5303, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 100,
+        "score": 0.5331,
+        "per_relation": {
+          "Association": {
+            "tp": 199,
+            "predicted": 285,
+            "gold": 635
+          },
+          "Bind": {
+            "tp": 6,
+            "predicted": 20,
+            "gold": 9
+          },
+          "Comparison": {
+            "tp": 3,
+            "predicted": 3,
+            "gold": 6
+          },
+          "Conversion": {
+            "tp": 0,
+            "predicted": 4,
+            "gold": 1
+          },
+          "Cotreatment": {
+            "tp": 7,
+            "predicted": 12,
+            "gold": 14
+          },
+          "Drug_Interaction": {
+            "tp": 1,
+            "predicted": 2,
+            "gold": 2
+          },
+          "Negative_Correlation": {
+            "tp": 113,
+            "predicted": 185,
+            "gold": 171
+          },
+          "Positive_Correlation": {
+            "tp": 214,
+            "predicted": 363,
+            "gold": 325
+          }
+        },
+        "macro_f1": 0.4761,
+        "metric": "micro_f1",
+        "precision": 0.6213,
+        "recall": 0.4669,
+        "f1": 0.5331,
+        "tp": 543,
+        "predicted": 874,
+        "gold": 1163,
+        "summary": "micro-F1 0.533 (precision 0.621, recall 0.467; 543 right of 874 reported, 1163 in the reference); 7 calls failed, 0 answered by the fast setting",
+        "failed_calls": 7,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 4,
+      "based_on": 2,
+      "text": "# Task\nTitles and abstracts of PubMed articles, annotated with relations between genes, diseases, chemicals, variants, species and cell lines. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- GeneOrGeneProduct\n- DiseaseOrPhenotypicFeature\n- ChemicalEntity\n- OrganismTaxon\n- SequenceVariant\n- CellLine\n\n# Relation types\n- Association (holds in both directions; report it once)\n- Positive_Correlation (holds in both directions; report it once)\n- Negative_Correlation (holds in both directions; report it once)\n- Bind (holds in both directions; report it once)\n- Cotreatment (holds in both directions; report it once)\n- Comparison (holds in both directions; report it once)\n- Drug_Interaction (holds in both directions; report it once)\n- Conversion (holds in both directions; report it once)\n\n# Permitted combinations\nAny relation type may hold between entities of any two types.\n\n# How to decide: general method\n- Record links stated anywhere in the text, including background, methods, and marker or descriptor phrasings (X as a marker of Y, a Y-related X); when a statement is made about a group such as a gene family, panel or drug class, record it for the group mention and for each named member, with Association when no direction is stated.\n- Leave out links that appear only as a question the study set out to test or a hypothesis, the purpose for which a drug is given, a precaution about which patients to treat carefully, or a generic explanatory aside.\n- Whenever the text states a direction, even in hedged wording, use Positive_Correlation or Negative_Correlation, with the sign worked out from the amount or activity of each entity: a gene that lowers resistance to a drug is positive, a variant that confers resistance is negative, a gain of one gene co-occurring with loss of another is negative, and two losses are positive. Keep Association for links with no stated direction, such as importance, target or marker statements, or one agent rescuing another's effect, and for links where different measures of the same entity change in opposite directions or only one of them changes.\n- Record Bind only when physical binding of the two named molecules is stated; a drug and its target, or a binding description of a protein family, get Association.\n\n# How to decide: conventions of this dataset\n- Every sequence variant reported in patients is linked to the disease it is studied or tested for, not to a condition all participants share when the variants are tested against another outcome: Positive_Correlation when the variant shows a significant allele association or when mutations of its gene are presented as causing the disease, Association for segregation or mere occurrence in patients and for variants with no stated effect.\n- When the only evidence is that knocking out or lacking a gene changes a disease outcome, record Association, not an inferred direction; but when inactivating or loss-of-function mutations of a gene are said to cause a disease, record Negative_Correlation.\n- When a test compound is given together with a chemical that induces the disease model and the effects of the combined treatment are reported, record Cotreatment between the two and give each measured change to both chemicals; a treatment arm listing two agents with no reported joint effect is not Cotreatment.",
+      "analysis": "Spurious relations are the largest group (34 of 66), and recording too much is the weaker side in this batch. Many come from text that reports no finding: study aims ('investigated the possible association'), hypotheses, the reason a protective drug is given, precautions about patients, and generic explanatory asides. A second group comes from the variant convention being applied too broadly: variants were linked to a disease every participant had (the cohort's background disease) even though the study tested them against a different outcome. Variant-disease types were also mixed up. Significant allele-frequency associations should be Positive_Correlation, and so should variants covered by a statement that the gene's mutations cause the disease, but these were given Association. Plain segregation or occurrence in a patient should be Association, but was raised to Positive_Correlation. A third group: a disease that changed a gene's mRNA and protein in different directions was given a signed correlation where the annotators used Association. Single odd errors, such as endpoint labels, phosphorylation readouts, comparator drugs, overdose symptoms and conditions in a treated diagnosis, go to memory. On held-out texts recall is the weaker side, so the new restriction is kept narrow.",
+      "changes": [
+        {
+          "change": "Reworded the sequence-variant convention: the link goes to the disease the variants are tested against, not to a condition all participants share. Positive_Correlation now also covers a significant allele association and variants falling under a gene-level causal claim. Association covers segregation or occurrence only and variants with no stated effect.",
+          "why": "X10, X27, X28 (cohort disease recorded as a variant link); X21, X22, X23, X13, X14 (should be Positive_Correlation); X12, X32 (segregation or occurrence should be Association)."
+        },
+        {
+          "change": "Added a narrow exclusion to the general method: links that appear only as a study aim or hypothesis, the purpose of giving a drug, a precaution, or a generic explanatory aside are left out.",
+          "why": "X1, X4, X8, X20, X42, X55, X61: spurious relations recorded from text that reports no finding."
+        },
+        {
+          "change": "Extended the Association clause: use Association when different measures of the same entity change in opposite directions, or only one of them changes.",
+          "why": "X39, X40, X41: an mRNA rise without a matching protein change was given Positive_Correlation."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 100,
+        "score": 0.4972,
+        "per_relation": {
+          "Association": {
+            "tp": 191,
+            "predicted": 298,
+            "gold": 635
+          },
+          "Bind": {
+            "tp": 5,
+            "predicted": 9,
+            "gold": 9
+          },
+          "Comparison": {
+            "tp": 3,
+            "predicted": 3,
+            "gold": 6
+          },
+          "Conversion": {
+            "tp": 0,
+            "predicted": 3,
+            "gold": 1
+          },
+          "Cotreatment": {
+            "tp": 6,
+            "predicted": 24,
+            "gold": 14
+          },
+          "Drug_Interaction": {
+            "tp": 1,
+            "predicted": 2,
+            "gold": 2
+          },
+          "Negative_Correlation": {
+            "tp": 100,
+            "predicted": 194,
+            "gold": 171
+          },
+          "Positive_Correlation": {
+            "tp": 220,
+            "predicted": 420,
+            "gold": 325
+          }
+        },
+        "macro_f1": 0.4482,
+        "metric": "micro_f1",
+        "precision": 0.5519,
+        "recall": 0.4523,
+        "f1": 0.4972,
+        "tp": 526,
+        "predicted": 953,
+        "gold": 1163,
+        "summary": "micro-F1 0.497 (precision 0.552, recall 0.452; 526 right of 953 reported, 1163 in the reference); 6 calls failed, 0 answered by the fast setting",
+        "failed_calls": 6,
+        "fallback_calls": 0
+      },
+      "why": "test 0.5365 -> 0.4972, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 100,
+        "score": 0.5365,
+        "per_relation": {
+          "Association": {
+            "tp": 237,
+            "predicted": 358,
+            "gold": 635
+          },
+          "Bind": {
+            "tp": 4,
+            "predicted": 10,
+            "gold": 9
+          },
+          "Comparison": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "Conversion": {
+            "tp": 0,
+            "predicted": 3,
+            "gold": 1
+          },
+          "Cotreatment": {
+            "tp": 6,
+            "predicted": 22,
+            "gold": 14
+          },
+          "Drug_Interaction": {
+            "tp": 1,
+            "predicted": 2,
+            "gold": 2
+          },
+          "Negative_Correlation": {
+            "tp": 106,
+            "predicted": 186,
+            "gold": 171
+          },
+          "Positive_Correlation": {
+            "tp": 211,
+            "predicted": 373,
+            "gold": 325
+          }
+        },
+        "macro_f1": 0.4663,
+        "metric": "micro_f1",
+        "precision": 0.5939,
+        "recall": 0.4893,
+        "f1": 0.5365,
+        "tp": 569,
+        "predicted": 958,
+        "gold": 1163,
+        "summary": "micro-F1 0.536 (precision 0.594, recall 0.489; 569 right of 958 reported, 1163 in the reference); 6 calls failed, 0 answered by the fast setting",
+        "failed_calls": 6,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 5,
+      "based_on": 2,
+      "text": "# Task\nTitles and abstracts of PubMed articles, annotated with relations between genes, diseases, chemicals, variants, species and cell lines. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- GeneOrGeneProduct\n- DiseaseOrPhenotypicFeature\n- ChemicalEntity\n- OrganismTaxon\n- SequenceVariant\n- CellLine\n\n# Relation types\n- Association (holds in both directions; report it once)\n- Positive_Correlation (holds in both directions; report it once)\n- Negative_Correlation (holds in both directions; report it once)\n- Bind (holds in both directions; report it once)\n- Cotreatment (holds in both directions; report it once)\n- Comparison (holds in both directions; report it once)\n- Drug_Interaction (holds in both directions; report it once)\n- Conversion (holds in both directions; report it once)\n\n# Permitted combinations\nAny relation type may hold between entities of any two types.\n\n# How to decide: general method\n- Record links stated anywhere in the text, including background, methods, and marker or descriptor phrasings (X as a marker of Y, a Y-related X), and entities said to have a role in a disease or disease process; when a statement is made about a group such as a gene family, panel or drug class, record it for the group mention and for each named member, with Association when no direction is stated.\n- Do not link an entity that is only screened, tested or measured when no finding is reported for it.\n- Whenever the text states a direction, even in hedged wording, use Positive_Correlation or Negative_Correlation, with the sign worked out from the amount or activity of each entity: a gene that lowers resistance to a drug is positive, a variant that confers resistance is negative, a gain of one gene co-occurring with loss of another is negative, and two losses are positive. Keep Association for links with no stated direction, such as importance, target or marker statements, or one agent rescuing another's effect.\n- Record Bind only when physical binding of the two named molecules is stated; a drug and its target, or a binding description of a protein family, get Association.\n\n# How to decide: conventions of this dataset\n- Every sequence variant reported in patients is linked to the studied disease and to each disease or phenotype listed for the carriers, with no need for a per-patient mapping: Positive_Correlation when the mutations are presented as causing it, Association otherwise. The gene carrying the variants is linked to each of those carrier phenotypes with Association.\n- When the only evidence is that knocking out or lacking a gene changes a disease outcome, record Association, not an inferred direction; but when inactivating or loss-of-function mutations of a gene are said to cause a disease, record Negative_Correlation.\n- When a test compound is given together with a chemical that induces the disease model and the effects of the combined treatment are reported, record Cotreatment between the two and give each measured change to both chemicals; a treatment arm listing two agents with no reported joint effect is not Cotreatment.",
+      "analysis": "The costliest kind of error is missed Association (86 in the reference, 26 right). Most of these misses come from one habit: the Extractor links a variant or gene only to the umbrella disease and needs a per-patient mapping before it links a variant to a subtype or symptom. The annotators instead link every listed variant, and the gene, to every phenotype listed for the carriers. A second group of misses is genes named in a title or statement as having a role in a disease process; these were still wrong after the hint. Among the spurious relations, one kind is a gene that was only screened, with no finding, being linked to the disease. Others are lab values in case definitions and compensatory changes in the model, but earlier broad exclusions of readouts and asides were rejected, so those go to memory as cases. Single quirks (hepcidin sign, PAN-ascites) are left alone.",
+      "changes": [
+        {
+          "change": "Reworded the sequence-variant convention: each variant reported in patients is linked to the studied disease and to every disease or phenotype listed for its carriers, without needing a per-patient mapping. The gene carrying the variants is linked to those carrier phenotypes with Association.",
+          "why": "X1-X13 and X74-X77: many missed variant-subtype and gene-symptom Associations, where the Extractor wanted proof of which carrier had which phenotype."
+        },
+        {
+          "change": "Extended the first general-method statement: genes or other entities stated to have a role in a disease or disease process are each linked to it with Association.",
+          "why": "X80, X93 and X87 were still wrong after the hint. Role statements in titles and summaries were not being recorded."
+        },
+        {
+          "change": "Added a narrow exclusion to the general method: an entity that is only screened, tested or measured, with no finding reported for it, is not linked.",
+          "why": "X30: a gene that was only screened was linked to the disease. This is narrower than the rejected exclusions of aims, hypotheses and assay readouts."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 100,
+        "score": 0.5288,
+        "per_relation": {
+          "Association": {
+            "tp": 242,
+            "predicted": 407,
+            "gold": 635
+          },
+          "Bind": {
+            "tp": 5,
+            "predicted": 10,
+            "gold": 9
+          },
+          "Comparison": {
+            "tp": 3,
+            "predicted": 3,
+            "gold": 6
+          },
+          "Conversion": {
+            "tp": 0,
+            "predicted": 4,
+            "gold": 1
+          },
+          "Cotreatment": {
+            "tp": 7,
+            "predicted": 28,
+            "gold": 14
+          },
+          "Drug_Interaction": {
+            "tp": 1,
+            "predicted": 2,
+            "gold": 2
+          },
+          "Negative_Correlation": {
+            "tp": 104,
+            "predicted": 191,
+            "gold": 171
+          },
+          "Positive_Correlation": {
+            "tp": 217,
+            "predicted": 382,
+            "gold": 325
+          }
+        },
+        "macro_f1": 0.4599,
+        "metric": "micro_f1",
+        "precision": 0.5638,
+        "recall": 0.4979,
+        "f1": 0.5288,
+        "tp": 579,
+        "predicted": 1027,
+        "gold": 1163,
+        "summary": "micro-F1 0.529 (precision 0.564, recall 0.498; 579 right of 1027 reported, 1163 in the reference); 6 calls failed, 0 answered by the fast setting",
+        "failed_calls": 6,
+        "fallback_calls": 0
+      },
+      "why": "test 0.5365 -> 0.5288, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 100,
+        "score": 0.5365,
+        "per_relation": {
+          "Association": {
+            "tp": 237,
+            "predicted": 358,
+            "gold": 635
+          },
+          "Bind": {
+            "tp": 4,
+            "predicted": 10,
+            "gold": 9
+          },
+          "Comparison": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "Conversion": {
+            "tp": 0,
+            "predicted": 3,
+            "gold": 1
+          },
+          "Cotreatment": {
+            "tp": 6,
+            "predicted": 22,
+            "gold": 14
+          },
+          "Drug_Interaction": {
+            "tp": 1,
+            "predicted": 2,
+            "gold": 2
+          },
+          "Negative_Correlation": {
+            "tp": 106,
+            "predicted": 186,
+            "gold": 171
+          },
+          "Positive_Correlation": {
+            "tp": 211,
+            "predicted": 373,
+            "gold": 325
+          }
+        },
+        "macro_f1": 0.4663,
+        "metric": "micro_f1",
+        "precision": 0.5939,
+        "recall": 0.4893,
+        "f1": 0.5365,
+        "tp": 569,
+        "predicted": 958,
+        "gold": 1163,
+        "summary": "micro-F1 0.536 (precision 0.594, recall 0.489; 569 right of 958 reported, 1163 in the reference); 6 calls failed, 0 answered by the fast setting",
+        "failed_calls": 6,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 6,
+      "based_on": 2,
+      "text": "# Task\nTitles and abstracts of PubMed articles, annotated with relations between genes, diseases, chemicals, variants, species and cell lines. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- GeneOrGeneProduct\n- DiseaseOrPhenotypicFeature\n- ChemicalEntity\n- OrganismTaxon\n- SequenceVariant\n- CellLine\n\n# Relation types\n- Association (holds in both directions; report it once)\n- Positive_Correlation (holds in both directions; report it once)\n- Negative_Correlation (holds in both directions; report it once)\n- Bind (holds in both directions; report it once)\n- Cotreatment (holds in both directions; report it once)\n- Comparison (holds in both directions; report it once)\n- Drug_Interaction (holds in both directions; report it once)\n- Conversion (holds in both directions; report it once)\n\n# Permitted combinations\nAny relation type may hold between entities of any two types.\n\n# How to decide: general method\n- Record links stated anywhere in the text, including background, methods, and marker or descriptor phrasings (X as a marker of Y, a Y-related X); when a statement is made about a group such as a gene family, panel or drug class, record it for the group mention and for each named member, with Association when no direction is stated.\n- Whenever the text states a direction, even in hedged wording, use Positive_Correlation or Negative_Correlation, with the sign worked out from the amount or activity of each entity: a gene that lowers resistance to a drug is positive, a variant that confers resistance is negative, a gain of one gene co-occurring with loss of another is negative, and two losses are positive. Keep Association for links with no stated direction, such as importance, target or marker statements, one agent rescuing another's effect, or a side-effect score reported for a drug or compared between drugs without saying the drug raised it.\n- Record Bind only when physical binding of the two named molecules is stated; a drug and its target, or a binding description of a protein family, get Association.\n\n# How to decide: conventions of this dataset\n- Every sequence variant reported in patients with a studied disease is linked to that disease: Positive_Correlation when the mutations are presented as causing it, Association otherwise, even for variants with no stated effect.\n- When the only evidence is that knocking out or lacking a gene changes a disease outcome or the level of another molecule, record Association, not an inferred direction; but when inactivating or loss-of-function mutations of a gene are said to cause a disease, record Negative_Correlation.\n- When a test compound is given together with a chemical that induces the disease model and the effects of the combined treatment are reported, record Cotreatment between the two and give each measured change to both chemicals; a treatment arm listing two agents with no reported joint effect is not Cotreatment.\n- Leave OrganismTaxon and CellLine entities out of all relations.",
+      "analysis": "Positive_Correlation is heavily over-recorded (83 reported, 35 right). Most of the type errors come from the Extractor reading a direction into evidence that the annotators code as Association. The main case is a gene knockout that lowers other molecules: the existing knockout rule covers only disease outcomes, so the Extractor still inferred a sign for gene-gene effects. The other case is a side-effect score reported for one drug or compared between drugs. A separate group of spurious relations links OrganismTaxon entities, for example a virus detected in lesions, to diseases; the annotators record no relations for species or cell lines. The remaining misses (variants under a gene-level risk statement, domain-name links, diseases of mutation carriers) are scattered or were tried in rejected revisions, so they go to memory instead.",
+      "changes": [
+        {
+          "change": "Reworded the knockout convention so that it also covers changes in the level of another molecule, not only disease outcomes.",
+          "why": "X68-X72: knockout-versus-control readouts of ERK, CREB, NMDA receptors and mitochondrial dysfunction were given an inferred sign, but the reference uses Association."
+        },
+        {
+          "change": "Added to the Association clause of the general method: a side-effect score reported for a drug or compared between drugs, with no statement that the drug raised it.",
+          "why": "X29, X30: EPS scores in a drug comparison were recorded as Positive_Correlation; this is part of the Positive_Correlation over-recording."
+        },
+        {
+          "change": "Added a convention: OrganismTaxon and CellLine entities are left out of all relations.",
+          "why": "X54, X56, X59: the virus was linked to diseases from detection rates and infection wording, and the reference has no relation for it; this improves precision, which is the weaker side in this batch."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 100,
+        "score": 0.5389,
+        "per_relation": {
+          "Association": {
+            "tp": 226,
+            "predicted": 327,
+            "gold": 635
+          },
+          "Bind": {
+            "tp": 4,
+            "predicted": 9,
+            "gold": 9
+          },
+          "Comparison": {
+            "tp": 3,
+            "predicted": 3,
+            "gold": 6
+          },
+          "Conversion": {
+            "tp": 0,
+            "predicted": 4,
+            "gold": 1
+          },
+          "Cotreatment": {
+            "tp": 6,
+            "predicted": 25,
+            "gold": 14
+          },
+          "Drug_Interaction": {
+            "tp": 1,
+            "predicted": 2,
+            "gold": 2
+          },
+          "Negative_Correlation": {
+            "tp": 107,
+            "predicted": 201,
+            "gold": 171
+          },
+          "Positive_Correlation": {
+            "tp": 224,
+            "predicted": 385,
+            "gold": 325
+          }
+        },
+        "macro_f1": 0.4494,
+        "metric": "micro_f1",
+        "precision": 0.5973,
+        "recall": 0.491,
+        "f1": 0.5389,
+        "tp": 571,
+        "predicted": 956,
+        "gold": 1163,
+        "summary": "micro-F1 0.539 (precision 0.597, recall 0.491; 571 right of 956 reported, 1163 in the reference); 5 calls failed, 0 answered by the fast setting",
+        "failed_calls": 5,
+        "fallback_calls": 0
+      },
+      "why": "test 0.5365 -> 0.5389, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 100,
+        "score": 0.5365,
+        "per_relation": {
+          "Association": {
+            "tp": 237,
+            "predicted": 358,
+            "gold": 635
+          },
+          "Bind": {
+            "tp": 4,
+            "predicted": 10,
+            "gold": 9
+          },
+          "Comparison": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "Conversion": {
+            "tp": 0,
+            "predicted": 3,
+            "gold": 1
+          },
+          "Cotreatment": {
+            "tp": 6,
+            "predicted": 22,
+            "gold": 14
+          },
+          "Drug_Interaction": {
+            "tp": 1,
+            "predicted": 2,
+            "gold": 2
+          },
+          "Negative_Correlation": {
+            "tp": 106,
+            "predicted": 186,
+            "gold": 171
+          },
+          "Positive_Correlation": {
+            "tp": 211,
+            "predicted": 373,
+            "gold": 325
+          }
+        },
+        "macro_f1": 0.4663,
+        "metric": "micro_f1",
+        "precision": 0.5939,
+        "recall": 0.4893,
+        "f1": 0.5365,
+        "tp": 569,
+        "predicted": 958,
+        "gold": 1163,
+        "summary": "micro-F1 0.536 (precision 0.594, recall 0.489; 569 right of 958 reported, 1163 in the reference); 6 calls failed, 0 answered by the fast setting",
+        "failed_calls": 6,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 7,
+      "based_on": 2,
+      "text": "# Task\nTitles and abstracts of PubMed articles, annotated with relations between genes, diseases, chemicals, variants, species and cell lines. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- GeneOrGeneProduct\n- DiseaseOrPhenotypicFeature\n- ChemicalEntity\n- OrganismTaxon\n- SequenceVariant\n- CellLine\n\n# Relation types\n- Association (holds in both directions; report it once)\n- Positive_Correlation (holds in both directions; report it once)\n- Negative_Correlation (holds in both directions; report it once)\n- Bind (holds in both directions; report it once)\n- Cotreatment (holds in both directions; report it once)\n- Comparison (holds in both directions; report it once)\n- Drug_Interaction (holds in both directions; report it once)\n- Conversion (holds in both directions; report it once)\n\n# Permitted combinations\nAny relation type may hold between entities of any two types.\n\n# How to decide: general method\n- Record links stated anywhere in the text, including background, methods, and marker or descriptor phrasings (X as a marker of Y, a Y-related X); when a statement is made about a group such as a gene family, panel or drug class, record it for the group mention and for each named member, with Association when no direction is stated. Do not link a protein to the class named in its definition, nor copy a disease's links to a broader term that only classifies that disease.\n- Whenever the text states a direction, even in hedged wording, use Positive_Correlation or Negative_Correlation, with the sign worked out from the amount or activity of each entity: a gene that lowers resistance to a drug is positive, a variant that confers resistance is negative, a gain of one gene co-occurring with loss of another is negative, two losses are positive, and a factor that enhances another factor's induced effect is positive with it. Keep Association for links with no stated direction, such as importance, target or marker statements, one agent rescuing another's effect, or a change in the count of cells that carry a marker gene.\n- Record Association between a precursor and its product, between an inhibitor of an enzyme and that enzyme's product, between an agent and a molecule said to mediate its effect, and between a disease and a gene product through whose blockade the disease is said to arise.\n- Record Bind only when physical binding of the two named molecules is stated; a drug and its target, or a binding description of a protein family, get Association.\n\n# How to decide: conventions of this dataset\n- Every sequence variant reported in patients with a studied disease is linked to that disease: Positive_Correlation when the mutations are presented as causing it, Association otherwise, even for variants with no stated effect.\n- When the only evidence is that knocking out or lacking a gene changes a disease outcome, record Association, not an inferred direction; but when inactivating or loss-of-function mutations of a gene are said to cause a disease, record Negative_Correlation.\n- When a test compound is given together with a chemical that induces the disease model and the effects of the combined treatment are reported, record Cotreatment between the two and give each measured change to both chemicals; a treatment arm listing two agents with no reported joint effect is not Cotreatment.",
+      "analysis": "Spurious relations caused most of the errors (50). The Extractor linked proteins to the class named in their own definition (an X that is a Y adaptor), passed a disease link up to a broader term that only classifies the disease, and turned descriptive or experimental-setup wording into relations. Type errors came mostly from treating an indirect change as a direct direction. A fall in the number of cells carrying a marker gene was recorded as Negative_Correlation with the marker, and a factor that enhances another factor's induced effect was recorded as Association instead of Positive_Correlation. Most of the misses that stayed wrong after the hint were mechanistic chemical-chemical links: precursor and product, enzyme inhibitor and the enzyme's product, and an inducing agent and the mediator of its effect. Another miss was a disease caused through blockade of a receptor. The variant hazard-direction errors conflict with another error in this batch and with a rejected revision, so they go to memory instead of a rule.",
+      "changes": [
+        {
+          "change": "Narrowed the first general-method statement: a protein is not linked to the class named in its definition, and a disease link is not copied to a broader term that only classifies the studied disease.",
+          "why": "Spurious descriptor links (X60, X70) and the hypernym link (X12), which the current wording on descriptor phrasings encourages."
+        },
+        {
+          "change": "Extended the direction statement: a factor that enhances another factor's induced effect is positive with it; a change in the count of cells carrying a marker gene gives Association with the marker.",
+          "why": "Type errors that stayed wrong (X28, X30) and marker-count type errors (X1, X3)."
+        },
+        {
+          "change": "Added a general-method statement: record Association between a precursor and its product, between an inhibitor of an enzyme and the enzyme's product, between an agent and a molecule said to mediate its effect, and between a disease and a gene product whose blockade is said to cause it.",
+          "why": "Missed links that stayed wrong after the hint (X93, X94, X95, X96); recall is the weaker side on the held-out texts."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 100,
+        "score": 0.5156,
+        "per_relation": {
+          "Association": {
+            "tp": 206,
+            "predicted": 321,
+            "gold": 635
+          },
+          "Bind": {
+            "tp": 4,
+            "predicted": 8,
+            "gold": 9
+          },
+          "Comparison": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "Conversion": {
+            "tp": 0,
+            "predicted": 3,
+            "gold": 1
+          },
+          "Cotreatment": {
+            "tp": 7,
+            "predicted": 27,
+            "gold": 14
+          },
+          "Drug_Interaction": {
+            "tp": 1,
+            "predicted": 2,
+            "gold": 2
+          },
+          "Negative_Correlation": {
+            "tp": 110,
+            "predicted": 201,
+            "gold": 171
+          },
+          "Positive_Correlation": {
+            "tp": 214,
+            "predicted": 389,
+            "gold": 325
+          }
+        },
+        "macro_f1": 0.4667,
+        "metric": "micro_f1",
+        "precision": 0.5717,
+        "recall": 0.4695,
+        "f1": 0.5156,
+        "tp": 546,
+        "predicted": 955,
+        "gold": 1163,
+        "summary": "micro-F1 0.516 (precision 0.572, recall 0.469; 546 right of 955 reported, 1163 in the reference); 7 calls failed, 0 answered by the fast setting",
+        "failed_calls": 7,
+        "fallback_calls": 0
+      },
+      "why": "test 0.5365 -> 0.5156, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 100,
+        "score": 0.5365,
+        "per_relation": {
+          "Association": {
+            "tp": 237,
+            "predicted": 358,
+            "gold": 635
+          },
+          "Bind": {
+            "tp": 4,
+            "predicted": 10,
+            "gold": 9
+          },
+          "Comparison": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "Conversion": {
+            "tp": 0,
+            "predicted": 3,
+            "gold": 1
+          },
+          "Cotreatment": {
+            "tp": 6,
+            "predicted": 22,
+            "gold": 14
+          },
+          "Drug_Interaction": {
+            "tp": 1,
+            "predicted": 2,
+            "gold": 2
+          },
+          "Negative_Correlation": {
+            "tp": 106,
+            "predicted": 186,
+            "gold": 171
+          },
+          "Positive_Correlation": {
+            "tp": 211,
+            "predicted": 373,
+            "gold": 325
+          }
+        },
+        "macro_f1": 0.4663,
+        "metric": "micro_f1",
+        "precision": 0.5939,
+        "recall": 0.4893,
+        "f1": 0.5365,
+        "tp": 569,
+        "predicted": 958,
+        "gold": 1163,
+        "summary": "micro-F1 0.536 (precision 0.594, recall 0.489; 569 right of 958 reported, 1163 in the reference); 6 calls failed, 0 answered by the fast setting",
+        "failed_calls": 6,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 9,
+      "based_on": 3,
+      "text": "# Task\nTitles and abstracts of PubMed articles, annotated with relations between genes, diseases, chemicals, variants, species and cell lines. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- GeneOrGeneProduct\n- DiseaseOrPhenotypicFeature\n- ChemicalEntity\n- OrganismTaxon\n- SequenceVariant\n- CellLine\n\n# Relation types\n- Association (holds in both directions; report it once)\n- Positive_Correlation (holds in both directions; report it once)\n- Negative_Correlation (holds in both directions; report it once)\n- Bind (holds in both directions; report it once)\n- Cotreatment (holds in both directions; report it once)\n- Comparison (holds in both directions; report it once)\n- Drug_Interaction (holds in both directions; report it once)\n- Conversion (holds in both directions; report it once)\n\n# Permitted combinations\nAny relation type may hold between entities of any two types.\n\n# How to decide: general method\n- Record links stated anywhere in the text, including background, methods, and marker or descriptor phrasings (X as a marker of Y, a Y-related X); when a statement is made about a group such as a gene family, panel or drug class, record it for the group mention and for each named member, with Association when no direction is stated.\n- Whenever the text states a direction, even in hedged wording, use Positive_Correlation or Negative_Correlation, with the sign worked out from the amount or activity of each entity: a gene that lowers resistance to a drug is positive, a variant that confers resistance is negative, a gain of one gene co-occurring with loss of another is negative, and two losses are positive. Keep Association for links with no stated direction, such as importance, target or marker statements, correlational findings (association, predictor, risk factor) without causal wording, a treatment's stated aim, or one agent rescuing another's effect.\n- Record Bind only when the text reports physical binding of the two named molecules, not when a chemical is only said to act through binding a receptor; a drug and its target, or a binding description of a protein family, get Association, a drug named as a blocker or inhibitor of a gene product gets Negative_Correlation, and a pair with a reported regulatory effect gets the correlation type.\n\n# How to decide: conventions of this dataset\n- Every sequence variant reported in patients with a studied disease is linked to that disease with Association, also when it is found in excess, cosegregates or is associated with it; use Positive_Correlation only when the text says the variant causes the disease or is a risk allele with a stated increase in risk. A variant only listed among those detected in a screened cohort, with no statement tying it to the disease, is not linked.\n- When the only evidence is that knocking out or lacking a gene changes a disease outcome, record Association, not an inferred direction; but when inactivating or loss-of-function mutations of a gene are said to cause a disease, record Negative_Correlation.\n- When a test compound is given together with a chemical that induces the disease model and the effects of the combined treatment are reported, record Cotreatment between the two and give each measured change to both chemicals, but record Negative_Correlation between them instead when the compound is said to reduce or prevent the damage the inducer causes; a treatment arm listing two agents with no reported joint effect is not Cotreatment.",
+      "analysis": "Most spurious relations come from three sources. First, variant-disease Association was given to every variant listed as detected in a screened cohort; the convention says to link every variant reported in patients, and in a text whose finding is that the variants are rare or non-causal the annotators linked none of them. Second, Bind was over-recorded (6 reported, 0 right): the word 'binding' in background mechanism statements led to Bind where the reference has Association, and a pair with a reported regulatory effect got Bind where the reference has the correlation type. Also, a drug named as a blocker of a gene product was given Association instead of Negative_Correlation. Third, Cotreatment was over-recorded (4 reported, 1 right): an injury-inducing chemical and the drug that counteracts it got Cotreatment, but the reference has Negative_Correlation. Other errors are smaller or one-off: a marker measured as changed in a disease model was linked to the disease; members of a slash-joined pathway label were paired with each other; parallel outcomes were linked to each other; the sign was flipped in a knockout-rescue sentence; and some relations were missed for duplicate ids. Recall on held-out texts is the weaker side, so the changes only narrow statements where the batch shows they produced spurious or mislabelled relations.",
+      "changes": [
+        {
+          "change": "Narrowed the sequence-variant convention: a variant only listed among those detected in a screened cohort, with no statement tying it to the disease, is not linked.",
+          "why": "X27, X31, X38, X42 and X45 are spurious variant-deafness links made under the old wording."
+        },
+        {
+          "change": "Reworded the Bind statement: Bind only when the text reports binding of the two named molecules, not when a chemical is only said to act through binding a receptor. A drug named as a blocker or inhibitor of a gene product gets Negative_Correlation. A pair with a reported regulatory effect gets the correlation type.",
+          "why": "Bind had 6 reported and 0 right (X124, X125, X55); X21 shows that a stated blocker has a direction."
+        },
+        {
+          "change": "Narrowed the Cotreatment convention: when the test compound is said to reduce or prevent the damage caused by the inducing chemical, record Negative_Correlation between the two instead of Cotreatment.",
+          "why": "X14; Cotreatment had 4 reported and only 1 right."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 100,
+        "score": 0.5499,
+        "per_relation": {
+          "Association": {
+            "tp": 239,
+            "predicted": 357,
+            "gold": 635
+          },
+          "Bind": {
+            "tp": 4,
+            "predicted": 9,
+            "gold": 9
+          },
+          "Comparison": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "Conversion": {
+            "tp": 0,
+            "predicted": 3,
+            "gold": 1
+          },
+          "Cotreatment": {
+            "tp": 6,
+            "predicted": 12,
+            "gold": 14
+          },
+          "Drug_Interaction": {
+            "tp": 1,
+            "predicted": 1,
+            "gold": 2
+          },
+          "Negative_Correlation": {
+            "tp": 116,
+            "predicted": 201,
+            "gold": 171
+          },
+          "Positive_Correlation": {
+            "tp": 195,
+            "predicted": 305,
+            "gold": 325
+          }
+        },
+        "macro_f1": 0.5121,
+        "metric": "micro_f1",
+        "precision": 0.6334,
+        "recall": 0.4858,
+        "f1": 0.5499,
+        "tp": 565,
+        "predicted": 892,
+        "gold": 1163,
+        "summary": "micro-F1 0.550 (precision 0.633, recall 0.486; 565 right of 892 reported, 1163 in the reference); 7 calls failed, 0 answered by the fast setting",
+        "failed_calls": 7,
+        "fallback_calls": 0
+      },
+      "why": "test 0.5487 -> 0.5499, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 100,
+        "score": 0.5487,
+        "per_relation": {
+          "Association": {
+            "tp": 259,
+            "predicted": 401,
+            "gold": 635
+          },
+          "Bind": {
+            "tp": 4,
+            "predicted": 9,
+            "gold": 9
+          },
+          "Comparison": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "Conversion": {
+            "tp": 0,
+            "predicted": 3,
+            "gold": 1
+          },
+          "Cotreatment": {
+            "tp": 7,
+            "predicted": 24,
+            "gold": 14
+          },
+          "Drug_Interaction": {
+            "tp": 1,
+            "predicted": 2,
+            "gold": 2
+          },
+          "Negative_Correlation": {
+            "tp": 105,
+            "predicted": 181,
+            "gold": 171
+          },
+          "Positive_Correlation": {
+            "tp": 197,
+            "predicted": 316,
+            "gold": 325
+          }
+        },
+        "macro_f1": 0.478,
+        "metric": "micro_f1",
+        "precision": 0.6138,
+        "recall": 0.4961,
+        "f1": 0.5487,
+        "tp": 577,
+        "predicted": 940,
+        "gold": 1163,
+        "summary": "micro-F1 0.549 (precision 0.614, recall 0.496; 577 right of 940 reported, 1163 in the reference); 6 calls failed, 0 answered by the fast setting",
+        "failed_calls": 6,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 10,
+      "based_on": 3,
+      "text": "# Task\nTitles and abstracts of PubMed articles, annotated with relations between genes, diseases, chemicals, variants, species and cell lines. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- GeneOrGeneProduct\n- DiseaseOrPhenotypicFeature\n- ChemicalEntity\n- OrganismTaxon\n- SequenceVariant\n- CellLine\n\n# Relation types\n- Association (holds in both directions; report it once)\n- Positive_Correlation (holds in both directions; report it once)\n- Negative_Correlation (holds in both directions; report it once)\n- Bind (holds in both directions; report it once)\n- Cotreatment (holds in both directions; report it once)\n- Comparison (holds in both directions; report it once)\n- Drug_Interaction (holds in both directions; report it once)\n- Conversion (holds in both directions; report it once)\n\n# Permitted combinations\nAny relation type may hold between entities of any two types.\n\n# How to decide: general method\n- Record links stated anywhere in the text, including background, methods, and marker or descriptor phrasings (X as a marker of Y, a Y-related X); when a statement is made about a group such as a gene family, panel or drug class, record it for the group mention and for each named member, with Association when no direction is stated.\n- Use Positive_Correlation or Negative_Correlation only when the text states that the amount or activity of one entity raises or lowers the other, with the sign worked out from the amount or activity of each entity: a gene that lowers resistance to a drug is positive, a variant that confers resistance is negative, a gain of one gene co-occurring with loss of another is negative, and two losses are positive. Use Association when no such effect is stated: a gene over- or under-expressed in a disease, biomarker, prognostic or survival findings, hedged or undirected contributions, importance, target or marker statements, correlational findings without causal wording, a treatment's stated aim, or one agent rescuing another's effect.\n- Record Bind only when physical binding of the two named molecules is stated as such; interaction, co-immunoprecipitation or stabilisation of partner proteins, a drug and its target, or a binding description of a protein family get Association.\n\n# How to decide: conventions of this dataset\n- Every sequence variant reported in patients with a studied disease is linked to that disease with Association, also when it is found in excess, cosegregates or is associated with it; use Positive_Correlation only when the text says the variant causes the disease or is a risk allele with a stated increase in risk.\n- When the only evidence is that knocking out or lacking a gene changes a disease outcome, record Association, not an inferred direction; but when inactivating or loss-of-function mutations of a gene are said to cause a disease, record Negative_Correlation.\n- When a test compound is given together with a chemical that induces the disease model and the effects of the combined treatment are reported, record Cotreatment between the two and give each measured change to both chemicals; a treatment arm listing two agents with no reported joint effect is not Cotreatment.\n- Link with Association each gene or chemical the text names as the mechanism of a disease, or whose activation is reversed as the disease is relieved, to every disease mention it is said to drive; likewise link genes studied in a patient cohort to the disease that defines the cohort.",
+      "analysis": "The costliest pattern is over-use of directed types: Negative_Correlation was right 9 of 45 times and Positive_Correlation 43 of 74, while Association was missed heavily (58 right of 188 in the reference). The Extractor reads overexpression in a disease, biomarker or prognostic status, and hedged 'may contribute' statements as directed, because the current wording ('whenever the text states a direction, even in hedged wording') pushes it that way. Second, Bind was given 6 times with none right: wording about interaction, co-IP or stabilisation of client proteins is annotated as Association. Third, many Associations were missed between a disease and the signalling genes the text gives as its mechanism, or that change as the disease is relieved, and between genes studied in a cohort and the disease that defines the cohort. Smaller one-off issues (variant to host gene, cytokine linked to the gene that carries an SNP, haplotype member SNPs, Drug_Interaction for co-administered inducers) are better kept as cases.",
+      "changes": [
+        {
+          "change": "Reworded the direction statement: directed types only when the text states that one entity's amount or activity raises or lowers the other; expression differences in a disease, biomarker, prognostic or survival findings, and hedged undirected contributions now explicitly go to Association.",
+          "why": "Negative_Correlation 45 reported / 9 right and Positive_Correlation 74/43; X1-X3 and similar errors came from treating observed overexpression and 'may contribute' as directed."
+        },
+        {
+          "change": "Narrowed Bind: interaction, co-immunoprecipitation or stabilisation of partner proteins get Association.",
+          "why": "Bind 6 reported / 0 right; X14-X19 stayed wrong after the hint."
+        },
+        {
+          "change": "Added a convention linking mechanism genes and chemicals to the disease they are said to drive or that is relieved when they are reversed, and linking genes studied in a cohort to the cohort's defining disease, with Association.",
+          "why": "Missed Associations X5, X6, X33-X38 stayed wrong after the hint; Association is the most under-recorded type."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 100,
+        "score": 0.5517,
+        "per_relation": {
+          "Association": {
+            "tp": 275,
+            "predicted": 433,
+            "gold": 635
+          },
+          "Bind": {
+            "tp": 4,
+            "predicted": 7,
+            "gold": 9
+          },
+          "Comparison": {
+            "tp": 3,
+            "predicted": 3,
+            "gold": 6
+          },
+          "Conversion": {
+            "tp": 0,
+            "predicted": 3,
+            "gold": 1
+          },
+          "Cotreatment": {
+            "tp": 7,
+            "predicted": 23,
+            "gold": 14
+          },
+          "Drug_Interaction": {
+            "tp": 1,
+            "predicted": 2,
+            "gold": 2
+          },
+          "Negative_Correlation": {
+            "tp": 98,
+            "predicted": 160,
+            "gold": 171
+          },
+          "Positive_Correlation": {
+            "tp": 186,
+            "predicted": 287,
+            "gold": 325
+          }
+        },
+        "macro_f1": 0.47,
+        "metric": "micro_f1",
+        "precision": 0.6253,
+        "recall": 0.4936,
+        "f1": 0.5517,
+        "tp": 574,
+        "predicted": 918,
+        "gold": 1163,
+        "summary": "micro-F1 0.552 (precision 0.625, recall 0.494; 574 right of 918 reported, 1163 in the reference); 8 calls failed, 0 answered by the fast setting",
+        "failed_calls": 8,
+        "fallback_calls": 0
+      },
+      "why": "test 0.5487 -> 0.5517, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 100,
+        "score": 0.5487,
+        "per_relation": {
+          "Association": {
+            "tp": 259,
+            "predicted": 401,
+            "gold": 635
+          },
+          "Bind": {
+            "tp": 4,
+            "predicted": 9,
+            "gold": 9
+          },
+          "Comparison": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "Conversion": {
+            "tp": 0,
+            "predicted": 3,
+            "gold": 1
+          },
+          "Cotreatment": {
+            "tp": 7,
+            "predicted": 24,
+            "gold": 14
+          },
+          "Drug_Interaction": {
+            "tp": 1,
+            "predicted": 2,
+            "gold": 2
+          },
+          "Negative_Correlation": {
+            "tp": 105,
+            "predicted": 181,
+            "gold": 171
+          },
+          "Positive_Correlation": {
+            "tp": 197,
+            "predicted": 316,
+            "gold": 325
+          }
+        },
+        "macro_f1": 0.478,
+        "metric": "micro_f1",
+        "precision": 0.6138,
+        "recall": 0.4961,
+        "f1": 0.5487,
+        "tp": 577,
+        "predicted": 940,
+        "gold": 1163,
+        "summary": "micro-F1 0.549 (precision 0.614, recall 0.496; 577 right of 940 reported, 1163 in the reference); 6 calls failed, 0 answered by the fast setting",
+        "failed_calls": 6,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 11,
+      "based_on": 3,
+      "text": "# Task\nTitles and abstracts of PubMed articles, annotated with relations between genes, diseases, chemicals, variants, species and cell lines. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- GeneOrGeneProduct\n- DiseaseOrPhenotypicFeature\n- ChemicalEntity\n- OrganismTaxon\n- SequenceVariant\n- CellLine\n\n# Relation types\n- Association (holds in both directions; report it once)\n- Positive_Correlation (holds in both directions; report it once)\n- Negative_Correlation (holds in both directions; report it once)\n- Bind (holds in both directions; report it once)\n- Cotreatment (holds in both directions; report it once)\n- Comparison (holds in both directions; report it once)\n- Drug_Interaction (holds in both directions; report it once)\n- Conversion (holds in both directions; report it once)\n\n# Permitted combinations\nAny relation type may hold between entities of any two types.\n\n# How to decide: general method\n- Record links stated anywhere in the text, including background, methods, and marker or descriptor phrasings (X as a marker of Y, a Y-related X); when a statement is made about a group such as a gene family, panel or drug class, record it for the group mention and for each named member, with Association when no direction is stated.\n- Whenever the text states a direction, even in hedged wording, use Positive_Correlation or Negative_Correlation, with the sign worked out from the amount or activity of each entity: a gene that lowers resistance to a drug is positive, a variant that confers resistance is negative, a gain of one gene co-occurring with loss of another is negative, two losses are positive, and a gene whose inhibition blocks the effect induced by another gene is positive with it. Keep Association for links with no stated direction, such as importance, target or marker statements, correlational findings (association, predictor, risk factor) without causal wording, a treatment's stated aim, or one agent rescuing another's effect.\n- Record Bind only when physical binding of the two named molecules is stated; a drug and its target, or a binding description of a protein family, get Association.\n- Do not link a gene to a disease when the disease is only the tumour tissue or disease model in which a treatment changed the gene, or when the gene is only a pathway component downstream of the effector named as acting on the disease; do not link a drug to an outcome named only as a trial endpoint.\n\n# How to decide: conventions of this dataset\n- Every sequence variant reported in patients with a studied disease is linked to that disease with Association, also when it is found in excess, cosegregates or is associated with it; use Positive_Correlation only when the text says the variant causes the disease or is a risk allele with a stated increase in risk.\n- When the only evidence is that knocking out or lacking a gene changes a disease outcome, record Association, not an inferred direction; but when inactivating or loss-of-function mutations of a gene are said to cause a disease, record Negative_Correlation.\n- When a test compound is given together with a chemical that induces the disease model and the effects of the combined treatment are reported, record Cotreatment between the two and give each measured change to both chemicals; a treatment arm listing two agents with no reported joint effect is not Cotreatment, and a drug given to prevent or counter another drug's adverse effect gets Negative_Correlation with that drug instead.",
+      "analysis": "Three patterns cost the most. First, many spurious gene-disease (and drug-outcome) links where the disease is only the tissue, model or trial endpoint in which a treatment-induced change was measured, and pathway components were linked to the tumour; the annotators leave these out. Second, Cotreatment is over-recorded (5 reported, 0 right): a drug given to prevent or counter another drug's adverse effect is annotated as Negative_Correlation with that drug, not Cotreatment. Third, missed gene-gene Positive_Correlation where inhibiting one gene blocks the effect induced by another. Smaller patterns (mutation-caused disease labelled Association, pharmacogenetic gene-drug Association, drug pairs assessed in parallel as Comparison, background premises labelled Association) are left to memory cases.",
+      "changes": [
+        {
+          "change": "Extended the sign list in the direction statement: a gene whose inhibition blocks the effect induced by another gene is positive with it.",
+          "why": "X44, X45 missed TNFa-RIP1/RIP3 Positive_Correlation from inhibitor-blocks-effect statements."
+        },
+        {
+          "change": "Narrowed the Cotreatment convention: a drug given to prevent or counter another drug's adverse effect gets Negative_Correlation with that drug instead of Cotreatment.",
+          "why": "Cotreatment 5 reported, 0 right; X17, X21, X22 were drug-antagonism pairs annotated Negative_Correlation."
+        },
+        {
+          "change": "Added a general-method statement: a gene changed by a treatment inside tumour tissue or a disease model, or a pathway component downstream of the effector, is not linked to that disease, and a drug is not linked to an outcome named only as a trial endpoint.",
+          "why": "Spurious links X29, X30, X32, X33, X35, X38, X40, X61, the largest group of spurious relations in the batch."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 100,
+        "score": 0.5444,
+        "per_relation": {
+          "Association": {
+            "tp": 247,
+            "predicted": 353,
+            "gold": 635
+          },
+          "Bind": {
+            "tp": 5,
+            "predicted": 9,
+            "gold": 9
+          },
+          "Comparison": {
+            "tp": 4,
+            "predicted": 6,
+            "gold": 6
+          },
+          "Conversion": {
+            "tp": 0,
+            "predicted": 3,
+            "gold": 1
+          },
+          "Cotreatment": {
+            "tp": 6,
+            "predicted": 20,
+            "gold": 14
+          },
+          "Drug_Interaction": {
+            "tp": 1,
+            "predicted": 2,
+            "gold": 2
+          },
+          "Negative_Correlation": {
+            "tp": 102,
+            "predicted": 183,
+            "gold": 171
+          },
+          "Positive_Correlation": {
+            "tp": 196,
+            "predicted": 322,
+            "gold": 325
+          }
+        },
+        "macro_f1": 0.4697,
+        "metric": "micro_f1",
+        "precision": 0.6247,
+        "recall": 0.4824,
+        "f1": 0.5444,
+        "tp": 561,
+        "predicted": 898,
+        "gold": 1163,
+        "summary": "micro-F1 0.544 (precision 0.625, recall 0.482; 561 right of 898 reported, 1163 in the reference); 7 calls failed, 0 answered by the fast setting",
+        "failed_calls": 7,
+        "fallback_calls": 0
+      },
+      "why": "test 0.5487 -> 0.5444, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 100,
+        "score": 0.5487,
+        "per_relation": {
+          "Association": {
+            "tp": 259,
+            "predicted": 401,
+            "gold": 635
+          },
+          "Bind": {
+            "tp": 4,
+            "predicted": 9,
+            "gold": 9
+          },
+          "Comparison": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "Conversion": {
+            "tp": 0,
+            "predicted": 3,
+            "gold": 1
+          },
+          "Cotreatment": {
+            "tp": 7,
+            "predicted": 24,
+            "gold": 14
+          },
+          "Drug_Interaction": {
+            "tp": 1,
+            "predicted": 2,
+            "gold": 2
+          },
+          "Negative_Correlation": {
+            "tp": 105,
+            "predicted": 181,
+            "gold": 171
+          },
+          "Positive_Correlation": {
+            "tp": 197,
+            "predicted": 316,
+            "gold": 325
+          }
+        },
+        "macro_f1": 0.478,
+        "metric": "micro_f1",
+        "precision": 0.6138,
+        "recall": 0.4961,
+        "f1": 0.5487,
+        "tp": 577,
+        "predicted": 940,
+        "gold": 1163,
+        "summary": "micro-F1 0.549 (precision 0.614, recall 0.496; 577 right of 940 reported, 1163 in the reference); 6 calls failed, 0 answered by the fast setting",
+        "failed_calls": 6,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 12,
+      "based_on": 3,
+      "text": "# Task\nTitles and abstracts of PubMed articles, annotated with relations between genes, diseases, chemicals, variants, species and cell lines. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- GeneOrGeneProduct\n- DiseaseOrPhenotypicFeature\n- ChemicalEntity\n- OrganismTaxon\n- SequenceVariant\n- CellLine\n\n# Relation types\n- Association (holds in both directions; report it once)\n- Positive_Correlation (holds in both directions; report it once)\n- Negative_Correlation (holds in both directions; report it once)\n- Bind (holds in both directions; report it once)\n- Cotreatment (holds in both directions; report it once)\n- Comparison (holds in both directions; report it once)\n- Drug_Interaction (holds in both directions; report it once)\n- Conversion (holds in both directions; report it once)\n\n# Permitted combinations\nAny relation type may hold between entities of any two types.\n\n# How to decide: general method\n- Record links stated anywhere in the text, including background, methods, and marker or descriptor phrasings (X as a marker of Y, a Y-related X); when a statement is made about a group such as a gene family, panel or drug class, record it for the group mention and for each named member, with Association when no direction is stated.\n- Whenever the text states a direction, even in hedged wording, use Positive_Correlation or Negative_Correlation, with the sign worked out from the amount or activity of each entity: a gene that lowers resistance to a drug is positive, a variant that confers resistance is negative, a gain of one gene co-occurring with loss of another is negative, and two losses are positive. Keep Association for links with no stated direction, such as importance, target or marker statements, correlational findings (association, predictor, risk factor) without causal wording, a treatment's stated aim, or one agent rescuing another's effect.\n- Record Bind only when physical binding of the two named molecules is stated; a drug and its target, or a binding description of a protein family, get Association, but a ligand stated to activate its receptor gets Positive_Correlation with each receptor entity.\n\n# How to decide: conventions of this dataset\n- A sequence variant linked to a studied disease through association, susceptibility or polymorphism findings (found in excess, cosegregates, associated) gets Association. A variant presented as a disease-causing mutation identified in patients, or said to cause the disease or raise its risk, gets Positive_Correlation with every disease mention it produces.\n- When the only evidence is that knocking out or lacking a gene changes a disease outcome, record Association, not an inferred direction; but when inactivating or loss-of-function mutations of a gene are said to cause a disease, record Negative_Correlation.\n- A drug given as therapy to patients with a disease is Negative_Correlation with that disease, also when the text reports progression or adverse effects under it.\n- When a test compound is given together with a chemical that induces the disease model and the effects of the combined treatment are reported, record Cotreatment between the two and give each measured change to both chemicals; a treatment arm listing two agents with no reported joint effect is not Cotreatment.",
+      "analysis": "The most costly pattern is variant-disease typing. The current convention sends every variant found in patients to Association, but in this batch pathogenic mutations found in mutation screens of patients with a monogenic disease were recorded as Positive_Correlation, with every disease mention they produce, including an enzyme-deficiency mention. That accounts for about ten type errors and misses. Second, a drug given as therapy to patients with a disease was missed or not given Negative_Correlation when the text dwelt on progression or side effects. Third, ligand-receptor activation pairs were labelled Association because of the drug-target rule, but the reference has Positive_Correlation for each receptor entity. Most spurious relations come from background or passing statements: a family's general function carried over to one member, de-emphasised side effects, a comparator drug's implied efficacy, and patient-level co-occurrence.",
+      "changes": [
+        {
+          "change": "Reworded the sequence-variant convention: Association stays for association, susceptibility or polymorphism findings, and Positive_Correlation is used for a mutation presented as disease-causing in patients, linked to every disease mention it produces.",
+          "why": "X17-X22, X51, X52, X54 and X55: pathogenic mutations from patient screens were typed Association or linked only to the main disease mention."
+        },
+        {
+          "change": "Added a convention that a drug given as therapy to patients with a disease is Negative_Correlation with that disease, even when the text reports progression or adverse effects.",
+          "why": "X6 and X47 were missed because the Extractor focused on progression or side effects."
+        },
+        {
+          "change": "Narrowed the Bind/target statement: a ligand stated to activate its receptor gets Positive_Correlation with each receptor entity.",
+          "why": "X32, X35 and X36: ligand-receptor activation pairs were typed Association or skipped for receptor subtypes."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 100,
+        "score": 0.5167,
+        "per_relation": {
+          "Association": {
+            "tp": 217,
+            "predicted": 326,
+            "gold": 635
+          },
+          "Bind": {
+            "tp": 4,
+            "predicted": 8,
+            "gold": 9
+          },
+          "Comparison": {
+            "tp": 3,
+            "predicted": 3,
+            "gold": 6
+          },
+          "Conversion": {
+            "tp": 0,
+            "predicted": 3,
+            "gold": 1
+          },
+          "Cotreatment": {
+            "tp": 7,
+            "predicted": 23,
+            "gold": 14
+          },
+          "Drug_Interaction": {
+            "tp": 1,
+            "predicted": 2,
+            "gold": 2
+          },
+          "Negative_Correlation": {
+            "tp": 103,
+            "predicted": 184,
+            "gold": 171
+          },
+          "Positive_Correlation": {
+            "tp": 205,
+            "predicted": 378,
+            "gold": 325
+          }
+        },
+        "macro_f1": 0.4539,
+        "metric": "micro_f1",
+        "precision": 0.5825,
+        "recall": 0.4643,
+        "f1": 0.5167,
+        "tp": 540,
+        "predicted": 927,
+        "gold": 1163,
+        "summary": "micro-F1 0.517 (precision 0.583, recall 0.464; 540 right of 927 reported, 1163 in the reference); 8 calls failed, 0 answered by the fast setting",
+        "failed_calls": 8,
+        "fallback_calls": 0
+      },
+      "why": "test 0.5487 -> 0.5167, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 100,
+        "score": 0.5487,
+        "per_relation": {
+          "Association": {
+            "tp": 259,
+            "predicted": 401,
+            "gold": 635
+          },
+          "Bind": {
+            "tp": 4,
+            "predicted": 9,
+            "gold": 9
+          },
+          "Comparison": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "Conversion": {
+            "tp": 0,
+            "predicted": 3,
+            "gold": 1
+          },
+          "Cotreatment": {
+            "tp": 7,
+            "predicted": 24,
+            "gold": 14
+          },
+          "Drug_Interaction": {
+            "tp": 1,
+            "predicted": 2,
+            "gold": 2
+          },
+          "Negative_Correlation": {
+            "tp": 105,
+            "predicted": 181,
+            "gold": 171
+          },
+          "Positive_Correlation": {
+            "tp": 197,
+            "predicted": 316,
+            "gold": 325
+          }
+        },
+        "macro_f1": 0.478,
+        "metric": "micro_f1",
+        "precision": 0.6138,
+        "recall": 0.4961,
+        "f1": 0.5487,
+        "tp": 577,
+        "predicted": 940,
+        "gold": 1163,
+        "summary": "micro-F1 0.549 (precision 0.614, recall 0.496; 577 right of 940 reported, 1163 in the reference); 6 calls failed, 0 answered by the fast setting",
+        "failed_calls": 6,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 13,
+      "based_on": 3,
+      "text": "# Task\nTitles and abstracts of PubMed articles, annotated with relations between genes, diseases, chemicals, variants, species and cell lines. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- GeneOrGeneProduct\n- DiseaseOrPhenotypicFeature\n- ChemicalEntity\n- OrganismTaxon\n- SequenceVariant\n- CellLine\n\n# Relation types\n- Association (holds in both directions; report it once)\n- Positive_Correlation (holds in both directions; report it once)\n- Negative_Correlation (holds in both directions; report it once)\n- Bind (holds in both directions; report it once)\n- Cotreatment (holds in both directions; report it once)\n- Comparison (holds in both directions; report it once)\n- Drug_Interaction (holds in both directions; report it once)\n- Conversion (holds in both directions; report it once)\n\n# Permitted combinations\nAny relation type may hold between entities of any two types.\n\n# How to decide: general method\n- Record links stated anywhere in the text, including background, methods, and marker or descriptor phrasings (X as a marker of Y, a Y-related X); when a statement is made about a group such as a gene family, panel or drug class, record it for the group mention and for each named member, with Association when no direction is stated.\n- Whenever the text states a direction, even in hedged wording, use Positive_Correlation or Negative_Correlation, with the sign worked out from the amount or activity of each entity: a gene that lowers resistance to a drug is positive, a variant that confers resistance is negative, a gain of one gene co-occurring with loss of another is negative, and two losses are positive. Keep Association for links with no stated direction, such as importance, target or marker statements, involvement or 'correlates with' wording without a stated increase or decrease, correlational findings (association, predictor, risk factor) without causal wording, a drug or candidate gene whose link to a disease the text leaves open or finds mixed, a treatment's stated aim, or one agent rescuing another's effect.\n- Record Bind only when physical binding of the two named molecules is stated; a binding description of a protein family gets Association, and so does a drug and its target unless the drug is called an inhibitor or activator of it, which gives Negative_Correlation or Positive_Correlation.\n\n# How to decide: conventions of this dataset\n- Every sequence variant reported in patients with a studied disease is linked to that disease with Association, also when it is found in excess, cosegregates or is associated with it; use Positive_Correlation only when the text says the variant causes the disease or is a risk allele with a stated increase in risk.\n- When the only evidence is that knocking out or lacking a gene changes a disease outcome, record Association, not an inferred direction; a gene linked to a disease only through its mutations, even causal or loss-of-function ones, or through a defect that defines the disease, also gets Association.\n- When a test compound is given together with a chemical that induces the disease model and the effects of the combined treatment are reported, record Cotreatment between the two and give each measured change to both chemicals; a treatment arm listing two agents with no reported joint effect is not Cotreatment.",
+      "analysis": "The costliest pattern is directed types where the annotators used Association: Positive_Correlation was reported 40 times with 19 right. Vague involvement wording ('involved in', 'correlates with', 'plays a role in') and drug or candidate-gene studies with open or mixed findings were read as positive effects. A second pattern is gene-disease pairs linked only through the gene's mutations or a defect that defines the disease. The current convention sends causal loss-of-function mutations to Negative_Correlation, but every such case in this batch (truncating mutation causes disease, activity-abolishing mutations associated with disease, disease characterised by decreased function) is Association in the reference. A third, smaller pattern: the Bind statement sends every drug-target pair to Association, so an explicitly named inhibitor got Association instead of Negative_Correlation. Spurious relations are scattered: members of a pooled comparator arm, procedure co-administration, a variant linked to its host gene, a generic repeat of a disease mention. These are better kept as cases. Variant-disease sign errors point both ways in this batch, and a similar change was rejected before, so that convention stays as it is.",
+      "changes": [
+        {
+          "change": "Extended the Association list in the direction statement: involvement or 'correlates with' wording without a stated increase or decrease, and drug or candidate-gene links to a disease that the text leaves open or finds mixed.",
+          "why": "X3, X7, X8, X1, X19, X20: Positive_Correlation was over-recorded (40 reported, 19 right) for undirected involvement and open-question findings."
+        },
+        {
+          "change": "Rewrote the second clause of the knockout/loss-of-function convention: a gene linked to a disease only through its mutations, even causal or loss-of-function ones, or through a defect that defines the disease, gets Association.",
+          "why": "X17, X38, X14: all gene-disease pairs stated through mutations or defective function are Association in the reference, which contradicts the old Negative_Correlation rule."
+        },
+        {
+          "change": "Narrowed the Bind/target statement: a drug and its target get Association unless the drug is called an inhibitor or activator of it, which gives Negative_Correlation or Positive_Correlation.",
+          "why": "X26: an explicitly stated inhibitor-target pair is Negative_Correlation, but the old wording sent all drug-target pairs to Association."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 100,
+        "score": 0.5108,
+        "per_relation": {
+          "Association": {
+            "tp": 234,
+            "predicted": 363,
+            "gold": 635
+          },
+          "Bind": {
+            "tp": 5,
+            "predicted": 10,
+            "gold": 9
+          },
+          "Comparison": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "Conversion": {
+            "tp": 0,
+            "predicted": 3,
+            "gold": 1
+          },
+          "Cotreatment": {
+            "tp": 7,
+            "predicted": 22,
+            "gold": 14
+          },
+          "Drug_Interaction": {
+            "tp": 1,
+            "predicted": 2,
+            "gold": 2
+          },
+          "Negative_Correlation": {
+            "tp": 93,
+            "predicted": 163,
+            "gold": 171
+          },
+          "Positive_Correlation": {
+            "tp": 175,
+            "predicted": 302,
+            "gold": 325
+          }
+        },
+        "macro_f1": 0.4749,
+        "metric": "micro_f1",
+        "precision": 0.5972,
+        "recall": 0.4463,
+        "f1": 0.5108,
+        "tp": 519,
+        "predicted": 869,
+        "gold": 1163,
+        "summary": "micro-F1 0.511 (precision 0.597, recall 0.446; 519 right of 869 reported, 1163 in the reference); 9 calls failed, 0 answered by the fast setting",
+        "failed_calls": 9,
+        "fallback_calls": 0
+      },
+      "why": "test 0.5487 -> 0.5108, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 100,
+        "score": 0.5487,
+        "per_relation": {
+          "Association": {
+            "tp": 259,
+            "predicted": 401,
+            "gold": 635
+          },
+          "Bind": {
+            "tp": 4,
+            "predicted": 9,
+            "gold": 9
+          },
+          "Comparison": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "Conversion": {
+            "tp": 0,
+            "predicted": 3,
+            "gold": 1
+          },
+          "Cotreatment": {
+            "tp": 7,
+            "predicted": 24,
+            "gold": 14
+          },
+          "Drug_Interaction": {
+            "tp": 1,
+            "predicted": 2,
+            "gold": 2
+          },
+          "Negative_Correlation": {
+            "tp": 105,
+            "predicted": 181,
+            "gold": 171
+          },
+          "Positive_Correlation": {
+            "tp": 197,
+            "predicted": 316,
+            "gold": 325
+          }
+        },
+        "macro_f1": 0.478,
+        "metric": "micro_f1",
+        "precision": 0.6138,
+        "recall": 0.4961,
+        "f1": 0.5487,
+        "tp": 577,
+        "predicted": 940,
+        "gold": 1163,
+        "summary": "micro-F1 0.549 (precision 0.614, recall 0.496; 577 right of 940 reported, 1163 in the reference); 6 calls failed, 0 answered by the fast setting",
+        "failed_calls": 6,
+        "fallback_calls": 0
+      }
+    },
+    {
+      "step": 14,
+      "based_on": 3,
+      "text": "# Task\nTitles and abstracts of PubMed articles, annotated with relations between genes, diseases, chemicals, variants, species and cell lines. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.\n\n# Entity types\n- GeneOrGeneProduct\n- DiseaseOrPhenotypicFeature\n- ChemicalEntity\n- OrganismTaxon\n- SequenceVariant\n- CellLine\n\n# Relation types\n- Association (holds in both directions; report it once)\n- Positive_Correlation (holds in both directions; report it once)\n- Negative_Correlation (holds in both directions; report it once)\n- Bind (holds in both directions; report it once)\n- Cotreatment (holds in both directions; report it once)\n- Comparison (holds in both directions; report it once)\n- Drug_Interaction (holds in both directions; report it once)\n- Conversion (holds in both directions; report it once)\n\n# Permitted combinations\nAny relation type may hold between entities of any two types.\n\n# How to decide: general method\n- Record links stated anywhere in the text, including background, methods, and marker or descriptor phrasings (X as a marker of Y, a Y-related X); when a statement is made about a group such as a gene family, panel or drug class, record it for the group mention and for each named member, with Association when no direction is stated.\n- Leave out a pair whose only stated link is negated or reported as not found, and a pair joined only because both entities occur in the same patients or in one mechanistic chain without a sentence connecting the two.\n- Whenever the text states a direction, even in hedged wording, use Positive_Correlation or Negative_Correlation, with the sign worked out from the amount or activity of each entity: a gene that lowers resistance to a drug is positive, a variant that confers resistance is negative, a gain of one gene co-occurring with loss of another is negative, and two losses are positive. Keep Association for links with no stated direction, such as importance, target or marker statements, correlational findings (association, predictor, risk factor) without causal wording, a treatment's stated aim, or one agent rescuing another's effect.\n- Record Bind only when physical binding of the two named molecules is stated; a drug and its target, or a binding description of a protein family, get Association.\n\n# How to decide: conventions of this dataset\n- Every sequence variant reported in patients with a studied disease is linked to that disease with Association, also when it cosegregates with it; use Positive_Correlation when the text says the variant causes the disease, or reports it as significantly associated with the disease or more frequent in cases in a case-control or susceptibility study, and Negative_Correlation when it is stated to be protective.\n- When the only evidence is that knocking out or lacking a gene changes a disease outcome, record Association, not an inferred direction; but when inactivating or loss-of-function mutations of a gene are said to cause a disease, record Negative_Correlation.\n- Record Cotreatment only between agents stated to be given in combination toward a shared effect; a test compound given with a chemical that induces the disease model gets Negative_Correlation with that chemical when it reverses or protects against the induced effects and Positive_Correlation when it potentiates them, and each measured change is given to both chemicals; a co-administered drug named only as a risk factor gets Association with the other drug.",
+      "analysis": "Three patterns cost the most. Cotreatment is heavily over-recorded (9 reported, 1 right): the current convention sends a test compound given against a disease-inducing chemical to Cotreatment, but the annotators give such a protective agent Negative_Correlation with the inducer and a potentiating agent Positive_Correlation, and a co-administered drug named only as a risk factor gets Association. Variant-disease pairs from case-control susceptibility studies are labelled Association by the Extractor because the convention says so, yet the reference uses Positive_Correlation for variants that are significantly associated with a disease or more frequent in cases (5 still-wrong errors). Many spurious relations come from tested-and-refuted or null findings and from pairing entities only because they occur in the same patient or in one mechanistic chain. Missed treatment links in a case report also appear, but a broad rule for them was rejected earlier, so they go to memory.",
+      "changes": [
+        {
+          "change": "Rewrote the Cotreatment convention: Cotreatment only for agents given in combination toward a shared effect; a test compound against a disease-inducing chemical gets Negative_Correlation if protective, Positive_Correlation if potentiating; a co-administered drug named only as a risk factor gets Association. Measured changes are still given to both chemicals.",
+          "why": "X13, X15, X16, X76 and the Cotreatment count of 9 reported and 1 right; the old wording sent inducer/test-compound pairs to Cotreatment."
+        },
+        {
+          "change": "Narrowed the sequence-variant convention: Positive_Correlation also for a variant reported as significantly associated with a disease, or more frequent in cases, in a case-control or susceptibility study; Negative_Correlation when stated protective; Association stays for variants merely found in or cosegregating with patients.",
+          "why": "X10, X18-X21 were all labelled Positive_Correlation in the reference, and most were still wrong after the hint because the old text said Association for 'found in excess' or 'associated'."
+        },
+        {
+          "change": "Added a general-method statement: leave out pairs whose only stated link is negated or found absent, and pairs joined only through the same patient or a mechanistic chain with no sentence connecting them.",
+          "why": "Spurious relations X40, X42, X44, X67, X69, X71, X55, X7 (33 spurious in the batch)."
+        }
+      ],
+      "valid": {
+        "task": "extract",
+        "items": 100,
+        "score": 0.5157,
+        "per_relation": {
+          "Association": {
+            "tp": 218,
+            "predicted": 299,
+            "gold": 635
+          },
+          "Bind": {
+            "tp": 5,
+            "predicted": 9,
+            "gold": 9
+          },
+          "Comparison": {
+            "tp": 3,
+            "predicted": 3,
+            "gold": 6
+          },
+          "Conversion": {
+            "tp": 0,
+            "predicted": 3,
+            "gold": 1
+          },
+          "Cotreatment": {
+            "tp": 6,
+            "predicted": 8,
+            "gold": 14
+          },
+          "Drug_Interaction": {
+            "tp": 1,
+            "predicted": 2,
+            "gold": 2
+          },
+          "Negative_Correlation": {
+            "tp": 106,
+            "predicted": 192,
+            "gold": 171
+          },
+          "Positive_Correlation": {
+            "tp": 179,
+            "predicted": 330,
+            "gold": 325
+          }
+        },
+        "macro_f1": 0.4831,
+        "metric": "micro_f1",
+        "precision": 0.6123,
+        "recall": 0.4454,
+        "f1": 0.5157,
+        "tp": 518,
+        "predicted": 846,
+        "gold": 1163,
+        "summary": "micro-F1 0.516 (precision 0.612, recall 0.445; 518 right of 846 reported, 1163 in the reference); 9 calls failed, 0 answered by the fast setting",
+        "failed_calls": 9,
+        "fallback_calls": 0
+      },
+      "why": "test 0.5487 -> 0.5157, not kept (rule delta, threshold 0.003)",
+      "base": {
+        "task": "extract",
+        "items": 100,
+        "score": 0.5487,
+        "per_relation": {
+          "Association": {
+            "tp": 259,
+            "predicted": 401,
+            "gold": 635
+          },
+          "Bind": {
+            "tp": 4,
+            "predicted": 9,
+            "gold": 9
+          },
+          "Comparison": {
+            "tp": 4,
+            "predicted": 4,
+            "gold": 6
+          },
+          "Conversion": {
+            "tp": 0,
+            "predicted": 3,
+            "gold": 1
+          },
+          "Cotreatment": {
+            "tp": 7,
+            "predicted": 24,
+            "gold": 14
+          },
+          "Drug_Interaction": {
+            "tp": 1,
+            "predicted": 2,
+            "gold": 2
+          },
+          "Negative_Correlation": {
+            "tp": 105,
+            "predicted": 181,
+            "gold": 171
+          },
+          "Positive_Correlation": {
+            "tp": 197,
+            "predicted": 316,
+            "gold": 325
+          }
+        },
+        "macro_f1": 0.478,
+        "metric": "micro_f1",
+        "precision": 0.6138,
+        "recall": 0.4961,
+        "f1": 0.5487,
+        "tp": 577,
+        "predicted": 940,
+        "gold": 1163,
+        "summary": "micro-F1 0.549 (precision 0.614, recall 0.496; 577 right of 940 reported, 1163 in the reference); 6 calls failed, 0 answered by the fast setting",
+        "failed_calls": 6,
+        "fallback_calls": 0
+      }
+    }
+  ]
+}

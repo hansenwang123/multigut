@@ -1,0 +1,2419 @@
+[
+ {
+  "item": "16120104",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "A missense mutation in the PER2 gene has been linked to advanced sleep phase syndrome."
+    },
+    {
+     "head": "E8",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The 111G allele is described as a potential candidate allele for advanced sleep phase syndrome."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "1 of your 2 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E3 -[Association]-> E8.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E8",
+     "reason": "The 111G allele is described as a potential candidate allele for advanced sleep phase syndrome."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 1,
+  "errors": [
+   {
+    "id": "X1",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E3",
+     "Association",
+     "E8"
+    ],
+    "reference": [
+     "E3",
+     "Positive_Correlation",
+     "E8"
+    ],
+    "reason": "The 111G allele is described as a potential candidate allele for advanced sleep phase syndrome.",
+    "status": "still wrong",
+    "comment": "The reference treats the 111G–ASPS link as Positive_Correlation because the text says the allele \"associates with morning preference\" and is a \"potential candidate allele for ASPS,\" i.e. a phenotype-correlation claim, not a generic Association. The Extractor overgeneralized to Association and did not follow the annotators' convention that variant–phenotype associations of this kind are recorded as Positive_Correlation."
+   }
+  ]
+ },
+ {
+  "item": "24709919",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "Ginsenosides were tested for effects on opioid-induced hyperalgesia."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "The text directly describes opioid-induced hyperalgesia."
+    },
+    {
+     "head": "E6",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "Re/Rg1/Rb1 ginsenosides were tested for effect on OIH."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "Rg1 showed a tendency to aggravate OIH."
+    },
+    {
+     "head": "E7",
+     "relation": "Negative_Correlation",
+     "tail": "E3",
+     "reason": "Re inhibited OIH."
+    },
+    {
+     "head": "E10",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "Morphine administration was used to achieve OIH."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "4 of your 6 relations are in the reference.\nNot in the reference, in either direction: E3 -[Association]-> E6; E3 -[Positive_Correlation]-> E10.\nThe reference has 2 relation(s) you did not report. Their head entities: E1 \"ginsenosides\" (ChemicalEntity), E2 \"opioid\" (ChemicalEntity).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "Ginsenosides were tested for effects on opioid-induced hyperalgesia."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "Ginsenosides, notably Re, inhibited/reversed opioid-induced hyperalgesia, counteracting opioid effects."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "The text explicitly describes opioid-induced hyperalgesia."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "Opioid is linked to the disease context of opioid addiction."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "Rg1 showed a tendency to aggravate opioid-induced hyperalgesia."
+    },
+    {
+     "head": "E7",
+     "relation": "Negative_Correlation",
+     "tail": "E3",
+     "reason": "Re inhibited opioid-induced hyperalgesia in both tests."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 1,
+  "errors": [
+   {
+    "id": "X2",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E3",
+     "Association",
+     "E6"
+    ],
+    "reference": null,
+    "reason": "Re/Rg1/Rb1 ginsenosides were tested for effect on OIH.",
+    "status": "fixed",
+    "comment": "The only sentence linking the combined \"Re, Rg1, and Rb1 ginsenosides\" (E6) to OIH is the methods/aim statement \"we investigated the effects of ... ginsenosides ... on OIH,\" which states what was tested, not an asserted association. The annotators record relations only for the individual ginsenosides (Re, Rg1, Rb1) whose actual test outcomes are reported, not for the collective mention E6, so a bare \"X was tested on Y\" framing should not be extracted as an Association."
+   },
+   {
+    "id": "X3",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E3",
+     "Positive_Correlation",
+     "E10"
+    ],
+    "reference": null,
+    "reason": "Morphine administration was used to achieve OIH.",
+    "status": "fixed",
+    "comment": "\"OIH was achieved ... after subcutaneous administration of morphine\" is a description of the experimental induction protocol, and the annotators do not record relations from method statements that merely describe how a phenotype was produced. The Extractor's mistake was treating a procedural phrase (\"was achieved after\") as an asserted positive correlation between morphine and hyperalgesia."
+   },
+   {
+    "id": "X4",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E2"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The title sentence \"Effects of [[ginsenosides]] on [[opioid]]-induced [[hyperalgesia]]\" explicitly pairs the two entities and is annotated like any other sentence, so the Extractor should not dismiss title text as a mere heading. Treating \"effects of X on Y-induced Z\" as carrying an Association between X (E1) and Y (E2) is the convention here, even though the title reports no results."
+   },
+   {
+    "id": "X5",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Negative_Correlation",
+     "E7"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The abstract's conclusion that ginsenoside Re (E7) reverses OIH, together with the text's statement that OIH is caused by chronic opioid (E2) use, is annotated as a Negative_Correlation between E7 and the opioid itself, not only between E7 and the OIH phenotype. The Extractor missed this because it did not propagate the relation along the causal chain (opioid causes OIH; Re inhibits OIH), which the annotators treat as a direct negative relation between Re and opioid."
+   }
+  ]
+ },
+ {
+  "item": "20806042",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "GJA8 mutation is reported as causing/relating to cataract-microcornea syndrome."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "GJA8 is stated to be associated with congenital cataract."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "GJA8 is stated to be associated with microcornea."
+    },
+    {
+     "head": "E4",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "The c.592C-->T mutation is reported as responsible for the familial CCMC disorder."
+    },
+    {
+     "head": "E5",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "The text explicitly relates p.R198W mutation in GJA8 with CCMC."
+    },
+    {
+     "head": "E4",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "Gene-level GJA8 association with cataract is carried to the listed c.592C-->T variant."
+    },
+    {
+     "head": "E5",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "Gene-level GJA8 association with cataract is carried to the listed p.R198W variant."
+    },
+    {
+     "head": "E4",
+     "relation": "Positive_Correlation",
+     "tail": "E7",
+     "reason": "Gene-level GJA8 association with microcornea is carried to the listed c.592C-->T variant."
+    },
+    {
+     "head": "E5",
+     "relation": "Positive_Correlation",
+     "tail": "E7",
+     "reason": "Gene-level GJA8 association with microcornea is carried to the listed p.R198W variant."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "28428256",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E1",
+     "reason": "PGA2 suppressed LPS-induced inflammatory signaling."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "EP4 is identified as a PGA2 receptor and mediates PGA2 effects."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E7",
+     "reason": "EP4 activates Rap1/Rac1 GTPase."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E10",
+     "reason": "EP4 activates PKA targets at cell adhesions, including VE-cadherin."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E11",
+     "reason": "EP4 activates PKA targets at cell adhesions, including p120-catenin."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E12",
+     "reason": "EP4 activates PKA targets at cell adhesions, including ZO-1."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E13",
+     "reason": "EP4 activates PKA targets at cell adhesions, including cortactin."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E14",
+     "reason": "EP4 activates PKA targets at cell adhesions, including VASP."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E15",
+     "reason": "PGA2 inhibits the NFkB pathway."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E16",
+     "reason": "PGA2 suppresses expression of EC adhesion molecule ICAM1."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E17",
+     "reason": "PGA2 suppresses expression of VCAM1."
+    },
+    {
+     "head": "E5",
+     "relation": "Positive_Correlation",
+     "tail": "E1",
+     "reason": "LPS induces inflammatory signaling and inflammatory injury."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E18",
+     "reason": "PGA2 is protective in models of acute lung injury."
+    },
+    {
+     "head": "E5",
+     "relation": "Association",
+     "tail": "E18",
+     "reason": "LPS-induced inflammatory injury is used as an acute lung injury model."
+    },
+    {
+     "head": "E19",
+     "relation": "Association",
+     "tail": "E18",
+     "reason": "Thrombin receptor-activating peptide is used to cause the two-hit acute lung injury model."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "6 of your 15 relations are in the reference.\nNot in the reference, in either direction: E2 -[Negative_Correlation]-> E15; E5 -[Association]-> E18; E6 -[Positive_Correlation]-> E10; E6 -[Positive_Correlation]-> E11; E6 -[Positive_Correlation]-> E12; E6 -[Positive_Correlation]-> E13; E6 -[Positive_Correlation]-> E14.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E2 -[Association]-> E6; E2 -[Positive_Correlation]-> E18.\nThe reference has 10 relation(s) you did not report. Their head entities: E1 \"inflammatory\" (DiseaseOrPhenotypicFeature), E2 \"prostaglandin A2\" (ChemicalEntity), E6 \"EP4\" (GeneOrGeneProduct).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E1",
+     "reason": "PGA2 suppressed LPS-induced inflammatory signaling."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E7",
+     "reason": "EP4 activates Rap1/Rac1 GTPase."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E16",
+     "reason": "PGA2 suppressed expression of EC adhesion molecules/ICAM1."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E17",
+     "reason": "PGA2 suppressed VCAM1 expression."
+    },
+    {
+     "head": "E5",
+     "relation": "Positive_Correlation",
+     "tail": "E1",
+     "reason": "LPS is proinflammatory and induces inflammatory signaling."
+    },
+    {
+     "head": "E19",
+     "relation": "Association",
+     "tail": "E18",
+     "reason": "Thrombin receptor-activating peptide is used to cause the two-hit acute lung injury model."
+    },
+    {
+     "head": "E2",
+     "relation": "Bind",
+     "tail": "E6",
+     "reason": "EP4 was identified as a novel PGA2 receptor."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E18",
+     "reason": "PGA2 was protective in models of acute lung injury."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "PGA2 protected against barrier dysfunction caused by thrombin."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "PGA2 protected against LPS-caused barrier dysfunction and suppressed LPS-induced signaling."
+    },
+    {
+     "head": "E6",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "EP4 has a role in the inflammatory response and mediates PGA2 anti-inflammatory effects."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E9",
+     "reason": "EP4 mediates its effects by activating protein kinase A targets."
+    },
+    {
+     "head": "E6",
+     "relation": "Association",
+     "tail": "E15",
+     "reason": "EP4 inhibition abolishes the PGA2 effect on the NFkB pathway."
+    },
+    {
+     "head": "E6",
+     "relation": "Association",
+     "tail": "E18",
+     "reason": "EP4 knockout abolishes the protective effects in acute lung injury models."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E15",
+     "reason": "Inflammatory signaling is linked to inhibition of the NFkB pathway."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E16",
+     "reason": "Inflammatory signaling is linked to expression of EC adhesion molecules/ICAM1."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E17",
+     "reason": "Inflammatory signaling is linked to VCAM1 expression."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E20",
+     "reason": "PGA2 protective effects were tested in mice, including EP4-knockout mice."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 4,
+  "errors": [
+   {
+    "id": "X6",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Association",
+     "E6"
+    ],
+    "reference": [
+     "E2",
+     "Bind",
+     "E6"
+    ],
+    "reason": "EP4 is identified as a PGA2 receptor and mediates PGA2 effects.",
+    "status": "fixed",
+    "comment": "The text says EP4 was identified as a novel PGA2 receptor and refers to a PGA2–EP4 axis, which is receptor–ligand binding, so Bind is correct. The Extractor's generic Association misses the explicit receptor identity and should not downgrade explicit binding language."
+   },
+   {
+    "id": "X7",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Negative_Correlation",
+     "E15"
+    ],
+    "reference": null,
+    "reason": "PGA2 inhibits the NFkB pathway.",
+    "status": "fixed",
+    "comment": "Although the sentence says PGA2 suppressed LPS-induced signaling by inhibiting NFkB, the reference records no direct PGA2–NFkB relation; annotators treat NFkB as an intermediate pathway in the LPS response rather than a binary partner for PGA2. Do not create a relation just because a mechanistic clause names the pathway."
+   },
+   {
+    "id": "X8",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Positive_Correlation",
+     "E18"
+    ],
+    "reference": [
+     "E2",
+     "Association",
+     "E18"
+    ],
+    "reason": "PGA2 is protective in models of acute lung injury.",
+    "status": "fixed",
+    "comment": "The text only says PGA2 was protective in models of acute lung injury; it does not assert that PGA2 positively correlates with ALI. The reference uses Association for this chemical–disease context, so Positive_Correlation over-interprets 'protective'."
+   },
+   {
+    "id": "X9",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E5",
+     "Association",
+     "E18"
+    ],
+    "reference": null,
+    "reason": "LPS-induced inflammatory injury is used as an acute lung injury model.",
+    "status": "fixed",
+    "comment": "The phrase 'LPS-induced inflammatory injury' names an ALI model/insult context, not a direct LPS–ALI relation; the annotators did not infer a relation from a model descriptor. Do not equate a disease model's trigger with the disease entity."
+   },
+   {
+    "id": "X10",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E6",
+     "Positive_Correlation",
+     "E10"
+    ],
+    "reference": null,
+    "reason": "EP4 activates PKA targets at cell adhesions, including VE-cadherin.",
+    "status": "fixed",
+    "comment": "The colon list after 'protein kinase A targets at cell adhesions and cytoskeleton' names downstream PKA/adhesion targets, not direct EP4 targets; the reference records EP4→Rap1/Rac1 and EP4→PKA, not EP4→VE-cadherin. Do not distribute the EP4 relation across every listed protein."
+   },
+   {
+    "id": "X11",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E6",
+     "Positive_Correlation",
+     "E11"
+    ],
+    "reference": null,
+    "reason": "EP4 activates PKA targets at cell adhesions, including p120-catenin.",
+    "status": "fixed",
+    "comment": "p120-catenin is listed as a downstream PKA target at cell adhesions, not as a direct EP4 target, so the reference has no EP4–p120-catenin relation. The Extractor incorrectly spread the EP4 activation relation across the colon list."
+   },
+   {
+    "id": "X12",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E6",
+     "Positive_Correlation",
+     "E12"
+    ],
+    "reference": null,
+    "reason": "EP4 activates PKA targets at cell adhesions, including ZO-1.",
+    "status": "fixed",
+    "comment": "ZO-1 appears only in the list of downstream PKA/adhesion targets, so the reference does not record EP4–ZO-1. The Extractor should keep EP4's relation to the upstream mediators Rap1/Rac1 and PKA rather than every listed protein."
+   },
+   {
+    "id": "X13",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E6",
+     "Positive_Correlation",
+     "E13"
+    ],
+    "reference": null,
+    "reason": "EP4 activates PKA targets at cell adhesions, including cortactin.",
+    "status": "fixed",
+    "comment": "Cortactin is part of the downstream 'PKA targets at cell adhesions and cytoskeleton' list, not a direct EP4 target; the reference therefore has no EP4–cortactin relation. The Extractor over-generated a relation by distributing EP4's effect across the list."
+   },
+   {
+    "id": "X14",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E6",
+     "Positive_Correlation",
+     "E14"
+    ],
+    "reference": null,
+    "reason": "EP4 activates PKA targets at cell adhesions, including VASP.",
+    "status": "fixed",
+    "comment": "VASP is named as a downstream PKA/adhesion target, not as a direct EP4 target, so the reference records no EP4–VASP relation. The Extractor should not convert a colon-separated list of downstream proteins into individual EP4 relations."
+   },
+   {
+    "id": "X15",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E16"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The sentence links LPS-induced inflammatory signaling to inhibited expression of EC adhesion molecules, so the reference records Association between inflammatory (E1) and EC adhesion molecules (E16). The Extractor missed this downstream inflammatory–adhesion molecule link because it focused on PGA2/LPS."
+   },
+   {
+    "id": "X16",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E17"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "VCAM1 is one of the EC adhesion molecules whose expression is inhibited in the inflammatory-signaling clause; annotators record Association between inflammatory and E17 as a second adhesion-molecule mention. The Extractor should attach the inflammatory phenotype to each adhesion molecule entity mentioned, not only the upstream regulator."
+   },
+   {
+    "id": "X17",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E6"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "EP4 is the receptor through which PGA2's anti-inflammatory effects are abolished (pharmacological/molecular inhibition and endothelial knockout), so the reference records Association between inflammatory and EP4. The Extractor missed the receptor–phenotype link because it treated EP4 only as a PGA2 receptor."
+   },
+   {
+    "id": "X18",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E4"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The protection clause says PGA2 protected against barrier dysfunction caused by thrombin, directly pairing PGA2 with the thrombin insult; the reference records Association. The Extractor missed relations to the insult entity when the verb is 'protected against' rather than 'activates/inhibits'."
+   },
+   {
+    "id": "X19",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E7"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text says EP4 mediated PGA2's effects by activating Rap1/Rac1 GTPase, so PGA2 is associated with Rap1/Rac1; the reference records this for the E7 mention. The Extractor likely attributed the activation only to EP4 or ignored the duplicate GTPase mention, but it should record the PGA2–GTPase Association."
+   },
+   {
+    "id": "X20",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E8"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "Rap1/Rac1 is marked twice (E7 and E8); the reference records the PGA2–Rap1/Rac1 Association for each mention, including E8. The Extractor must not collapse duplicate mentions or omit the second one."
+   },
+   {
+    "id": "X21",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E9"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "PGA2's barrier-protective effects are mediated by activating protein kinase A targets, so the reference records Association between PGA2 and PKA (E9). The Extractor missed it by treating PKA only as an EP4 downstream target rather than also a PGA2 effector."
+   },
+   {
+    "id": "X22",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Negative_Correlation",
+     "E5"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text explicitly says PGA2 suppressed LPS-induced inflammatory signaling and protected against LPS, which the reference encodes as Negative_Correlation between PGA2 and LPS. The Extractor missed the negative relation because it did not convert 'suppressed/protected against' into the required correlation type."
+   },
+   {
+    "id": "X23",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E6",
+     "Positive_Correlation",
+     "E8"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The sentence says EP4 mediated the protective effects by activating Rap1/Rac1 GTPase; the reference records Positive_Correlation between EP4 and the E8 GTPase mention. The Extractor missed the explicit activation relation, likely because it collapsed the duplicate Rap1/Rac1 mentions."
+   },
+   {
+    "id": "X24",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E6",
+     "Positive_Correlation",
+     "E9"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "EP4 mediates PGA2 effects by activating protein kinase A targets, so the reference records Positive_Correlation between EP4 and PKA (E9). The Extractor missed the direct EP4–PKA activation link and should record it separately from the downstream adhesion proteins."
+   }
+  ]
+ },
+ {
+  "item": "19521089",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "The serotonin transporter gene polymorphism is reported to increase risk of Parkinson's disease."
+    },
+    {
+     "head": "E7",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "The 5-HTTLPR insertion/deletion variant was statistically associated with Parkinson's disease risk."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "21080147",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "CRELD1 is described as a candidate and susceptibility gene for AVSD."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E12",
+     "reason": "CRELD1 mutations may increase the risk of developing a heart defect."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "The nucleotide transition was identified in a patient with AVSD."
+    },
+    {
+     "head": "E7",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "The amino acid substitution was identified in a patient with AVSD."
+    },
+    {
+     "head": "E11",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "The c.973G>A transition was detected in a patient with AVSD."
+    },
+    {
+     "head": "E6",
+     "relation": "Association",
+     "tail": "E12",
+     "reason": "CRELD1 mutations may increase the risk of a heart defect."
+    },
+    {
+     "head": "E7",
+     "relation": "Association",
+     "tail": "E12",
+     "reason": "CRELD1 mutations may increase the risk of a heart defect."
+    },
+    {
+     "head": "E11",
+     "relation": "Association",
+     "tail": "E12",
+     "reason": "CRELD1 mutations may increase the risk of a heart defect."
+    },
+    {
+     "head": "E8",
+     "relation": "Bind",
+     "tail": "E9",
+     "reason": "The text explicitly describes a calcium-binding EGF domain."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "3 of your 9 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E11 -[Association]-> E12; E3 -[Positive_Correlation]-> E11; E3 -[Positive_Correlation]-> E6; E3 -[Positive_Correlation]-> E7; E6 -[Association]-> E12; E7 -[Association]-> E12.\nThe reference has 5 relation(s) you did not report. Their head entities: E1 \"CRELD1\" (GeneOrGeneProduct), E3 \"atrioventricular septal defect\" (DiseaseOrPhenotypicFeature), E10 \"Down syndrome\" (DiseaseOrPhenotypicFeature).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "CRELD1 is described as a candidate and susceptibility gene for AVSD."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E12",
+     "reason": "CRELD1 mutations may increase the risk of developing a heart defect."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "The C-to-G transition was identified in a patient with AVSD."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E7",
+     "reason": "The alanine-to-proline substitution was identified in a patient with AVSD."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E11",
+     "reason": "The c.973G>A transition was detected in a patient with AVSD."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E12",
+     "reason": "CRELD1 mutations, including this transition, are linked to increased risk of heart defect."
+    },
+    {
+     "head": "E7",
+     "relation": "Positive_Correlation",
+     "tail": "E12",
+     "reason": "CRELD1 mutations, including this substitution, are linked to increased risk of heart defect."
+    },
+    {
+     "head": "E11",
+     "relation": "Positive_Correlation",
+     "tail": "E12",
+     "reason": "CRELD1 mutations, including this transition, are linked to increased risk of heart defect."
+    },
+    {
+     "head": "E8",
+     "relation": "Bind",
+     "tail": "E9",
+     "reason": "The text explicitly describes a calcium-binding EGF domain."
+    },
+    {
+     "head": "E10",
+     "relation": "Association",
+     "tail": "E11",
+     "reason": "The c.973G>A mutation was detected in a patient with Down syndrome."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E9",
+     "reason": "CRELD1 mutations are located in the calcium-binding EGF domain."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X25",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E11",
+     "Association",
+     "E12"
+    ],
+    "reference": [
+     "E11",
+     "Positive_Correlation",
+     "E12"
+    ],
+    "reason": "CRELD1 mutations may increase the risk of a heart defect.",
+    "status": "fixed",
+    "comment": "The conclusion explicitly says CRELD1 mutations may increase the risk of developing a heart defect, and E11 is one of the two novel CRELD1 mutations, so the reference records an explicit positive correlation with heart defect. Association is too weak and ignores the risk-increase wording."
+   },
+   {
+    "id": "X26",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E3",
+     "Positive_Correlation",
+     "E11"
+    ],
+    "reference": [
+     "E3",
+     "Association",
+     "E11"
+    ],
+    "reason": "The c.973G>A transition was detected in a patient with AVSD.",
+    "status": "still wrong",
+    "comment": "The text only reports co-occurrence: the c.973G>A transition was detected in a patient with AVSD, without saying AVSD positively correlates with the variant. Annotators use Association for disease-variant co-occurrence and reserve Positive_Correlation for explicit risk/correlation statements."
+   },
+   {
+    "id": "X27",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E3",
+     "Positive_Correlation",
+     "E6"
+    ],
+    "reference": [
+     "E3",
+     "Association",
+     "E6"
+    ],
+    "reason": "The nucleotide transition was identified in a patient with AVSD.",
+    "status": "still wrong",
+    "comment": "The C-to-G transition is described as identified in a patient who had AVSD, which is co-occurrence rather than positive correlation. The reference therefore uses Association, not Positive_Correlation, for this disease-to-variant link."
+   },
+   {
+    "id": "X28",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E3",
+     "Positive_Correlation",
+     "E7"
+    ],
+    "reference": [
+     "E3",
+     "Association",
+     "E7"
+    ],
+    "reason": "The amino acid substitution was identified in a patient with AVSD.",
+    "status": "still wrong",
+    "comment": "The amino-acid substitution is likewise only reported in a patient with AVSD; the sentence does not assert that AVSD positively correlates with the substitution. Annotators label this disease-variant co-occurrence as Association."
+   },
+   {
+    "id": "X29",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E6",
+     "Association",
+     "E12"
+    ],
+    "reference": [
+     "E6",
+     "Positive_Correlation",
+     "E12"
+    ],
+    "reason": "CRELD1 mutations may increase the risk of a heart defect.",
+    "status": "fixed",
+    "comment": "E6 is the nucleotide-level description of one of the CRELD1 mutations covered by the conclusion that CRELD1 mutations may increase the risk of a heart defect. That explicit risk language makes the reference Positive_Correlation, not Association."
+   },
+   {
+    "id": "X30",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E7",
+     "Association",
+     "E12"
+    ],
+    "reference": [
+     "E7",
+     "Positive_Correlation",
+     "E12"
+    ],
+    "reason": "CRELD1 mutations may increase the risk of a heart defect.",
+    "status": "fixed",
+    "comment": "E7 is the amino-acid-level description of the same CRELD1 mutation, and the conclusion's 'may increase the risk of developing a heart defect' applies to it. The reference uses Positive_Correlation because the text explicitly states increased risk."
+   },
+   {
+    "id": "X31",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E10"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The preceding context is about CRELD1 sequencing, and 'another mutation' means a CRELD1 mutation detected in a patient with AVSD and evidence of Down syndrome; annotators record this as a CRELD1-Down syndrome Association. The extractor missed it because CRELD1 is not repeated in that clause."
+   },
+   {
+    "id": "X32",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E8"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The CRELD1 mutations are explicitly placed in the first and second calcium-binding EGF domains, so annotators record an Association between CRELD1 and calcium. The extractor treated calcium only as a domain modifier and failed to link it to the gene."
+   },
+   {
+    "id": "X33",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E9"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The same sentence locates CRELD1 mutations in EGF domains, which annotators treat as an Association between CRELD1 and EGF. The extractor missed this domain-level gene link."
+   },
+   {
+    "id": "X34",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E10",
+     "Association",
+     "E11"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The c.973G>A transition is the mutation found in the patient who has partial AVSD and evidence of Down syndrome, so annotators record a Down syndrome-variant Association. The extractor missed it because the disease and variant are in adjacent sentences rather than one direct clause."
+   },
+   {
+    "id": "X35",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Association",
+     "E9"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The conclusion states that two novel CRELD1 mutations were identified in the calcium-binding EGF domain in patients with AVSD, which annotators record as an AVSD-EGF Association from co-occurrence. The extractor missed it because EGF is a domain rather than a disease or gene directly said to associate."
+   }
+  ]
+ },
+ {
+  "item": "19319147",
+  "first": {
+   "relations": [
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "Warfarin-associated intracerebral hemorrhage indicates a drug adverse-event link."
+    },
+    {
+     "head": "E7",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "PCC is described as an effective acute treatment for warfarin-associated intracerebral hemorrhage."
+    },
+    {
+     "head": "E7",
+     "relation": "Negative_Correlation",
+     "tail": "E1",
+     "reason": "PCC treatment reduced hemorrhagic blood volume."
+    },
+    {
+     "head": "E8",
+     "relation": "Positive_Correlation",
+     "tail": "E1",
+     "reason": "Collagenase injection was administered to induce hemorrhage."
+    },
+    {
+     "head": "E7",
+     "relation": "Negative_Correlation",
+     "tail": "E3",
+     "reason": "PCC rapidly reversed warfarin-induced anticoagulation, a drug abrogation."
+    },
+    {
+     "head": "E7",
+     "relation": "Negative_Correlation",
+     "tail": "E9",
+     "reason": "PCC-treated animals never developed the extensive hematomas seen in controls."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "3 of your 6 relations are in the reference.\nNot in the reference, in either direction: E7 -[Negative_Correlation]-> E9.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E3 -[Positive_Correlation]-> E4; E4 -[Positive_Correlation]-> E7.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "Warfarin is linked to intracerebral hemorrhage as the associated anticoagulant."
+    },
+    {
+     "head": "E7",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "PCC was tested as a treatment for warfarin-associated intracerebral hemorrhage in a disease model."
+    },
+    {
+     "head": "E7",
+     "relation": "Negative_Correlation",
+     "tail": "E1",
+     "reason": "PCC treatment reduced hemorrhagic blood volume."
+    },
+    {
+     "head": "E8",
+     "relation": "Positive_Correlation",
+     "tail": "E1",
+     "reason": "Collagenase injection was used to induce hemorrhage."
+    },
+    {
+     "head": "E7",
+     "relation": "Negative_Correlation",
+     "tail": "E3",
+     "reason": "PCC rapidly reversed warfarin anticoagulation."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X36",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E3",
+     "Positive_Correlation",
+     "E4"
+    ],
+    "reference": [
+     "E3",
+     "Association",
+     "E4"
+    ],
+    "reason": "Warfarin-associated intracerebral hemorrhage indicates a drug adverse-event link.",
+    "status": "fixed",
+    "comment": "The text only says \"warfarin-associated intracerebral hemorrhage\", a compound term naming the condition, which states co-occurrence rather than that warfarin raises the risk or severity of ICH; the annotators therefore recorded the neutral Association. Do not upgrade an \"X-associated Y\" mention to Positive_Correlation unless the text separately asserts that the chemical increases the disease's occurrence or severity."
+   },
+   {
+    "id": "X37",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E4",
+     "Positive_Correlation",
+     "E7"
+    ],
+    "reference": [
+     "E4",
+     "Negative_Correlation",
+     "E7"
+    ],
+    "reason": "PCC is described as an effective acute treatment for warfarin-associated intracerebral hemorrhage.",
+    "status": "still wrong",
+    "comment": "The evidence is that hemorrhagic blood volume was reduced in PCC-treated animals (6.5 vs 15.3 microL) and that PCC is an effective treatment, i.e. the chemical lowers the disease burden, so the disease-to-chemical link is Negative_Correlation. The Extractor inverted the polarity by paraphrasing \"effective treatment for ICH\" as a positive correlation, ignoring that the direction of the annotated relation runs from the disease to the chemical and that a treatment relation is negative in that direction."
+   },
+   {
+    "id": "X38",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E7",
+     "Negative_Correlation",
+     "E9"
+    ],
+    "reference": null,
+    "reason": "PCC-treated animals never developed the extensive hematomas seen in controls.",
+    "status": "fixed",
+    "comment": "\"Hematomas\" (>15 microL lesions) is just the quantitative restatement of the hemorrhagic blood volume already captured by the PCC–hemorrhage relation, so the annotators did not add a second, separate relation for it. The lesson is a convention: when a later mention is a manifestation or sub-measure of a disease entity already linked to the same chemical in the same experiment, do not emit an additional relation for the redundant mention."
+   }
+  ]
+ },
+ {
+  "item": "15609295",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "The Asn45Ser mutation is one of the two GPIX mutations responsible for the BSS phenotype."
+    },
+    {
+     "head": "E9",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "The nine-nucleotide deletion is one of the two GPIX mutations responsible for the BSS phenotype."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "Mutations in the GPIX gene are reported as the cause of BSS."
+    },
+    {
+     "head": "E6",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "BSS is attributed to abnormalities in the platelet GP Ib/IX/V complex."
+    },
+    {
+     "head": "E6",
+     "relation": "Bind",
+     "tail": "E8",
+     "reason": "The GP Ib/IX/V complex is described as the major von Willebrand factor receptor."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "5 of your 5 relations are in the reference.\nThe reference has 5 relation(s) you did not report. Their head entities: E2 \"glycoprotein IX\" (GeneOrGeneProduct), E4 \"Bernard-Soulier syndrome\" (DiseaseOrPhenotypicFeature), E7 \"glycoprotein (GP) Ib/IX/V\" (GeneOrGeneProduct).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "The Asn45Ser mutation is one of the two GPIX mutations responsible for the BSS phenotype."
+    },
+    {
+     "head": "E9",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "The nine-nucleotide deletion is one of the two GPIX mutations responsible for the BSS phenotype."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "Mutations in the GPIX gene are reported as the cause of BSS."
+    },
+    {
+     "head": "E6",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "BSS is attributed to abnormalities in the platelet GP Ib/IX/V complex."
+    },
+    {
+     "head": "E6",
+     "relation": "Bind",
+     "tail": "E8",
+     "reason": "The GP Ib/IX/V complex is described as the major von Willebrand factor receptor."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E4",
+     "reason": "Surface expression of the glycoproteins is markedly reduced in the BSS patient."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "GPIX is a subunit of the GP Ib/IX/V complex."
+    },
+    {
+     "head": "E4",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "GPV is discussed as a subunit whose mutations are an exception in BSS."
+    },
+    {
+     "head": "E7",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "GPV is one of the subunits of the GP Ib/IX/V complex."
+    },
+    {
+     "head": "E4",
+     "relation": "Association",
+     "tail": "E8",
+     "reason": "BSS is described in relation to the von Willebrand factor receptor complex."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 3,
+  "errors": [
+   {
+    "id": "X39",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Bind",
+     "E8"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text defines BSS as caused by abnormalities in the platelet GP Ib/IX/V complex, \"the major von Willebrand factor receptor,\" and GPIX is stated to be one of the complex's subunits encoded by its own gene; the annotators therefore read the receptor–ligand statement as applying to the named subunit as well, giving GPIX–Bind–vWF. The Extractor was wrong to require an explicit binding statement attached to GPIX itself rather than inheriting the relation from the complex the text places it in."
+   },
+   {
+    "id": "X40",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "Association",
+     "E7"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The reference records an Association between BSS and GP Ib/IX/V because the first sentence states BSS is \"due to quantitative or qualitative abnormalities in the platelet glycoprotein (GP) Ib/IX/V complex,\" which is the direct etiologic link between disease and gene product. The Extractor should link the disease to the gene/protein named in its definitional etiology sentence, not wait for a mutation-specific statement."
+   },
+   {
+    "id": "X41",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "Association",
+     "E8"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "Von Willebrand factor is picked up because it appears as \"the major von Willebrand factor receptor\" in the very sentence that defines the cause of BSS, so the annotators treat any gene product named in that etiology sentence — including the ligand in the receptor description — as Associated with the disease. This looks like an annotator convention of propagating the disease-Association to all GeneOrGeneProduct mentions inside the causal definition sentence, which the Extractor did not apply."
+   },
+   {
+    "id": "X42",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "Positive_Correlation",
+     "E10"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The final sentence states that \"the additive effects of both mutations in the GPIX gene are responsible for the BSS phenotype,\" so the mutation described in the text is positively correlated with the disease; E10 is the spelled-out consequence of the nine-nucleotide deletion and is annotated with the same Positive_Correlation as the deletion it describes. The Extractor treated E10 as mere descriptive text rather than as a variant mention that carries the causation relation, and did not need to see both mutations cited in the sentence to assign the relation to either one."
+   },
+   {
+    "id": "X43",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E7",
+     "Bind",
+     "E8"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "GPV is listed as one of the subunits of the GP Ib/IX/V complex (\"Several mutations have been described for each of the subunits, except for GPV\"), and since that complex is called the major von Willebrand factor receptor, the annotators assign Bind between GPV and vWF by the same subunit-inheritance rule as for GPIX. The Extractor missed that naming a protein as a component of a receptor complex is enough to inherit the binding relation with the ligand named for that complex."
+   }
+  ]
+ },
+ {
+  "item": "18945288",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The HGD gene mutation is described in a family with alkaptonuria."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "R58fs is the mutation identified in the alkaptonuria family."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "c.342delA is the deletion causing R58fs in the alkaptonuria family."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "1 of your 3 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Positive_Correlation]-> E3; E3 -[Positive_Correlation]-> E6.\nThe reference has 1 relation(s) you did not report. Their head entities: E2 \"HGD\" (GeneOrGeneProduct).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "HGD mutations are described in a family with alkaptonuria."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "HGD is the gene linked to homogentisic acid excretion in this disorder."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E1",
+     "reason": "The R58fs variant is identified in the alkaptonuria family."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "The c.342delA deletion is found in the alkaptonuria family."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X44",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E3"
+    ],
+    "reference": [
+     "E1",
+     "Association",
+     "E3"
+    ],
+    "reason": "R58fs is the mutation identified in the alkaptonuria family.",
+    "status": "still wrong",
+    "comment": "The text says the R58fs variant was found in a family with alkaptonuria and is the mutation identified, but it does not state a quantitative positive correlation or risk increase. The reference uses Association for a variant implicated in a disease; Positive_Correlation should be reserved for explicit correlation/effect statements, so the Extractor over-specified the relation."
+   },
+   {
+    "id": "X45",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E3",
+     "Positive_Correlation",
+     "E6"
+    ],
+    "reference": [
+     "E3",
+     "Association",
+     "E6"
+    ],
+    "reason": "c.342delA is the deletion causing R58fs in the alkaptonuria family.",
+    "status": "still wrong",
+    "comment": "Likewise, c.342delA is reported as the deletion causing R58fs in the alkaptonuria family, which supports an Association between the disease and the variant, not a Positive_Correlation. The Extractor again treated co-occurrence/causation wording as a correlation, contrary to the annotators' convention for disease-variant links."
+   },
+   {
+    "id": "X46",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E4"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The reference records HGD–homogentisic acid as an Association because the text ties HGD to alkaptonuria while homogentisic acid is the measured/excreted metabolite, implying the gene product is involved in HGA metabolism. The Extractor missed it because no single sentence explicitly names both HGD and homogentisic acid together; the annotators infer this gene-chemical association from the disease context."
+   }
+  ]
+ },
+ {
+  "item": "24927617",
+  "first": {
+   "relations": [
+    {
+     "head": "E4",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "Telaprevir is named as part of therapy for chronic hepatitis C infection."
+    },
+    {
+     "head": "E6",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "Ribavirin is named as part of therapy for chronic hepatitis C infection."
+    },
+    {
+     "head": "E7",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "Pegylated interferon is named as part of therapy for chronic hepatitis C infection."
+    },
+    {
+     "head": "E4",
+     "relation": "Drug_Interaction",
+     "tail": "E5",
+     "reason": "Telaprevir is stated to interact with simvastatin."
+    },
+    {
+     "head": "E11",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "CYP3A4 mediates simvastatin clearance."
+    },
+    {
+     "head": "E5",
+     "relation": "Positive_Correlation",
+     "tail": "E12",
+     "reason": "Statin/simvastatin is stated to induce muscle toxicity."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "6 of your 6 relations are in the reference.\nThe reference has 7 relation(s) you did not report. Their head entities: E1 \"Rhabdomyolysis\" (DiseaseOrPhenotypicFeature), E2 \"hepatitis C virus infected\" (DiseaseOrPhenotypicFeature), E4 \"telaprevir\" (ChemicalEntity), E5 \"simvastatin\" (ChemicalEntity), E6 \"ribavirin\" (ChemicalEntity).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E4",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "Telaprevir is named as part of therapy for chronic hepatitis C infection."
+    },
+    {
+     "head": "E6",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "Ribavirin is named as part of therapy for chronic hepatitis C infection."
+    },
+    {
+     "head": "E7",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "Pegylated interferon is named as part of therapy for chronic hepatitis C infection."
+    },
+    {
+     "head": "E4",
+     "relation": "Drug_Interaction",
+     "tail": "E5",
+     "reason": "Telaprevir is stated to interact with simvastatin."
+    },
+    {
+     "head": "E11",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "CYP3A4 mediates simvastatin clearance."
+    },
+    {
+     "head": "E5",
+     "relation": "Positive_Correlation",
+     "tail": "E12",
+     "reason": "Simvastatin/statin is stated to induce muscle toxicity."
+    },
+    {
+     "head": "E6",
+     "relation": "Cotreatment",
+     "tail": "E7",
+     "reason": "Ribavirin and pegylated interferon are given together in triple therapy."
+    },
+    {
+     "head": "E6",
+     "relation": "Cotreatment",
+     "tail": "E4",
+     "reason": "Ribavirin and telaprevir are given together in triple therapy."
+    },
+    {
+     "head": "E4",
+     "relation": "Cotreatment",
+     "tail": "E7",
+     "reason": "Telaprevir and pegylated interferon are given together in triple therapy."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E8",
+     "reason": "Antiviral drugs are given as therapy for chronic hepatitis C infection."
+    },
+    {
+     "head": "E5",
+     "relation": "Positive_Correlation",
+     "tail": "E1",
+     "reason": "Simvastatin is the statin linked to the patient's rhabdomyolysis."
+    },
+    {
+     "head": "E4",
+     "relation": "Negative_Correlation",
+     "tail": "E11",
+     "reason": "Telaprevir causes the interaction by inhibiting CYP3A4-mediated simvastatin clearance."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E10",
+     "reason": "Creatine kinase peaked in association with rhabdomyolysis."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 3,
+  "errors": [
+   {
+    "id": "X47",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Positive_Correlation",
+     "E4"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "Rhabdomyolysis occurred one month after antiviral therapy containing telaprevir, and the text explicitly calls telaprevir the probable causative agent of the interaction with simvastatin, so the reference links the adverse event to telaprevir as Positive_Correlation. The Extractor should not require telaprevir alone to be named as directly causing rhabdomyolysis; indirect causation through the drug interaction counts."
+   },
+   {
+    "id": "X48",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Positive_Correlation",
+     "E5"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "Simvastatin is the statin whose plasma concentration rose 30-fold, whose discontinuation accompanied the rhabdomyolysis course, and the text says statin-induced muscle toxicity depends on statin blood concentration. The reference records the adverse-event-to-drug Positive_Correlation to simvastatin; the Extractor missed the connection between statin/simvastatin exposure and the rhabdomyolysis event."
+   },
+   {
+    "id": "X49",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Negative_Correlation",
+     "E5"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The reference marks HCV infection as Negative_Correlation to simvastatin even though the text only presents simvastatin as a concomitant non-antiviral drug; this appears to be an annotator convention for a disease–drug pair where the drug is not an indicated treatment for that disease. The Extractor should not wait for an explicit statement that simvastatin treats or does not treat HCV."
+   },
+   {
+    "id": "X50",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "Cotreatment",
+     "E6"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The text lists ribavirin, pegylated interferon, and telaprevir together as triple therapy, so annotators record Cotreatment for each pair in the regimen. The Extractor missed the pairwise relation from the coordinated drug list."
+   },
+   {
+    "id": "X51",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "Cotreatment",
+     "E7"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "Pegylated interferon and telaprevir are co-listed in the same triple therapy, which is enough for the reference to record Cotreatment. The Extractor should extract Cotreatment for every pair of drugs presented as part of one regimen."
+   },
+   {
+    "id": "X52",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E5",
+     "Drug_Interaction",
+     "E8"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The sentence says simvastatin and all antiviral drugs were discontinued because toxicity from a suspected drug-drug interaction was suspected, directly supporting Drug_Interaction between simvastatin and the antiviral-drug class E8. The Extractor likely required a single named antiviral partner, but the reference uses the class entity explicitly present in the text."
+   },
+   {
+    "id": "X53",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E6",
+     "Cotreatment",
+     "E7"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "Ribavirin and pegylated interferon are co-listed with telaprevir as triple therapy, so the reference records Cotreatment between them. The Extractor should not require an additional sentence stating they were given together; the coordinated regimen list is sufficient."
+   }
+  ]
+ },
+ {
+  "item": "21799811",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "The text reports a significant statistical association of the 677C>T variant with male infertility and calls it a risk factor."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "MTHFR is described as an enzyme involved in folate metabolism."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "MTHFR is described as an enzyme involved in methionine metabolism."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "3 of your 3 relations are in the reference.\nThe reference has 1 relation(s) you did not report. Their head entities: E2 \"MTHFR\" (GeneOrGeneProduct).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "The text reports a significant statistical association of the 677C>T variant with male infertility and calls it a risk factor."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The MTHFR gene and its polymorphism were analyzed/tested for association with male infertility."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "MTHFR is described as an enzyme involved in folate metabolism."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "MTHFR is described as an enzyme involved in methionine metabolism."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X54",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E3"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The title explicitly states \"Strong association of 677 C>T substitution in the MTHFR gene with male infertility,\" so the reference records a separate GeneOrGeneProduct–Disease association between MTHFR and male infertility in addition to the variant–disease relation. The Extractor likely treated \"MTHFR\" only as context for the variant mention and overlooked that the gene itself is asserted to be associated with the disease."
+   }
+  ]
+ },
+ {
+  "item": "20708777",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "CYP11B2/CYP11B1 locus polymorphisms are reported to confer susceptibility to postoperative hypertension."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "CYP11B1 is part of the locus whose polymorphisms are associated with postoperative hypertension."
+    },
+    {
+     "head": "E7",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "The rs4539 AA polymorphism was statistically associated with persistent postoperative hypertension."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "3 of your 3 relations are in the reference.\nThe reference has 9 relation(s) you did not report. Their head entities: E1 \"CYP11B2\" (GeneOrGeneProduct), E2 \"CYP11B1\" (GeneOrGeneProduct), E3 \"hypertension\" (DiseaseOrPhenotypicFeature), E5 \"aldosterone-producing adenomas\" (DiseaseOrPhenotypicFeature).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "CYP11B2 locus polymorphisms are associated with postoperative hypertension."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "CYP11B1 is part of the locus associated with postoperative hypertension."
+    },
+    {
+     "head": "E7",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "The rs4539 AA polymorphism was statistically associated with persistent postoperative hypertension."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "CYP11B2 and CYP11B1 are linked as a locus/haplotype in the study."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "CYP11B2 polymorphisms were tested in patients with aldosterone-producing adenomas."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "CYP11B1 polymorphisms were tested in patients with aldosterone-producing adenomas."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "Postoperative hypertension is studied in patients with aldosterone-producing adenomas."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "The gene-level susceptibility statement carries to rs1799998 as a variant-disease finding."
+    },
+    {
+     "head": "E8",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "The gene-level susceptibility statement carries to rs6410 as a variant-disease finding."
+    },
+    {
+     "head": "E9",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "The gene-level susceptibility statement carries to rs6387 as a variant-disease finding."
+    },
+    {
+     "head": "E5",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "The patients are described as having aldosterone-producing adenomas."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "The patients were genotyped for CYP11B2 polymorphisms."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 4,
+  "errors": [
+   {
+    "id": "X55",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E5"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The title frames the whole study as the association of DNA polymorphisms within the CYP11B2/CYP11B1 locus with outcomes in patients with APA, and the conclusion says polymorphisms at the CYP11B2/B1 locus \"may confer susceptibility\" in patients with APA, so the gene is tied to the disease by the study design, not only to hypertension. The Extractor treated 'gene' as connected only to the phenotype outcome and missed that the genotype-disease pairing is stated in the title/abstract."
+   },
+   {
+    "id": "X56",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E5"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "CYP11B1 is named alongside CYP11B2 in the same CYP11B2/CYP11B1 locus in the title and conclusion (\"DNA polymorphisms at CYP11B2/B1 locus may confer susceptibility... of patients with APA\"), so both genes of the locus carry the association to APA. The Extractor dropped CYP11B1 because only CYP11B2 is highlighted in the results, but the reference treats the locus as a unit."
+   },
+   {
+    "id": "X57",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Positive_Correlation",
+     "E6"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "rs1799998 is explicitly listed among the polymorphisms genotyped to assess \"the associations between CYPB11B2/CYP11B1 polymorphisms and persistent postoperative hypertension,\" so every genotyped variant, not just the significant one, is annotated as correlated with hypertension. The Extractor required a reported p-value for the individual variant and therefore missed the variants that were only tested as part of the haplotype analysis."
+   },
+   {
+    "id": "X58",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Positive_Correlation",
+     "E8"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "rs6410 is one of the genotyped CYP11B1 polymorphisms covered by the sentence \"The associations between CYPB11B2/CYP11B1 polymorphisms and persistent postoperative hypertension were assessed,\" and it also appears in the risk haplotypes H1/H2/H3 that predict persistent hypertension. The Extractor's demand for a variant-specific significance statement made it discard a variant that the reference treats as tested against hypertension."
+   },
+   {
+    "id": "X59",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Positive_Correlation",
+     "E9"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "Like rs6410, rs6387 is genotyped and included in the haplotype analysis of persistent postoperative hypertension, falling under the explicit statement that CYP11B2/CYP11B1 polymorphisms were assessed for association with hypertension. The reference marks all variants carried into that association analysis; the Extractor only marked variants with their own reported p-value."
+   },
+   {
+    "id": "X60",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E5",
+     "Association",
+     "E6"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The Methods state that all ninety-three patients with APA were genotyped for rs1799998, i.e. the variant is studied within the APA population, which is the pattern the annotators record as a disease-variant association. The Extractor discarded it because the sentence reports genotyping rather than a statistical test, but for this corpus genotyping a variant in a disease cohort is enough to state an association."
+   },
+   {
+    "id": "X61",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E5",
+     "Association",
+     "E7"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "rs4539 is described as a polymorphism within CYP11B2 genotyped in the APA patients and is even the variant most strongly associated with the postoperative outcome in that cohort. The Extractor failed to connect the variant to the APA disease context, applying a narrower notion of 'association' than the annotators, who pair every study variant with the study disease."
+   },
+   {
+    "id": "X62",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E5",
+     "Association",
+     "E8"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "rs6410 (G22 5A) within CYP11B1 was genotyped in the same APA cohort, so the reference records APA-rs6410 as an association in line with the convention that variants analyzed in a disease population are linked to that disease. The Extractor saw only the gene-level locus mention and missed the variant-disease pairing."
+   },
+   {
+    "id": "X63",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E5",
+     "Association",
+     "E9"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "rs6387 within CYP11B1 is likewise one of the variants genotyped in the patients with APA, and the reference records it as associated with APA. This is a convention of the annotation: a variant genotyped and analyzed in a disease cohort is annotated as associated with the disease even when no disease-specific statistic is given, which the Extractor's evidence threshold rejected."
+   }
+  ]
+ },
+ {
+  "item": "21135151",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The text states CCR5-using HIV-1 variants, linking the receptor to the virus."
+    },
+    {
+     "head": "E4",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "gp120 envelope sequences are obtained from clonal HIV-1 variants."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "HIV-1 variants are isolated during the course of infection."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "HIV-1-infected individuals harbor HIV-1 variants, linking the virus to the infected phenotype."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "0 of your 4 relations are in the reference.\nNot in the reference, in either direction: E1 -[Association]-> E3; E3 -[Association]-> E4; E3 -[Association]-> E5; E3 -[Association]-> E6.\nThe reference has 2 relation(s) you did not report. Their head entities: E1 \"CCR5\" (GeneOrGeneProduct), E2 \"delta32\" (SequenceVariant).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "CCR5 host genetic background is studied in relation to the course of infection."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "The delta32 genotype is linked to infection progression in the study population."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 2,
+  "errors": [
+   {
+    "id": "X64",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E3"
+    ],
+    "reference": null,
+    "reason": "The text states CCR5-using HIV-1 variants, linking the receptor to the virus.",
+    "status": "fixed",
+    "comment": "The phrase 'CCR5-using HIV-1 variants' describes viral co-receptor usage, not an Association between the host gene CCR5 and the virus; the reference instead ties CCR5 to the HIV-1-infected population (E6). The Extractor treated a noun-modifier construction as a relation."
+   },
+   {
+    "id": "X65",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E3",
+     "Association",
+     "E4"
+    ],
+    "reference": null,
+    "reason": "gp120 envelope sequences are obtained from clonal HIV-1 variants.",
+    "status": "fixed",
+    "comment": "The text says gp120 envelope sequences were obtained from clonal HIV-1 variants, which is a part/derivation context, but the reference records no Association between the organism taxon HIV-1 and gp120. The Extractor inferred a relation from co-occurrence rather than from the annotation convention that such part-whole mentions are not Associations."
+   },
+   {
+    "id": "X66",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E3",
+     "Association",
+     "E5"
+    ],
+    "reference": null,
+    "reason": "HIV-1 variants are isolated during the course of infection.",
+    "status": "fixed",
+    "comment": "HIV-1 variants being isolated 'in the course of infection' is a temporal/clinical context, not an annotated Association between the virus and the infection phenotype. The Extractor turned a prepositional phrase into a relation."
+   },
+   {
+    "id": "X67",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E3",
+     "Association",
+     "E6"
+    ],
+    "reference": null,
+    "reason": "HIV-1-infected individuals harbor HIV-1 variants, linking the virus to the infected phenotype.",
+    "status": "fixed",
+    "comment": "E6 'HIV-1-infected' is a single DiseaseOrPhenotypicFeature mention describing individuals, and the string overlap with HIV-1 does not create a relation between the virus entity and that phenotype; the reference has no such edge. The Extractor linked overlapping text rather than treating the phenotype mention as distinct."
+   },
+   {
+    "id": "X68",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E6"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The reference records CCR5–HIV-1-infected because the study stratifies HIV-1-infected individuals by CCR5 genotype ('Presence or absence of a CCR5 wt/DD32 genotype ... stratify the clinical populations'). The Extractor missed this host-genotype-to-infected-population association and instead reported CCR5–HIV-1 from 'CCR5-using' variants."
+   },
+   {
+    "id": "X69",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E6"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "Delta32 is recorded as associated with HIV-1-infected because the DD32 variant is part of the host genotype used to stratify the HIV-1-infected clinical populations. The Extractor failed to connect the sequence variant to the infected phenotype when it was mentioned only inside the genotype phrase."
+   }
+  ]
+ },
+ {
+  "item": "17391797",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "PEMT catalyzes the conversion of phosphatidylethanolamine."
+    },
+    {
+     "head": "E4",
+     "relation": "Conversion",
+     "tail": "E5",
+     "reason": "The text states phosphatidylethanolamine is converted to phosphatidylcholine."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "The V175M variant is significantly more frequent in NASH patients and confers susceptibility."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E7",
+     "reason": "Variant carriers had lower BMI and were more often non-obese among NASH patients."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "2 of your 4 relations are in the reference.\nNot in the reference, in either direction: E1 -[Association]-> E4; E2 -[Negative_Correlation]-> E7.\nThe reference has 3 relation(s) you did not report. Their head entities: E1 \"phosphatidylethanolamine N-methyltransferase\" (GeneOrGeneProduct), E2 \"V175M\" (SequenceVariant).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "The V175M variant is significantly more frequent in NASH patients and confers susceptibility."
+    },
+    {
+     "head": "E4",
+     "relation": "Conversion",
+     "tail": "E5",
+     "reason": "PEMT catalyzes the conversion of phosphatidylethanolamine to phosphatidylcholine."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "PEMT activity is linked to susceptibility to NASH."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "PEMT is functionally linked to production of phosphatidylcholine."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "The V175M variant allele is significantly more frequent in NASH patients."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 2,
+  "errors": [
+   {
+    "id": "X70",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E4"
+    ],
+    "reference": null,
+    "reason": "PEMT catalyzes the conversion of phosphatidylethanolamine.",
+    "status": "fixed",
+    "comment": "The catalysis sentence is background biochemistry stating the enzyme's normal function; the reference records no Association between the gene and its substrate, and instead attaches the chemical entities E4/E5 to the variant whose activity is impaired. Treating 'PEMT catalyzes the conversion of phosphatidylethanolamine' as a gene-chemical Association over-reads a mechanistic aside that the annotators deliberately left unlinked."
+   },
+   {
+    "id": "X71",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Negative_Correlation",
+     "E7"
+    ],
+    "reference": null,
+    "reason": "Variant carriers had lower BMI and were more often non-obese among NASH patients.",
+    "status": "fixed",
+    "comment": "The finding is that carriers of the variant are more often non-obese and have lower BMI; the mention 'obese' appears only inside the negated term 'non-obese', and the reference records no relation at all between the variant and E7. The Extractor should not convert a negated/contrastive mention into a variant-obesity correlation, and in any case 'negative correlation' is not what the comparison (carriers vs wild-type homozygotes within NASH patients) asserts."
+   },
+   {
+    "id": "X72",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E3"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The gene-disease link is asserted repeatedly, e.g. the title 'The phosphatidylethanolamine N-methyltransferase gene ... confers the susceptibility to NASH' and the conclusion that the variant of PEMT determines susceptibility to NASH, so an Association between E1 and E3 must be recorded. The Extractor apparently treated the gene mentions as mere context for the variant and therefore dropped a relation that the reference keeps alongside the variant-based ones."
+   },
+   {
+    "id": "X73",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E4"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The reference links the variant to the substrate by combining 'carriers of Val175Met variant impaired in PEMT activity' with the statement that PEMT converts phosphatidylethanolamine to phosphatidylcholine, i.e. the loss-of-function variant is associated with the substrate. The Extractor needs to chain the variant's impaired activity to the catalysis sentence across sentences instead of discarding that sentence as background."
+   },
+   {
+    "id": "X74",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E5"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The same cross-sentence chain gives the reference its variant-phosphatidylcholine association: reduced PEMT activity in Val175Met carriers bears on the product of the reaction. The Extractor's failure here shows it did not carry the catalysis sentence forward once the variant's impaired activity was established."
+   }
+  ]
+ },
+ {
+  "item": "20005218",
+  "first": {
+   "relations": [
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "The G-395A polymorphism is statistically associated with essential hypertension."
+    },
+    {
+     "head": "E4",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "Klotho gene defects in mice are linked to arteriosclerosis as a phenotype."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "2 of your 2 relations are in the reference.\nThe reference has 2 relation(s) you did not report. Their head entities: E1 \"Klotho\" (GeneOrGeneProduct), E2 \"essential hypertension\" (DiseaseOrPhenotypicFeature).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "The G-395A polymorphism is statistically associated with essential hypertension."
+    },
+    {
+     "head": "E4",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "Klotho gene defects in mice are linked to arteriosclerosis as a phenotype."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "The Klotho gene is reported as associated with essential hypertension."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X75",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E2"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The opening sentence explicitly states that a polymorphism in the promoter of the Klotho gene may be associated with essential hypertension, so the Klotho–essential hypertension Association is directly supported by the title/abstract. The Extractor apparently overlooked this gene–disease assertion, perhaps because it focused on the variant G-395A rather than treating Klotho itself as an associated gene."
+   },
+   {
+    "id": "X76",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E4"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The reference treats E4 as another mention of the same Klotho gene that the article concludes is associated with EH, so the disease–gene Association is recorded even though the E4 sentence itself discusses aging phenotypes in mice. This looks like an annotator convention of linking the disease to all mentions of the implicated gene using document-level evidence; the Extractor wrongly required local co-occurrence or only linked the first Klotho mention."
+   }
+  ]
+ },
+ {
+  "item": "18951540",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "Levodopa is reported as inducing dyskinesias, an adverse event."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ }
+]

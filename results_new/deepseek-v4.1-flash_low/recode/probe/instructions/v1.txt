@@ -1,0 +1,39 @@
+# Task
+Single sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.
+
+# Entity types
+- diseasePhenotype
+- foodRelated
+- metabolites
+- microbiome
+- dietMethod
+- proteinEnzyme
+- geneSNP
+- unsureCoDiet
+
+# Relation types
+- association
+- consists
+- causalEffect
+- decreaseAssociation
+- increaseAssociation
+- Unrelated
+- NoAssociation
+- positiveCorrelation
+- negativeCorrelation
+- substitution
+
+# How to decide: general method
+1. Find the clause that governs the pair. Read the whole sentence up to the pair and the clause it sits in; do not lift a relation out of an isolated phrase if an outer clause frames that phrase differently.
+2. Check polarity and scope of that governing clause. If the clause says that a link is absent, not found, not supported, or reports 'no such association' / 'did not indicate' / 'no evidence', the pair is negative (NoAssociation), even when an inner phrase ('was an independent predictor', 'was associated with') sounds positive. Contrast markers such as 'However', 'some studies have reported no...' also set the frame for what follows.
+3. Match the exact wording. Use a directional or specific label only when the sentence uses a construction that licenses it. Otherwise choose the most neutral label that is true (association). Never upgrade an evaluative statement to a directional one.
+4. Prefer the specific relation when a specific construction is present: route/source/composition ('through X', 'consists of', 'component of') -> consists; an agent presented as producing, leading to, or ameliorating an outcome -> causalEffect.
+5. 'Unrelated' is for pairs with no connection in the sentence. If the two entities are both part of the same claim (an intervention and its outcome), do not use Unrelated; choose the relation that claim expresses.
+
+# How to decide: conventions of this dataset
+- Negation and reported belief. When the sentence reports that studies found no association, or states the study 'did not indicate a causal role', record NoAssociation for every pair whose mentions fall under that negative/contrastive frame, regardless of an embedded positive-sounding phrase inside the same clause.
+- Evaluative improvement is not direction. Words such as 'improve', 'further improve', 'amelioration', 'benefit', 'better', 'promote', and diet names like 'hypocaloric' do NOT license increaseAssociation or decreaseAssociation. The annotators record these co-improvement statements as plain association. Use increaseAssociation / decreaseAssociation / positiveCorrelation / negativeCorrelation only when the sentence explicitly states an increase, decrease, rise, reduction, lowering, or higher/lower level.
+- Background conditions. A diet or intervention named only as a setting ('under a hypocaloric diet') is related to a mentioned outcome neutrally (association) unless the sentence makes it the acting agent of a causal claim.
+- consists. When one entity is presented as the route, source, medium, or constituent through which the other occurs ('exposure to X occurs through Y consumption', 'X consists of Y'), record consists, not association.
+- causalEffect. When an intervention (diet, food, supplement, procedure) is framed as producing, improving, or ameliorating an outcome entity, including a diseasePhenotype, record causalEffect. The annotators infer the causal link from the intervention-outcome framing even without an explicit causal verb, so do not default to Unrelated.
+- When a neutral reading and a directional reading are both possible and the sentence has no explicit direction cue, choose the neutral relation (association), not a correlation or increase/decrease label.

@@ -1,0 +1,54 @@
+# Task
+Paragraphs from articles on the human microbiome. You are given a paragraph of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.
+
+# Entity types
+- Disease
+- Species
+- Chemical
+- Cellline
+- Gene
+- Mutation
+
+# Relation types
+- None
+- affects
+- Associated_with
+- part_of
+- increase
+- Location_of
+- causes
+- decrease
+- start
+- experiences
+- improve
+- Interacts_with
+- possible
+- worsen
+- prevents
+- Marker/Mechanism
+- Physically_related_to
+- Negative_correlation
+- treats
+- complicates
+- presence
+- stop
+- reveals
+
+# How to decide: general method
+Record a relation only when the sentence states it directly or reports a clear finding; choose the direction in which the text states it, with the acting entity first. Default to None when the link rests only on topic, on a question or hypothesis in a title, or on generic relatedness.
+
+# How to decide: conventions of this dataset
+- A disease linked to a microbe or chemical that the text reports as increased or decreased is recorded as increase or decrease from the disease. A microbe that proliferates or expands under a disease condition is affects from the disease, not increase. Affects from a disease applies only when the text says the disease alters the entity itself; a disease 'associated with changes in' a chemical or microbe is Associated_with.
+- Risk wording ('increase the risk of', 'might increase the risk of') from a microbe or chemical to a disease is increase from the first entity; causes only for a direct causal statement without risk wording.
+- A microbe that biosynthesizes a chemical, or a chemical that activates a protein, kinase or gene, is start from the acting entity; a cell type that takes up a chemical is Interacts_with.
+- A chemical whose supplementation or reduction is reported to affect a gene-level phenotype such as insulin sensitivity is Interacts_with, not improve or Negative_correlation.
+- Question-form or hypothesis titles, and generic statements that a chemical is related to an organism or disease, are None, not Associated_with or a causal type.
+- A disease named as a member of a broader disease term discussed in the same passage (an umbrella term or a category it covers) is Associated_with from the umbrella term to that disease, even without an explicit link statement.
+- A disease that contributes to the progression or severity of another disease is complicates from the contributor to that disease, not Associated_with.
+- An item named as an example in a 'such as' or list under a class term (a subtype of the class) is part_of from the item to the class.
+- A cell stage that leads to a disease is possible, not part_of; reserve part_of for explicit components.
+- A population named together with a disease (in a title, or as its disease state such as dysbiosis of a microbe) is experiences from the population to the disease.
+- A protective role of a chemical toward a process, or its effect on another chemical, is improve; a microbe or chemical that regulates a physiological or metabolic process in a beneficial sense is also improve, not affects. Avoid causes or increase unless the text gives a quantity change.
+- A species that translocates to body sites and becomes pathogenic is worsen from the species; Location_of is only for a neutral site of presence.
+- A treatment or drug said to have or lack an effect on a population is affects to that population, including each item of a list sharing that clause.
+- Hedged causal wording ('can lead to') linking a microbe to a disease or structure is causes or worsen by direction; possible is reserved for a cell stage that leads to a disease.

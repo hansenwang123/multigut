@@ -1,0 +1,77 @@
+# Task
+Titles and abstracts of PubMed articles on the gut-brain axis. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.
+
+# Entity types
+- anatomical location: Named locations of or within the body. Mentions of '... axis' (e.g. 'gut-brain axis') and '... system' (e.g. 'immune system') are not anatomical locations.
+- animal: A non-human living organism capable of voluntary movement. Humans are annotated separately as 'human'. Mentions of '... model' (e.g. 'rodent model') are not animals.
+- bacteria: Unicellular prokaryotic microorganisms (the domain Bacteria), at any taxonomic rank.
+- biomedical technique: Research techniques applying biological and physiological principles to clinical medicine, including assays (planned processes that produce information about a material by examining it). Generic 'microbiota analysis' is not a biomedical technique.
+- chemical: A chemical substance: a portion of matter of constant composition, composed of molecular entities of the same type or of different types.
+- DDF: Disease, disorder, or finding: a condition relevant to human neoplasms and non-neoplastic disorders, including observations, test results, history and other concepts relevant to characterising human pathologic conditions.
+- dietary supplement: Products in capsule, tablet or liquid form that provide dietary ingredients and are taken by mouth to increase the intake of nutrients (macronutrients, vitamins, minerals, phytochemicals, probiotics and similar). Distinct from 'food'.
+- drug: Any substance which, when absorbed into a living organism, may modify one or more of its functions; generally a substance taken for a therapeutic purpose, also abused substances.
+- food: Solid, semi-solid and liquid substances consumed by humans and animals. Dietary supplements are annotated separately.
+- gene: A functional unit of heredity occupying a specific position on a chromosome and serving as the template for a product that contributes to a phenotype or biological function.
+- human: Members of the species Homo sapiens, including any mention of people (patients, cohorts, clinicians), even if not directly informative about biomedical processes.
+- microbiome: The entire habitat: the microorganisms (bacteria, archaea, eukaryotes, viruses), their genomes and the surrounding environmental conditions.
+- statistical technique: A method of analysing or representing statistical data; a procedure for calculating a statistic. Study designs such as 'randomized controlled trial' are too generic.
+
+# Relation types
+- administered
+- affect
+- change abundance
+- change effect
+- change expression
+- compared to
+- impact
+- influence
+- interact
+- is a
+- is linked to
+- located in
+- part of
+- produced by
+- strike
+- target
+- used by
+
+# Permitted combinations (head type -> tail type: relation types)
+- anatomical location -> human / animal: located in
+- bacteria -> bacteria / chemical / drug: interact
+- bacteria -> DDF: influence
+- bacteria -> gene: change expression
+- bacteria -> human / animal: located in
+- bacteria -> microbiome: part of
+- chemical -> anatomical location / human / animal: located in
+- chemical -> chemical: interact / part of
+- chemical -> microbiome: impact / produced by
+- chemical / dietary supplement / drug / food -> bacteria / microbiome: impact
+- chemical / dietary supplement / food -> DDF: influence
+- chemical / dietary supplement / drug / food -> gene: change expression
+- chemical / dietary supplement / drug / food -> human / animal: administered
+- DDF -> anatomical location: strike
+- DDF -> bacteria / microbiome: change abundance
+- DDF -> chemical: interact
+- DDF -> DDF: affect / is a
+- DDF -> human / animal: target
+- drug -> chemical / drug: interact
+- drug -> DDF: change effect
+- human / animal / microbiome -> biomedical technique: used by
+- microbiome -> anatomical location / human / animal: located in
+- microbiome -> gene: change expression
+- microbiome -> DDF: is linked to
+- microbiome -> microbiome: compared to
+No other combination is ever recorded.
+
+# How to decide: general method
+Record only relations the text asserts for the specific mention at hand: skip exemplifications ('such as' lists), hedged or meta statements about evidence or attention, and mere statistical associations or correlations. Relations are annotated per mention: when the same concept appears as several annotated entities (full name, abbreviation, repeated mention), each mention that an asserting sentence covers gets its own relation. Expand coordinated lists ('A, B and C have been linked with X'; 'consists of A, B, C') into a separate relation for every listed item; do not stop after the first few items. Do not attach a relation to a mention that the asserting sentence does not use.
+
+# How to decide: conventions of this dataset
+- 'is a' is used only for explicit definitional claims ('X is a Y'); never for examples, listings or abbreviations.
+- Record DDF-[target]->human/animal whenever the text states the disorder in, measures the disorder in, or characterises a patient/animal group ('patients with X', 'X patients', prevalence of X in a group).
+- When the abundance of a bacterium is reported for a human/animal group, record located in from the bacterium to the group in which the presence or change is asserted; never attach located in to a comparison endpoint mentioned only for contrast. Never record located in from a chemical to a human/animal group for measured levels in a compartment or sample.
+- In treatment studies, attribute post-treatment changes in bacteria or the microbiome to the intervention (impact) and to the disease under study (change abundance), looking past intermediate mentions such as 'alterations'. Record human/animal/microbiome-[used by]->biomedical technique whenever the text applies or assesses the technique on that group or its samples, including trial protocol descriptions; a group mentioned only as a comparison endpoint is not recorded.
+- A chemical that belongs to a microbial pathway or is of microbial origin takes chemical-[produced by]->microbiome, even when an effect of the chemical is also stated.
+- When factors are said to affect the structure or function of a microbiome, record microbiome-[is linked to]->factor (DDF), not change abundance from the factor.
+- 'affect'/'influence' between two DDFs only for explicit causal claims; prevalence findings and associations are not recorded.
+- 'administered' only when the text explicitly states that the substance was given to those humans/animals; not for generic mentions or descriptions of study methods.

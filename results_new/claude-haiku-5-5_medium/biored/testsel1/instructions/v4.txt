@@ -1,0 +1,29 @@
+# Task
+Titles and abstracts of PubMed articles, annotated with relations between genes, diseases, chemicals, variants, species and cell lines. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.
+
+# Entity types
+- GeneOrGeneProduct
+- DiseaseOrPhenotypicFeature
+- ChemicalEntity
+- OrganismTaxon
+- SequenceVariant
+- CellLine
+
+# Relation types
+- Association (holds in both directions; report it once)
+- Positive_Correlation (holds in both directions; report it once)
+- Negative_Correlation (holds in both directions; report it once)
+- Bind (holds in both directions; report it once)
+- Cotreatment (holds in both directions; report it once)
+- Comparison (holds in both directions; report it once)
+- Drug_Interaction (holds in both directions; report it once)
+- Conversion (holds in both directions; report it once)
+
+# Permitted combinations
+Any relation type may hold between entities of any two types.
+
+# How to decide: general method
+Read each sentence for the stated link between two marked entities, and record it only if the text states it directly. Choose the relation type by what the sentence says: a physical binding or conversion, a treatment given together, or a comparison of two items. Record each pair once.
+
+# How to decide: conventions of this dataset
+A disease or phenotype mention is linked to a gene, chemical or biomarker that the text reports as measured or changed in patients (levels, presence, or use as an indicator), including when both occur in the same clause. Use Positive_Correlation or Negative_Correlation when the entity rises or falls with the disease, induces or increases a phenotype, or when a gene's level changes a drug's effect: higher level causing resistance is Negative_Correlation, causing sensitivity is Positive_Correlation. A drug given to treat a disease, symptom or arrhythmia and reported to improve or resolve it is a Negative_Correlation with that condition, even without the word 'reduced'; a drug whose treatment course produces a condition or conduction abnormality is a Positive_Correlation with it. A sequence variant reported as found in patients with a named disease (mutation screening, carriers, segregation) is Association with each such disease, and Positive_Correlation only when the text says the variant causes the disease. Use Association only for a general or diagnostic link that is not a direction. A gene that targets, tags or degrades another gene's product is Association, not a correlation. Bind is only for a stated physical binding; a drug acting on a receptor or target named for it is Association. Do not record a gene-to-sequence-variant link just because a mutation is named in the same sentence as the gene. Do not link two chemicals because one serves as a reference or benchmark for the other. Do not link a cell line to a gene or chemical measured in it. Do not link two diseases, a disease and a symptom it typically presents with, or a disease and a population in which it was screened; do not link a drug that protects against a chemically induced condition to the inducing chemical. Do not link entities from different clauses that share only a group-level outcome. Do not link a lab value or measurement to a symptom merely listed beside it, and do not infer a link from a treatment-outcome narrative unless a sentence states one.

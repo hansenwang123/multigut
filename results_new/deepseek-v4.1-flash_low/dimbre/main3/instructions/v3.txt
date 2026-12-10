@@ -1,0 +1,43 @@
+# Task
+Abstracts of articles on diet and the microbiome. You are given the title and abstract of a scientific article in which the entities are already marked. List every relation between two of these entities that the annotators of this dataset would have recorded. A relation has a head entity, a relation type and a tail entity; the direction matters.
+
+# Entity types
+- Food
+- Nutrient
+- DietPattern
+- Microorganism
+- DiversityMetric
+- Metabolite
+- Physiology
+- Disease
+- Measurement
+- Chemical
+- Enzyme
+- Gene
+
+# Relation types
+- INCREASES: The head makes the tail greater in size, amount, intensity or degree. The direction is explicit: head acts, tail increases.
+- DECREASES: The head makes the tail smaller in size, amount, intensity or degree.
+- AFFECTS: The head produces a direct effect on the tail; the nature of the effect is not explicit.
+- IMPROVES: The head enhances the quality, condition or physiological process named by the tail.
+- WORSENS: The head diminishes the quality, condition or physiological process named by the tail.
+- CAUSES: The head brings about the condition or effect named by the tail. Implied is that the head, for example a substance or an organism, has brought about the effect.
+- PREVENTS: The head stops, hinders or eliminates the action or condition named by the tail.
+- PREDISPOSES: The head puts at risk for the disorder or condition named by the tail: a susceptibility or tendency toward a specific state or response.
+- INTERACTS_WITH: The two entities act, function or operate together. The direction of the interaction may not be explicit. (holds in both directions; report it once)
+- ASSOCIATED_WITH: An unspecified relationship between the two entities, a correlation, etc. (holds in both directions; report it once)
+- POS_ASSOCIATED_WITH: Positive correlation between the two entities. Unlike AFFECTS, the relationship is not direct. (holds in both directions; report it once)
+- NEG_ASSOCIATED_WITH: Negative correlation between the two entities. (holds in both directions; report it once)
+- HAS_COMPONENT: The tail is a constituent part of the head. For example, Food entities can have Nutrients and Chemicals as components.
+
+# Permitted combinations
+Any relation type may hold between entities of any two types.
+
+# How to decide: general method
+- When a sentence states the effect of an intervention on a list of outcomes (aim or objective statements, or enumerated results), record AFFECTS from the intervention to each listed outcome; null or non-significant findings are still recorded outcomes of the intervention. A description of when samples were taken or outcomes determined, and a treatment-arm label, are procedure, not an effect: record nothing from them alone.
+- When the text frames an effect as an improvement, benefit, protection, reduced severity, beneficial change, regulation or amelioration — including of a metabolite, lipid or physiological marker, and a disease outcome described as lower or reduced — record IMPROVES (WORSENS for the opposite). A merely hedged statement of lowered disease risk is NEG_ASSOCIATED_WITH, not PREVENTS; keep PREVENTS for an explicit claim that the head stops or protects against the disease; reserve INCREASES/DECREASES for quantitative levels.
+- When the text explicitly links two mentions — through a relative clause, a tested comparison that found no difference, or an effect described as downstream of the intervention — record the relation rather than dropping it, using ASSOCIATED_WITH when no direction is given.
+
+# How to decide: conventions of this dataset
+- In a group or condition comparison, when a feature is reported as increased, decreased, enriched or reduced in that group or condition, the group or condition is the head and the measured feature the tail, with INCREASES or DECREASES; do not use the symmetric association types for such comparisons.
+- Record HAS_COMPONENT only when the text explicitly states that one entity is a constituent or ingredient of another; a compound mention of two entities, a parenthetical example list, a mixture or treatment-arm label, or a nutrient value inside a diet formulation does not assert it.

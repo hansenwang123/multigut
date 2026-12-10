@@ -1,0 +1,4041 @@
+[
+ {
+  "item": "19728177",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "Therapeutic hypothermia is described as a bridge to recovery for cerebral edema."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "Hypothermia is linked to recovery/resolution of intracranial hypertension."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "Hypothermia is discussed as potential therapy in patients with fulminant hepatic failure."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "Cerebral edema is stated to be associated with/complicating fulminant hepatic failure."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "Intracranial hypertension is stated to be associated with fulminant hepatic failure."
+    },
+    {
+     "head": "E6",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "Cerebral edema is described as occurring from acetaminophen overdose."
+    },
+    {
+     "head": "E6",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "Fulminant hepatic failure is described as resulting from acetaminophen."
+    },
+    {
+     "head": "E6",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "Toxicity is described as presumed from acetaminophen ingestion."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "0 of your 8 relations are in the reference.\nNot in the reference, in either direction: E1 -[Association]-> E2; E1 -[Association]-> E3; E1 -[Association]-> E4; E2 -[Association]-> E4; E3 -[Association]-> E4; E6 -[Association]-> E7.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E2 -[Association]-> E6; E4 -[Association]-> E6.\nThe reference has 1 relation(s) you did not report. Their head entities: E6 \"acetaminophen\" (ChemicalEntity).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "Cerebral edema is attributed to acetaminophen overdose."
+    },
+    {
+     "head": "E4",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "Fulminant hepatic failure is attributed to acetaminophen."
+    },
+    {
+     "head": "E6",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "Acetaminophen overdose is described in the patient(s)."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 1,
+  "errors": [
+   {
+    "id": "X1",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E2"
+    ],
+    "reference": null,
+    "reason": "Therapeutic hypothermia is described as a bridge to recovery for cerebral edema.",
+    "status": "fixed",
+    "comment": "The text describes hypothermia as a therapy/bridge for cerebral edema, not as an annotated disease-disease association. The annotators do not record treatment or recovery relations between DiseaseOrPhenotypicFeature entities, so the Extractor should not turn 'bridge to recovery for' into an Association."
+   },
+   {
+    "id": "X2",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E3"
+    ],
+    "reference": null,
+    "reason": "Hypothermia is linked to recovery/resolution of intracranial hypertension.",
+    "status": "fixed",
+    "comment": "Hypothermia is said to be followed by resolution of intracranial hypertension, which is a treatment-effect statement, not an annotated Association between two diseases. Disease-disease therapeutic or resolution links are outside the reference relation set."
+   },
+   {
+    "id": "X3",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E4"
+    ],
+    "reference": null,
+    "reason": "Hypothermia is discussed as potential therapy in patients with fulminant hepatic failure.",
+    "status": "fixed",
+    "comment": "The sentence discusses hypothermia as a potential therapy in patients with fulminant hepatic failure, not as a disease-disease Association. The reference does not annotate therapy relations between DiseaseOrPhenotypicFeature entities."
+   },
+   {
+    "id": "X4",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Association",
+     "E4"
+    ],
+    "reference": null,
+    "reason": "Cerebral edema is stated to be associated with/complicating fulminant hepatic failure.",
+    "status": "fixed",
+    "comment": "Although the text says cerebral edema is associated with/complicating fulminant hepatic failure, the reference records no disease-disease relation here. The annotators appear to reserve relations for chemical-to-disease links and do not annotate DiseaseOrPhenotypicFeature-DiseaseOrPhenotypicFeature associations."
+   },
+   {
+    "id": "X5",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Association",
+     "E6"
+    ],
+    "reference": [
+     "E2",
+     "Positive_Correlation",
+     "E6"
+    ],
+    "reason": "Cerebral edema is described as occurring from acetaminophen overdose.",
+    "status": "still wrong",
+    "comment": "The text says cerebral edema occurred 'from acetaminophen' / acetaminophen overdose, and the reference labels this chemical-to-disease causal link as Positive_Correlation, not Association. The Extractor recognized the link but used the wrong relation type."
+   },
+   {
+    "id": "X6",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E3",
+     "Association",
+     "E4"
+    ],
+    "reference": null,
+    "reason": "Intracranial hypertension is stated to be associated with fulminant hepatic failure.",
+    "status": "fixed",
+    "comment": "The text presents intracranial hypertension alongside fulminant hepatic failure, but the reference does not annotate disease-disease associations. The Extractor should not infer an Association merely from clinical co-occurrence of two DiseaseOrPhenotypicFeature entities."
+   },
+   {
+    "id": "X7",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E4",
+     "Association",
+     "E6"
+    ],
+    "reference": [
+     "E4",
+     "Positive_Correlation",
+     "E6"
+    ],
+    "reason": "Fulminant hepatic failure is described as resulting from acetaminophen.",
+    "status": "still wrong",
+    "comment": "Fulminant hepatic failure is described as resulting from acetaminophen, and the reference encodes that chemical-to-disease causal relation as Positive_Correlation rather than Association. The Extractor had the direction right but the relation type wrong."
+   },
+   {
+    "id": "X8",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E6",
+     "Association",
+     "E7"
+    ],
+    "reference": null,
+    "reason": "Toxicity is described as presumed from acetaminophen ingestion.",
+    "status": "fixed",
+    "comment": "The reference does not link acetaminophen to the generic 'toxicity' mention, even though the text says 'toxicity from acetaminophen'. The annotators appear to link the chemical to specific clinical manifestations instead of the umbrella toxicity term."
+   },
+   {
+    "id": "X9",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E6",
+     "Positive_Correlation",
+     "E8"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The case narrative connects the acetaminophen ingestion/toxicity with the patient's depressed mental status, and the reference records this as Positive_Correlation from acetaminophen to 'depressed'. The Extractor was too strict in requiring an explicit causal phrase in the same sentence and missed this chemical-to-manifestation link."
+   }
+  ]
+ },
+ {
+  "item": "21615796",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "IL-17F is stated to play an important role in autoimmune diseases."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The conclusion suggests a role for IL-17F in the pathogenesis of chronic ITP."
+    },
+    {
+     "head": "E3",
+     "relation": "Negative_Correlation",
+     "tail": "E5",
+     "reason": "The 7488C allele of rs763780 is less frequent in chronic ITP patients with OR=0.48, indicating lower risk."
+    },
+    {
+     "head": "E5",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "The 7488TT genotype is associated with a severe thrombocytopenic state compared with the TC genotype."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "2 of your 4 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E3 -[Negative_Correlation]-> E5; E5 -[Positive_Correlation]-> E6.\nThe reference has 1 relation(s) you did not report. Their head entities: E1 \"Interleukin-17F\" (GeneOrGeneProduct).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "IL-17F is stated to play an important role in autoimmune diseases."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The conclusion suggests a role for IL-17F in the pathogenesis of chronic ITP."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "Patients with the IL-17F 7488TT genotype showed a severe thrombocytopenic state."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "The 7488 T allele of rs763780 is associated with development of chronic ITP, indicating a risk direction."
+    },
+    {
+     "head": "E5",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "The 7488TT genotype is associated with a severe thrombocytopenic state compared with the TC genotype."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X10",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E3",
+     "Negative_Correlation",
+     "E5"
+    ],
+    "reference": [
+     "E3",
+     "Association",
+     "E5"
+    ],
+    "reason": "The 7488C allele of rs763780 is less frequent in chronic ITP patients with OR=0.48, indicating lower risk.",
+    "status": "still wrong",
+    "comment": "The text reports a case-control allele-frequency comparison (8.7% vs. 15.2%, OR=0.48) with no explicit statement that the variant protects against or reduces risk of ITP, so the annotators recorded a plain Association rather than a directional correlation type; the Extractor read a direction into the OR that the sentence never asserts. Treat genotype/phenotype frequency differences as Association unless the text explicitly frames them as risk or correlation language."
+   },
+   {
+    "id": "X11",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E5",
+     "Positive_Correlation",
+     "E6"
+    ],
+    "reference": [
+     "E5",
+     "Association",
+     "E6"
+    ],
+    "reason": "The 7488TT genotype is associated with a severe thrombocytopenic state compared with the TC genotype.",
+    "status": "fixed",
+    "comment": "The sentence only says patients carrying the 7488TT genotype \"showed a severe thrombocytopenic state\" compared with TC carriers — a statistical genotype-phenotype comparison, not a claim that the variant positively drives severity, so the reference uses Association. The Extractor upgraded a between-genotype comparison into a Positive_Correlation, which is again over-reading direction from the data."
+   },
+   {
+    "id": "X12",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E6"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "IL-17F is named in the same noun phrase as the genotype (\"the IL-17F 7488TT genotype showed a severe thrombocytopenic state\"), so the gene is co-mentioned in the association with the phenotype and the annotators record the gene-phenotype pair as well as the variant-phenotype pair. The Extractor treated IL-17F merely as a modifier of the variant mention and therefore dropped the gene's own relation to thrombocytopenia."
+   }
+  ]
+ },
+ {
+  "item": "26115410",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "Early-life iAs exposure is associated with increased risk of cancer development."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "18262054",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "BMPR1A mutation is reported to cause juvenile polyposis."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "BMPR1A mutation is described in a family with colon cancer."
+    },
+    {
+     "head": "E4",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "The BMPR1A substitution mutation is linked to juvenile polyposis."
+    },
+    {
+     "head": "E5",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "This nonsense mutation in BMPR1A is linked to juvenile polyposis."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "This nonsense mutation in BMPR1A is linked to juvenile polyposis."
+    },
+    {
+     "head": "E4",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The mutation occurs in a family affected by colon cancer."
+    },
+    {
+     "head": "E5",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The mutation occurs in a family affected by colon cancer."
+    },
+    {
+     "head": "E6",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The mutation occurs in a family affected by colon cancer."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "8 of your 8 relations are in the reference.\nThe reference has 1 relation(s) you did not report. Their head entities: E5 \"Y245X\" (SequenceVariant).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "BMPR1A mutation is reported to cause juvenile polyposis."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "BMPR1A mutation is described in a family with colon cancer."
+    },
+    {
+     "head": "E4",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "The BMPR1A substitution mutation is linked to juvenile polyposis."
+    },
+    {
+     "head": "E5",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "This nonsense mutation in BMPR1A is linked to juvenile polyposis."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "This nonsense mutation in BMPR1A is linked to juvenile polyposis."
+    },
+    {
+     "head": "E4",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The mutation occurs in a family affected by colon cancer."
+    },
+    {
+     "head": "E5",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The mutation occurs in a family affected by colon cancer."
+    },
+    {
+     "head": "E6",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The mutation occurs in a family affected by colon cancer."
+    },
+    {
+     "head": "E5",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "Y245X is a nonsense mutation reported in human disease."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 1,
+  "errors": [
+   {
+    "id": "X13",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E5",
+     "Association",
+     "E6"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text explicitly groups Y245X and G246X as the two nonsense mutations caused by the same consecutive substitution, so the reference records an Association between these two SequenceVariant mentions. The Extractor missed that intra-variant relation and apparently only looked for variant-to-gene or variant-to-disease links; it should connect sequence variants when the text presents them as co-occurring/consecutive mutations from the same event."
+   }
+  ]
+ },
+ {
+  "item": "15200408",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "Uroplakin genes are discussed as being involved in or tested for a role in VUR."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "Ablation of uroplakin III causes VUR in mice."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "Ablation of uroplakin III causes hydronephrosis."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E14",
+     "reason": "UP III knockout mice show neonatal death."
+    },
+    {
+     "head": "E11",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "SNP1 containing the C to T change was marginally associated with VUR."
+    },
+    {
+     "head": "E12",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "SNP7 containing the C to G change was marginally associated with VUR."
+    },
+    {
+     "head": "E13",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "SNP7 containing Pro154Ala was associated with VUR."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "7 of your 7 relations are in the reference.\nThe reference has 1 relation(s) you did not report. Their head entities: E3 \"uroplakin\" (GeneOrGeneProduct).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "Uroplakin genes are discussed as being involved in or tested for a role in VUR."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "UP III SNP7 was reported as weakly associated with VUR."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "Ablation of uroplakin III causes VUR in mice."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "Ablation of uroplakin III causes hydronephrosis."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E14",
+     "reason": "UP III knockout mice show neonatal death."
+    },
+    {
+     "head": "E11",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "SNP1 containing the C to T change was marginally associated with VUR."
+    },
+    {
+     "head": "E12",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "SNP7 containing the C to G change was marginally associated with VUR."
+    },
+    {
+     "head": "E13",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "SNP7 containing Pro154Ala was associated with VUR."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X14",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Association",
+     "E4"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The text explicitly states that SNP7 of the UP III gene was marginally associated with VUR and later that additional cases confirmed a weak association of UP III SNP7 in VUR, so the E3 uroplakin gene mention should be linked to E4 by Association even when it appears inside a variant phrase. The Extractor missed this because it likely treated 'UP III SNP7' only as part of the SequenceVariant context and did not propagate the stated gene-disease association to the gene entity."
+   }
+  ]
+ },
+ {
+  "item": "15970799",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "SLCO1B1 variants are reported to reduce pravastatin clearance and transport activity."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "An SLCO1B1 haplotype was found in a patient with pravastatin-induced myopathy."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "The C1007G-containing haplotype was found in a patient with pravastatin-induced myopathy."
+    },
+    {
+     "head": "E5",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "Pravastatin-induced myopathy is an adverse event linked to pravastatin."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E9",
+     "reason": "Transport activity of SLCO1B1 variant proteins was decreased for the substrate estradiol-17beta-D-glucuronide."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "Transport activity of SLCO1B1 variant proteins was decreased for the substrate estrone-3-sulfate."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E11",
+     "reason": "Transport activity/Vmax of SLCO1B1 variant proteins was decreased for atorvastatin."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E12",
+     "reason": "Transport activity of SLCO1B1 variant proteins was decreased for cerivastatin."
+    },
+    {
+     "head": "E14",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "521T>C is identified as the key SNP causing decreased activity of the variant proteins for substrates including pravastatin."
+    },
+    {
+     "head": "E14",
+     "relation": "Association",
+     "tail": "E9",
+     "reason": "521T>C is identified as the key SNP causing decreased activity of the variant proteins for substrates including estradiol-17beta-D-glucuronide."
+    },
+    {
+     "head": "E14",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "521T>C is identified as the key SNP causing decreased activity of the variant proteins for substrates including estrone-3-sulfate."
+    },
+    {
+     "head": "E14",
+     "relation": "Association",
+     "tail": "E11",
+     "reason": "521T>C is identified as the key SNP causing decreased activity of the variant proteins for substrates including atorvastatin."
+    },
+    {
+     "head": "E14",
+     "relation": "Association",
+     "tail": "E12",
+     "reason": "521T>C is identified as the key SNP causing decreased activity of the variant proteins for substrates including cerivastatin."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "5 of your 13 relations are in the reference.\nNot in the reference, in either direction: E1 -[Association]-> E10; E1 -[Association]-> E9; E10 -[Association]-> E14; E11 -[Association]-> E14; E12 -[Association]-> E14; E5 -[Association]-> E14; E9 -[Association]-> E14.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E5 -[Association]-> E7.\nThe reference has 7 relation(s) you did not report. Their head entities: E1 \"SLCO1B1\" (GeneOrGeneProduct), E2 \"C1007G\" (SequenceVariant), E8 \"tritium\" (ChemicalEntity).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "SLCO1B1/OATP1B1 transports pravastatin and variants reduce its clearance."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "An SLCO1B1 haplotype was found in a patient with pravastatin-induced myopathy."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "The C1007G-containing haplotype was found in a patient with pravastatin-induced myopathy."
+    },
+    {
+     "head": "E5",
+     "relation": "Positive_Correlation",
+     "tail": "E7",
+     "reason": "Pravastatin is named as the cause/risk factor for the myopathy."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E11",
+     "reason": "SLCO1B1 variant proteins were tested with atorvastatin as a substrate."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E12",
+     "reason": "SLCO1B1 variant proteins were tested with cerivastatin as a substrate."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E13",
+     "reason": "Simvastatin was among the statin substrates tested for SLCO1B1-mediated transport."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "The C1007G-containing haplotype showed altered transport activity for pravastatin."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E11",
+     "reason": "The C1007G-containing haplotype showed altered transport activity for atorvastatin."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E12",
+     "reason": "The C1007G-containing haplotype showed altered transport activity for cerivastatin."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E13",
+     "reason": "Simvastatin was tested as a substrate with the C1007G-containing haplotype."
+    },
+    {
+     "head": "E8",
+     "relation": "Association",
+     "tail": "E9",
+     "reason": "Tritium was used to label estradiol-17beta-D-glucuronide."
+    },
+    {
+     "head": "E8",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "Tritium was used to label estrone-3-sulfate."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X15",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E10"
+    ],
+    "reference": null,
+    "reason": "Transport activity of SLCO1B1 variant proteins was decreased for the substrate estrone-3-sulfate.",
+    "status": "fixed",
+    "comment": "The reference does not record a generic SLCO1B1–estrone-3-sulfate association: estrone-3-sulfate appears only as an assay substrate, while the activity sentence is about variant proteins, not a direct E1–E10 relation. The Extractor overgeneralized “all substrates tested” instead of following the reference’s explicit pairings."
+   },
+   {
+    "id": "X16",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E9"
+    ],
+    "reference": null,
+    "reason": "Transport activity of SLCO1B1 variant proteins was decreased for the substrate estradiol-17beta-D-glucuronide.",
+    "status": "fixed",
+    "comment": "The reference does not record a generic SLCO1B1–estradiol-17beta-D-glucuronide association; the text lists this compound as a substrate in the transport assays, not as directly associated with SLCO1B1. The Extractor inferred a relation from the broad “substrates tested” statement rather than an explicit pairing."
+   },
+   {
+    "id": "X17",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E10",
+     "Association",
+     "E14"
+    ],
+    "reference": null,
+    "reason": "521T>C is identified as the key SNP causing decreased activity of the variant proteins for substrates including estrone-3-sulfate.",
+    "status": "fixed",
+    "comment": "The conclusion only says 521T>C determines functional properties of the variant proteins generally; it does not pair 521T>C with estrone-3-sulfate, so the reference records no E10–E14 relation. The Extractor overinterpreted the summary as a direct SNP–substrate association."
+   },
+   {
+    "id": "X18",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E11",
+     "Association",
+     "E14"
+    ],
+    "reference": null,
+    "reason": "521T>C is identified as the key SNP causing decreased activity of the variant proteins for substrates including atorvastatin.",
+    "status": "fixed",
+    "comment": "The text does not state a direct 521T>C–atorvastatin relation; atorvastatin is an assayed statin, while 521T>C is discussed in the general conclusion about variant proteins. The reference therefore omits this relation, and the Extractor wrongly generalized from the conclusion to each named substrate."
+   },
+   {
+    "id": "X19",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E12",
+     "Association",
+     "E14"
+    ],
+    "reference": null,
+    "reason": "521T>C is identified as the key SNP causing decreased activity of the variant proteins for substrates including cerivastatin.",
+    "status": "fixed",
+    "comment": "No direct 521T>C–cerivastatin relation is stated; cerivastatin is only among the statins quantified in the assays, and 521T>C is described generally as the key SNP in the conclusion. The Extractor should not infer SNP–substrate links from that summary sentence."
+   },
+   {
+    "id": "X20",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E5",
+     "Association",
+     "E14"
+    ],
+    "reference": null,
+    "reason": "521T>C is identified as the key SNP causing decreased activity of the variant proteins for substrates including pravastatin.",
+    "status": "fixed",
+    "comment": "The reference does not link 521T>C directly to pravastatin: pravastatin is an assayed substrate and appears in the patient history, while 521T>C is only named in the general conclusion. The Extractor overgeneralized the conclusion into a direct pravastatin–521T>C association."
+   },
+   {
+    "id": "X21",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E5",
+     "Association",
+     "E7"
+    ],
+    "reference": [
+     "E5",
+     "Positive_Correlation",
+     "E7"
+    ],
+    "reason": "Pravastatin-induced myopathy is an adverse event linked to pravastatin.",
+    "status": "fixed",
+    "comment": "“Pravastatin-induced myopathy” expresses a positive correlation between pravastatin and myopathy as an adverse phenotype, so the reference uses Positive_Correlation rather than the too-generic Association. The Extractor captured the pair but chose the wrong relation type."
+   },
+   {
+    "id": "X22",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E9",
+     "Association",
+     "E14"
+    ],
+    "reference": null,
+    "reason": "521T>C is identified as the key SNP causing decreased activity of the variant proteins for substrates including estradiol-17beta-D-glucuronide.",
+    "status": "fixed",
+    "comment": "The conclusion does not directly associate 521T>C with estradiol-17beta-D-glucuronide; that compound is only an assay substrate, and the SNP is described generally in the conclusion. The reference omits this relation, so the Extractor overextended the summary statement."
+   },
+   {
+    "id": "X23",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E13"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The Results sentence explicitly names simvastatin in connection with SLCO1B1 variant-expressing cells (“all of the substrates tested except for simvastatin”), so the reference records SLCO1B1–simvastatin. The Extractor missed it because it treated the exceptional/negative phrasing as excluding the relation entirely."
+   },
+   {
+    "id": "X24",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E11"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "C1007G is explicitly part of the tested haplotypes (*15+C1007G, *1a+C1007G, *1b+C1007G) in the statin transport/kinetic experiments, and the annotators link the variant to each statin substrate in that context. The Extractor missed it by not propagating the variant–substrate association from the haplotype/assay context."
+   },
+   {
+    "id": "X25",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E12"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The reference links C1007G to cerivastatin because C1007G is a tested haplotype component in the statin assays, even though the two are not in one phrase. The Extractor failed to carry the variant linkage across the assay context to each statin substrate."
+   },
+   {
+    "id": "X26",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E13"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "C1007G appears in the tested haplotypes used in the statin experiments, and simvastatin is one of the statin substrates in that context, so the reference records the association. The Extractor omitted it because it did not infer variant–substrate links from the haplotype/assay description."
+   },
+   {
+    "id": "X27",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E5"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The reference associates C1007G with pravastatin because C1007G is part of the studied haplotypes and pravastatin is explicitly used in the transport and kinetic assays. The Extractor missed this context-level variant–substrate association rather than an explicit same-sentence mention."
+   },
+   {
+    "id": "X28",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E8",
+     "Association",
+     "E10"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The Methods sentence explicitly says “tritium labeled … estrone-3-sulfate,” so the reference records a tritium–estrone-3-sulfate labeling association. The Extractor missed it by treating tritium as a generic assay reagent rather than as an entity linked to the labeled substrate."
+   },
+   {
+    "id": "X29",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E8",
+     "Association",
+     "E9"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "“Tritium labeled estradiol-17beta-D-glucuronide” explicitly links tritium to estradiol-17beta-D-glucuronide, so the reference records the association. The Extractor missed it because it did not capture labeling relations between the radioisotope and the labeled compound."
+   }
+  ]
+ },
+ {
+  "item": "28416580",
+  "first": {
+   "relations": [
+    {
+     "head": "E6",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "Etifoxine attenuated/reduced brain injury and neurodeficits after ICH."
+    },
+    {
+     "head": "E6",
+     "relation": "Negative_Correlation",
+     "tail": "E4",
+     "reason": "Etifoxine attenuates inflammation and has anti-inflammatory effects."
+    },
+    {
+     "head": "E6",
+     "relation": "Negative_Correlation",
+     "tail": "E14",
+     "reason": "Etifoxine significantly reduced perihematomal brain edema."
+    },
+    {
+     "head": "E6",
+     "relation": "Negative_Correlation",
+     "tail": "E15",
+     "reason": "Etifoxine treatment was associated with reduced microglial IL-6 production."
+    },
+    {
+     "head": "E6",
+     "relation": "Negative_Correlation",
+     "tail": "E16",
+     "reason": "Etifoxine treatment was associated with reduced microglial TNF-a production."
+    },
+    {
+     "head": "E6",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "Etifoxine was tested for effect in mouse models of ICH."
+    },
+    {
+     "head": "E8",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "TSPO was up-regulated in patients and mice with ICH."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "TSPO is proposed as a therapeutic target in ICH."
+    },
+    {
+     "head": "E13",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "Collagenase is used to induce the ICH disease model."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "4 of your 9 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E3 -[Association]-> E13; E3 -[Association]-> E6; E3 -[Positive_Correlation]-> E8; E6 -[Negative_Correlation]-> E15; E6 -[Negative_Correlation]-> E16.\nThe reference has 7 relation(s) you did not report. Their head entities: E1 \"TSPO\" (GeneOrGeneProduct), E3 \"intracerebral hemorrhage\" (DiseaseOrPhenotypicFeature), E6 \"etifoxine\" (ChemicalEntity), E8 \"TSPO\" (GeneOrGeneProduct).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E6",
+     "relation": "Negative_Correlation",
+     "tail": "E2",
+     "reason": "Etifoxine attenuated neurodeficits/brain injury after ICH."
+    },
+    {
+     "head": "E6",
+     "relation": "Negative_Correlation",
+     "tail": "E4",
+     "reason": "Etifoxine attenuated inflammation after ICH."
+    },
+    {
+     "head": "E6",
+     "relation": "Negative_Correlation",
+     "tail": "E14",
+     "reason": "Etifoxine significantly reduced perihematomal brain edema."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "TSPO is proposed as a therapeutic target in ICH."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E13",
+     "reason": "Collagenase was used to induce the ICH model."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "Etifoxine was tested for effect in ICH models."
+    },
+    {
+     "head": "E3",
+     "relation": "Positive_Correlation",
+     "tail": "E8",
+     "reason": "TSPO was up-regulated in patients and mice with ICH."
+    },
+    {
+     "head": "E6",
+     "relation": "Negative_Correlation",
+     "tail": "E15",
+     "reason": "Etifoxine treatment was associated with reduced IL-6 production."
+    },
+    {
+     "head": "E6",
+     "relation": "Negative_Correlation",
+     "tail": "E16",
+     "reason": "Etifoxine treatment was associated with reduced TNF-a production."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "TSPO ligands showed neuroprotective properties in CNS injury models."
+    },
+    {
+     "head": "E8",
+     "relation": "Positive_Correlation",
+     "tail": "E7",
+     "reason": "TSPO was up-regulated in mice subjected to collagenase-induced ICH."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 1,
+  "errors": [
+   {
+    "id": "X30",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E3",
+     "Association",
+     "E13"
+    ],
+    "reference": [
+     "E3",
+     "Positive_Correlation",
+     "E13"
+    ],
+    "reason": "Collagenase is used to induce the ICH disease model.",
+    "status": "still wrong",
+    "comment": "The text says \"collagenase-induced ICH\" and \"ICH induction by injection of either autologous blood or collagenase\", i.e. collagenase causes the disease, so the reference records Positive_Correlation; 'Association' throws away that causal direction. The annotation convention is that an agent that induces/triggers a disease is Positive_Correlation with it, not a neutral association."
+   },
+   {
+    "id": "X31",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E3",
+     "Association",
+     "E6"
+    ],
+    "reference": [
+     "E3",
+     "Negative_Correlation",
+     "E6"
+    ],
+    "reason": "Etifoxine was tested for effect in mouse models of ICH.",
+    "status": "still wrong",
+    "comment": "\"Etifoxine ... attenuates brain injury and inflammation after ICH\" and \"the protective effect of etifoxine\" state that the drug counteracts the disease, which the reference records as Negative_Correlation. The Extractor's \"tested for effect in models\" reasoning only captures co-occurrence and ignores the attenuate/protect cue that fixes the direction."
+   },
+   {
+    "id": "X32",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E3",
+     "Positive_Correlation",
+     "E8"
+    ],
+    "reference": [
+     "E3",
+     "Association",
+     "E8"
+    ],
+    "reason": "TSPO was up-regulated in patients and mice with ICH.",
+    "status": "still wrong",
+    "comment": "The sentence merely reports that TSPO is up-regulated in patients and mice with ICH; the annotators record gene-disease pairs as Association regardless of an \"up-regulated\" wording, reserving directional correlations for pairs like gene-gene or drug-gene. The Extractor wrongly carried the up-regulation cue into a disease link."
+   },
+   {
+    "id": "X33",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E6",
+     "Negative_Correlation",
+     "E15"
+    ],
+    "reference": [
+     "E6",
+     "Positive_Correlation",
+     "E15"
+    ],
+    "reason": "Etifoxine treatment was associated with reduced microglial IL-6 production.",
+    "status": "still wrong",
+    "comment": "The sentence reads \"the protection of etifoxine was associated with reduced ... production of IL-6\"; the annotators key on the explicit \"associated with\" phrase and record Positive_Correlation, even though the embedded change is a reduction. Negative_Correlation is kept for attenuation/inhibition verbs, so inverting on \"reduced\" is wrong here."
+   },
+   {
+    "id": "X34",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E6",
+     "Negative_Correlation",
+     "E16"
+    ],
+    "reference": [
+     "E6",
+     "Positive_Correlation",
+     "E16"
+    ],
+    "reason": "Etifoxine treatment was associated with reduced microglial TNF-a production.",
+    "status": "still wrong",
+    "comment": "Same construction as for IL-6: \"the protection of etifoxine was associated with reduced ... TNF-a\" is recorded as Positive_Correlation because the linking phrase is \"associated with\". The Extractor wrongly flipped the direction on the word \"reduced\"."
+   },
+   {
+    "id": "X35",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E2"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The title \"A TSPO ligand attenuates brain injury after intracerebral hemorrhage\" contains both E1 and E2, and the annotators give any gene and disease co-mentioned in one sentence an Association edge. The Extractor dropped it because it read the sentence only as a ligand-disease relation."
+   },
+   {
+    "id": "X36",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E4"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "\"TSPO ligands have shown anti-inflammatory and neuroprotective properties\" is enough for the reference: the disease mention in its attributive form (\"anti-inflammatory\", E4) still counts, and TSPO linked to it in the same sentence gets Association. The Extractor likely discarded the adjectival/negated-looking mention instead of recording the association."
+   },
+   {
+    "id": "X37",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E5"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "Fixed after the hint: \"neuroprotective properties in models of CNS injury\" puts TSPO and E5 in the same sentence, and annotators record such gene-disease co-mentions as Association. Apply the same rule for any disease mentioned alongside TSPO."
+   },
+   {
+    "id": "X38",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E6"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "\"A TSPO ligand, etifoxine\" and \"the TSPO ligand etifoxine\" express a ligand-target relation by apposition, which the reference records as Association between the chemical and the gene. The Extractor missed it because no verb links the two mentions."
+   },
+   {
+    "id": "X39",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Association",
+     "E9"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "\"TSPO was up-regulated in Iba1(+) cells from brains of patients with ICH\" contains both E3 and E9, and the annotators add an Association for any disease-gene co-mention in a sentence even when the syntactic path runs through another entity. The Extractor only reported relations it could tie directly."
+   },
+   {
+    "id": "X40",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E6",
+     "Association",
+     "E17"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "\"the protective effect of etifoxine was abolished in mice depleted of microglia by using a colony-stimulating factor 1 receptor inhibitor\" puts both entities in one sentence, and the reference records chemical-gene co-mention as Association. The Extractor omitted it because there is no direct syntactic link between etifoxine and CSF1R."
+   },
+   {
+    "id": "X41",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E8",
+     "Positive_Correlation",
+     "E9"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "\"TSPO was up-regulated in Iba1(+) cells\" is a gene-to-gene up-regulation, which the annotators record as Positive_Correlation (unlike gene-disease up-regulation, which stays Association). The Extractor missed it, presumably dismissing the cell-marker mention as mere co-occurrence."
+   }
+  ]
+ },
+ {
+  "item": "17255138",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The text discusses risk of acute myocardial infarction with COX-2 inhibitors."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "The study examines GI bleeding hospitalization among COX-2 inhibitor users."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The study examines acute myocardial infarction risk among NSAID users."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "The study examines GI bleeding hospitalization among NSAID users."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E13",
+     "reason": "The conclusion compares GI toxicity of celecoxib with that of NS-NSAIDs."
+    },
+    {
+     "head": "E6",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "Acetaminophen is the reference exposure group for acute myocardial infarction hospitalization."
+    },
+    {
+     "head": "E6",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "Acetaminophen is the reference exposure group for GI bleeding hospitalization."
+    },
+    {
+     "head": "E6",
+     "relation": "Association",
+     "tail": "E13",
+     "reason": "The conclusion says celecoxib GI toxicity was similar to acetaminophen."
+    },
+    {
+     "head": "E8",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "Rofecoxib exposure is analyzed for acute myocardial infarction hospitalization."
+    },
+    {
+     "head": "E8",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "Rofecoxib exposure is analyzed for GI bleeding hospitalization."
+    },
+    {
+     "head": "E8",
+     "relation": "Association",
+     "tail": "E13",
+     "reason": "Celecoxib GI toxicity is said to be better than that of rofecoxib."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "Celecoxib exposure is analyzed for acute myocardial infarction hospitalization."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "Celecoxib exposure is analyzed for GI bleeding hospitalization."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E13",
+     "reason": "The conclusion discusses the GI toxicity of celecoxib."
+    },
+    {
+     "head": "E10",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "Naproxen is reported to carry high risk for acute myocardial infarction."
+    },
+    {
+     "head": "E10",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "Naproxen is reported to carry high risk for GI bleeding."
+    },
+    {
+     "head": "E10",
+     "relation": "Association",
+     "tail": "E13",
+     "reason": "Naproxen is grouped with celecoxib as least toxic among aspirin users."
+    },
+    {
+     "head": "E11",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "Diclofenac exposure is analyzed for acute myocardial infarction hospitalization."
+    },
+    {
+     "head": "E11",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "Diclofenac exposure is analyzed for GI bleeding hospitalization."
+    },
+    {
+     "head": "E12",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "Ibuprofen exposure is analyzed for acute myocardial infarction hospitalization."
+    },
+    {
+     "head": "E12",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "Ibuprofen exposure is analyzed for GI bleeding hospitalization."
+    },
+    {
+     "head": "E1",
+     "relation": "Comparison",
+     "tail": "E2",
+     "reason": "The title explicitly contrasts COX-2 inhibitors with non-selective NSAIDs."
+    },
+    {
+     "head": "E6",
+     "relation": "Comparison",
+     "tail": "E8",
+     "reason": "Rofecoxib hazard ratios are compared with the acetaminophen group."
+    },
+    {
+     "head": "E6",
+     "relation": "Comparison",
+     "tail": "E9",
+     "reason": "Celecoxib hazard ratios and GI toxicity are compared with acetaminophen."
+    },
+    {
+     "head": "E6",
+     "relation": "Comparison",
+     "tail": "E10",
+     "reason": "Naproxen hazard ratios are compared with the acetaminophen group."
+    },
+    {
+     "head": "E6",
+     "relation": "Comparison",
+     "tail": "E11",
+     "reason": "Diclofenac hazard ratios are compared with the acetaminophen group."
+    },
+    {
+     "head": "E6",
+     "relation": "Comparison",
+     "tail": "E12",
+     "reason": "Ibuprofen hazard ratios are compared with the acetaminophen group."
+    },
+    {
+     "head": "E8",
+     "relation": "Comparison",
+     "tail": "E9",
+     "reason": "Celecoxib GI toxicity is said to be better than that of rofecoxib."
+    },
+    {
+     "head": "E9",
+     "relation": "Comparison",
+     "tail": "E2",
+     "reason": "Celecoxib GI toxicity is said to be better than that of NS-NSAIDs."
+    },
+    {
+     "head": "E9",
+     "relation": "Comparison",
+     "tail": "E10",
+     "reason": "The conclusion ranks celecoxib and naproxen together as least toxic."
+    },
+    {
+     "head": "E7",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "Aspirin users are also exposed to NS-NSAIDs in the analysis."
+    },
+    {
+     "head": "E7",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "Aspirin users are also exposed to acetaminophen in the analysis."
+    },
+    {
+     "head": "E7",
+     "relation": "Association",
+     "tail": "E8",
+     "reason": "Aspirin users are also exposed to rofecoxib in the analysis."
+    },
+    {
+     "head": "E7",
+     "relation": "Association",
+     "tail": "E9",
+     "reason": "Aspirin users are also exposed to celecoxib in the analysis."
+    },
+    {
+     "head": "E7",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "Aspirin users are also exposed to naproxen in the analysis."
+    },
+    {
+     "head": "E7",
+     "relation": "Association",
+     "tail": "E11",
+     "reason": "Aspirin users are also exposed to diclofenac in the analysis."
+    },
+    {
+     "head": "E7",
+     "relation": "Association",
+     "tail": "E12",
+     "reason": "Aspirin users are also exposed to ibuprofen in the analysis."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "12 of your 37 relations are in the reference.\nNot in the reference, in either direction: E1 -[Association]-> E4; E10 -[Association]-> E13; E2 -[Association]-> E4; E2 -[Comparison]-> E9; E3 -[Association]-> E11; E3 -[Association]-> E12; E4 -[Association]-> E11; E4 -[Association]-> E12; E6 -[Comparison]-> E10; E6 -[Comparison]-> E11; E6 -[Comparison]-> E12; E6 -[Comparison]-> E8; E6 -[Comparison]-> E9; E7 -[Association]-> E10; E7 -[Association]-> E11; E7 -[Association]-> E12; E8 -[Comparison]-> E9; E9 -[Comparison]-> E10.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Association]-> E3; E2 -[Association]-> E7; E3 -[Association]-> E10; E4 -[Association]-> E10; E6 -[Association]-> E7; E7 -[Association]-> E8; E7 -[Association]-> E9.\nThe reference has 2 relation(s) you did not report. Their head entities: E1 \"COX-2 inhibitors\" (ChemicalEntity), E2 \"NSAIDs\" (ChemicalEntity).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Comparison",
+     "tail": "E2",
+     "reason": "The title and objectives explicitly compare COX-2 inhibitors with non-selective NSAIDs."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The study examines acute myocardial infarction risk among NSAID users."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E13",
+     "reason": "The conclusion compares GI toxicity of celecoxib with that of non-selective NSAIDs."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "NSAID exposure is analyzed among aspirin users."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "The text describes elderly patients using NSAIDs."
+    },
+    {
+     "head": "E6",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "Acetaminophen is the reference exposure group for acute myocardial infarction hospitalization."
+    },
+    {
+     "head": "E6",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "Acetaminophen is the reference exposure group for GI bleeding hospitalization."
+    },
+    {
+     "head": "E6",
+     "relation": "Association",
+     "tail": "E13",
+     "reason": "The conclusion says celecoxib GI toxicity was similar to that of acetaminophen."
+    },
+    {
+     "head": "E6",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "Acetaminophen exposure is analyzed among aspirin users."
+    },
+    {
+     "head": "E8",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "Rofecoxib exposure is analyzed for acute myocardial infarction hospitalization."
+    },
+    {
+     "head": "E8",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "Rofecoxib exposure is analyzed for GI bleeding hospitalization."
+    },
+    {
+     "head": "E8",
+     "relation": "Association",
+     "tail": "E13",
+     "reason": "Celecoxib GI toxicity is said to be better than that of rofecoxib."
+    },
+    {
+     "head": "E8",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "Rofecoxib exposure is analyzed among aspirin users."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "Celecoxib exposure is analyzed for acute myocardial infarction hospitalization."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "Celecoxib exposure is analyzed for GI bleeding hospitalization."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E13",
+     "reason": "The conclusion discusses the GI toxicity of celecoxib."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "Celecoxib exposure is analyzed among aspirin users."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "Naproxen is reported to carry the highest risk for acute myocardial infarction."
+    },
+    {
+     "head": "E4",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "Naproxen is reported to carry the highest risk for GI bleeding."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "The text discusses risk of acute myocardial infarction with COX-2 inhibitors."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "The text describes elderly patients using COX-2 inhibitors."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 2,
+  "errors": [
+   {
+    "id": "X42",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E3"
+    ],
+    "reference": [
+     "E1",
+     "Positive_Correlation",
+     "E3"
+    ],
+    "reason": "The text discusses risk of acute myocardial infarction with COX-2 inhibitors.",
+    "status": "still wrong",
+    "comment": "The title and OBJECTIVES present COX-2 inhibitors as carrying a risk of AMI ('the risk of AMI with COX-2 inhibitors may offset their GI benefit'), i.e. an explicit increased-risk claim, which the convention records as Positive_Correlation rather than the neutral Association. The Extractor noted only that the topic is discussed, ignoring the direction of the claim."
+   },
+   {
+    "id": "X43",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E4"
+    ],
+    "reference": null,
+    "reason": "The study examines GI bleeding hospitalization among COX-2 inhibitor users.",
+    "status": "fixed",
+    "comment": "COX-2 inhibitors are credited only with a GI *benefit*; GI bleeding is merely one of the generic outcomes measured across all exposure groups, and the annotators do not turn inclusion in an outcome analysis into a relation. A relation to a disease requires a prose claim about that drug and that outcome."
+   },
+   {
+    "id": "X44",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E10",
+     "Association",
+     "E13"
+    ],
+    "reference": null,
+    "reason": "Naproxen is grouped with celecoxib as least toxic among aspirin users.",
+    "status": "fixed",
+    "comment": "Naproxen is ranked only in the composite 'AMI/GI toxicity' / 'least toxic' statement, not with respect to GI toxicity, and a ranking remark in the conclusion is not annotated as a drug-disease relation. Do not convert composite toxicity statements into relations to a specific disease."
+   },
+   {
+    "id": "X45",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Association",
+     "E4"
+    ],
+    "reference": null,
+    "reason": "The study examines GI bleeding hospitalization among NSAID users.",
+    "status": "fixed",
+    "comment": "'GI bleeding hospitalization' is an outcome variable of the cohort, not a claim about NSAIDs, and the hazard ratios are reported per individual drug rather than for the class. Mere mention of an outcome in the study design should not produce a relation."
+   },
+   {
+    "id": "X46",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Association",
+     "E7"
+    ],
+    "reference": [
+     "E2",
+     "Negative_Correlation",
+     "E7"
+    ],
+    "reason": "Aspirin users are also exposed to NS-NSAIDs in the analysis.",
+    "status": "still wrong",
+    "comment": "Aspirin is not a co-exposure here but the stratifying variable: all exposures are reported separately for users and non-users of aspirin, so aspirin and NSAIDs are placed in mutually exclusive groups. The annotators record this stratum contrast as Negative_Correlation, not Association."
+   },
+   {
+    "id": "X47",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Comparison",
+     "E9"
+    ],
+    "reference": null,
+    "reason": "Celecoxib GI toxicity is said to be better than that of NS-NSAIDs.",
+    "status": "fixed",
+    "comment": "Although the conclusion says celecoxib's toxicity 'seemed to be better than those of rofecoxib and NS-NSAIDs', the annotators record Comparison only for the study's declared three-way design (COX-2 inhibitors, NSAIDs, acetaminophen), not for incidental pairwise remarks in the conclusion. Restrict Comparison to the explicitly stated comparative design at class level."
+   },
+   {
+    "id": "X48",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E3",
+     "Association",
+     "E10"
+    ],
+    "reference": [
+     "E3",
+     "Positive_Correlation",
+     "E10"
+    ],
+    "reason": "Naproxen is reported to carry high risk for acute myocardial infarction.",
+    "status": "still wrong",
+    "comment": "'Naproxen seemed to carry the highest risk for AMI/GI bleeding' is an explicit increased-risk statement, which the convention records as Positive_Correlation. 'Highest risk' is not a neutral association, and note the reference allows the disease-first direction."
+   },
+   {
+    "id": "X49",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E3",
+     "Association",
+     "E11"
+    ],
+    "reference": null,
+    "reason": "Diclofenac exposure is analyzed for acute myocardial infarction hospitalization.",
+    "status": "fixed",
+    "comment": "Diclofenac appears only as a hazard ratio in the results list, with no prose claim of risk, and the annotators do not create relations from HR table rows. Only drugs given an explicit risk statement in the text are linked to the outcome."
+   },
+   {
+    "id": "X50",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E3",
+     "Association",
+     "E12"
+    ],
+    "reference": null,
+    "reason": "Ibuprofen exposure is analyzed for acute myocardial infarction hospitalization.",
+    "status": "fixed",
+    "comment": "Same as diclofenac: ibuprofen occurs only as a hazard ratio entry with a wide, non-significant interval and no textual risk claim, so no relation is recorded. Do not infer relations from bare HR listings."
+   },
+   {
+    "id": "X51",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E4",
+     "Association",
+     "E10"
+    ],
+    "reference": [
+     "E4",
+     "Positive_Correlation",
+     "E10"
+    ],
+    "reason": "Naproxen is reported to carry high risk for GI bleeding.",
+    "status": "still wrong",
+    "comment": "The sentence 'naproxen seemed to carry the highest risk for AMI/GI bleeding' explicitly covers GI bleeding, so it is Positive_Correlation. The Extractor found the right sentence but downgraded an explicit risk increase to Association."
+   },
+   {
+    "id": "X52",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E4",
+     "Association",
+     "E11"
+    ],
+    "reference": null,
+    "reason": "Diclofenac exposure is analyzed for GI bleeding hospitalization.",
+    "status": "fixed",
+    "comment": "Diclofenac's GI bleeding figure is only a hazard ratio in the results list with no textual risk claim, so the annotators record nothing. HR mentions alone are not relations."
+   },
+   {
+    "id": "X53",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E4",
+     "Association",
+     "E12"
+    ],
+    "reference": null,
+    "reason": "Ibuprofen exposure is analyzed for GI bleeding hospitalization.",
+    "status": "fixed",
+    "comment": "Ibuprofen's GI bleeding figure is likewise only a hazard ratio with a non-significant interval and no prose claim, so no relation is recorded. Do not infer relations from bare HR listings."
+   },
+   {
+    "id": "X54",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E6",
+     "Association",
+     "E7"
+    ],
+    "reference": [
+     "E6",
+     "Negative_Correlation",
+     "E7"
+    ],
+    "reason": "Aspirin users are also exposed to acetaminophen in the analysis.",
+    "status": "still wrong",
+    "comment": "Aspirin is the stratification variable (users vs non-users) and acetaminophen exposure is reported within those mutually exclusive strata, which the convention records as Negative_Correlation. The Extractor's co-exposure reading of 'aspirin users are also exposed to acetaminophen' misreads the stratum design."
+   },
+   {
+    "id": "X55",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E6",
+     "Comparison",
+     "E10"
+    ],
+    "reference": null,
+    "reason": "Naproxen hazard ratios are compared with the acetaminophen group.",
+    "status": "fixed",
+    "comment": "'vs the acetaminophen group' is just the reference category of the hazard ratios, not a Comparison relation, and the annotators do not annotate HR baselines. Only the Methods' declared three-way comparison among COX-2 inhibitors, NSAIDs and acetaminophen yields Comparison relations."
+   },
+   {
+    "id": "X56",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E6",
+     "Comparison",
+     "E11"
+    ],
+    "reference": null,
+    "reason": "Diclofenac hazard ratios are compared with the acetaminophen group.",
+    "status": "fixed",
+    "comment": "The acetaminophen group is the baseline for diclofenac's hazard ratio, which is not a Comparison relation under the annotation convention. Do not generate Comparison from HR reference categories."
+   },
+   {
+    "id": "X57",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E6",
+     "Comparison",
+     "E12"
+    ],
+    "reference": null,
+    "reason": "Ibuprofen hazard ratios are compared with the acetaminophen group.",
+    "status": "fixed",
+    "comment": "Ibuprofen's HR is merely expressed relative to the acetaminophen group; this baseline framing is not annotated as a Comparison. Only the stated class-level comparative design produces Comparison relations."
+   },
+   {
+    "id": "X58",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E6",
+     "Comparison",
+     "E8"
+    ],
+    "reference": null,
+    "reason": "Rofecoxib hazard ratios are compared with the acetaminophen group.",
+    "status": "fixed",
+    "comment": "Rofecoxib being measured against the acetaminophen reference group is a statistical baseline, not an annotated Comparison. The Extractor should not treat HR comparators as relations."
+   },
+   {
+    "id": "X59",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E6",
+     "Comparison",
+     "E9"
+    ],
+    "reference": null,
+    "reason": "Celecoxib hazard ratios and GI toxicity are compared with acetaminophen.",
+    "status": "fixed",
+    "comment": "Celecoxib's HR and its 'similar to acetaminophen' remark in the conclusion are not annotated as a Comparison; the annotators keep Comparison for the class-level three-way design (COX-2 inhibitors, NSAIDs, acetaminophen). Incidental conclusion wording should not generate pairwise Comparison relations."
+   },
+   {
+    "id": "X60",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E7",
+     "Association",
+     "E10"
+    ],
+    "reference": null,
+    "reason": "Aspirin users are also exposed to naproxen in the analysis.",
+    "status": "fixed",
+    "comment": "Naproxen appears only in the HR lists; aspirin use is a stratum and there is no prose claim linking aspirin with naproxen. Only the main exposure groups (COX-2 inhibitors, NSAIDs, acetaminophen, rofecoxib, celecoxib) receive the aspirin Negative_Correlation."
+   },
+   {
+    "id": "X61",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E7",
+     "Association",
+     "E11"
+    ],
+    "reference": null,
+    "reason": "Aspirin users are also exposed to diclofenac in the analysis.",
+    "status": "fixed",
+    "comment": "Diclofenac appears only as an HR estimate within aspirin strata, with no textual claim connecting it to aspirin. Aspirin-status mentions should not be turned into associations with drugs that are only listed in the results."
+   },
+   {
+    "id": "X62",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E7",
+     "Association",
+     "E12"
+    ],
+    "reference": null,
+    "reason": "Aspirin users are also exposed to ibuprofen in the analysis.",
+    "status": "fixed",
+    "comment": "Ibuprofen appears only as an HR estimate within aspirin strata, with no textual claim connecting it to aspirin. Do not infer associations between aspirin and drugs mentioned only in the results tables."
+   },
+   {
+    "id": "X63",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E7",
+     "Association",
+     "E8"
+    ],
+    "reference": [
+     "E7",
+     "Negative_Correlation",
+     "E8"
+    ],
+    "reason": "Aspirin users are also exposed to rofecoxib in the analysis.",
+    "status": "still wrong",
+    "comment": "Rofecoxib exposure is reported separately among aspirin users and non-users, i.e. the two are treated as mutually exclusive groups, which the annotators record as Negative_Correlation. The Extractor's reading that 'aspirin users are also exposed to rofecoxib' contradicts the text, which splits the groups."
+   },
+   {
+    "id": "X64",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E7",
+     "Association",
+     "E9"
+    ],
+    "reference": [
+     "E7",
+     "Negative_Correlation",
+     "E9"
+    ],
+    "reason": "Aspirin users are also exposed to celecoxib in the analysis.",
+    "status": "still wrong",
+    "comment": "Celecoxib exposure is likewise reported separately for aspirin users and non-users, a mutually exclusive stratum design that the convention records as Negative_Correlation. It is not a co-exposure Association."
+   },
+   {
+    "id": "X65",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E8",
+     "Comparison",
+     "E9"
+    ],
+    "reference": null,
+    "reason": "Celecoxib GI toxicity is said to be better than that of rofecoxib.",
+    "status": "fixed",
+    "comment": "The conclusion's remark that celecoxib 'seemed to be better than' rofecoxib concerns the composite AMI/GI toxicity and is an incidental pairwise statement, not an annotated Comparison. The annotators record Comparison only for the declared three-way class comparison."
+   },
+   {
+    "id": "X66",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E9",
+     "Comparison",
+     "E10"
+    ],
+    "reference": null,
+    "reason": "The conclusion ranks celecoxib and naproxen together as least toxic.",
+    "status": "fixed",
+    "comment": "'Both celecoxib and naproxen seemed to be the least toxic' is a joint ranking among aspirin users, not a pairwise comparison between the two drugs. Do not infer relations from shared membership in a ranked group."
+   },
+   {
+    "id": "X67",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Comparison",
+     "E6"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "METHODS states 'We aimed to compare the risks ... among elderly patients using COX-2 inhibitors, NS-NSAIDs and acetaminophen', which the annotators expand into all three pairwise Comparison relations at class level, including COX-2 inhibitors-acetaminophen. The Extractor must look for the study's declared comparative design, not only explicit 'compared with' phrasing in the conclusion."
+   },
+   {
+    "id": "X68",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Comparison",
+     "E6"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "For the same reason, the NSAIDs-acetaminophen pair is a Comparison because both classes are named in the Methods' stated three-way comparison. Every pair among the three declared exposure classes should be emitted."
+   }
+  ]
+ },
+ {
+  "item": "28518143",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "CaSR protects against high glucose-induced energy metabolism disorder."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "High glucose induces energy metabolism disorder."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E4",
+     "reason": "CaSR acts by blocking the gp78-ubiquitin proteasome pathway."
+    },
+    {
+     "head": "E4",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The gp78 pathway is involved in the energy metabolism disorder."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E9",
+     "reason": "CaSR is involved in maintaining calcium homeostasis."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E6",
+     "reason": "CaSR expression is decreased in DCM rats."
+    },
+    {
+     "head": "E9",
+     "relation": "Negative_Correlation",
+     "tail": "E6",
+     "reason": "Intracellular calcium levels are decreased in DCM rats."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E11",
+     "reason": "CaSR has a protective role in myocardial energy metabolism disorder."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E11",
+     "reason": "High glucose induces myocardial energy metabolism disorder."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E1",
+     "reason": "High glucose decreases CaSR expression."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "High glucose increases gp78 expression."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E12",
+     "reason": "High glucose decreases Mfn1 expression."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E12",
+     "reason": "High glucose increases Mfn1 ubiquitination levels."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E13",
+     "reason": "High glucose decreases Mfn2 expression."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E13",
+     "reason": "High glucose increases Mfn2 ubiquitination levels."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E14",
+     "reason": "High glucose decreases Cx43 expression."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E14",
+     "reason": "High glucose increases Cx43 ubiquitination levels."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E15",
+     "reason": "High glucose decreases beta-catenin expression."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E16",
+     "reason": "High glucose decreases N-cadherin expression."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E17",
+     "reason": "High glucose decreases intracellular ATP concentration."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E17",
+     "reason": "High glucose increases extracellular ATP concentration."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E18",
+     "reason": "High glucose increases Fis1 expression."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E19",
+     "reason": "High glucose increases Drp1 expression."
+    },
+    {
+     "head": "E4",
+     "relation": "Association",
+     "tail": "E11",
+     "reason": "Activation of gp78-ubiquitin proteasome system contributes to the disorder."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "17 of your 24 relations are in the reference.\nNot in the reference, in either direction: E1 -[Negative_Correlation]-> E4; E2 -[Positive_Correlation]-> E12; E2 -[Positive_Correlation]-> E13; E2 -[Positive_Correlation]-> E14; E2 -[Positive_Correlation]-> E17; E3 -[Association]-> E4.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E2 -[Negative_Correlation]-> E17.\nThe reference has 13 relation(s) you did not report. Their head entities: E1 \"Calcium sensing receptor\" (GeneOrGeneProduct), E4 \"gp78\" (GeneOrGeneProduct), E11 \"myocardial energy metabolism disorder\" (DiseaseOrPhenotypicFeature).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "CaSR protects against high glucose-induced energy metabolism disorder."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "High glucose induces energy metabolism disorder."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E9",
+     "reason": "CaSR is involved in maintaining calcium homeostasis."
+    },
+    {
+     "head": "E1",
+     "relation": "Negative_Correlation",
+     "tail": "E6",
+     "reason": "CaSR expression is decreased in DCM rats."
+    },
+    {
+     "head": "E9",
+     "relation": "Negative_Correlation",
+     "tail": "E6",
+     "reason": "Intracellular calcium levels are decreased in DCM rats."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E11",
+     "reason": "CaSR has a protective role in myocardial energy metabolism disorder."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E11",
+     "reason": "High glucose induces myocardial energy metabolism disorder."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E1",
+     "reason": "High glucose decreases CaSR expression."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "High glucose increases gp78 expression."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E12",
+     "reason": "High glucose decreases Mfn1 expression."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E13",
+     "reason": "High glucose decreases Mfn2 expression."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E14",
+     "reason": "High glucose decreases Cx43 expression."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E15",
+     "reason": "High glucose decreases beta-catenin expression."
+    },
+    {
+     "head": "E2",
+     "relation": "Negative_Correlation",
+     "tail": "E16",
+     "reason": "High glucose decreases N-cadherin expression."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E18",
+     "reason": "High glucose increases Fis1 expression."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E19",
+     "reason": "High glucose increases Drp1 expression."
+    },
+    {
+     "head": "E4",
+     "relation": "Association",
+     "tail": "E11",
+     "reason": "Activation of the gp78-ubiquitin proteasome system contributes to myocardial energy metabolism disorder."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E17",
+     "reason": "High glucose increases extracellular ATP concentration."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "CaSR is suggested as a therapeutic target for diabetic cardiomyopathy."
+    },
+    {
+     "head": "E4",
+     "relation": "Negative_Correlation",
+     "tail": "E12",
+     "reason": "gp78 promotes Mfn1 ubiquitination and is linked to reduced Mfn1 expression."
+    },
+    {
+     "head": "E4",
+     "relation": "Negative_Correlation",
+     "tail": "E13",
+     "reason": "gp78 promotes Mfn2 ubiquitination and is linked to reduced Mfn2 expression."
+    },
+    {
+     "head": "E4",
+     "relation": "Negative_Correlation",
+     "tail": "E14",
+     "reason": "gp78 promotes Cx43 ubiquitination and is linked to reduced Cx43 expression."
+    },
+    {
+     "head": "E4",
+     "relation": "Association",
+     "tail": "E17",
+     "reason": "gp78 pathway activation is linked to altered ATP synthesis and leakage."
+    },
+    {
+     "head": "E11",
+     "relation": "Association",
+     "tail": "E12",
+     "reason": "Mfn1 is involved in the myocardial energy metabolism disorder mechanism."
+    },
+    {
+     "head": "E11",
+     "relation": "Association",
+     "tail": "E13",
+     "reason": "Mfn2 is involved in the myocardial energy metabolism disorder mechanism."
+    },
+    {
+     "head": "E11",
+     "relation": "Association",
+     "tail": "E14",
+     "reason": "Cx43 is involved in the myocardial energy metabolism disorder mechanism."
+    },
+    {
+     "head": "E11",
+     "relation": "Association",
+     "tail": "E15",
+     "reason": "beta-catenin is involved in the myocardial energy metabolism disorder mechanism."
+    },
+    {
+     "head": "E11",
+     "relation": "Association",
+     "tail": "E16",
+     "reason": "N-cadherin is involved in the myocardial energy metabolism disorder mechanism."
+    },
+    {
+     "head": "E11",
+     "relation": "Association",
+     "tail": "E17",
+     "reason": "ATP changes are linked to the myocardial energy metabolism disorder."
+    },
+    {
+     "head": "E11",
+     "relation": "Association",
+     "tail": "E18",
+     "reason": "Fis1 is involved in the myocardial energy metabolism disorder mechanism."
+    },
+    {
+     "head": "E11",
+     "relation": "Association",
+     "tail": "E19",
+     "reason": "Drp1 is involved in the myocardial energy metabolism disorder mechanism."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 8,
+  "errors": [
+   {
+    "id": "X69",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Negative_Correlation",
+     "E4"
+    ],
+    "reference": null,
+    "reason": "CaSR acts by blocking the gp78-ubiquitin proteasome pathway.",
+    "status": "fixed",
+    "comment": "The title's 'via blocking the gp78-ubiquitin proteasome pathway' is mechanism wording; the reference does not record a direct CaSR–gp78 binary relation at all. The Extractor over-read 'blocking' as a Negative_Correlation between E1 and E4 instead of treating the phrase as pathway-level background."
+   },
+   {
+    "id": "X70",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Negative_Correlation",
+     "E17"
+    ],
+    "reference": [
+     "E2",
+     "Association",
+     "E17"
+    ],
+    "reason": "High glucose decreases intracellular ATP concentration.",
+    "status": "still wrong",
+    "comment": "The text reports both decreased intracellular ATP and increased extracellular ATP under high glucose, and the reference uses a single broad Association for glucose–ATP rather than a directional correlation. The Extractor picked only the 'decreased intracellular ATP' half and encoded it as Negative_Correlation, which is the wrong relation type."
+   },
+   {
+    "id": "X71",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Positive_Correlation",
+     "E12"
+    ],
+    "reference": null,
+    "reason": "High glucose increases Mfn1 ubiquitination levels.",
+    "status": "fixed",
+    "comment": "The sentence says high glucose increases the ubiquitination level of Mfn1, but the reference does not record a glucose–Mfn1 relation; the operative substrate relation is annotated as gp78–Mfn1 (E4–E12). The Extractor treated 'increased ubiquitination of Mfn1' as a Positive_Correlation between glucose and Mfn1 itself."
+   },
+   {
+    "id": "X72",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Positive_Correlation",
+     "E13"
+    ],
+    "reference": null,
+    "reason": "High glucose increases Mfn2 ubiquitination levels.",
+    "status": "fixed",
+    "comment": "As with Mfn1, 'HG increased ... ubiquitination levels of Mfn2' is not annotated as a glucose–Mfn2 relation; the reference attributes the substrate link to gp78 (E4–E13). The Extractor confused increased ubiquitination of the protein with positive regulation of the protein by glucose."
+   },
+   {
+    "id": "X73",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Positive_Correlation",
+     "E14"
+    ],
+    "reference": null,
+    "reason": "High glucose increases Cx43 ubiquitination levels.",
+    "status": "fixed",
+    "comment": "The text lists Cx43 among proteins whose ubiquitination is increased by HG, but the reference records gp78–Cx43 (E4–E14), not glucose–Cx43. The Extractor turned 'increased Cx43 ubiquitination' into a Positive_Correlation between glucose and Cx43."
+   },
+   {
+    "id": "X74",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Positive_Correlation",
+     "E17"
+    ],
+    "reference": null,
+    "reason": "High glucose increases extracellular ATP concentration.",
+    "status": "still wrong",
+    "comment": "'HG increased extracellular ATP concentration' describes ATP leakage, not a separate positive regulation of ATP by glucose; the reference already represents the glucose–ATP link as one Association. The Extractor created a second directional relation for the same pair, which the annotators did not do."
+   },
+   {
+    "id": "X75",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E3",
+     "Association",
+     "E4"
+    ],
+    "reference": null,
+    "reason": "The gp78 pathway is involved in the energy metabolism disorder.",
+    "status": "fixed",
+    "comment": "The title mentions energy metabolism disorder and the gp78 pathway, but the reference does not record E3–gp78; the mechanistic disease relation is instead annotated with the more specific E11 (myocardial energy metabolism disorder). The Extractor linked the general title phenotype E3 directly to gp78 without support from an explicit annotated relation."
+   },
+   {
+    "id": "X76",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E12"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "Mfn1 is one of the mitochondrial fusion proteins whose HG-induced changes are rescued by CaSR agonist, and the reference records a broad CaSR–Mfn1 Association. The Extractor missed it because it looked for an explicit 'CaSR regulates Mfn1' statement rather than using the CaSR rescue/pathway context."
+   },
+   {
+    "id": "X77",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E13"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "Mfn2 is likewise part of the CaSR-protected mitochondrial fusion machinery, so the reference includes CaSR–Mfn2 Association. The Extractor failed to infer the association from the CaSR agonist rescue and the shared mitochondrial pathway context."
+   },
+   {
+    "id": "X78",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E14"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "Cx43 is among the gap-junction proteins affected by HG and rescued by CaSR agonist, which supports the reference CaSR–Cx43 Association. The Extractor omitted it because the text does not state a direct CaSR–Cx43 regulation in one sentence."
+   },
+   {
+    "id": "X79",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E17"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The abstract ties CaSR protection to reduced ATP synthesis and increased ATP leakage, and the reference records CaSR–ATP Association. The Extractor missed the cross-sentence pathway link between CaSR and ATP."
+   },
+   {
+    "id": "X80",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E18"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "Fis1 is a mitochondrial fission protein whose HG-induced change is part of the CaSR-protected pathway, so the reference records CaSR–Fis1 Association. The Extractor did not connect CaSR agonist rescue to Fis1 because Fis1 is only listed as a downstream changed protein."
+   },
+   {
+    "id": "X81",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E19"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "Drp1 is similarly listed as a fission protein in the same CaSR-protected pathway, and the reference includes CaSR–Drp1 Association. The Extractor missed it by requiring an explicit local CaSR–Drp1 statement rather than using the pathway/rescue context."
+   },
+   {
+    "id": "X82",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E11",
+     "Association",
+     "E17"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The text says HG-induced myocardial energy metabolism disorder leads to reduced ATP synthesis and increased ATP leakage, supporting the reference E11–ATP Association. The Extractor missed this disease-phenotype-to-ATP link even though it is stated as a consequence."
+   },
+   {
+    "id": "X83",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "Association",
+     "E12"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text links gp78 to Mfn1 through increased gp78 expression and increased Mfn1 ubiquitination, and gp78-siRNA reduces the changes; the reference records gp78–Mfn1 Association. The Extractor missed it because it did not treat gp78 as associated with its ubiquitination substrate unless 'gp78 ubiquitinates Mfn1' was stated explicitly."
+   },
+   {
+    "id": "X84",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "Association",
+     "E13"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "Mfn2 is in the same gp78-ubiquitin proteasome substrate set, and the reference records gp78–Mfn2 Association. The Extractor omitted it despite the co-listing of gp78 and Mfn2 ubiquitination and the gp78-siRNA rescue."
+   },
+   {
+    "id": "X85",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "Association",
+     "E14"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "Cx43 is also listed among the proteins whose ubiquitination increases with gp78 activation, supporting the reference gp78–Cx43 Association. The Extractor failed to record the gp78–substrate link from the co-listing and siRNA rescue context."
+   },
+   {
+    "id": "X86",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "Association",
+     "E17"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The abstract places gp78 activation in the pathway that disrupts mitochondria/gap junctions and reduces ATP synthesis while increasing ATP leakage, supporting the reference gp78–ATP Association. The Extractor missed this because it did not follow the multi-step gp78 pathway to ATP."
+   },
+   {
+    "id": "X87",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "Association",
+     "E18"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "Fis1 is co-listed with gp78 as increased by HG and is part of the mitochondrial fission changes reduced by gp78-siRNA, so the reference records gp78–Fis1 Association. The Extractor missed it by not linking gp78 pathway activity to the co-mentioned fission protein."
+   },
+   {
+    "id": "X88",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "Association",
+     "E19"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "Drp1 is likewise co-listed with gp78 and belongs to the same gp78-dependent mitochondrial fission changes, supporting the reference gp78–Drp1 Association. The Extractor omitted it because no single sentence explicitly says gp78 regulates Drp1."
+   }
+  ]
+ },
+ {
+  "item": "16419642",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "F826Y was identified and frequency-tested in hypertensive patients without a significant effect."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "F826Y belongs to the reported hypertensive cohort also discussed as essential hypertension."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "Mineralocorticoid receptor mutations are implicated in hypertension."
+    },
+    {
+     "head": "E4",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "S810L is stated to be responsible for early-onset hypertension."
+    },
+    {
+     "head": "E4",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "S810L was screened in the hypertensive cohort and reported not to play a major role in essential hypertension."
+    },
+    {
+     "head": "E7",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "L809L is a variant identified in the same hypertensive patient series."
+    },
+    {
+     "head": "E7",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "L809L belongs to the reported hypertensive cohort also discussed as essential hypertension."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "4 of your 7 relations are in the reference.\nNot in the reference, in either direction: E1 -[Association]-> E6; E3 -[Association]-> E7; E4 -[Association]-> E6.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "F826Y was identified and frequency-tested in hypertensive patients without a significant effect."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "Mineralocorticoid receptor mutations are implicated in hypertension."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "The mineralocorticoid receptor gene was screened as the gene implicated in essential hypertension."
+    },
+    {
+     "head": "E4",
+     "relation": "Positive_Correlation",
+     "tail": "E3",
+     "reason": "S810L is stated to be responsible for early-onset hypertension."
+    },
+    {
+     "head": "E7",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "L809L was a synonymous variant identified in the hypertension cohort discussed as essential hypertension."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 1,
+  "errors": [
+   {
+    "id": "X89",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E6"
+    ],
+    "reference": null,
+    "reason": "F826Y belongs to the reported hypertensive cohort also discussed as essential hypertension.",
+    "status": "fixed",
+    "comment": "The reference does not link F826Y to E6 because the text discusses F826Y in relation to hypertension/hypertensive groups generally, not to the distinct mention 'essential hypertension' (E6). The Extractor treated the hypertensive cohort as if it were the same as the E6 disease mention; co-occurrence in the study population is not an asserted association."
+   },
+   {
+    "id": "X90",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E3",
+     "Association",
+     "E7"
+    ],
+    "reference": null,
+    "reason": "L809L is a variant identified in the same hypertensive patient series.",
+    "status": "fixed",
+    "comment": "L809L is only mentioned as one of four SNPs, including a synonymous mutation, identified in the same patients; the text never asserts that L809L is associated with 'hypertensives' (E3). The Extractor inferred a relation from shared study context, but the reference requires an explicit statement linking the variant and the disease/phenotype entity."
+   },
+   {
+    "id": "X91",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E4",
+     "Association",
+     "E6"
+    ],
+    "reference": null,
+    "reason": "S810L was screened in the hypertensive cohort and reported not to play a major role in essential hypertension.",
+    "status": "fixed",
+    "comment": "The sentence about S810L and essential hypertension is negative: S810L was not identified in the hypertensive population and is said not to play a major role in the etiology of essential hypertension. The reference does not record an Association for negated or unsupported findings, and S810L's positive link in the text is to early-onset hypertension, not to the E6 mention 'essential hypertension'."
+   }
+  ]
+ },
+ {
+  "item": "21325775",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "ApoE mutations are reported to be associated with lipoprotein glomerulopathy."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "Lipoprotein glomerulopathy is often accompanied by increased serum apoE level."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "The novel apoE Osaka Arg158Pro variant was found in a patient with lipoprotein glomerulopathy."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The variant was described in a dyslipidemic patient."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "The nucleotide substitution underlying apoE Osaka was found in the lipoprotein glomerulopathy patient."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The same mutation was found in the dyslipidemic patient."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "4 of your 6 relations are in the reference.\nNot in the reference, in either direction: E1 -[Association]-> E5; E3 -[Association]-> E9.\nThe reference has 1 relation(s) you did not report. Their head entities: E1 \"apolipoprotein E\" (GeneOrGeneProduct).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "Lipoprotein glomerulopathy is often accompanied by an increased serum apoE level."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The apoE phenotype was noted in the patient with mild dyslipidemia."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "The novel apoE Osaka Arg158Pro variant was found in a patient with lipoprotein glomerulopathy."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "The variant was described in a dyslipidemic patient."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "The nucleotide substitution underlying apoE Osaka was found in the lipoprotein glomerulopathy patient."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X92",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E5"
+    ],
+    "reference": null,
+    "reason": "ApoE mutations are reported to be associated with lipoprotein glomerulopathy.",
+    "status": "fixed",
+    "comment": "The sentence about apoE mutations being associated with LPG predicates the association of apoE mutations (SequenceVariant mentions such as E2/E9) with LPG, not of the GeneOrGeneProduct mention E1 itself. The annotators did not infer an E1–E5 relation from that mutation-level statement."
+   },
+   {
+    "id": "X93",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E3",
+     "Association",
+     "E9"
+    ],
+    "reference": null,
+    "reason": "The same mutation was found in the dyslipidemic patient.",
+    "status": "fixed",
+    "comment": "The text only places the G-to-C substitution and the patient's dyslipidemic status in the same case description; it never explicitly asserts that the variant is associated with dyslipidemia. The Extractor's paraphrase 'same mutation was found in the dyslipidemic patient' is an inference from co-occurrence, so E3–E9 was not recorded."
+   },
+   {
+    "id": "X94",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E3"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The first sentence explicitly introduces 'a novel apolipoprotein E mutation ... in a dyslipidemic patient,' and later the patient's apoE phenotype is given together with mild dyslipidemia, so the reference records E1–E3. The Extractor should not drop this explicit gene/product–phenotype association just because variant-level relations are also present."
+   }
+  ]
+ },
+ {
+  "item": "19696792",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "ABCG2 polymorphism is associated with severe myelosuppression."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "ABCG2 is involved in the transport and metabolism of irinotecan."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "Irinotecan causes severe myelosuppression as an adverse event."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "Irinotecan often causes toxicities."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "Irinotecan often causes diarrhea as an adverse event."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E4",
+     "reason": "Irinotecan is used as therapy for colorectal and lung cancers."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "rs2622604 in ABCG2 is associated with severe myelosuppression."
+    },
+    {
+     "head": "E9",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "The ABCG2 polymorphism is suggested to elevate systemic irinotecan levels."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "3 of your 8 relations are in the reference.\nNot in the reference, in either direction: E2 -[Association]-> E6.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E2 -[Association]-> E3; E2 -[Association]-> E7; E2 -[Positive_Correlation]-> E4; E3 -[Association]-> E9.\nThe reference has 1 relation(s) you did not report. Their head entities: E2 \"irinotecan\" (ChemicalEntity).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "ABCG2 polymorphism is associated with severe myelosuppression."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "ABCG2 is involved in the metabolism and transport of irinotecan."
+    },
+    {
+     "head": "E9",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "The ABCG2 polymorphism is suggested to elevate systemic irinotecan levels."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "Severe myelosuppression is an adverse event associated with irinotecan."
+    },
+    {
+     "head": "E7",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "Diarrhea is an adverse event associated with irinotecan."
+    },
+    {
+     "head": "E4",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "Irinotecan is used as therapy for colorectal and lung cancers."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E9",
+     "reason": "rs2622604 is associated with severe myelosuppression."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E8",
+     "reason": "Irinotecan-induced toxicity was studied in patients."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 1,
+  "errors": [
+   {
+    "id": "X95",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Association",
+     "E3"
+    ],
+    "reference": [
+     "E2",
+     "Positive_Correlation",
+     "E3"
+    ],
+    "reason": "Irinotecan causes severe myelosuppression as an adverse event.",
+    "status": "still wrong",
+    "comment": "The text says irinotecan \"often causes toxicities such as severe myelosuppression\" and studies \"irinotecan-induced severe myelosuppression\", i.e. the drug induces/exacerbates the phenotype; in this schema such causal/adverse-event statements are recorded as Positive_Correlation, not as the weaker generic Association. The Extractor correctly read the causation but downgraded it to Association instead of using the polarity-bearing label."
+   },
+   {
+    "id": "X96",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Association",
+     "E6"
+    ],
+    "reference": null,
+    "reason": "Irinotecan often causes toxicities.",
+    "status": "fixed",
+    "comment": "The mention \"toxicities\" here is only the generic umbrella term in the list \"toxicities such as severe myelosuppression and diarrhea\", and the annotators record relations only to the specific phenotypes enumerated (E3, E7), not to the general class term. The Extractor treated the head noun of the \"such as\" construction as a relation argument when the reference treats it as a non-relation-bearing summary word."
+   },
+   {
+    "id": "X97",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Association",
+     "E7"
+    ],
+    "reference": [
+     "E2",
+     "Positive_Correlation",
+     "E7"
+    ],
+    "reason": "Irinotecan often causes diarrhea as an adverse event.",
+    "status": "still wrong",
+    "comment": "\"often causes ... diarrhea\" is a drug-induced adverse event, which the reference encodes as Positive_Correlation, the same way it encodes the causal statement for myelosuppression. The Extractor again recognised the causation but labeled it with the polarity-neutral Association type."
+   },
+   {
+    "id": "X98",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Positive_Correlation",
+     "E4"
+    ],
+    "reference": [
+     "E2",
+     "Negative_Correlation",
+     "E4"
+    ],
+    "reason": "Irinotecan is used as therapy for colorectal and lung cancers.",
+    "status": "still wrong",
+    "comment": "\"widely used for treating colorectal and lung cancers\" is a therapeutic indication: the drug acts against / reduces the disease, which the annotators record as Negative_Correlation. The Extractor mapped the beneficial \"used for treating\" phrasing onto Positive_Correlation; in this schema Positive_Correlation is reserved for the drug causing or worsening a phenotype, and direction must be read from whether the drug helps or harms."
+   },
+   {
+    "id": "X99",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E3",
+     "Association",
+     "E9"
+    ],
+    "reference": [
+     "E3",
+     "Positive_Correlation",
+     "E9"
+    ],
+    "reason": "rs2622604 in ABCG2 is associated with severe myelosuppression.",
+    "status": "still wrong",
+    "comment": "The text reports that rs2622604 \"showed a significant association with severe myelosuppression\" and \"indicated a significant association\", i.e. a statistically positive variant-phenotype link, which the reference encodes as Positive_Correlation rather than the generic Association. It appears to be an annotator convention that every textual relation receives a polarity-bearing Correlation label, with Association essentially unused for such statements."
+   },
+   {
+    "id": "X100",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Negative_Correlation",
+     "E5"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The span \"colorectal and lung cancers\" is annotated twice in the same position (E4 and E5), and the reference therefore records the irinotecan-to-cancer indication relation once per entity id, both as Negative_Correlation. The Extractor kept only the E4 instance and dropped the duplicate id; when the same mention carries two entity ids, every relation involving it must be reported for each id, not just one."
+   }
+  ]
+ },
+ {
+  "item": "20606392",
+  "first": {
+   "relations": [
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "GHR mutations are stated to result in GH insensitivity."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "GHR mutations are stated to result in IGF-I deficiency."
+    },
+    {
+     "head": "E8",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "R211H is one of the GHR mutations linked to GH insensitivity."
+    },
+    {
+     "head": "E8",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "R211H is one of the GHR mutations linked to IGF-I deficiency."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "899dupC is one of the GHR mutations linked to GH insensitivity."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "899dupC is one of the GHR mutations linked to IGF-I deficiency."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E1",
+     "reason": "IGF-I treatment is given in the confirmed GH insensitivity case."
+    },
+    {
+     "head": "E6",
+     "relation": "Positive_Correlation",
+     "tail": "E2",
+     "reason": "IGF-I is used as therapy for the confirmed IGF-I deficiency."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "2 of your 8 relations are in the reference.\nNot in the reference, in either direction: E1 -[Positive_Correlation]-> E6; E2 -[Positive_Correlation]-> E6.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Association]-> E8; E1 -[Association]-> E9; E2 -[Association]-> E8; E2 -[Association]-> E9.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "GHR mutations are stated to result in GH insensitivity."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "GHR mutations are stated to result in IGF-I deficiency."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E8",
+     "reason": "R211H is one of the GHR mutations in the GH insensitivity case."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E9",
+     "reason": "899dupC is one of the GHR mutations in the GH insensitivity case."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E8",
+     "reason": "R211H is one of the GHR mutations in the IGF-I deficiency case."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E9",
+     "reason": "899dupC is one of the GHR mutations in the IGF-I deficiency case."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X101",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E8"
+    ],
+    "reference": [
+     "E1",
+     "Positive_Correlation",
+     "E8"
+    ],
+    "reason": "R211H is one of the GHR mutations linked to GH insensitivity.",
+    "status": "still wrong",
+    "comment": "The reference records disease–variant links as Positive_Correlation, so the causal statement that the R211H GHR mutation contributes to GH insensitivity should be encoded with that specific type, not the generic Association. The Extractor's paraphrase 'linked to' is too vague and collapses the annotation convention into a broader relation."
+   },
+   {
+    "id": "X102",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E9"
+    ],
+    "reference": [
+     "E1",
+     "Positive_Correlation",
+     "E9"
+    ],
+    "reason": "899dupC is one of the GHR mutations linked to GH insensitivity.",
+    "status": "still wrong",
+    "comment": "As with R211H, the novel 899dupC mutation is presented as one of the compound heterozygous GHR mutations causing GH insensitivity, and the reference labels this disease–variant relation Positive_Correlation. The Extractor again used generic Association instead of the required specific relation type."
+   },
+   {
+    "id": "X103",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E6"
+    ],
+    "reference": null,
+    "reason": "IGF-I treatment is given in the confirmed GH insensitivity case.",
+    "status": "fixed",
+    "comment": "The text mentions IGF-I only as recombinant treatment that produced growth acceleration in the patient with GH insensitivity; it does not state that IGF-I is positively correlated with the disease. The annotators do not record therapeutic administration as a disease–gene relation, so this edge is spurious."
+   },
+   {
+    "id": "X104",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Association",
+     "E8"
+    ],
+    "reference": [
+     "E2",
+     "Positive_Correlation",
+     "E8"
+    ],
+    "reason": "R211H is one of the GHR mutations linked to IGF-I deficiency.",
+    "status": "still wrong",
+    "comment": "The reference treats the R211H mutation's contribution to IGF-I deficiency as Positive_Correlation, following the same disease–variant convention. The Extractor's Association label is too generic for the causal variant–phenotype link described in the paper."
+   },
+   {
+    "id": "X105",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Association",
+     "E9"
+    ],
+    "reference": [
+     "E2",
+     "Positive_Correlation",
+     "E9"
+    ],
+    "reason": "899dupC is one of the GHR mutations linked to IGF-I deficiency.",
+    "status": "still wrong",
+    "comment": "The 899dupC mutation is described as part of the compound heterozygous GHR mutations leading to IGF deficiency, and the reference encodes that as Positive_Correlation. The Extractor should use the specific disease–variant relation rather than Association."
+   },
+   {
+    "id": "X106",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E2",
+     "Positive_Correlation",
+     "E6"
+    ],
+    "reference": null,
+    "reason": "IGF-I is used as therapy for the confirmed IGF-I deficiency.",
+    "status": "fixed",
+    "comment": "IGF-I is discussed as replacement therapy for the patient's IGF-I deficiency, not as a gene product positively correlated with the disease entity. The annotators do not record treatment use as a disease–gene relation, so the Extractor's edge is spurious."
+   }
+  ]
+ },
+ {
+  "item": "17006606",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "IL1B -31 polymorphism is associated with advanced gastric adenocarcinoma risk and progression."
+    },
+    {
+     "head": "E4",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "IL1B -511 polymorphism is associated with gastric adenocarcinoma progression."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "IL1B polymorphisms are associated with gastric cancer risk."
+    },
+    {
+     "head": "E7",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "FAS-670 polymorphism was tested for gastric adenocarcinoma risk."
+    },
+    {
+     "head": "E2",
+     "relation": "Positive_Correlation",
+     "tail": "E5",
+     "reason": "IL1beta stimulation activates NFkappaB."
+    },
+    {
+     "head": "E5",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "NFkappaB activation supports cancer development."
+    },
+    {
+     "head": "E5",
+     "relation": "Association",
+     "tail": "E7",
+     "reason": "FAS signaling mediates NFkappaB signal transduction."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "2 of your 7 relations are in the reference.\nNot in the reference, in either direction: E3 -[Association]-> E7; E5 -[Association]-> E7.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Association]-> E3; E2 -[Positive_Correlation]-> E5; E3 -[Association]-> E4.\nThe reference has 2 relation(s) you did not report. Their head entities: E1 \"C-to-T substitution at -31\" (SequenceVariant), E2 \"IL1B\" (GeneOrGeneProduct).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E1",
+     "reason": "The -31 IL1B polymorphism is associated with gastric adenocarcinoma risk/progression."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E4",
+     "reason": "The -511 IL1B polymorphism is associated with gastric adenocarcinoma risk/progression."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "IL1B polymorphisms are associated with gastric cancer risk."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E5",
+     "reason": "IL1beta stimulation is linked to NFkappaB activation as a signaling target."
+    },
+    {
+     "head": "E5",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "NFkappaB activation supports cancer development."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "The -31 variant is associated with the broader cancer disease category."
+    },
+    {
+     "head": "E2",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "IL1B/IL1beta signaling is linked to cancer development."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 1,
+  "errors": [
+   {
+    "id": "X107",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E3"
+    ],
+    "reference": [
+     "E1",
+     "Positive_Correlation",
+     "E3"
+    ],
+    "reason": "IL1B -31 polymorphism is associated with advanced gastric adenocarcinoma risk and progression.",
+    "status": "still wrong",
+    "comment": "The text reports the -31 variant is associated with risk of advanced gastric adenocarcinoma and later that -31TT subjects have a two-fold higher probability in stage IV, i.e. increased risk/progression. That directional evidence makes the reference Positive_Correlation; the Extractor's generic Association ignores the increased-risk/progression wording."
+   },
+   {
+    "id": "X108",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E2",
+     "Positive_Correlation",
+     "E5"
+    ],
+    "reference": [
+     "E2",
+     "Association",
+     "E5"
+    ],
+    "reason": "IL1beta stimulation activates NFkappaB.",
+    "status": "fixed",
+    "comment": "The sentence says NFkappaB is the signal-transduction target upon IL1beta stimulation, an activation/signaling link, not a measured positive correlation between IL1B and NFkappaB. The reference keeps this as Association; the Extractor overinterpreted 'activation' as Positive_Correlation."
+   },
+   {
+    "id": "X109",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E3",
+     "Association",
+     "E4"
+    ],
+    "reference": [
+     "E3",
+     "Positive_Correlation",
+     "E4"
+    ],
+    "reason": "IL1B -511 polymorphism is associated with gastric adenocarcinoma progression.",
+    "status": "still wrong",
+    "comment": "Although the text says -511 polymorphisms showed no significantly different overall risk, it later reports that the proportion of -511CC subjects increases with stage and stage IV subjects have twice the probability, i.e. a positive correlation with progression. The reference Positive_Correlation reflects that directional progression finding; the Extractor's Association misses it."
+   },
+   {
+    "id": "X110",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E3",
+     "Association",
+     "E7"
+    ],
+    "reference": null,
+    "reason": "FAS-670 polymorphism was tested for gastric adenocarcinoma risk.",
+    "status": "fixed",
+    "comment": "The only sentence linking FAS-670 to gastric adenocarcinoma says FAS-670 polymorphisms did not show significantly different risks, i.e. a non-significant test result. Annotators did not record a relation from a non-significant finding; the Extractor treated 'was tested for risk' as an Association."
+   },
+   {
+    "id": "X111",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E5",
+     "Association",
+     "E7"
+    ],
+    "reference": null,
+    "reason": "FAS signaling mediates NFkappaB signal transduction.",
+    "status": "fixed",
+    "comment": "The text says NFkappaB activation supports cancer development and that signal transduction in which is mediated by FAS signaling; it does not state a direct NFkappaB-FAS relation. The reference records no relation between E5 and E7, so the Extractor over-inferred a link from the pathway sentence."
+   },
+   {
+    "id": "X112",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "Association",
+     "E4"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The text explicitly reports strong linkage disequilibrium between the -511 and -31 alleles (T at -511 with C at -31, and C at -511 with T at -31) in IL1B. Linkage disequilibrium is an Association between the two SequenceVariant entities, so the Extractor missed it."
+   },
+   {
+    "id": "X113",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E2",
+     "Association",
+     "E6"
+    ],
+    "reason": "",
+    "status": "fixed",
+    "comment": "The opening sentence says proinflammatory cytokine (IL1B) gene polymorphisms associate with gastric cancer risk, and later IL1beta stimulation is said to support cancer development. That is an Association between IL1B and cancer; the Extractor failed to report it."
+   }
+  ]
+ },
+ {
+  "item": "20973483",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "The antagonist was characterized in animal models of Parkinson's disease."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E6",
+     "reason": "The antagonist showed activity in the haloperidol-induced catalepsy model."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E8",
+     "reason": "The antagonist showed activity in the reserpine-induced akinesia model."
+    },
+    {
+     "head": "E5",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "Haloperidol induces catalepsy in the model."
+    },
+    {
+     "head": "E5",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "Haloperidol-induced catalepsy is described as an animal model of Parkinson's disease."
+    },
+    {
+     "head": "E7",
+     "relation": "Positive_Correlation",
+     "tail": "E8",
+     "reason": "Reserpine induces akinesia in the model."
+    },
+    {
+     "head": "E7",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "Reserpine-induced akinesia is described as an animal model of Parkinson's disease."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "The 6-OHDA lesion model is included among the animal models of Parkinson's disease."
+    },
+    {
+     "head": "E10",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "The MPTP-treated primate model is included among the animal models of Parkinson's disease."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "7 of your 9 relations are in the reference.\nNot in the reference, in either direction: E1 -[Association]-> E6; E1 -[Association]-> E8.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "The dual adenosine antagonist was characterized in animal models of Parkinson's disease."
+    },
+    {
+     "head": "E5",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "Haloperidol induces catalepsy in the model."
+    },
+    {
+     "head": "E5",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "Haloperidol-induced catalepsy is described as an animal model of Parkinson's disease."
+    },
+    {
+     "head": "E7",
+     "relation": "Positive_Correlation",
+     "tail": "E8",
+     "reason": "Reserpine induces akinesia in the model."
+    },
+    {
+     "head": "E7",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "Reserpine-induced akinesia is described as an animal model of Parkinson's disease."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "The 6-OHDA lesion model is included among the animal models of Parkinson's disease."
+    },
+    {
+     "head": "E10",
+     "relation": "Association",
+     "tail": "E2",
+     "reason": "The MPTP-treated primate model is included among the animal models of Parkinson's disease."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X114",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E6"
+    ],
+    "reference": null,
+    "reason": "The antagonist showed activity in the haloperidol-induced catalepsy model.",
+    "status": "fixed",
+    "comment": "The text describes catalepsy only as part of the haloperidol-induced animal model, not as a phenotype directly associated with E1; the Extractor over-read “activity across models” as a direct Association between the antagonist and catalepsy. The reference appears to follow the convention of not recording an Association from a chemical entity to a phenotype that is merely used to define an animal model."
+   },
+   {
+    "id": "X115",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E8"
+    ],
+    "reference": null,
+    "reason": "The antagonist showed activity in the reserpine-induced akinesia model.",
+    "status": "fixed",
+    "comment": "Similarly, akinesia is mentioned only as the reserpine-induced phenotype in a model, with no explicit statement linking E1 to akinesia itself; the Extractor inferred a relation from model-level activity. The reference convention is to require a direct textual relation between the two entities rather than a relation mediated by an animal model description."
+   }
+  ]
+ },
+ {
+  "item": "15858223",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "VPA treatment is associated with hepatotoxicity as an adverse effect."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "VPA-treated rats show increasing incidence of inflammation of the liver capsule."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E11",
+     "reason": "VPA-treated rats show increasing incidence of necrosis."
+    },
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E12",
+     "reason": "VPA-treated rats show increasing incidence of steatosis."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "VPA treatment elevates plasma and liver 15-F(2t)-isoprostane levels."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E7",
+     "reason": "VPA treatment elevates liver lipid hydroperoxide levels."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E8",
+     "reason": "VPA treatment increases liver and plasma thiobarbituric acid reactive substances."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E9",
+     "reason": "VPA treatment elevates serum alpha-glutathione S-transferase levels."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E13",
+     "reason": "4-ene-VPA is a metabolite of VPA measured after treatment."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E14",
+     "reason": "2,4-diene-VPA is a metabolite of VPA measured after treatment."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "3 of your 10 relations are in the reference.\nNot in the reference, in either direction: E1 -[Association]-> E10; E1 -[Positive_Correlation]-> E13; E1 -[Positive_Correlation]-> E14; E1 -[Positive_Correlation]-> E7; E1 -[Positive_Correlation]-> E8.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[Association]-> E11; E1 -[Association]-> E12.\nThe reference has 4 relation(s) you did not report. Their head entities: E3 \"liver toxicity\" (DiseaseOrPhenotypicFeature), E9 \"alpha-glutathione S-transferase\" (GeneOrGeneProduct).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "Association",
+     "tail": "E3",
+     "reason": "VPA treatment is associated with liver toxicity/hepatotoxicity."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E6",
+     "reason": "VPA treatment elevates 15-F(2t)-isoprostane levels."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E9",
+     "reason": "VPA treatment elevates serum alpha-glutathione S-transferase levels."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E11",
+     "reason": "VPA treatment precedes/increases the incidence of necrosis."
+    },
+    {
+     "head": "E1",
+     "relation": "Positive_Correlation",
+     "tail": "E12",
+     "reason": "VPA treatment precedes/increases the incidence of steatosis."
+    },
+    {
+     "head": "E3",
+     "relation": "Association",
+     "tail": "E9",
+     "reason": "Liver toxicity was evaluated using serum alpha-glutathione S-transferase levels, which corresponded to hepatotoxicity."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E10",
+     "reason": "Elevated alpha-glutathione S-transferase corresponded to hepatotoxicity shown by liver capsule inflammation."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E11",
+     "reason": "Elevated alpha-glutathione S-transferase corresponded to hepatotoxicity shown by necrosis."
+    },
+    {
+     "head": "E9",
+     "relation": "Association",
+     "tail": "E12",
+     "reason": "Elevated alpha-glutathione S-transferase corresponded to hepatotoxicity shown by steatosis."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X116",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E10"
+    ],
+    "reference": null,
+    "reason": "VPA-treated rats show increasing incidence of inflammation of the liver capsule.",
+    "status": "fixed",
+    "comment": "The text ties inflammation of the liver capsule to hepatotoxicity/E9 elevation ('as shown by the increasing incidence...'), but it never states a direct VPA–E10 positive correlation; the final summary names necrosis and steatosis but omits E10. The Extractor treated co-occurrence in VPA-treated rats as a direct VPA–E10 association."
+   },
+   {
+    "id": "X117",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E11"
+    ],
+    "reference": [
+     "E1",
+     "Positive_Correlation",
+     "E11"
+    ],
+    "reason": "VPA-treated rats show increasing incidence of necrosis.",
+    "status": "fixed",
+    "comment": "The final sentence says VPA treatment precedes the onset of necrosis, and 'increasing incidence' expresses a positive relationship, so the reference uses Positive_Correlation. The Extractor used the generic Association label and lost the directional/increase meaning."
+   },
+   {
+    "id": "X118",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "Association",
+     "E12"
+    ],
+    "reference": [
+     "E1",
+     "Positive_Correlation",
+     "E12"
+    ],
+    "reason": "VPA-treated rats show increasing incidence of steatosis.",
+    "status": "fixed",
+    "comment": "The final sentence says VPA treatment precedes the onset of steatosis, and 'increasing incidence' expresses a positive relationship, so the reference uses Positive_Correlation. The Extractor used the generic Association label instead of capturing the positive/increasing relation."
+   },
+   {
+    "id": "X119",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E13"
+    ],
+    "reference": null,
+    "reason": "4-ene-VPA is a metabolite of VPA measured after treatment.",
+    "status": "fixed",
+    "comment": "The text explicitly says 4-ene-VPA levels were not elevated during the study, so there is no positive correlation with VPA; being a measured metabolite is not enough. The Extractor inferred a relation from co-mention/metabolite status and ignored the negation."
+   },
+   {
+    "id": "X120",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E14"
+    ],
+    "reference": null,
+    "reason": "2,4-diene-VPA is a metabolite of VPA measured after treatment.",
+    "status": "fixed",
+    "comment": "The text explicitly says (E)-2,4-diene-VPA levels were not elevated during the study, so there is no positive correlation with VPA; being a measured metabolite is not enough. The Extractor inferred a relation from co-mention/metabolite status and ignored the negation."
+   },
+   {
+    "id": "X121",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E7"
+    ],
+    "reference": null,
+    "reason": "VPA treatment elevates liver lipid hydroperoxide levels.",
+    "status": "fixed",
+    "comment": "LPO is reported as a time-course marker ('not elevated until day 7'), and the reference does not annotate a direct VPA–LPO positive correlation; the paper's concluding oxidative-stress claim is tied to 15-F2t-IsoP, not LPO. The Extractor overgeneralized any post-treatment elevation to a VPA–biomarker Positive_Correlation."
+   },
+   {
+    "id": "X122",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "Positive_Correlation",
+     "E8"
+    ],
+    "reference": null,
+    "reason": "VPA treatment increases liver and plasma thiobarbituric acid reactive substances.",
+    "status": "fixed",
+    "comment": "TBARs are only reported as increased at day 14, not as a VPA–TBARs positive correlation in the reference; the conclusion names 15-F2t-IsoP as the oxidative-stress measure. The Extractor converted a time-course observation into a direct relation."
+   },
+   {
+    "id": "X123",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E3",
+     "Positive_Correlation",
+     "E9"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The sentence 'Serum alpha-GST levels were significantly elevated by day 4, which corresponded to hepatotoxicity' directly supports a Positive_Correlation between liver toxicity (E3) and alpha-GST (E9). The Extractor missed it because it anchored relations on VPA rather than on the explicit hepatotoxicity–alpha-GST correspondence."
+   },
+   {
+    "id": "X124",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E9",
+     "Positive_Correlation",
+     "E10"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The same sentence says the elevated alpha-GST corresponded to hepatotoxicity 'as shown by the increasing incidence of inflammation of the liver capsule,' supporting E9–E10 Positive_Correlation. The Extractor missed the link because it treated E10 only as a manifestation of hepatotoxicity, not as correlated with E9."
+   },
+   {
+    "id": "X125",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E9",
+     "Positive_Correlation",
+     "E11"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The clause 'as shown by the increasing incidence of ... necrosis' ties the elevated alpha-GST (E9) to increasing necrosis (E11), hence Positive_Correlation. The Extractor did not report this because it did not parse the 'as shown by' list as relations from E9 to each listed pathology."
+   },
+   {
+    "id": "X126",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E9",
+     "Positive_Correlation",
+     "E12"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "Likewise, 'increasing incidence of ... steatosis' supports E9–E12 Positive_Correlation. The Extractor missed it by not distributing the E9/hepatotoxicity correspondence across all three listed pathologies."
+   }
+  ]
+ }
+]

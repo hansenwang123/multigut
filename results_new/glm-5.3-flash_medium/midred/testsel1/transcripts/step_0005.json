@@ -1,0 +1,439 @@
+[
+ {
+  "item": "tr00429",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "Patients with H. pylori infection are described as at risk of developing gastric mucosal atrophy, a hedged risk association."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00617",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The sentence explicitly presents B. melitensis as a new etiological agent for GBS."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "dv00357",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "Cases of enterococcus pneumonia are reviewed, an attributive association."
+    },
+    {
+     "head": "E4",
+     "relation": "connecting",
+     "tail": "E3",
+     "reason": "Cases of enterococcus faecium lung abscess are reviewed, an attributive association."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "0 of your 2 relations are in the reference.\nNot in the reference, in either direction: E1 -[connecting]-> E2; E4 -[connecting]-> E3.\nThe reference has 2 relation(s) you did not report. Their head entities: E1 \"enterococcus\" (Bacteria), E4 \"enterococcus faecium\" (Bacteria).\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "Cases of enterococcus pneumonia describe patients having pneumonia caused by enterococcus, presenting it as the infecting agent."
+    },
+    {
+     "head": "E4",
+     "relation": "pathogen",
+     "tail": "E3",
+     "reason": "Cases of enterococcus faecium lung abscess describe patients having lung abscess caused by E. faecium, presenting it as the infecting agent."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 2,
+  "errors": [
+   {
+    "id": "X1",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E1",
+     "connecting",
+     "E2"
+    ],
+    "reference": null,
+    "reason": "Cases of enterococcus pneumonia are reviewed, an attributive association.",
+    "status": "fixed",
+    "comment": "The reference annotates 'enterococcus pneumonia' as a pathogen relation between E1 and E2, not a 'connecting' relation; the bacteria causing the disease is the pathogen relation in this scheme, so the Extractor should use the pathogen type for bacteria–disease attributive pairs."
+   },
+   {
+    "id": "X2",
+    "kind": "spurious",
+    "pair": "",
+    "said": [
+     "E4",
+     "connecting",
+     "E3"
+    ],
+    "reference": null,
+    "reason": "Cases of enterococcus faecium lung abscess are reviewed, an attributive association.",
+    "status": "fixed",
+    "comment": "Same issue: 'enterococcus faecium lung abscess' is a bacteria-causes-disease pair, which the reference encodes as a pathogen relation, not 'connecting'."
+   },
+   {
+    "id": "X3",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E1",
+     "pathogen",
+     "E3"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "The phrase '3 cases of enterococcus faecium lung abscess' implies enterococcus (the genus, E1) also causes lung abscess; the reference records the pathogen relation at the genus level as well, so the Extractor should not drop it just because the specific species is mentioned nearby."
+   },
+   {
+    "id": "X4",
+    "kind": "missed",
+    "pair": "",
+    "said": null,
+    "reference": [
+     "E4",
+     "pathogen",
+     "E2"
+    ],
+    "reason": "",
+    "status": "still wrong",
+    "comment": "Conversely, '13 cases of enterococcus pneumonia' covers enterococcus faecium cases too, so the reference also links E4 to pneumonia as pathogen; the Extractor should infer that a species mentioned in the text falls under the genus-level disease association and record both directions."
+   }
+  ]
+ },
+ {
+  "item": "tr00380",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "pathogen",
+     "tail": "E1",
+     "reason": "The sentence explicitly states food poisoning is caused by Staphylococcus aureus."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr01367",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The attributive phrase 'B. fragilis bacteremia' links the bacterium to the disease without explicitly presenting it as the infecting pathogen."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "0 of your 1 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[connecting]-> E2.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The attributive phrase 'B. fragilis bacteremia' links the bacterium to the disease without explicitly presenting it as the infecting pathogen."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X5",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "connecting",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "pathogen",
+     "E2"
+    ],
+    "reason": "The attributive phrase 'B. fragilis bacteremia' links the bacterium to the disease without explicitly presenting it as the infecting pathogen.",
+    "status": "still wrong",
+    "comment": "The text says animals were protected from B. fragilis bacteremia, i.e., bacteremia caused by B. fragilis; the annotators treat an attributive 'bacterium + disease' compound as the pathogen relation, not 'connecting'. Use 'pathogen' whenever the bacteria mention directly modifies a disease mention indicating the infectious cause."
+   }
+  ]
+ },
+ {
+  "item": "tr00017",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "A significant statistical association with odds ratio is reported between H. pylori infection and ITP."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00363",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "Hedged 'could be associated with' expresses an indirect association, not explicit causation."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr01559",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "Antibody profiles to M. avium are hedged as possibly identifying persons at risk of developing HIV seropositivity, an indirect association."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00648",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "pathogen",
+     "tail": "E1",
+     "reason": "Streptococcus species are explicitly stated to be a common cause of lung abscess."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "dv00054",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E4",
+     "reason": "The sentence states a relationship between G. vaginalis and the onset and growth of cervical cancer, a hedged association."
+    },
+    {
+     "head": "E2",
+     "relation": "connecting",
+     "tail": "E4",
+     "reason": "The sentence states a relationship between B. distasonis and the onset and growth of cervical cancer, a hedged association."
+    },
+    {
+     "head": "E3",
+     "relation": "connecting",
+     "tail": "E4",
+     "reason": "The sentence states a relationship between P. bivia and the onset and growth of cervical cancer, a hedged association."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00435",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "E. coli peritonitis is a disease model of the bacterium, presenting it as the infecting agent."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr01647",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "pathogen",
+     "tail": "E2",
+     "reason": "The sentence explicitly states that H. pylori causes non-ulcer dyspepsia."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr01600",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "contrasting",
+     "tail": "E2",
+     "reason": "Inverse association means H pylori is protective against Barrett's esophagus."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00995",
+  "first": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The attributive phrase 'H. pylori-induced gastric cancer' links the bacterium to the disease without explicitly presenting it as the infecting pathogen."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "0 of your 1 relations are in the reference.\nThe reference does relate these two entities, but not as you reported (the direction or the relation type differs): E1 -[connecting]-> E2.\nRevise your answer; keep what is right.",
+  "second": {
+   "relations": [
+    {
+     "head": "E1",
+     "relation": "connecting",
+     "tail": "E2",
+     "reason": "The attributive phrase 'H. pylori-induced gastric cancer' links the bacterium to the disease without explicitly presenting it as the infecting pathogen."
+    }
+   ],
+   "labels": {}
+  },
+  "new_errors_after_hint": 0,
+  "errors": [
+   {
+    "id": "X6",
+    "kind": "relation_type",
+    "pair": "",
+    "said": [
+     "E1",
+     "connecting",
+     "E2"
+    ],
+    "reference": [
+     "E1",
+     "pathogen",
+     "E2"
+    ],
+    "reason": "The attributive phrase 'H. pylori-induced gastric cancer' links the bacterium to the disease without explicitly presenting it as the infecting pathogen.",
+    "status": "still wrong",
+    "comment": "The text explicitly says 'H. pylori-induced gastric cancer', i.e., the bacterium is presented as the agent causing the disease, which the annotators encode as the 'pathogen' relation. Attributive '-induced' phrasing naming a microbe as cause of a disease should be labeled 'pathogen', not the generic 'connecting' relation."
+   }
+  ]
+ },
+ {
+  "item": "tr01536",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "connecting",
+     "tail": "E1",
+     "reason": "The gastritis is stated to be related to the presence of H. pylori, an association rather than explicit pathogeny."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ },
+ {
+  "item": "tr00896",
+  "first": {
+   "relations": [
+    {
+     "head": "E2",
+     "relation": "connecting",
+     "tail": "E1",
+     "reason": "The sentence states peptic ulceration was uncommon without H. pylori, an epidemiological association."
+    }
+   ],
+   "labels": {}
+  },
+  "hint": "",
+  "second": null,
+  "new_errors_after_hint": 0,
+  "errors": []
+ }
+]

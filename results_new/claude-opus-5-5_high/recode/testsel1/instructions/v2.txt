@@ -1,0 +1,34 @@
+# Task
+Single sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.
+
+# Entity types
+- diseasePhenotype
+- foodRelated
+- metabolites
+- microbiome
+- dietMethod
+- proteinEnzyme
+- geneSNP
+- unsureCoDiet
+
+# Relation types
+- association
+- consists
+- causalEffect
+- decreaseAssociation
+- increaseAssociation
+- Unrelated
+- NoAssociation
+- positiveCorrelation
+- negativeCorrelation
+- substitution
+
+# How to decide: general method
+- When the sentence says one entity acts on, affects, alters, influences or has an effect on another, label the pair causalEffect even if no direction is given or the claim is hedged; in an explicit causal chain (A alters B, leading to C and D) every upstream entity is causalEffect with every downstream one, including a mediator and the outcome it explains. Keep association for link wording without a causal verb.
+- Use Unrelated only when the sentence states no connection between the two; an entity that is the mediator, the experimental setting, or the group in which a change is reported is related to the other, and a mention nested inside a longer mention takes the same label as the longer one.
+
+# How to decide: conventions of this dataset
+- When both entities are described as increasing together, or one supplies or raises the amount of the other, use increaseAssociation even if the verb is only 'associated'; 'associated with' where only one side is qualified as high or low stays association.
+- When levels of one entity are stated to be correlated with another and no inverse wording is present, use positiveCorrelation, for every pair in a coordinated correlation statement.
+- A quantity said to rise or fall across exposure groups or quantiles takes increaseAssociation or decreaseAssociation; use negativeCorrelation only for explicit inverse or negative correlation wording.
+- Two diets or treatments compared as alternatives for the same population, one said to be better than or to replace the other, take substitution.

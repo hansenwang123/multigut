@@ -1,0 +1,56 @@
+{
+  "versions": [
+    {
+      "version": 0,
+      "text": "# Task\nSingle sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- diseasePhenotype\n- foodRelated\n- metabolites\n- microbiome\n- dietMethod\n- proteinEnzyme\n- geneSNP\n- unsureCoDiet\n\n# Relation types\n- association\n- consists\n- causalEffect\n- decreaseAssociation\n- increaseAssociation\n- Unrelated\n- NoAssociation\n- positiveCorrelation\n- negativeCorrelation\n- substitution\n\n# How to decide: general method\n(Nothing has been learned yet.)\n\n# How to decide: conventions of this dataset\n(Nothing has been learned yet.)",
+      "step": 0,
+      "analysis": "generated from the dataset spec",
+      "changes": [],
+      "valid": {
+        "task": "classify",
+        "items": 6,
+        "score": 0.4706,
+        "macro_f1": 0.554,
+        "metric": "accuracy",
+        "accuracy": 0.4706,
+        "correct": 8,
+        "pairs": 17,
+        "summary": "accuracy 0.471 (8 of 17 pairs), macro-F1 0.554",
+        "failed_calls": 0
+      }
+    },
+    {
+      "version": 1,
+      "text": "# Task\nSingle sentences from full-text articles on diet, non-communicable diseases and biomarkers. You are given one sentence of a scientific article in which the entities are already marked, and a list of entity pairs. For every pair, choose the one relation type the annotators of this dataset assigned to it. Some of the types say that the two entities are not related.\n\n# Entity types\n- diseasePhenotype\n- foodRelated\n- metabolites\n- microbiome\n- dietMethod\n- proteinEnzyme\n- geneSNP\n- unsureCoDiet\n\n# Relation types\n- association\n- consists\n- causalEffect\n- decreaseAssociation\n- increaseAssociation\n- Unrelated\n- NoAssociation\n- positiveCorrelation\n- negativeCorrelation\n- substitution\n\n# How to decide: general method\n1. Find the clause that governs the pair. Read the whole sentence up to the pair and the clause it sits in; do not lift a relation out of an isolated phrase if an outer clause frames that phrase differently.\n2. Check polarity and scope of that governing clause. If the clause says that a link is absent, not found, not supported, or reports 'no such association' / 'did not indicate' / 'no evidence', the pair is negative (NoAssociation), even when an inner phrase ('was an independent predictor', 'was associated with') sounds positive. Contrast markers such as 'However', 'some studies have reported no...' also set the frame for what follows.\n3. Match the exact wording. Use a directional or specific label only when the sentence uses a construction that licenses it. Otherwise choose the most neutral label that is true (association). Never upgrade an evaluative statement to a directional one.\n4. Prefer the specific relation when a specific construction is present: route/source/composition ('through X', 'consists of', 'component of') -> consists; an agent presented as producing, leading to, or ameliorating an outcome -> causalEffect.\n5. 'Unrelated' is for pairs with no connection in the sentence. If the two entities are both part of the same claim (an intervention and its outcome), do not use Unrelated; choose the relation that claim expresses.\n\n# How to decide: conventions of this dataset\n- Negation and reported belief. When the sentence reports that studies found no association, or states the study 'did not indicate a causal role', record NoAssociation for every pair whose mentions fall under that negative/contrastive frame, regardless of an embedded positive-sounding phrase inside the same clause.\n- Evaluative improvement is not direction. Words such as 'improve', 'further improve', 'amelioration', 'benefit', 'better', 'promote', and diet names like 'hypocaloric' do NOT license increaseAssociation or decreaseAssociation. The annotators record these co-improvement statements as plain association. Use increaseAssociation / decreaseAssociation / positiveCorrelation / negativeCorrelation only when the sentence explicitly states an increase, decrease, rise, reduction, lowering, or higher/lower level.\n- Background conditions. A diet or intervention named only as a setting ('under a hypocaloric diet') is related to a mentioned outcome neutrally (association) unless the sentence makes it the acting agent of a causal claim.\n- consists. When one entity is presented as the route, source, medium, or constituent through which the other occurs ('exposure to X occurs through Y consumption', 'X consists of Y'), record consists, not association.\n- causalEffect. When an intervention (diet, food, supplement, procedure) is framed as producing, improving, or ameliorating an outcome entity, including a diseasePhenotype, record causalEffect. The annotators infer the causal link from the intervention-outcome framing even without an explicit causal verb, so do not default to Unrelated.\n- When a neutral reading and a directional reading are both possible and the sentence has no explicit direction cue, choose the neutral relation (association), not a correlation or increase/decrease label.",
+      "step": 1,
+      "analysis": "Two dominant failure patterns, both about reading the sentence's grammar and lexicon rather than the entities. (1) Polarity/scope: the pair sits inside a clause governed by 'no such association' / 'did not indicate', or under a 'However, some studies...' contrast, yet the Extractor lifted a positive relation from a nested phrase like 'independent predictor' (X1, X2). The governing claim must win. (2) Directionality from evaluative words: 'improve', 'amelioration', 'further improve', and a diet named 'hypocaloric' were all converted into increase/decreaseAssociation, whereas the annotators keep such co-improvement wording as plain association and reserve directional labels for explicit increase/decrease/lower/reduce verbs (X3–X7). A third, smaller pattern: missing a specific construction or an intervention-outcome inference — 'through X' means X is a component of the exposure (consists, X9, which was fixable after the hint), and an intervention named as producing/ameliorating a disease outcome is causalEffect, not Unrelated (X8). The instruction said nothing about negation scope, evaluative wording, or these two constructions.",
+      "changes": [
+        {
+          "change": "Added a general method for determining scope and polarity: take the governing clause of the sentence, not a nested phrase; a pair under negation/contrast/no-association framing gets the negative label even if an inner phrase sounds positive.",
+          "why": "X1, X2"
+        },
+        {
+          "change": "Added a dataset convention that evaluative improvement words (improve, amelioration, benefit, promote, a diet's name) do NOT license increase/decreaseAssociation; those labels require explicit increase/decrease/lower/higher/reduce wording, otherwise use association.",
+          "why": "X3, X4, X5, X6, X7"
+        },
+        {
+          "change": "Added conventions for consists ('through X'/source/route/component) and causalEffect (intervention-outcome framing, incl. amelioration of a disease) and said not to fall back to Unrelated when both entities sit in one intervention-outcome claim.",
+          "why": "X8, X9"
+        }
+      ],
+      "valid": {
+        "task": "classify",
+        "items": 6,
+        "score": 0.5294,
+        "macro_f1": 0.6466,
+        "metric": "accuracy",
+        "accuracy": 0.5294,
+        "correct": 9,
+        "pairs": 17,
+        "summary": "accuracy 0.529 (9 of 17 pairs), macro-F1 0.647",
+        "failed_calls": 0
+      }
+    }
+  ],
+  "rejected": []
+}
